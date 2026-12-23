@@ -1,64 +1,147 @@
 import { describe, expect, it } from 'vitest';
 import { BUILTIN_GLOSSARY } from '../glossary/loader';
-import { TermMatcher, isAiSite } from '../matcher/termMatcher';
+import { TermMatcher, detectAiPageDensity, isAiSite } from '../matcher/termMatcher';
 import { DEFAULT_USER_SETTINGS } from '../types/settings';
 
 describe('TermMatcher', () => {
-  it('prefers longest phrase match (Grouped-Query Attention over Attention)', () => {
+  it('prefers longest phrase matches across overlapping candidates', () => {
     const matcher = new TermMatcher(BUILTIN_GLOSSARY);
-    const matches = matcher.findMatches('We adopt Grouped-Query Attention to shrink KV Cache.');
-    expect(matches.map((m) => m.entry.id)).toEqual(['grouped-query-attention', 'kv-cache']);
-    expect(matches[0].matchedText).toBe('Grouped-Query Attention');
+    const matches = matcher.findMatches(
+      'We combine Grouped-Query Attention, Multimodal Chain-of-Thought, Vision Token Compression, Self-Supervised Learning, and Cross-Entropy Loss.',
+    );
+
+    expect(matches.map((m) => m.entry.id)).toEqual([
+      'grouped-query-attention',
+      'multimodal-cot',
+      'vision-token-compression',
+      'self-supervised-learning',
+      'cross-entropy-loss',
+    ]);
+  });
+
+  it('prevents inner sub-term leaks when firstOccurrenceOnly suppresses a repeated compound term', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+    const seen = new Set<string>();
+    const first = matcher.findMatches(
+      'Visual Chain-of-Thought boosts Visual Chain-of-Thought benchmarks and Self-Attention.',
+      { firstOccurrenceOnly: true, seenTermIds: seen },
+    );
+    const second = matcher.findMatches(
+      'Our method extends Visual Chain-of-Thought and Chain-of-Thought separately.',
+      { firstOccurrenceOnly: true, seenTermIds: seen },
+    );
+
+    expect(first.map((m) => m.entry.id)).toEqual(['visual-cot', 'self-attention']);
+    // Only the standalone second "Chain-of-Thought" should match; the one inside
+    // "Visual Chain-of-Thought" must NOT leak!
+    expect(second.map((m) => m.entry.id)).toEqual(['chain-of-thought']);
+    expect(second[0]!.start).toBeGreaterThan(second[0]!.end - 20);
+    expect(
+      'Our method extends Visual Chain-of-Thought and Chain-of-Thought separately.'.slice(
+        second[0]!.start - 4,
+        second[0]!.end,
+      ),
+    ).toBe('and Chain-of-Thought');
+  });
+
+  it('supports hyphen-space variants and Unicode dash normalization', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+    const matches = matcher.findMatches(
+      'Using self attention, fine tuning, and zero–shot prompting.',
+    );
+
+    expect(matches.map((m) => m.entry.id)).toEqual([
+      'self-attention',
+      'fine-tuning',
+      'zero-shot',
+    ]);
+    expect(matches[2]!.matchedText).toBe('zero–shot');
   });
 
   it('enforces word boundaries and case sensitivity for short acronyms', () => {
-    const matcher = new TermMatcher([
-      ...BUILTIN_GLOSSARY,
-      {
-        id: 'gan',
-        term: 'GAN',
-        aliases: [],
-        zhName: '生成对抗网络',
-        domain: 'multimodal-gen',
-        difficulty: 'beginner',
-        briefIntuition: 'test',
-        roleInAI: 'test',
-        analogy: 'test',
-        formalDefinition: 'test',
-      },
-    ]);
-
-    expect(matcher.findMatches('We began using some rag dolls and gan methods.')).toEqual([]);
-    const matches = matcher.findMatches('We combine RAG, SoM, and ViT in a GAN pipeline.');
-    expect(matches.map((m) => m.entry.id)).toEqual(['rag', 'set-of-mark', 'vision-transformer', 'gan']);
-  });
-
-  it('supports firstOccurrenceOnly across multiple blocks via shared seenTermIds', () => {
     const matcher = new TermMatcher(BUILTIN_GLOSSARY);
-    const seen = new Set<string>();
-    const first = matcher.findMatches('Visual CoT improves Visual CoT accuracy.', {
-      firstOccurrenceOnly: true,
-      seenTermIds: seen,
-    });
-    const second = matcher.findMatches('Another Visual CoT example with R1-V.', {
-      firstOccurrenceOnly: true,
-      seenTermIds: seen,
-    });
 
-    expect(first.map((m) => m.entry.id)).toEqual(['visual-cot']);
-    expect(second.map((m) => m.entry.id)).toEqual(['r1-v']);
+    expect(
+      matcher.findMatches(
+        'We began a world tour with sam, clip, map, rag dolls, som, cot, and gan.',
+      ),
+    ).toEqual([]);
+
+    const matches = matcher.findMatches(
+      'We combine RAG, SoM, ViT, SAM, mAP, R1-V, and GAN in one pipeline.',
+    );
+    expect(matches.map((m) => m.entry.id)).toEqual([
+      'rag',
+      'set-of-mark',
+      'vision-transformer',
+      'segment-anything-model',
+      'mean-average-precision',
+      'r1-v',
+      'gan',
+    ]);
   });
 
-  it('excludes mastered terms', () => {
+  it('supports safe regular plural matching for multi-letter terms', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+    const matches = matcher.findMatches(
+      'Dense embeddings, diffusion models, and visual hallucinations affect accuracy.',
+    );
+    expect(matches.map((m) => m.entry.id)).toEqual([
+      'embedding',
+      'diffusion-model',
+      'visual-hallucination',
+    ]);
+    expect(matches.map((m) => m.matchedText)).toEqual([
+      'embeddings',
+      'diffusion models',
+      'visual hallucinations',
+    ]);
+  });
+
+  it('excludes mastered terms and supports case-insensitive exact lookups', () => {
     const matcher = new TermMatcher(BUILTIN_GLOSSARY, ['kv-cache']);
     const matches = matcher.findMatches('We use KV Cache and LoRA.');
     expect(matches.map((m) => m.entry.id)).toEqual(['lora']);
+    expect(matcher.lookupExact('anyres')?.id).toBe('dynamic-resolution');
+    expect(matcher.lookupExact('self attention')?.id).toBe('self-attention');
   });
 
-  it('detects exact term lookup case-insensitively', () => {
+  it('scans a ~50KB paper text in under 100ms via Aho-Corasick', () => {
     const matcher = new TermMatcher(BUILTIN_GLOSSARY);
-    expect(matcher.lookupExact('anyres')?.id).toBe('dynamic-resolution');
-    expect(matcher.lookupExact('Thinking with Images')?.id).toBe('thinking-with-images');
+    const paragraph =
+      'Recent advances in Visual Chain-of-Thought, Thinking with Images, Dynamic Resolution (AnyRes), ' +
+      'Set-of-Mark prompting, and R1-V verifiable visual rewards have dramatically improved Spatial Reasoning ' +
+      'and Chart Understanding on MathVista and MMMU. Meanwhile, Grouped-Query Attention, KV Cache, ' +
+      'FlashAttention, and Vision Token Compression keep Prefill Phase latency and TTFT manageable. ';
+    const largePaper = paragraph.repeat(140); // ~50KB
+    expect(largePaper.length).toBeGreaterThan(45_000);
+
+    const t0 = performance.now();
+    const matches = matcher.findMatches(largePaper, { firstOccurrenceOnly: false });
+    const elapsedMs = performance.now() - t0;
+
+    expect(matches.length).toBeGreaterThan(1000);
+    expect(elapsedMs).toBeLessThan(100);
+  });
+});
+
+describe('detectAiPageDensity', () => {
+  it('detects high-density AI/visual reasoning pages and stays silent on general news', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+    const aiAbstract =
+      'We propose a novel Vision-Language Model combining Dynamic Resolution, Visual Grounding, ' +
+      'and GRPO with verifiable visual rewards to reduce Object Hallucination on POPE and MMStar.';
+    const newsText =
+      'Local residents gathered at the park on Sunday morning to enjoy warm weather, live acoustic music, ' +
+      'and freshly baked pastries from neighborhood vendors while children played soccer near the fountain.';
+
+    const aiRes = detectAiPageDensity(aiAbstract, matcher);
+    const newsRes = detectAiPageDensity(newsText, matcher);
+
+    expect(aiRes.isHighDensityAiPage).toBe(true);
+    expect(aiRes.uniqueTermCount).toBeGreaterThanOrEqual(5);
+    expect(newsRes.isHighDensityAiPage).toBe(false);
+    expect(newsRes.uniqueTermCount).toBe(0);
   });
 });
 

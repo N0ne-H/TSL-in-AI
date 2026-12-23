@@ -5,17 +5,23 @@ import { OpenAICompatibleProvider } from '../llm/provider';
 import { LLM_PRESETS } from '../types/settings';
 
 describe('LLM prompts and provider', () => {
-  it('injects matched glossary terms into calibrated translation prompt', () => {
+  it('injects matched glossary terms including visual reasoning terms into translation prompt', () => {
     const kvCache = BUILTIN_GLOSSARY.find((t) => t.id === 'kv-cache')!;
     const visualCot = BUILTIN_GLOSSARY.find((t) => t.id === 'visual-cot')!;
+    const som = BUILTIN_GLOSSARY.find((t) => t.id === 'set-of-mark')!;
+    const r1v = BUILTIN_GLOSSARY.find((t) => t.id === 'r1-v')!;
+
     const messages = buildTranslateSentencePrompt({
-      sentence: 'Visual CoT reduces errors while KV Cache speeds up decoding.',
-      matchedTerms: [visualCot, kvCache],
+      sentence:
+        'Combining Visual CoT, Set-of-Mark, and R1-V improves accuracy while KV Cache speeds up decoding.',
+      matchedTerms: [visualCot, som, r1v, kvCache],
     });
 
     expect(messages).toHaveLength(2);
-    expect(messages[1].content).toContain('Visual Chain-of-Thought -> 建议译法：视觉思维链');
-    expect(messages[1].content).toContain('KV Cache -> 建议译法：键值缓存');
+    expect(messages[1]!.content).toContain('Visual Chain-of-Thought -> 建议译法：视觉思维链');
+    expect(messages[1]!.content).toContain('Set-of-Mark -> 建议译法：标记集合提示');
+    expect(messages[1]!.content).toContain('R1-V -> 建议译法：视觉可验证奖励强化学习');
+    expect(messages[1]!.content).toContain('KV Cache -> 建议译法：键值缓存');
   });
 
   it('rejects cleanly when cloud preset API key is missing', async () => {

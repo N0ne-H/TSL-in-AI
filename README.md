@@ -45,5 +45,8 @@ pnpm build
 
 ## 当前状态
 
-- 已完成 **M1**：开发环境、Monorepo 骨架、全 6 领域种子词库（含**视觉推理模型** `visual-reasoning`）、核心匹配器与 Prompt 单测、Shadow DOM 内容脚本框架、Popup / Options / 内置 PDF.js 阅读页。
+- 已完成 **M1**：开发环境、Monorepo 骨架、Shadow DOM 内容脚本框架、Popup / Options / 内置 PDF.js 阅读页与仓库级 `.agents/environment.json`。
+- 已完成 **M2**：
+  - 将精选 AI 术语库模块化扩充至 **362 条**（`packages/core/src/glossary/data/*.json`）：LLM / Transformer **78**、**视觉推理模型 75**、深度学习底座 **68**、视觉与经典 ML **51**、多模态与生成 **45**、强化学习与决策 **45**；难度分布为入门 **157** / 进阶 **148** / 前沿 **57**。
+  - 将 `TermMatcher` 升级为 **Aho-Corasick** 单趟自动机，先执行全局最长词组消歧再做 `firstOccurrenceOnly` 过滤（彻底修复复合词二现泄漏子词问题），补充连字符↔空格与 Unicode 破折号归一化、安全复数匹配、短缩写大小写保护及 `detectAiPageDensity` 页面密度检测。
 - 不配置 API Key 时，内置离线词库可直接悬停查询；在选项页配置 DeepSeek / 通义千问 / 智谱 / Gemini / OpenAI / Ollama 等 OpenAI 兼容接口后，即可启用未收录新词解释与术语校准划句精译。
