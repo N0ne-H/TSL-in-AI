@@ -1,0 +1,5 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+minimumReleaseAgeExclude:
+  - lucide-react@1.96.0
