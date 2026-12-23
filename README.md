@@ -52,4 +52,13 @@ pnpm build
 - 已完成 **M3**：
   - **真流式 LLM 体验（SSE）**：`OpenAICompatibleProvider` 支持流式翻译、流式上下文精讲与流式新词解释，内置 `extractPartialJsonStringField` 增量解码、45s 超时与断连自动中止（MV3 `runtime.connect` 端口），并提供分类中文错误提示与「前往设置 / 重试」按钮。
   - **增量 DOM 与防打扰交互**：抽离 `PageAnnotator`（持久 `seenTermIds`、防抖 `MutationObserver`、严格跳过 LaTeX/MathJax/KaTeX/SVG/代码块）；新增非白名单高密度 AI 页面提示条 `SitePromptToast`、跨标签页 `storage.onChanged` 即时生效、`Alt`+悬停任意词/术语、卡片「固定」与「← 返回」跳转历史、`ResizeObserver` 智能防遮挡翻转定位。
+- 已完成 **M4（MVP 收官）**：
+  - 抽取共享交互浮层 [`ReadingOverlay`](apps/extension/components/ReadingOverlay.tsx)，统一驱动网页 Content Script 与内置 PDF.js 阅读页。
+  - **PDF.js 文本层跨 Span 术语高亮**：新增 `pdfTextAnnotator.ts` 拼接跨行/连字符断词并回映射到 `<mark class="tsl-in-ai-pdf-term">`（规避 PDF.js v6 `.textLayer :is(span, br)` 绝对定位冲突），支持连字符划词清洗、缩放/页码跳转/键盘翻页、**「本页术语」** 侧栏抽屉与跨片段联动悬停高亮。
+  - 新增桌面端复用架构纯度测试（`architecturePurity.test.ts`），验证 `@tsl-in-ai/core` 零 DOM/浏览器依赖、`@tsl-in-ai/ui` 零扩展 API 依赖。
 - 不配置 API Key 时，内置离线词库可直接悬停查询；在选项页配置 DeepSeek / 通义千问 / 智谱 / Gemini / OpenAI / Ollama 等 OpenAI 兼容接口后，即可启用未收录新词解释与术语校准划句精译。
+
+## 桌面端复用说明（Tauri / Electron）
+
+- **`@tsl-in-ai/core`**：纯 TypeScript 引擎（词库、Aho-Corasick 匹配器、`detectAiPageDensity`、`OpenAICompatibleProvider` 流式接口、`StorageAdapter` 抽象），零 DOM / WXT / React 依赖，可直接在桌面端主进程或渲染进程导入。
+- **`@tsl-in-ai/ui`**：纯 React + Tailwind 卡片/浮窗组件，零 `wxt` / `chrome` 依赖，只需提供一份桌面端 `StorageAdapter`（如本地 JSON / SQLite）和 IPC 调用壳子即可复用到桌面端或独立论文阅读器。
