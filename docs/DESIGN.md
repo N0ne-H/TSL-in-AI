@@ -99,5 +99,5 @@ TSL-in-AI/
 
 - **M1（已完成）**：开发环境与 Monorepo 工程骨架（含种子术语、匹配器与 Prompt 单测、可构建加载的 MV3 扩展与 PDF.js 阅读页壳子）。
 - **M2（已完成）**：扩充精选 AI 词库至 **362 条**（按 6 领域拆分：LLM / Transformer 78、**视觉推理模型 75**、深度学习底座 68、视觉与经典 ML 51、多模态与生成 45、强化学习与决策 45；入门 157 / 进阶 148 / 前沿 57），并将匹配器升级为 Aho-Corasick 自动机 + 全局最长匹配消歧 + 变体/复数/密度检测。
-- **M3（当前已完成）**：实现 SSE 真流式 LLM 与断连取消端口、非白名单高密度 AI 页提示（`SitePromptToast`）、防抖 `MutationObserver` 增量标注（跳过 LaTeX/MathJax/KaTeX）、`Alt`+悬停、卡片「固定」/「← 返回」、即时术语胶囊以及 `ResizeObserver` 防遮挡翻转定位。
-- **M4**：在 PDF.js 阅读页上接入文本层术语下划线高亮与划选精译，完成端到端交互打磨与桌面端复用验证。
+- **M3（已完成）**：实现 SSE 真流式 LLM 与断连取消端口、非白名单高密度 AI 页提示（`SitePromptToast`）、防抖 `MutationObserver` 增量标注（跳过 LaTeX/MathJax/KaTeX）、`Alt`+悬停、卡片「固定」/「← 返回」、即时术语胶囊以及 `ResizeObserver` 防遮挡翻转定位。
+- **M4（当前已完成 · MVP 收官）**：抽取共享 `ReadingOverlay`，在内置 PDF.js 阅读页接入文本层跨 span/连字符术语下划线高亮（`<mark>` 方案）、划句精译、缩放与页码跳转、本页术语侧栏，并通过 `architecturePurity.test.ts` 验证 `@tsl-in-ai/core` / `@tsl-in-ai/ui` 桌面端可复用边界。
