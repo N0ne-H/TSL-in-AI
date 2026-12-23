@@ -1,10 +1,17 @@
 import {
   BUILTIN_GLOSSARY,
+  LLMError,
   OpenAICompatibleProvider,
   TermMatcher,
 } from '@tsl-in-ai/core';
 import { browser } from 'wxt/browser';
-import type { ExtensionMessage, MessageResponse } from '../utils/messaging';
+import {
+  LLM_STREAM_PORT_NAME,
+  type ExtensionMessage,
+  type MessageResponse,
+  type StreamEvent,
+  type StreamRequest,
+} from '../utils/messaging';
 import { storage } from '../utils/storage';
 
 const ARXIV_PDF_RE = /^https?:\/\/arxiv\.org\/pdf\/([^?#]+?)(?:\.pdf)?(?:[?#].*)?$/i;
@@ -13,6 +20,28 @@ function getViewerUrl(pdfUrl?: string): string {
   const base = browser.runtime.getURL('/viewer.html');
   if (!pdfUrl) return base;
   return `${base}?file=${encodeURIComponent(pdfUrl)}`;
+}
+
+async function handleSiteRule(hostname: string, mode: 'allow' | 'block'): Promise<MessageResponse> {
+  const cleanHost = hostname.trim().toLowerCase();
+  if (!cleanHost) return { ok: false, error: '无效站点域名。' };
+
+  const settings = await storage.getSettings();
+  let aiSiteAllowlist = settings.aiSiteAllowlist.filter((d) => d.toLowerCase() !== cleanHost);
+  let siteBlocklist = settings.siteBlocklist.filter((d) => d.toLowerCase() !== cleanHost);
+
+  if (mode === 'allow') {
+    aiSiteAllowlist = [...aiSiteAllowlist, cleanHost];
+  } else {
+    siteBlocklist = [...siteBlocklist, cleanHost];
+  }
+
+  const updated = await storage.saveSettings({
+    ...settings,
+    aiSiteAllowlist,
+    siteBlocklist,
+  });
+  return { ok: true, data: updated };
 }
 
 async function handleMessage(message: ExtensionMessage): Promise<MessageResponse> {
@@ -83,6 +112,15 @@ async function handleMessage(message: ExtensionMessage): Promise<MessageResponse
       await browser.tabs.create({ url: getViewerUrl(message.pdfUrl) });
       return { ok: true };
     }
+
+    case 'OPEN_OPTIONS': {
+      await browser.runtime.openOptionsPage();
+      return { ok: true };
+    }
+
+    case 'SET_SITE_RULE': {
+      return handleSiteRule(message.hostname, message.mode);
+    }
   }
 }
 
@@ -93,9 +131,112 @@ export default defineBackground(() => {
       .then((res) => sendResponse(res))
       .catch((err: unknown) => {
         const text = err instanceof Error ? err.message : String(err);
-        sendResponse({ ok: false, error: text } satisfies MessageResponse);
+        const canOpenSettings = err instanceof LLMError ? err.canOpenSettings : false;
+        sendResponse({ ok: false, error: text, canOpenSettings } satisfies MessageResponse);
       });
     return true;
+  });
+
+  // Streaming LLM port for low-latency token deltas and abort-on-disconnect cancellation.
+  browser.runtime.onConnect.addListener((port) => {
+    if (port.name !== LLM_STREAM_PORT_NAME) return;
+
+    let disconnected = false;
+    let activeController: AbortController | null = null;
+
+    const safePost = (event: StreamEvent): void => {
+      if (disconnected) return;
+      try {
+        port.postMessage(event);
+      } catch {
+        disconnected = true;
+      }
+    };
+
+    port.onDisconnect.addListener(() => {
+      disconnected = true;
+      activeController?.abort();
+      activeController = null;
+    });
+
+    port.onMessage.addListener((rawReq) => {
+      const req = rawReq as StreamRequest;
+      activeController?.abort();
+      const controller = new AbortController();
+      activeController = controller;
+
+      (async () => {
+        try {
+          if (req.kind === 'TRANSLATE_SENTENCE') {
+            const [cachedTerms, settings] = await Promise.all([
+              storage.getCachedTerms(),
+              storage.getSettings(),
+            ]);
+            const allEntries = [...BUILTIN_GLOSSARY, ...Object.values(cachedTerms)];
+            const matcher = new TermMatcher(allEntries);
+            const matchedTerms = matcher.extractTermsInText(req.sentence);
+
+            // Push matched local terms immediately before hitting the LLM.
+            safePost({ type: 'matched_terms', matchedTerms });
+
+            const provider = new OpenAICompatibleProvider(settings.llm);
+            const result = await provider.streamTranslateSentence(
+              { sentence: req.sentence, matchedTerms },
+              (partial) => safePost({ type: 'delta', text: partial }),
+              controller.signal,
+            );
+            safePost({ type: 'done', data: result });
+            return;
+          }
+
+          if (req.kind === 'EXPLAIN_TERM') {
+            const [cachedTerms, settings] = await Promise.all([
+              storage.getCachedTerms(),
+              storage.getSettings(),
+            ]);
+            const allEntries = [...BUILTIN_GLOSSARY, ...Object.values(cachedTerms)];
+            const matcher = new TermMatcher(allEntries);
+            const existing = matcher.lookupExact(req.term);
+            if (existing) {
+              safePost({ type: 'done', data: existing });
+              return;
+            }
+
+            const provider = new OpenAICompatibleProvider(settings.llm);
+            const entry = await provider.streamExplainTerm(
+              { term: req.term, contextSentence: req.contextSentence },
+              undefined,
+              controller.signal,
+            );
+            await storage.upsertCachedTerm(entry);
+            safePost({ type: 'done', data: entry });
+            return;
+          }
+
+          if (req.kind === 'EXPLAIN_IN_CONTEXT') {
+            const settings = await storage.getSettings();
+            const provider = new OpenAICompatibleProvider(settings.llm);
+            const explanation = await provider.streamExplainInContext(
+              { entry: req.entry, contextSentence: req.contextSentence },
+              (accumulated) => safePost({ type: 'delta', text: accumulated }),
+              controller.signal,
+            );
+            safePost({ type: 'done', data: explanation });
+          }
+        } catch (err: unknown) {
+          if (controller.signal.aborted || disconnected) {
+            return;
+          }
+          const message = err instanceof Error ? err.message : String(err);
+          const canOpenSettings = err instanceof LLMError ? err.canOpenSettings : false;
+          safePost({ type: 'error', message, canOpenSettings });
+        } finally {
+          if (activeController === controller) {
+            activeController = null;
+          }
+        }
+      })();
+    });
   });
 
   // Optional auto-redirect for arxiv.org/pdf/* (disabled by default in settings).

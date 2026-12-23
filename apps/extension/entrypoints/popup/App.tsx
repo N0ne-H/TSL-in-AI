@@ -149,7 +149,7 @@ export const App: React.FC = () => {
       </button>
 
       <p className="text-center text-[10px] text-slate-400">
-        不填 API Key 亦可离线使用内置词库 · 修改站点规则后刷新生效
+        不填 API Key 亦可离线使用内置词库 · 站点规则即时生效
       </p>
     </div>
   );
