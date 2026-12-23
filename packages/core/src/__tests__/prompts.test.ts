@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { BUILTIN_GLOSSARY } from '../glossary/loader';
+import { buildTranslateSentencePrompt } from '../llm/prompts';
+import { OpenAICompatibleProvider } from '../llm/provider';
+import { LLM_PRESETS } from '../types/settings';
+
+describe('LLM prompts and provider', () => {
+  it('injects matched glossary terms into calibrated translation prompt', () => {
+    const kvCache = BUILTIN_GLOSSARY.find((t) => t.id === 'kv-cache')!;
+    const visualCot = BUILTIN_GLOSSARY.find((t) => t.id === 'visual-cot')!;
+    const messages = buildTranslateSentencePrompt({
+      sentence: 'Visual CoT reduces errors while KV Cache speeds up decoding.',
+      matchedTerms: [visualCot, kvCache],
+    });
+
+    expect(messages).toHaveLength(2);
+    expect(messages[1].content).toContain('Visual Chain-of-Thought -> 建议译法：视觉思维链');
+    expect(messages[1].content).toContain('KV Cache -> 建议译法：键值缓存');
+  });
+
+  it('rejects cleanly when cloud preset API key is missing', async () => {
+    const provider = new OpenAICompatibleProvider({
+      presetId: 'deepseek',
+      baseUrl: LLM_PRESETS.deepseek.baseUrl,
+      apiKey: '',
+      model: LLM_PRESETS.deepseek.defaultModel,
+    });
+
+    await expect(provider.explainTerm({ term: 'FlashAttention-3' })).rejects.toThrow(/API Key/);
+  });
+
+  it('parses fenced JSON responses when explaining a new term', async () => {
+    const mockFetch = async () =>
+      new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                content:
+                  '```json\n{"term":"FlashAttention-3","aliases":["FA3"],"zhName":"闪存注意力 v3","domain":"llm-transformer","difficulty":"frontier","briefIntuition":"利用硬件异步特性加速注意力计算","roleInAI":"提升长上下文训练与推理吞吐","analogy":"像流水线一边搬食材一边炒菜","formalDefinition":"针对 Hopper GPU 优化的 IO 感知精确注意力算法"}\n```',
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+
+    const provider = new OpenAICompatibleProvider(
+      {
+        presetId: 'ollama',
+        baseUrl: LLM_PRESETS.ollama.baseUrl,
+        apiKey: '',
+        model: LLM_PRESETS.ollama.defaultModel,
+      },
+      mockFetch as typeof fetch,
+    );
+
+    const result = await provider.explainTerm({ term: 'FlashAttention-3' });
+    expect(result.id).toBe('flashattention-3');
+    expect(result.zhName).toBe('闪存注意力 v3');
+    expect(result.source).toBe('llm-cache');
+  });
+});

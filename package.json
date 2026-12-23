@@ -1,0 +1,22 @@
+{
+  "name": "tsl-in-ai",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @tsl-in-ai/extension dev",
+    "build": "pnpm -r build",
+    "build:ext": "pnpm --filter @tsl-in-ai/extension build",
+    "zip:ext": "pnpm --filter @tsl-in-ai/extension zip",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
