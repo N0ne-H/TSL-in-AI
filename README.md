@@ -49,4 +49,7 @@ pnpm build
 - 已完成 **M2**：
   - 将精选 AI 术语库模块化扩充至 **362 条**（`packages/core/src/glossary/data/*.json`）：LLM / Transformer **78**、**视觉推理模型 75**、深度学习底座 **68**、视觉与经典 ML **51**、多模态与生成 **45**、强化学习与决策 **45**；难度分布为入门 **157** / 进阶 **148** / 前沿 **57**。
   - 将 `TermMatcher` 升级为 **Aho-Corasick** 单趟自动机，先执行全局最长词组消歧再做 `firstOccurrenceOnly` 过滤（彻底修复复合词二现泄漏子词问题），补充连字符↔空格与 Unicode 破折号归一化、安全复数匹配、短缩写大小写保护及 `detectAiPageDensity` 页面密度检测。
+- 已完成 **M3**：
+  - **真流式 LLM 体验（SSE）**：`OpenAICompatibleProvider` 支持流式翻译、流式上下文精讲与流式新词解释，内置 `extractPartialJsonStringField` 增量解码、45s 超时与断连自动中止（MV3 `runtime.connect` 端口），并提供分类中文错误提示与「前往设置 / 重试」按钮。
+  - **增量 DOM 与防打扰交互**：抽离 `PageAnnotator`（持久 `seenTermIds`、防抖 `MutationObserver`、严格跳过 LaTeX/MathJax/KaTeX/SVG/代码块）；新增非白名单高密度 AI 页面提示条 `SitePromptToast`、跨标签页 `storage.onChanged` 即时生效、`Alt`+悬停任意词/术语、卡片「固定」与「← 返回」跳转历史、`ResizeObserver` 智能防遮挡翻转定位。
 - 不配置 API Key 时，内置离线词库可直接悬停查询；在选项页配置 DeepSeek / 通义千问 / 智谱 / Gemini / OpenAI / Ollama 等 OpenAI 兼容接口后，即可启用未收录新词解释与术语校准划句精译。

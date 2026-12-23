@@ -16,10 +16,46 @@ export interface TranslateSentenceResponse {
   matchedTerms: TermEntry[];
 }
 
+export type LLMErrorCode =
+  | 'MISSING_CONFIG'
+  | 'AUTH_ERROR'
+  | 'RATE_LIMIT'
+  | 'NETWORK_ERROR'
+  | 'TIMEOUT'
+  | 'INVALID_RESPONSE'
+  | 'HTTP_ERROR';
+
+export class LLMError extends Error {
+  readonly code: LLMErrorCode;
+  readonly canOpenSettings: boolean;
+
+  constructor(code: LLMErrorCode, message: string, canOpenSettings = false) {
+    super(message);
+    this.name = 'LLMError';
+    this.code = code;
+    this.canOpenSettings = canOpenSettings;
+  }
+}
+
 export interface LLMProvider {
   explainTerm(req: ExplainTermRequest): Promise<TermEntry>;
   translateSentence(req: TranslateSentenceRequest): Promise<TranslateSentenceResponse>;
   explainInContext(req: ContextDeepDiveRequest): Promise<string>;
+  streamExplainTerm?(
+    req: ExplainTermRequest,
+    onDelta?: (rawAccumulated: string) => void,
+    signal?: AbortSignal,
+  ): Promise<TermEntry>;
+  streamTranslateSentence?(
+    req: TranslateSentenceRequest,
+    onDelta: (partialTranslation: string) => void,
+    signal?: AbortSignal,
+  ): Promise<TranslateSentenceResponse>;
+  streamExplainInContext?(
+    req: ContextDeepDiveRequest,
+    onDelta: (accumulated: string, delta: string) => void,
+    signal?: AbortSignal,
+  ): Promise<string>;
 }
 
 const VALID_DOMAINS: TermDomain[] = [
@@ -32,6 +68,103 @@ const VALID_DOMAINS: TermDomain[] = [
 ];
 
 const VALID_DIFFICULTIES: DifficultyLevel[] = ['beginner', 'intermediate', 'frontier'];
+const STREAM_TIMEOUT_MS = 45_000;
+
+function stripLeadingFence(raw: string): string {
+  const trimmedStart = raw.trimStart();
+  const fenceMatch = trimmedStart.match(/^```(?:json)?\s*/i);
+  if (fenceMatch) {
+    return trimmedStart.slice(fenceMatch[0].length);
+  }
+  return trimmedStart;
+}
+
+/**
+ * Incrementally decodes a JSON string field from a partially streamed response.
+ * Handles common JSON escape sequences even before the closing quote arrives.
+ */
+export function extractPartialJsonStringField(raw: string, field: string): string | null {
+  const cleaned = stripLeadingFence(raw);
+  const escapedField = field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const headerRe = new RegExp(`"${escapedField}"\\s*:\\s*"`);
+  const match = headerRe.exec(cleaned);
+  if (!match) return null;
+
+  const start = match.index + match[0].length;
+  let result = '';
+  let i = start;
+
+  while (i < cleaned.length) {
+    const ch = cleaned[i]!;
+    if (ch === '"') {
+      break;
+    }
+    if (ch === '\\') {
+      if (i + 1 >= cleaned.length) {
+        // Incomplete escape sequence at chunk boundary; wait for next chunk.
+        break;
+      }
+      const esc = cleaned[i + 1]!;
+      switch (esc) {
+        case '"':
+          result += '"';
+          i += 2;
+          break;
+        case '\\':
+          result += '\\';
+          i += 2;
+          break;
+        case '/':
+          result += '/';
+          i += 2;
+          break;
+        case 'n':
+          result += '\n';
+          i += 2;
+          break;
+        case 'r':
+          result += '\r';
+          i += 2;
+          break;
+        case 't':
+          result += '\t';
+          i += 2;
+          break;
+        case 'b':
+          result += '\b';
+          i += 2;
+          break;
+        case 'f':
+          result += '\f';
+          i += 2;
+          break;
+        case 'u': {
+          if (i + 5 >= cleaned.length) {
+            return result;
+          }
+          const hex = cleaned.slice(i + 2, i + 6);
+          if (/^[0-9a-fA-F]{4}$/.test(hex)) {
+            result += String.fromCharCode(parseInt(hex, 16));
+            i += 6;
+          } else {
+            result += esc;
+            i += 2;
+          }
+          break;
+        }
+        default:
+          result += esc;
+          i += 2;
+          break;
+      }
+      continue;
+    }
+    result += ch;
+    i += 1;
+  }
+
+  return result;
+}
 
 function extractJsonObject(raw: string): Record<string, unknown> {
   const trimmed = raw.trim();
@@ -45,7 +178,7 @@ function extractJsonObject(raw: string): Record<string, unknown> {
     if (start !== -1 && end > start) {
       return JSON.parse(candidate.slice(start, end + 1)) as Record<string, unknown>;
     }
-    throw new Error('模型返回内容不是有效的 JSON 格式。');
+    throw new LLMError('INVALID_RESPONSE', '模型返回内容不是有效的 JSON 格式，请重试或更换模型。');
   }
 }
 
@@ -57,6 +190,50 @@ function toTermId(term: string): string {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '') || `term-${Date.now()}`
   );
+}
+
+function parseTermEntry(raw: string, fallbackTerm: string): TermEntry {
+  const parsed = extractJsonObject(raw);
+  const term = String(parsed.term || fallbackTerm).trim();
+  const domain = VALID_DOMAINS.includes(parsed.domain as TermDomain)
+    ? (parsed.domain as TermDomain)
+    : 'dl-foundations';
+  const difficulty = VALID_DIFFICULTIES.includes(parsed.difficulty as DifficultyLevel)
+    ? (parsed.difficulty as DifficultyLevel)
+    : 'intermediate';
+
+  return {
+    id: toTermId(term),
+    term,
+    aliases: Array.isArray(parsed.aliases) ? parsed.aliases.map(String) : [],
+    zhName: String(parsed.zhName || term),
+    domain,
+    difficulty,
+    briefIntuition: String(parsed.briefIntuition || ''),
+    roleInAI: String(parsed.roleInAI || ''),
+    analogy: String(parsed.analogy || ''),
+    formalDefinition: String(parsed.formalDefinition || ''),
+    mechanismIntuition: parsed.mechanismIntuition ? String(parsed.mechanismIntuition) : undefined,
+    prerequisites: Array.isArray(parsed.prerequisites) ? parsed.prerequisites.map(String) : undefined,
+    relatedTerms: Array.isArray(parsed.relatedTerms) ? parsed.relatedTerms.map(String) : undefined,
+    source: 'llm-cache',
+  };
+}
+
+function parseTranslateResult(raw: string, matchedTerms: TermEntry[]): TranslateSentenceResponse {
+  try {
+    const parsed = extractJsonObject(raw);
+    return {
+      translation: String(parsed.translation || raw).trim(),
+      notes: parsed.notes ? String(parsed.notes) : undefined,
+      matchedTerms,
+    };
+  } catch {
+    return {
+      translation: raw.trim(),
+      matchedTerms,
+    };
+  }
 }
 
 export class OpenAICompatibleProvider implements LLMProvider {
@@ -75,18 +252,61 @@ export class OpenAICompatibleProvider implements LLMProvider {
     const apiKey = this.config.apiKey.trim();
 
     if (!baseUrl) {
-      throw new Error('未配置 API Base URL，请先在插件选项页完成设置。');
+      throw new LLMError('MISSING_CONFIG', '未配置 API Base URL，请先在插件设置中完成配置。', true);
     }
     if (!model) {
-      throw new Error('未配置模型名称，请先在插件选项页完成设置。');
+      throw new LLMError('MISSING_CONFIG', '未配置模型名称，请先在插件设置中完成配置。', true);
     }
     if (preset?.requiresApiKey !== false && !apiKey) {
-      throw new Error(`未配置 ${preset?.label ?? 'LLM'} API Key。内置词库可离线使用，新词与划句翻译需先填写 Key。`);
+      throw new LLMError(
+        'MISSING_CONFIG',
+        `未配置 ${preset?.label ?? 'LLM'} API Key。内置词库可离线使用，新词解释与划句翻译需先填写 Key。`,
+        true,
+      );
     }
     return { baseUrl, model, apiKey };
   }
 
-  private async chat(messages: ChatPromptMessage[]): Promise<string> {
+  private buildHttpError(status: number, bodyText: string, statusText: string): LLMError {
+    if (status === 401 || status === 403) {
+      return new LLMError(
+        'AUTH_ERROR',
+        `API Key 无效或无权访问该模型 (${status})，请前往设置检查 Key 与模型名称。`,
+        true,
+      );
+    }
+    if (status === 429) {
+      return new LLMError(
+        'RATE_LIMIT',
+        '请求过于频繁或额度已用尽 (429)，请稍后再试或检查账户配额。',
+        false,
+      );
+    }
+    const detail = bodyText.slice(0, 180).trim() || statusText;
+    return new LLMError('HTTP_ERROR', `LLM 请求失败 (${status}): ${detail}`, false);
+  }
+
+  private buildNetworkError(err: unknown): LLMError {
+    if (this.config.presetId === 'ollama') {
+      return new LLMError(
+        'NETWORK_ERROR',
+        '无法连接到本地 Ollama 服务，请确认 Ollama 已启动并检查 Base URL 与允许跨域设置。',
+        true,
+      );
+    }
+    const detail = err instanceof Error ? err.message : String(err);
+    return new LLMError(
+      'NETWORK_ERROR',
+      `网络请求失败（${detail}），请检查网络连接或 API Base URL 配置。`,
+      true,
+    );
+  }
+
+  private async request(
+    messages: ChatPromptMessage[],
+    stream: boolean,
+    signal?: AbortSignal,
+  ): Promise<Response> {
     const { baseUrl, model, apiKey } = this.assertConfigured();
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
@@ -95,79 +315,223 @@ export class OpenAICompatibleProvider implements LLMProvider {
       headers.Authorization = `Bearer ${apiKey}`;
     }
 
-    const res = await this.fetchImpl(`${baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        model,
-        messages,
-        temperature: 0.2,
-      }),
-    });
+    let res: Response;
+    try {
+      res = await this.fetchImpl(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          model,
+          messages,
+          temperature: 0.2,
+          ...(stream ? { stream: true } : {}),
+        }),
+        signal,
+      });
+    } catch (err) {
+      if (signal?.aborted) {
+        throw err;
+      }
+      throw this.buildNetworkError(err);
+    }
 
     if (!res.ok) {
       const bodyText = await res.text().catch(() => '');
-      throw new Error(`LLM 请求失败 (${res.status}): ${bodyText.slice(0, 200) || res.statusText}`);
+      throw this.buildHttpError(res.status, bodyText, res.statusText);
     }
 
+    return res;
+  }
+
+  private async chat(messages: ChatPromptMessage[]): Promise<string> {
+    const res = await this.request(messages, false);
     const data = (await res.json()) as {
       choices?: Array<{ message?: { content?: string } }>;
     };
     const content = data.choices?.[0]?.message?.content;
     if (!content) {
-      throw new Error('LLM 返回了空响应。');
+      throw new LLMError('INVALID_RESPONSE', 'LLM 返回了空响应，请稍后重试。');
     }
     return content;
   }
 
+  private async chatStream(
+    messages: ChatPromptMessage[],
+    onDelta: (accumulated: string, delta: string) => void,
+    externalSignal?: AbortSignal,
+  ): Promise<string> {
+    const controller = new AbortController();
+    let timedOut = false;
+
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, STREAM_TIMEOUT_MS);
+
+    const onExternalAbort = () => controller.abort();
+    if (externalSignal) {
+      if (externalSignal.aborted) {
+        clearTimeout(timer);
+        const abortErr = new Error('Request aborted');
+        abortErr.name = 'AbortError';
+        throw abortErr;
+      }
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+
+    try {
+      const res = await this.request(messages, true, controller.signal);
+      const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+
+      // Fallback when endpoint ignores stream: true and returns JSON directly.
+      if (!contentType.includes('text/event-stream') || !res.body) {
+        const data = (await res.json()) as {
+          choices?: Array<{ message?: { content?: string } }>;
+        };
+        const content = data.choices?.[0]?.message?.content;
+        if (!content) {
+          throw new LLMError('INVALID_RESPONSE', 'LLM 返回了空响应，请稍后重试。');
+        }
+        onDelta(content, content);
+        return content;
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      let accumulated = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() ?? '';
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line || line.startsWith(':') || !line.startsWith('data:')) {
+            continue;
+          }
+          const payload = line.slice(5).trim();
+          if (payload === '[DONE]') {
+            continue;
+          }
+          try {
+            const parsed = JSON.parse(payload) as {
+              choices?: Array<{ delta?: { content?: string } }>;
+            };
+            const delta = parsed.choices?.[0]?.delta?.content;
+            if (typeof delta === 'string' && delta.length > 0) {
+              accumulated += delta;
+              onDelta(accumulated, delta);
+            }
+          } catch {
+            // Skip malformed/keepalive SSE JSON frames safely.
+          }
+        }
+      }
+
+      // Flush remaining buffered line if server omitted trailing newline.
+      const tail = (buffer + decoder.decode()).trim();
+      if (tail.startsWith('data:')) {
+        const payload = tail.slice(5).trim();
+        if (payload && payload !== '[DONE]') {
+          try {
+            const parsed = JSON.parse(payload) as {
+              choices?: Array<{ delta?: { content?: string } }>;
+            };
+            const delta = parsed.choices?.[0]?.delta?.content;
+            if (typeof delta === 'string' && delta.length > 0) {
+              accumulated += delta;
+              onDelta(accumulated, delta);
+            }
+          } catch {
+            // Ignore trailing incomplete frame.
+          }
+        }
+      }
+
+      if (!accumulated) {
+        throw new LLMError('INVALID_RESPONSE', 'LLM 流式响应为空，请重试。');
+      }
+      return accumulated;
+    } catch (err) {
+      if (timedOut) {
+        throw new LLMError('TIMEOUT', 'LLM 响应超时（45s），请检查网络或切换更快的模型。', false);
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
+      externalSignal?.removeEventListener('abort', onExternalAbort);
+    }
+  }
+
   async explainTerm(req: ExplainTermRequest): Promise<TermEntry> {
     const raw = await this.chat(buildExplainTermPrompt(req));
-    const parsed = extractJsonObject(raw);
-    const term = String(parsed.term || req.term).trim();
-    const domain = VALID_DOMAINS.includes(parsed.domain as TermDomain)
-      ? (parsed.domain as TermDomain)
-      : 'dl-foundations';
-    const difficulty = VALID_DIFFICULTIES.includes(parsed.difficulty as DifficultyLevel)
-      ? (parsed.difficulty as DifficultyLevel)
-      : 'intermediate';
+    return parseTermEntry(raw, req.term);
+  }
 
-    return {
-      id: toTermId(term),
-      term,
-      aliases: Array.isArray(parsed.aliases) ? parsed.aliases.map(String) : [],
-      zhName: String(parsed.zhName || term),
-      domain,
-      difficulty,
-      briefIntuition: String(parsed.briefIntuition || ''),
-      roleInAI: String(parsed.roleInAI || ''),
-      analogy: String(parsed.analogy || ''),
-      formalDefinition: String(parsed.formalDefinition || ''),
-      mechanismIntuition: parsed.mechanismIntuition ? String(parsed.mechanismIntuition) : undefined,
-      prerequisites: Array.isArray(parsed.prerequisites) ? parsed.prerequisites.map(String) : undefined,
-      relatedTerms: Array.isArray(parsed.relatedTerms) ? parsed.relatedTerms.map(String) : undefined,
-      source: 'llm-cache',
-    };
+  async streamExplainTerm(
+    req: ExplainTermRequest,
+    onDelta?: (rawAccumulated: string) => void,
+    signal?: AbortSignal,
+  ): Promise<TermEntry> {
+    const raw = await this.chatStream(
+      buildExplainTermPrompt(req),
+      (accumulated) => onDelta?.(accumulated),
+      signal,
+    );
+    return parseTermEntry(raw, req.term);
   }
 
   async translateSentence(req: TranslateSentenceRequest): Promise<TranslateSentenceResponse> {
     const raw = await this.chat(buildTranslateSentencePrompt(req));
-    try {
-      const parsed = extractJsonObject(raw);
-      return {
-        translation: String(parsed.translation || raw).trim(),
-        notes: parsed.notes ? String(parsed.notes) : undefined,
-        matchedTerms: req.matchedTerms,
-      };
-    } catch {
-      return {
-        translation: raw.trim(),
-        matchedTerms: req.matchedTerms,
-      };
-    }
+    return parseTranslateResult(raw, req.matchedTerms);
+  }
+
+  async streamTranslateSentence(
+    req: TranslateSentenceRequest,
+    onDelta: (partialTranslation: string) => void,
+    signal?: AbortSignal,
+  ): Promise<TranslateSentenceResponse> {
+    let lastEmitted = '';
+    const raw = await this.chatStream(
+      buildTranslateSentencePrompt(req),
+      (accumulated) => {
+        const extracted = extractPartialJsonStringField(accumulated, 'translation');
+        if (extracted !== null) {
+          if (extracted !== lastEmitted) {
+            lastEmitted = extracted;
+            onDelta(extracted);
+          }
+          return;
+        }
+        const trimmed = accumulated.trimStart();
+        if (trimmed.length >= 4 && !trimmed.startsWith('{') && !trimmed.startsWith('`')) {
+          if (trimmed !== lastEmitted) {
+            lastEmitted = trimmed;
+            onDelta(trimmed);
+          }
+        }
+      },
+      signal,
+    );
+    return parseTranslateResult(raw, req.matchedTerms);
   }
 
   async explainInContext(req: ContextDeepDiveRequest): Promise<string> {
     const raw = await this.chat(buildContextDeepDivePrompt(req));
+    return raw.trim();
+  }
+
+  async streamExplainInContext(
+    req: ContextDeepDiveRequest,
+    onDelta: (accumulated: string, delta: string) => void,
+    signal?: AbortSignal,
+  ): Promise<string> {
+    const raw = await this.chatStream(buildContextDeepDivePrompt(req), onDelta, signal);
     return raw.trim();
   }
 }

@@ -1,0 +1,207 @@
+import { describe, expect, it } from 'vitest';
+import { BUILTIN_GLOSSARY } from '../glossary/loader';
+import {
+  LLMError,
+  OpenAICompatibleProvider,
+  extractPartialJsonStringField,
+} from '../llm/provider';
+import { LLM_PRESETS } from '../types/settings';
+
+function makeSseResponse(chunks: string[]): Response {
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      for (const chunk of chunks) {
+        controller.enqueue(encoder.encode(chunk));
+      }
+      controller.close();
+    },
+  });
+  return new Response(stream, {
+    status: 200,
+    headers: { 'Content-Type': 'text/event-stream; charset=utf-8' },
+  });
+}
+
+describe('extractPartialJsonStringField', () => {
+  it('extracts partial unclosed JSON string fields with escapes and code fences', () => {
+    expect(extractPartialJsonStringField('{"translation": "视觉思', 'translation')).toBe('视觉思');
+    expect(
+      extractPartialJsonStringField(
+        '```json\n{"translation": "结合\\"Visual CoT\\"\\n效果显著',
+        'translation',
+      ),
+    ).toBe('结合"Visual CoT"\n效果显著');
+    expect(
+      extractPartialJsonStringField('{"translation": "完整译文", "notes": "说明"}', 'translation'),
+    ).toBe('完整译文');
+    expect(extractPartialJsonStringField('{"notes": "还没出现"}', 'translation')).toBeNull();
+    expect(extractPartialJsonStringField('{"translation": "Unicode \\u4e2d', 'translation')).toBe(
+      'Unicode 中',
+    );
+  });
+});
+
+describe('OpenAICompatibleProvider streaming & errors', () => {
+  it('streams SSE chunks split mid-line in streamExplainInContext', async () => {
+    const sseChunks = [
+      'data: {"choices":[{"delta":{"content":"视觉思维链"}}]}\n\ndata: {"choi',
+      'ces":[{"delta":{"content":"先锁定区域"}}]}\n\n',
+      'data: {"choices":[{"delta":{"content":"再推理结论。"}}]}\n\ndata: [DONE]\n\n',
+    ];
+    const provider = new OpenAICompatibleProvider(
+      {
+        presetId: 'ollama',
+        baseUrl: LLM_PRESETS.ollama.baseUrl,
+        apiKey: '',
+        model: LLM_PRESETS.ollama.defaultModel,
+      },
+      (async () => makeSseResponse(sseChunks)) as typeof fetch,
+    );
+
+    const entry = BUILTIN_GLOSSARY.find((t) => t.id === 'visual-cot')!;
+    const snapshots: string[] = [];
+    const finalText = await provider.streamExplainInContext(
+      { entry, contextSentence: 'Visual CoT focuses on the key chart region first.' },
+      (accumulated) => snapshots.push(accumulated),
+    );
+
+    expect(snapshots).toEqual([
+      '视觉思维链',
+      '视觉思维链先锁定区域',
+      '视觉思维链先锁定区域再推理结论。',
+    ]);
+    expect(finalText).toBe('视觉思维链先锁定区域再推理结论。');
+  });
+
+  it('streams incremental JSON translation deltas and returns final notes and matchedTerms', async () => {
+    const visualCot = BUILTIN_GLOSSARY.find((t) => t.id === 'visual-cot')!;
+    const sseChunks = [
+      'data: {"choices":[{"delta":{"content":"{\\"transla"}}]}\n\n',
+      'data: {"choices":[{"delta":{"content":"tion\\": \\"视觉思"}}]}\n\n',
+      'data: {"choices":[{"delta":{"content":"维链提升了推理准确率。\\","}}]}\n\n',
+      'data: {"choices":[{"delta":{"content":" \\"notes\\": \\"保留 Visual CoT 简称\\"}"}}]}\n\n',
+      'data: [DONE]\n\n',
+    ];
+
+    const provider = new OpenAICompatibleProvider(
+      {
+        presetId: 'ollama',
+        baseUrl: LLM_PRESETS.ollama.baseUrl,
+        apiKey: '',
+        model: LLM_PRESETS.ollama.defaultModel,
+      },
+      (async () => makeSseResponse(sseChunks)) as typeof fetch,
+    );
+
+    const partials: string[] = [];
+    const result = await provider.streamTranslateSentence(
+      { sentence: 'Visual CoT improves reasoning accuracy.', matchedTerms: [visualCot] },
+      (partial) => partials.push(partial),
+    );
+
+    expect(partials).toEqual(['视觉思', '视觉思维链提升了推理准确率。']);
+    expect(result.translation).toBe('视觉思维链提升了推理准确率。');
+    expect(result.notes).toBe('保留 Visual CoT 简称');
+    expect(result.matchedTerms).toEqual([visualCot]);
+  });
+
+  it('falls back gracefully when endpoint returns non-streaming JSON', async () => {
+    const mockFetch = async () =>
+      new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                content: '{"translation":"非流式兜底译文","notes":"OK"}',
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+
+    const provider = new OpenAICompatibleProvider(
+      {
+        presetId: 'ollama',
+        baseUrl: LLM_PRESETS.ollama.baseUrl,
+        apiKey: '',
+        model: LLM_PRESETS.ollama.defaultModel,
+      },
+      mockFetch as typeof fetch,
+    );
+
+    const partials: string[] = [];
+    const result = await provider.streamTranslateSentence(
+      { sentence: 'Fallback test.', matchedTerms: [] },
+      (p) => partials.push(p),
+    );
+
+    expect(partials).toEqual(['非流式兜底译文']);
+    expect(result.translation).toBe('非流式兜底译文');
+  });
+
+  it('classifies missing config, auth, rate-limit, and network failures as LLMError', async () => {
+    const missingKey = new OpenAICompatibleProvider({
+      presetId: 'deepseek',
+      baseUrl: LLM_PRESETS.deepseek.baseUrl,
+      apiKey: '',
+      model: LLM_PRESETS.deepseek.defaultModel,
+    });
+    await expect(missingKey.explainTerm({ term: 'Test' })).rejects.toMatchObject({
+      name: 'LLMError',
+      code: 'MISSING_CONFIG',
+      canOpenSettings: true,
+    });
+
+    const authFail = new OpenAICompatibleProvider(
+      {
+        presetId: 'deepseek',
+        baseUrl: LLM_PRESETS.deepseek.baseUrl,
+        apiKey: 'bad-key',
+        model: LLM_PRESETS.deepseek.defaultModel,
+      },
+      (async () => new Response('unauthorized', { status: 401 })) as typeof fetch,
+    );
+    await expect(authFail.explainTerm({ term: 'Test' })).rejects.toMatchObject({
+      name: 'LLMError',
+      code: 'AUTH_ERROR',
+      canOpenSettings: true,
+    });
+
+    const rateLimit = new OpenAICompatibleProvider(
+      {
+        presetId: 'deepseek',
+        baseUrl: LLM_PRESETS.deepseek.baseUrl,
+        apiKey: 'ok-key',
+        model: LLM_PRESETS.deepseek.defaultModel,
+      },
+      (async () => new Response('too many requests', { status: 429 })) as typeof fetch,
+    );
+    await expect(rateLimit.explainTerm({ term: 'Test' })).rejects.toMatchObject({
+      name: 'LLMError',
+      code: 'RATE_LIMIT',
+    });
+
+    const ollamaDown = new OpenAICompatibleProvider(
+      {
+        presetId: 'ollama',
+        baseUrl: LLM_PRESETS.ollama.baseUrl,
+        apiKey: '',
+        model: LLM_PRESETS.ollama.defaultModel,
+      },
+      (async () => {
+        throw new TypeError('Failed to fetch');
+      }) as typeof fetch,
+    );
+    try {
+      await ollamaDown.explainTerm({ term: 'Test' });
+      expect.unreachable('should have thrown LLMError');
+    } catch (err) {
+      expect(err).toBeInstanceOf(LLMError);
+      expect((err as LLMError).code).toBe('NETWORK_ERROR');
+      expect((err as LLMError).canOpenSettings).toBe(true);
+      expect((err as LLMError).message).toContain('Ollama');
+    }
+  });
+});
