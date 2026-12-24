@@ -1,4 +1,5 @@
 import type {
+  LLMConfig,
   TermEntry,
   TranslateSentenceResponse,
   UserSettings,
@@ -20,7 +21,9 @@ export type ExtensionMessage =
   | { type: 'EXPLAIN_IN_CONTEXT'; entry: TermEntry; contextSentence: string }
   | { type: 'OPEN_PDF_VIEWER'; pdfUrl?: string }
   | { type: 'OPEN_OPTIONS' }
-  | { type: 'SET_SITE_RULE'; hostname: string; mode: 'allow' | 'block' };
+  | { type: 'SET_SITE_RULE'; hostname: string; mode: 'allow' | 'block' }
+  | { type: 'TEST_LLM_CONNECTION'; config: LLMConfig }
+  | { type: 'LIST_LLM_MODELS'; config: LLMConfig };
 
 export type StreamRequest =
   | { kind: 'TRANSLATE_SENTENCE'; sentence: string }

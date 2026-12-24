@@ -121,6 +121,18 @@ async function handleMessage(message: ExtensionMessage): Promise<MessageResponse
     case 'SET_SITE_RULE': {
       return handleSiteRule(message.hostname, message.mode);
     }
+
+    case 'TEST_LLM_CONNECTION': {
+      const provider = new OpenAICompatibleProvider(message.config);
+      const data = await provider.testConnection();
+      return { ok: true, data };
+    }
+
+    case 'LIST_LLM_MODELS': {
+      const provider = new OpenAICompatibleProvider(message.config);
+      const models = await provider.listModels();
+      return { ok: true, data: models };
+    }
   }
 }
 

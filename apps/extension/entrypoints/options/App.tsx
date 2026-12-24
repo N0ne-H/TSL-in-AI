@@ -2,10 +2,21 @@ import React, { useEffect, useState } from 'react';
 import {
   DEFAULT_USER_SETTINGS,
   LLM_PRESETS,
+  type ConnectionTestResult,
   type LLMProviderPresetId,
   type UserSettings,
 } from '@tsl-in-ai/core';
-import { CheckCircle2, RotateCcw, Save } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Loader2,
+  RefreshCw,
+  RotateCcw,
+  Save,
+  Zap,
+} from 'lucide-react';
+import { browser } from 'wxt/browser';
+import type { MessageResponse } from '../../utils/messaging';
 import { storage } from '../../utils/storage';
 
 const PRESET_LIST = Object.values(LLM_PRESETS);
@@ -15,6 +26,17 @@ export const App: React.FC = () => {
   const [savedNotice, setSavedNotice] = useState('');
   const [masteredCount, setMasteredCount] = useState(0);
   const [cachedCount, setCachedCount] = useState(0);
+
+  const [testing, setTesting] = useState(false);
+  const [testResult, setTestResult] = useState<
+    | { ok: true; latencyMs: number; model: string }
+    | { ok: false; message: string }
+    | null
+  >(null);
+
+  const [detectingModels, setDetectingModels] = useState(false);
+  const [detectedModels, setDetectedModels] = useState<string[] | null>(null);
+  const [detectError, setDetectError] = useState('');
 
   const loadCounts = async () => {
     const [mastered, cached] = await Promise.all([
@@ -32,6 +54,9 @@ export const App: React.FC = () => {
 
   const handlePresetChange = (presetId: LLMProviderPresetId) => {
     const preset = LLM_PRESETS[presetId];
+    setTestResult(null);
+    setDetectedModels(null);
+    setDetectError('');
     setSettings((prev) => ({
       ...prev,
       llm: {
@@ -51,6 +76,62 @@ export const App: React.FC = () => {
     window.setTimeout(() => setSavedNotice(''), 2500);
   };
 
+  const handleTestConnection = async () => {
+    setTesting(true);
+    setTestResult(null);
+    try {
+      const res = (await browser.runtime.sendMessage({
+        type: 'TEST_LLM_CONNECTION',
+        config: settings.llm,
+      })) as MessageResponse<ConnectionTestResult>;
+
+      if (res?.ok && res.data) {
+        setTestResult({
+          ok: true,
+          latencyMs: res.data.latencyMs,
+          model: res.data.model,
+        });
+      } else {
+        setTestResult({
+          ok: false,
+          message: res?.error ?? '连接测试失败，请检查配置。',
+        });
+      }
+    } catch (err) {
+      setTestResult({
+        ok: false,
+        message: err instanceof Error ? err.message : '无法发送连接测试请求。',
+      });
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  const handleDetectOllamaModels = async () => {
+    setDetectingModels(true);
+    setDetectError('');
+    setDetectedModels(null);
+    try {
+      const res = (await browser.runtime.sendMessage({
+        type: 'LIST_LLM_MODELS',
+        config: settings.llm,
+      })) as MessageResponse<string[]>;
+
+      if (res?.ok && Array.isArray(res.data)) {
+        setDetectedModels(res.data);
+        if (res.data.length === 0) {
+          setDetectError('已连上 Ollama，但尚未拉取任何模型（可运行 ollama pull qwen2.5:7b）。');
+        }
+      } else {
+        setDetectError(res?.error ?? '检测本地模型失败，请确认 Ollama 正在运行。');
+      }
+    } catch (err) {
+      setDetectError(err instanceof Error ? err.message : '检测本地模型失败。');
+    } finally {
+      setDetectingModels(false);
+    }
+  };
+
   const handleReset = async () => {
     await storage.resetLearningData();
     await loadCounts();
@@ -65,14 +146,14 @@ export const App: React.FC = () => {
       <header className="mb-8">
         <h1 className="text-2xl font-bold text-slate-900">TSL-in-AI 设置</h1>
         <p className="mt-1 text-sm text-slate-500">
-          不填 API Key 时内置 AI 术语库依然 100% 离线可用；配置 OpenAI 兼容接口后可启用新词解释、上下文精讲与术语校准翻译。
+          不填 API Key 时内置 AI 术语库依然 100% 离线可用；默认预设为本地 Ollama（qwen2.5:7b），也可随时切换 DeepSeek / 通义千问 / 智谱 / Gemini / OpenAI。
         </p>
       </header>
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* LLM Settings */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
-          <h2 className="text-base font-semibold text-slate-900">大模型接口（BYOK）</h2>
+          <h2 className="text-base font-semibold text-slate-900">大模型接口（BYOK / 本地 Ollama）</h2>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
@@ -95,12 +176,13 @@ export const App: React.FC = () => {
               <input
                 type="text"
                 value={settings.llm.model}
-                onChange={(e) =>
+                onChange={(e) => {
+                  setTestResult(null);
                   setSettings((prev) => ({
                     ...prev,
                     llm: { ...prev.llm, model: e.target.value },
-                  }))
-                }
+                  }));
+                }}
                 placeholder={activePreset.defaultModel || 'model-name'}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
@@ -112,16 +194,76 @@ export const App: React.FC = () => {
             <input
               type="url"
               value={settings.llm.baseUrl}
-              onChange={(e) =>
+              onChange={(e) => {
+                setTestResult(null);
                 setSettings((prev) => ({
                   ...prev,
                   llm: { ...prev.llm, baseUrl: e.target.value },
-                }))
-              }
-              placeholder="https://api.deepseek.com/v1"
+                }));
+              }}
+              placeholder={activePreset.baseUrl || 'http://localhost:11434/v1'}
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
             />
           </label>
+
+          {/* Ollama helper panel */}
+          {settings.llm.presetId === 'ollama' && (
+            <div className="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3.5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs leading-relaxed text-indigo-950">
+                  已内置 <code className="rounded bg-white/80 px-1 py-0.5 text-[11px]">localhost:11434</code> 请求头处理，一般无需手动配置 CORS；仅自定义端口时才需设置 <code className="rounded bg-white/80 px-1 py-0.5 text-[11px]">OLLAMA_ORIGINS=*</code>。
+                </p>
+                <button
+                  type="button"
+                  onClick={handleDetectOllamaModels}
+                  disabled={detectingModels}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-medium text-indigo-700 transition hover:bg-indigo-50 disabled:opacity-60 cursor-pointer"
+                >
+                  {detectingModels ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <RefreshCw className="h-3.5 w-3.5" />
+                  )}
+                  检测本地模型
+                </button>
+              </div>
+
+              {detectError && (
+                <p className="flex items-start gap-1.5 text-xs text-rose-700">
+                  <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  <span>{detectError}</span>
+                </p>
+              )}
+
+              {detectedModels && detectedModels.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  {detectedModels.map((modelId) => {
+                    const selected = settings.llm.model === modelId;
+                    return (
+                      <button
+                        key={modelId}
+                        type="button"
+                        onClick={() => {
+                          setTestResult(null);
+                          setSettings((prev) => ({
+                            ...prev,
+                            llm: { ...prev.llm, model: modelId },
+                          }));
+                        }}
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition cursor-pointer ${
+                          selected
+                            ? 'border-indigo-600 bg-indigo-600 text-white'
+                            : 'border-indigo-200 bg-white text-indigo-800 hover:bg-indigo-100'
+                        }`}
+                      >
+                        {modelId}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
 
           <label className="block">
             <span className="text-xs font-medium text-slate-700">
@@ -133,12 +275,13 @@ export const App: React.FC = () => {
             <input
               type="password"
               value={settings.llm.apiKey}
-              onChange={(e) =>
+              onChange={(e) => {
+                setTestResult(null);
                 setSettings((prev) => ({
                   ...prev,
                   llm: { ...prev.llm, apiKey: e.target.value },
-                }))
-              }
+                }));
+              }}
               placeholder={activePreset.requiresApiKey ? 'sk-...' : '本地 Ollama 通常无需填写'}
               autoComplete="off"
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
@@ -192,21 +335,55 @@ export const App: React.FC = () => {
           </label>
         </section>
 
-        {/* Save bar */}
-        <div className="flex items-center justify-between">
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700 cursor-pointer"
-          >
-            <Save className="h-4 w-4" />
-            保存设置
-          </button>
+        {/* Save & Test bar */}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700 cursor-pointer"
+              >
+                <Save className="h-4 w-4" />
+                保存设置
+              </button>
 
-          {savedNotice && (
-            <span className="inline-flex items-center gap-1.5 text-sm text-emerald-700">
-              <CheckCircle2 className="h-4 w-4" />
-              {savedNotice}
-            </span>
+              <button
+                type="button"
+                onClick={handleTestConnection}
+                disabled={testing}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 cursor-pointer"
+              >
+                {testing ? (
+                  <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+                ) : (
+                  <Zap className="h-4 w-4 text-amber-500" />
+                )}
+                {testing ? '测试中…' : '测试连接'}
+              </button>
+            </div>
+
+            {savedNotice && (
+              <span className="inline-flex items-center gap-1.5 text-sm text-emerald-700">
+                <CheckCircle2 className="h-4 w-4" />
+                {savedNotice}
+              </span>
+            )}
+          </div>
+
+          {testResult && testResult.ok && (
+            <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-800">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+              <span>
+                连接成功：<strong>{testResult.model}</strong>（{testResult.latencyMs} ms）
+              </span>
+            </div>
+          )}
+
+          {testResult && !testResult.ok && (
+            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-700">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+              <span>{testResult.message}</span>
+            </div>
           )}
         </div>
       </form>
