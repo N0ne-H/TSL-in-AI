@@ -248,9 +248,12 @@ export class OpenAICompatibleProvider implements LLMProvider {
   private readonly config: LLMConfig;
   private readonly fetchImpl: typeof fetch;
 
-  constructor(config: LLMConfig, fetchImpl: typeof fetch = fetch) {
+  constructor(config: LLMConfig, fetchImpl?: typeof fetch) {
     this.config = config;
-    this.fetchImpl = fetchImpl;
+    this.fetchImpl =
+      !fetchImpl || fetchImpl === globalThis.fetch
+        ? (input, init) => globalThis.fetch(input, init)
+        : (input, init) => fetchImpl(input, init);
   }
 
   private assertConfigured(): { baseUrl: string; model: string; apiKey: string } {
@@ -310,14 +313,14 @@ export class OpenAICompatibleProvider implements LLMProvider {
   }
 
   private buildNetworkError(err: unknown): LLMError {
+    const detail = err instanceof Error ? err.message : String(err);
     if (this.config.presetId === 'ollama') {
       return new LLMError(
         'NETWORK_ERROR',
-        '无法连接到本地 Ollama 服务，请确认 Ollama 已启动并检查 Base URL 与允许跨域设置。',
+        `无法连接到本地 Ollama 服务（${detail}），请确认 Ollama 已启动、Base URL 正确，且未被代理软件拦截。`,
         true,
       );
     }
-    const detail = err instanceof Error ? err.message : String(err);
     return new LLMError(
       'NETWORK_ERROR',
       `网络请求失败（${detail}），请检查网络连接或 API Base URL 配置。`,
@@ -618,7 +621,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
         body: JSON.stringify({
           model,
           messages: [{ role: 'user', content: 'Reply with OK' }],
-          max_tokens: 8,
+          max_tokens: 16,
           temperature: 0,
         }),
         signal,
@@ -634,10 +637,13 @@ export class OpenAICompatibleProvider implements LLMProvider {
     }
 
     const data = (await res.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
+      choices?: Array<{
+        message?: { content?: string; reasoning?: string; reasoning_content?: string };
+      }>;
     };
-    const content = data.choices?.[0]?.message?.content;
-    if (!content) {
+    const msg = data.choices?.[0]?.message;
+    const output = msg?.content || msg?.reasoning || msg?.reasoning_content;
+    if (!output) {
       throw new LLMError('INVALID_RESPONSE', '连接已建立，但模型返回了空内容。');
     }
 
