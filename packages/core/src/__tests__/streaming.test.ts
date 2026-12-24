@@ -4,6 +4,7 @@ import {
   LLMError,
   OpenAICompatibleProvider,
   extractPartialJsonStringField,
+  formatPartialTermPreview,
 } from '../llm/provider';
 import { DEFAULT_USER_SETTINGS, LLM_PRESETS } from '../types/settings';
 
@@ -330,5 +331,50 @@ describe('Ollama default preset & helpers', () => {
     } finally {
       globalThis.fetch = originalFetch;
     }
+  });
+
+  it('formats partial term previews incrementally and passes max_tokens in streamExplainTerm', async () => {
+    expect(formatPartialTermPreview('{"domain": "llm')).toBeNull();
+    expect(
+      formatPartialTermPreview(
+        '{"zhName":"键值缓存","briefIntuition":"避免重复计算历史 token 的 K/V"',
+      ),
+    ).toBe('键值缓存\n直觉：避免重复计算历史 token 的 K/V');
+    expect(
+      formatPartialTermPreview(
+        '{"zhName":"键值缓存","briefIntuition":"避免重复计算","roleInAI":"加速自回归解码","analogy":"记下算过的草稿"}',
+      ),
+    ).toBe('键值缓存\n直觉：避免重复计算\n作用：加速自回归解码\n类比：记下算过的草稿');
+
+    let capturedBody: Record<string, unknown> | null = null;
+    const sseChunks = [
+      'data: {"choices":[{"delta":{"content":"{\\"zhName\\":\\"闪存注意力\\","}}]}\n\n',
+      'data: {"choices":[{"delta":{"content":"\\"briefIntuition\\":\\"分块利用 SRAM 加速注意力\\","}}]}\n\n',
+      'data: {"choices":[{"delta":{"content":"\\"roleInAI\\":\\"降低显存读写瓶颈\\","}}]}\n\n',
+      'data: {"choices":[{"delta":{"content":"\\"analogy\\":\\"在灶台边备菜而不是每步跑仓库\\","}}]}\n\n',
+      'data: {"choices":[{"delta":{"content":"\\"formalDefinition\\":\\"IO 感知精确注意力算法\\",\\"domain\\":\\"llm-transformer\\",\\"difficulty\\":\\"intermediate\\",\\"term\\":\\"FlashAttention\\"}"}}]}\n\n',
+      'data: [DONE]\n\n',
+    ];
+
+    const provider = new OpenAICompatibleProvider(
+      DEFAULT_USER_SETTINGS.llm,
+      (async (_url: string | URL | Request, init?: RequestInit) => {
+        capturedBody = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>;
+        return makeSseResponse(sseChunks);
+      }) as typeof fetch,
+    );
+
+    const deltas: string[] = [];
+    const entry = await provider.streamExplainTerm({ term: 'FlashAttention' }, (raw) => {
+      const preview = formatPartialTermPreview(raw);
+      if (preview) deltas.push(preview);
+    });
+
+    expect(capturedBody).not.toBeNull();
+    expect((capturedBody as unknown as Record<string, unknown>).max_tokens).toBe(420);
+    expect(deltas.length).toBeGreaterThanOrEqual(2);
+    expect(deltas[0]).toContain('闪存注意力');
+    expect(entry.zhName).toBe('闪存注意力');
+    expect(entry.term).toBe('FlashAttention');
   });
 });

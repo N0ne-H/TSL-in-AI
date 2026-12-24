@@ -76,7 +76,7 @@ const VALID_DOMAINS: TermDomain[] = [
 ];
 
 const VALID_DIFFICULTIES: DifficultyLevel[] = ['beginner', 'intermediate', 'frontier'];
-const STREAM_TIMEOUT_MS = 45_000;
+const STREAM_TIMEOUT_MS = 60_000;
 
 function stripLeadingFence(raw: string): string {
   const trimmedStart = raw.trimStart();
@@ -172,6 +172,24 @@ export function extractPartialJsonStringField(raw: string, field: string): strin
   }
 
   return result;
+}
+
+/**
+ * Formats user-facing summary fields from a partially streamed term-explanation JSON object.
+ */
+export function formatPartialTermPreview(raw: string): string | null {
+  const zhName = extractPartialJsonStringField(raw, 'zhName')?.trim() ?? '';
+  const briefIntuition = extractPartialJsonStringField(raw, 'briefIntuition')?.trim() ?? '';
+  const roleInAI = extractPartialJsonStringField(raw, 'roleInAI')?.trim() ?? '';
+  const analogy = extractPartialJsonStringField(raw, 'analogy')?.trim() ?? '';
+
+  const lines: string[] = [];
+  if (zhName) lines.push(zhName);
+  if (briefIntuition) lines.push(`直觉：${briefIntuition}`);
+  if (roleInAI) lines.push(`作用：${roleInAI}`);
+  if (analogy) lines.push(`类比：${analogy}`);
+
+  return lines.length > 0 ? lines.join('\n') : null;
 }
 
 function extractJsonObject(raw: string): Record<string, unknown> {
@@ -332,6 +350,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
     messages: ChatPromptMessage[],
     stream: boolean,
     signal?: AbortSignal,
+    maxTokens?: number,
   ): Promise<Response> {
     const { baseUrl, model, apiKey } = this.assertConfigured();
     const headers: Record<string, string> = {
@@ -351,6 +370,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
           messages,
           temperature: 0.2,
           ...(stream ? { stream: true } : {}),
+          ...(maxTokens ? { max_tokens: maxTokens } : {}),
         }),
         signal,
       });
@@ -369,8 +389,8 @@ export class OpenAICompatibleProvider implements LLMProvider {
     return res;
   }
 
-  private async chat(messages: ChatPromptMessage[]): Promise<string> {
-    const res = await this.request(messages, false);
+  private async chat(messages: ChatPromptMessage[], maxTokens?: number): Promise<string> {
+    const res = await this.request(messages, false, undefined, maxTokens);
     const data = (await res.json()) as {
       choices?: Array<{ message?: { content?: string } }>;
     };
@@ -385,6 +405,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
     messages: ChatPromptMessage[],
     onDelta: (accumulated: string, delta: string) => void,
     externalSignal?: AbortSignal,
+    maxTokens?: number,
   ): Promise<string> {
     const controller = new AbortController();
     let timedOut = false;
@@ -406,7 +427,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
     }
 
     try {
-      const res = await this.request(messages, true, controller.signal);
+      const res = await this.request(messages, true, controller.signal, maxTokens);
       const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
 
       // Fallback when endpoint ignores stream: true and returns JSON directly.
@@ -485,7 +506,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
       return accumulated;
     } catch (err) {
       if (timedOut) {
-        throw new LLMError('TIMEOUT', 'LLM 响应超时（45s），请检查网络或切换更快的模型。', false);
+        throw new LLMError('TIMEOUT', 'LLM 响应超时（60s），请检查网络或切换更快的模型。', false);
       }
       throw err;
     } finally {
@@ -495,7 +516,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
   }
 
   async explainTerm(req: ExplainTermRequest): Promise<TermEntry> {
-    const raw = await this.chat(buildExplainTermPrompt(req));
+    const raw = await this.chat(buildExplainTermPrompt(req), 420);
     return parseTermEntry(raw, req.term);
   }
 
@@ -508,12 +529,14 @@ export class OpenAICompatibleProvider implements LLMProvider {
       buildExplainTermPrompt(req),
       (accumulated) => onDelta?.(accumulated),
       signal,
+      420,
     );
     return parseTermEntry(raw, req.term);
   }
 
   async translateSentence(req: TranslateSentenceRequest): Promise<TranslateSentenceResponse> {
-    const raw = await this.chat(buildTranslateSentencePrompt(req));
+    const maxTokens = Math.min(1024, Math.max(256, req.sentence.length * 2));
+    const raw = await this.chat(buildTranslateSentencePrompt(req), maxTokens);
     return parseTranslateResult(raw, req.matchedTerms);
   }
 
@@ -523,6 +546,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
     signal?: AbortSignal,
   ): Promise<TranslateSentenceResponse> {
     let lastEmitted = '';
+    const maxTokens = Math.min(1024, Math.max(256, req.sentence.length * 2));
     const raw = await this.chatStream(
       buildTranslateSentencePrompt(req),
       (accumulated) => {
@@ -543,12 +567,13 @@ export class OpenAICompatibleProvider implements LLMProvider {
         }
       },
       signal,
+      maxTokens,
     );
     return parseTranslateResult(raw, req.matchedTerms);
   }
 
   async explainInContext(req: ContextDeepDiveRequest): Promise<string> {
-    const raw = await this.chat(buildContextDeepDivePrompt(req));
+    const raw = await this.chat(buildContextDeepDivePrompt(req), 320);
     return raw.trim();
   }
 
@@ -557,7 +582,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
     onDelta: (accumulated: string, delta: string) => void,
     signal?: AbortSignal,
   ): Promise<string> {
-    const raw = await this.chatStream(buildContextDeepDivePrompt(req), onDelta, signal);
+    const raw = await this.chatStream(buildContextDeepDivePrompt(req), onDelta, signal, 320);
     return raw.trim();
   }
 

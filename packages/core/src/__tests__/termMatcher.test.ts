@@ -106,6 +106,66 @@ describe('TermMatcher', () => {
     expect(matcher.lookupExact('self attention')?.id).toBe('self-attention');
   });
 
+  it('normalizes plurals, punctuation, and possessives in lookupExact', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+    expect(matcher.lookupExact('Transformers')?.id).toBe('transformer');
+    expect(matcher.lookupExact('Transformers,')?.id).toBe('transformer');
+    expect(matcher.lookupExact('"Transformer\'s"')?.id).toBe('transformer');
+    expect(matcher.lookupExact('MLLMs')?.id).toBe('multimodal-llm');
+    expect(matcher.lookupExact('VLMs')?.id).toBe('vision-language-model');
+    expect(matcher.lookupExact('ViTs')?.id).toBe('vision-transformer');
+    expect(matcher.lookupExact('MoEs')?.id).toBe('mixture-of-experts');
+    expect(matcher.lookupExact('embeddings')?.id).toBe('embedding');
+    expect(matcher.lookupExact('policies')?.id).toBe('policy');
+    expect(matcher.lookupExact('cross-entropy losses')?.id).toBe('cross-entropy-loss');
+    expect(matcher.lookupExact('fine tuning')?.id).toBe('fine-tuning');
+    expect(matcher.lookupExact('self-attention')?.id).toBe('self-attention');
+
+    const customMatcher = new TermMatcher([
+      {
+        id: 'bounding-box',
+        term: 'Bounding Box',
+        aliases: [],
+        zhName: '边界框',
+        domain: 'cv-classic-ml',
+        difficulty: 'beginner',
+        briefIntuition: '',
+        roleInAI: '',
+        analogy: '',
+        formalDefinition: '',
+        source: 'builtin',
+      },
+      {
+        id: 'matrix',
+        term: 'Matrix',
+        aliases: [],
+        zhName: '矩阵',
+        domain: 'dl-foundations',
+        difficulty: 'beginner',
+        briefIntuition: '',
+        roleInAI: '',
+        analogy: '',
+        formalDefinition: '',
+        source: 'builtin',
+      },
+    ]);
+    expect(customMatcher.lookupExact('bounding boxes')?.id).toBe('bounding-box');
+    expect(customMatcher.lookupExact('matrices')?.id).toBe('matrix');
+  });
+
+  it('matches uppercase acronym plurals without false-matching lowercase words', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+    const matches = matcher.findMatches('MLLMs, VLMs, MoEs, and ViTs use Transformers.');
+    expect(matches.map((m) => m.entry.id)).toEqual([
+      'multimodal-llm',
+      'vision-language-model',
+      'mixture-of-experts',
+      'vision-transformer',
+      'transformer',
+    ]);
+    expect(matcher.findMatches('We saw mllms, vlms, moes, and vits casually.')).toEqual([]);
+  });
+
   it('scans a ~50KB paper text in under 100ms via Aho-Corasick', () => {
     const matcher = new TermMatcher(BUILTIN_GLOSSARY);
     const paragraph =

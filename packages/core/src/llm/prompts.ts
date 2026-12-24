@@ -21,22 +21,25 @@ export interface ChatPromptMessage {
 }
 
 export function buildExplainTermPrompt(req: ExplainTermRequest): ChatPromptMessage[] {
-  const contextLine = req.contextSentence
-    ? `\n出现语境：${req.contextSentence}`
+  const clippedContext = req.contextSentence
+    ? req.contextSentence.replace(/\s+/g, ' ').trim().slice(0, 220)
     : '';
+  const contextLine = clippedContext ? `\n出现语境：${clippedContext}` : '';
   return [
     {
       role: 'system',
       content:
-        '你是面向 AI 初学者的专业术语讲师。请严格返回一个合法 JSON 对象，不要包含多余解释文本。字段包括：' +
-        'term (英文原词), aliases (string[]), zhName (标准中文名), domain (dl-foundations | llm-transformer | visual-reasoning | multimodal-gen | rl-decision | cv-classic-ml 之一), ' +
-        'difficulty (beginner | intermediate | frontier 之一), briefIntuition (一句话白话直觉), roleInAI (在 AI 中的作用), ' +
-        'analogy (1 个生活类比), formalDefinition (严谨学术定义), mechanismIntuition (可选，核心机制或公式直觉), ' +
-        'prerequisites (string[] 可选), relatedTerms (string[] 可选)。',
+        '你是面向 AI 初学者的术语讲师。仅返回一个合法 JSON 对象，不要输出 Markdown 代码块或多余文字。' +
+        '请严格按以下字段顺序输出（便于流式展示）：' +
+        'zhName (标准中文名), briefIntuition (一句话白话直觉，≤35字), roleInAI (在 AI 中的作用，≤35字), ' +
+        'analogy (1个生活类比，≤35字), formalDefinition (严谨学术定义，≤60字), ' +
+        'domain (dl-foundations | llm-transformer | visual-reasoning | multimodal-gen | rl-decision | cv-classic-ml 之一), ' +
+        'difficulty (beginner | intermediate | frontier 之一), term (英文原词), ' +
+        'aliases (string[]，最多2个), prerequisites (string[]，最多3个英文术语), relatedTerms (string[]，最多3个英文术语)。',
     },
     {
       role: 'user',
-      content: `请解释以下 AI 文献术语：${req.term}${contextLine}`,
+      content: `解释 AI 术语：${req.term}${contextLine}`,
     },
   ];
 }
@@ -44,7 +47,7 @@ export function buildExplainTermPrompt(req: ExplainTermRequest): ChatPromptMessa
 export function buildTranslateSentencePrompt(req: TranslateSentenceRequest): ChatPromptMessage[] {
   const glossaryLines = req.matchedTerms.length
     ? req.matchedTerms
-        .map((t) => `- ${t.term} -> 建议译法：${t.zhName}（可保留英文缩写并加中文注释，如需要）`)
+        .map((t) => `- ${t.term} -> 建议译法：${t.zhName}`)
         .join('\n')
     : '（句中暂未匹配到内置术语，请按 AI 顶会论文通用专业译法翻译）';
 
@@ -52,9 +55,8 @@ export function buildTranslateSentencePrompt(req: TranslateSentenceRequest): Cha
     {
       role: 'system',
       content:
-        '你是精通人工智能学术文献的英译中专家。请结合术语表进行准确、流畅的中文翻译。' +
-        '业界高频缩写（如 KV Cache、LoRA、GRPO、SoM、ViT）可保留英文并视需要附注中文。' +
-        '请严格返回 JSON：{"translation": "中文译文", "notes": "可选的 1 句术语译法提醒"}。',
+        '你是人工智能学术文献英译中专家。结合术语表准确、流畅翻译；高频缩写（如 KV Cache、LoRA、GRPO、SoM、ViT）可保留英文。' +
+        '仅返回 JSON：{"translation": "流畅准确的中文译文", "notes": "仅在有关键术语需说明时写1句，否则留空字符串"}，不要输出 Markdown 代码块。',
     },
     {
       role: 'user',
@@ -64,15 +66,16 @@ export function buildTranslateSentencePrompt(req: TranslateSentenceRequest): Cha
 }
 
 export function buildContextDeepDivePrompt(req: ContextDeepDiveRequest): ChatPromptMessage[] {
+  const clippedContext = req.contextSentence.replace(/\s+/g, ' ').trim().slice(0, 300);
   return [
     {
       role: 'system',
       content:
-        '你是面向 AI 初学者的论文伴读助教。请结合原句，用 2-4 句通俗清晰的中文解释该术语在这句话里具体起什么作用、为什么作者这样写。不要空泛重复定义。',
+        '你是面向 AI 初学者的论文伴读助教。结合原句，用 2-3 句简明中文（约 120 字内）解释该术语在这句话里的具体作用，不要空泛重复定义。',
     },
     {
       role: 'user',
-      content: `术语：${req.entry.term}（${req.entry.zhName}）\n基础直觉：${req.entry.briefIntuition}\n当前原句：${req.contextSentence}`,
+      content: `术语：${req.entry.term}（${req.entry.zhName}）\n直觉：${req.entry.briefIntuition}\n原句：${clippedContext}`,
     },
   ];
 }
