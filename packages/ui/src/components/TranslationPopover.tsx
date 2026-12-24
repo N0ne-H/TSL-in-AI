@@ -8,9 +8,11 @@ export interface TranslationPopoverProps {
   matchedTerms: TermEntry[];
   loading?: boolean;
   streaming?: boolean;
+  offlineInstant?: boolean;
   error?: string;
   canOpenOptions?: boolean;
   onSelectTerm?: (entry: TermEntry) => void;
+  onForceAiTranslate?: () => void;
   onOpenOptions?: () => void;
   onRetry?: () => void;
   onClose?: () => void;
@@ -23,9 +25,11 @@ export const TranslationPopover: React.FC<TranslationPopoverProps> = ({
   matchedTerms,
   loading = false,
   streaming = false,
+  offlineInstant = false,
   error,
   canOpenOptions = false,
   onSelectTerm,
+  onForceAiTranslate,
   onOpenOptions,
   onRetry,
   onClose,
@@ -40,25 +44,42 @@ export const TranslationPopover: React.FC<TranslationPopoverProps> = ({
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
-            AI 术语校准精译
-          </span>
+          {offlineInstant ? (
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+              离线词库秒解
+            </span>
+          ) : (
+            <span className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+              AI 术语校准精译
+            </span>
+          )}
           {isBusy && !error && (
             <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-medium text-indigo-600">
               生成中…
             </span>
           )}
         </div>
-        {onClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-md px-1.5 py-0.5 text-sm text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
-            aria-label="关闭"
-          >
-            ×
-          </button>
-        )}
+        <div className="flex items-center gap-1.5">
+          {offlineInstant && onForceAiTranslate && (
+            <button
+              type="button"
+              onClick={onForceAiTranslate}
+              className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer"
+            >
+              仍由 AI 精译
+            </button>
+          )}
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-md px-1.5 py-0.5 text-sm text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+              aria-label="关闭"
+            >
+              ×
+            </button>
+          )}
+        </div>
       </div>
 
       <p className="mt-2 line-clamp-2 rounded bg-slate-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-slate-500">

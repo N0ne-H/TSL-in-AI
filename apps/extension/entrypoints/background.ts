@@ -3,6 +3,8 @@ import {
   LLMError,
   OpenAICompatibleProvider,
   TermMatcher,
+  formatPartialTermPreview,
+  type TermEntry,
 } from '@tsl-in-ai/core';
 import { browser } from 'wxt/browser';
 import {
@@ -15,6 +17,23 @@ import {
 import { storage } from '../utils/storage';
 
 const ARXIV_PDF_RE = /^https?:\/\/arxiv\.org\/pdf\/([^?#]+?)(?:\.pdf)?(?:[?#].*)?$/i;
+
+let cachedMatcherKey: string | null = null;
+let cachedMatcher: TermMatcher | null = null;
+
+function getMatcher(cachedTerms: Record<string, TermEntry>): TermMatcher {
+  const key = Object.keys(cachedTerms).sort().join('|');
+  if (!cachedMatcher || cachedMatcherKey !== key) {
+    cachedMatcher = new TermMatcher([...BUILTIN_GLOSSARY, ...Object.values(cachedTerms)]);
+    cachedMatcherKey = key;
+  }
+  return cachedMatcher;
+}
+
+function invalidateMatcherCache(): void {
+  cachedMatcherKey = null;
+  cachedMatcher = null;
+}
 
 function getViewerUrl(pdfUrl?: string): string {
   const base = browser.runtime.getURL('/viewer.html');
@@ -65,8 +84,7 @@ async function handleMessage(message: ExtensionMessage): Promise<MessageResponse
         storage.getCachedTerms(),
         storage.getSettings(),
       ]);
-      const allEntries = [...BUILTIN_GLOSSARY, ...Object.values(cachedTerms)];
-      const matcher = new TermMatcher(allEntries);
+      const matcher = getMatcher(cachedTerms);
       const existing = matcher.lookupExact(message.term);
       if (existing) {
         return { ok: true, data: existing };
@@ -78,6 +96,7 @@ async function handleMessage(message: ExtensionMessage): Promise<MessageResponse
         contextSentence: message.contextSentence,
       });
       await storage.upsertCachedTerm(entry);
+      invalidateMatcherCache();
       return { ok: true, data: entry };
     }
 
@@ -86,8 +105,7 @@ async function handleMessage(message: ExtensionMessage): Promise<MessageResponse
         storage.getCachedTerms(),
         storage.getSettings(),
       ]);
-      const allEntries = [...BUILTIN_GLOSSARY, ...Object.values(cachedTerms)];
-      const matcher = new TermMatcher(allEntries);
+      const matcher = getMatcher(cachedTerms);
       const matchedTerms = matcher.extractTermsInText(message.sentence);
 
       const provider = new OpenAICompatibleProvider(settings.llm);
@@ -137,6 +155,12 @@ async function handleMessage(message: ExtensionMessage): Promise<MessageResponse
 }
 
 export default defineBackground(() => {
+  browser.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName === 'local' && changes.tsl_cached_terms) {
+      invalidateMatcherCache();
+    }
+  });
+
   browser.runtime.onMessage.addListener((rawMessage, _sender, sendResponse) => {
     const message = rawMessage as ExtensionMessage;
     handleMessage(message)
@@ -184,8 +208,7 @@ export default defineBackground(() => {
               storage.getCachedTerms(),
               storage.getSettings(),
             ]);
-            const allEntries = [...BUILTIN_GLOSSARY, ...Object.values(cachedTerms)];
-            const matcher = new TermMatcher(allEntries);
+            const matcher = getMatcher(cachedTerms);
             const matchedTerms = matcher.extractTermsInText(req.sentence);
 
             // Push matched local terms immediately before hitting the LLM.
@@ -206,21 +229,28 @@ export default defineBackground(() => {
               storage.getCachedTerms(),
               storage.getSettings(),
             ]);
-            const allEntries = [...BUILTIN_GLOSSARY, ...Object.values(cachedTerms)];
-            const matcher = new TermMatcher(allEntries);
+            const matcher = getMatcher(cachedTerms);
             const existing = matcher.lookupExact(req.term);
             if (existing) {
               safePost({ type: 'done', data: existing });
               return;
             }
 
+            let lastPreview = '';
             const provider = new OpenAICompatibleProvider(settings.llm);
             const entry = await provider.streamExplainTerm(
               { term: req.term, contextSentence: req.contextSentence },
-              undefined,
+              (rawAccumulated) => {
+                const preview = formatPartialTermPreview(rawAccumulated);
+                if (preview && preview !== lastPreview) {
+                  lastPreview = preview;
+                  safePost({ type: 'delta', text: preview });
+                }
+              },
               controller.signal,
             );
             await storage.upsertCachedTerm(entry);
+            invalidateMatcherCache();
             safePost({ type: 'done', data: entry });
             return;
           }

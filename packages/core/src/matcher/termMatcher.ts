@@ -143,6 +143,12 @@ function normalizeLookupKey(query: string): string {
   return normalizeDashes(query).trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
+function cleanLookupQuery(query: string): string {
+  return normalizeLookupKey(query)
+    .replace(/^[^a-z0-9]+|[^a-z0-9+]+$/g, '')
+    .replace(/(?:'s|\u2019s)$/, '');
+}
+
 export class TermMatcher {
   private automaton = new AhoCorasickAutomaton([]);
   private byExactLower = new Map<string, TermEntry>();
@@ -217,7 +223,16 @@ export class TermMatcher {
         if (normalized.slice(start, end) !== item.surface) {
           continue;
         }
-        if (!isWordBoundary(normalized, start, end)) {
+        const uppercaseCount = (item.surface.match(/[A-Z]/g) ?? []).length;
+        const canAcronymPluralize =
+          item.surface.length >= 3 &&
+          uppercaseCount >= 2 &&
+          normalized[end] === 's' &&
+          isWordBoundary(normalized, start, end + 1);
+
+        if (canAcronymPluralize) {
+          matchEnd = end + 1;
+        } else if (!isWordBoundary(normalized, start, end)) {
           continue;
         }
       } else {
@@ -290,13 +305,47 @@ export class TermMatcher {
     return matches.map((m) => m.entry);
   }
 
-  lookupExact(query: string): TermEntry | undefined {
-    const normalized = normalizeLookupKey(query);
-    if (!normalized) return undefined;
+  private lookupNormalized(key: string): TermEntry | undefined {
+    if (!key) return undefined;
     return (
-      this.byExactLower.get(normalized) ??
-      this.byExactLower.get(normalized.replace(/-/g, ' '))
+      this.byExactLower.get(key) ??
+      this.byExactLower.get(key.replace(/-/g, ' ')) ??
+      this.byExactLower.get(key.replace(/\s+/g, '-'))
     );
+  }
+
+  lookupExact(query: string): TermEntry | undefined {
+    const cleaned = cleanLookupQuery(query);
+    if (!cleaned) return undefined;
+
+    const direct = this.lookupNormalized(cleaned);
+    if (direct) return direct;
+
+    // Regular -s plural: Transformers -> Transformer, LLMs -> LLM, embeddings -> embedding
+    if (cleaned.endsWith('s') && !cleaned.endsWith('ss') && cleaned.length >= 4) {
+      const singular = this.lookupNormalized(cleaned.slice(0, -1));
+      if (singular) return singular;
+    }
+
+    // -ies plural: policies -> policy, modalities -> modality
+    if (cleaned.endsWith('ies') && cleaned.length >= 5) {
+      const singular = this.lookupNormalized(`${cleaned.slice(0, -3)}y`);
+      if (singular) return singular;
+    }
+
+    // -es plural: bounding boxes -> bounding box, batches -> batch
+    if (cleaned.endsWith('es') && cleaned.length >= 5) {
+      const singular = this.lookupNormalized(cleaned.slice(0, -2));
+      if (singular) return singular;
+    }
+
+    // -ices plural: matrices -> matrix
+    if (cleaned.endsWith('ices') && cleaned.length >= 6) {
+      const singular = this.lookupNormalized(`${cleaned.slice(0, -4)}ix`);
+      if (singular) return singular;
+    }
+
+    return undefined;
   }
 
   getAllEntries(): TermEntry[] {

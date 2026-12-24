@@ -151,16 +151,34 @@ const ContentApp: React.FC<ContentAppProps> = ({ initialState }) => {
       return;
     }
 
-    const timer = window.setTimeout(() => {
+    let retryTimer: number | null = null;
+
+    const runCheck = (): boolean => {
       const sample = collectVisibleSampleText(12_000);
-      if (!sample) return;
+      if (!sample) return false;
       const density = detectAiPageDensity(sample, fullMatcherRef.current);
       if (density.isHighDensityAiPage) {
         setPromptInfo({ visible: true, termCount: density.uniqueTermCount });
+        return true;
+      }
+      return false;
+    };
+
+    const timer = window.setTimeout(() => {
+      if (!runCheck()) {
+        retryTimer = window.setTimeout(() => {
+          retryTimer = null;
+          runCheck();
+        }, 1900);
       }
     }, 600);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      if (retryTimer !== null) {
+        window.clearTimeout(retryTimer);
+      }
+    };
   }, [activeOnSite, isBlocked, promptDismissed, hostname]);
 
   const handleMarkMastered = useCallback(async (id: string) => {

@@ -24,6 +24,7 @@ export interface TermCardProps {
 
 export interface TermCardSkeletonProps {
   term: string;
+  streamingPreview?: string;
   onCancel?: () => void;
 }
 
@@ -33,7 +34,11 @@ const DIFFICULTY_BADGE_CLASSES = {
   frontier: 'bg-violet-50 text-violet-700 border-violet-200',
 } as const;
 
-export const TermCardSkeleton: React.FC<TermCardSkeletonProps> = ({ term, onCancel }) => {
+export const TermCardSkeleton: React.FC<TermCardSkeletonProps> = ({
+  term,
+  streamingPreview,
+  onCancel,
+}) => {
   return (
     <div
       className="w-[360px] max-w-[92vw] rounded-xl border border-slate-200 bg-white/98 p-4 text-left text-slate-900 shadow-xl backdrop-blur-sm"
@@ -46,7 +51,11 @@ export const TermCardSkeleton: React.FC<TermCardSkeletonProps> = ({ term, onCanc
           <p className="truncate text-[14px] font-semibold text-slate-900">
             正在调用 AI 解析「{term}」…
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-500">解释完成后将自动缓存至本地词库</p>
+          <p className="mt-0.5 text-[11px] text-slate-500">
+            {streamingPreview
+              ? '正在流式生成结构化卡片，完成后自动缓存'
+              : '解释完成后将自动缓存至本地词库'}
+          </p>
         </div>
         {onCancel && (
           <button
@@ -59,15 +68,22 @@ export const TermCardSkeleton: React.FC<TermCardSkeletonProps> = ({ term, onCanc
         )}
       </div>
 
-      <div className="mt-3 space-y-2 animate-pulse">
-        <div className="flex gap-1.5">
-          <div className="h-5 w-20 rounded-full bg-slate-200" />
-          <div className="h-5 w-12 rounded-full bg-slate-200" />
+      {streamingPreview ? (
+        <div className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50/50 px-3 py-2.5 text-xs leading-relaxed text-slate-800 whitespace-pre-wrap">
+          {streamingPreview}
+          <span className="ml-1 inline-block h-3.5 w-1.5 animate-pulse bg-indigo-500 align-middle" />
         </div>
-        <div className="h-3.5 w-full rounded bg-slate-200" />
-        <div className="h-3.5 w-5/6 rounded bg-slate-200" />
-        <div className="h-10 w-full rounded-lg bg-indigo-100/70" />
-      </div>
+      ) : (
+        <div className="mt-3 space-y-2 animate-pulse">
+          <div className="flex gap-1.5">
+            <div className="h-5 w-20 rounded-full bg-slate-200" />
+            <div className="h-5 w-12 rounded-full bg-slate-200" />
+          </div>
+          <div className="h-3.5 w-full rounded bg-slate-200" />
+          <div className="h-3.5 w-5/6 rounded bg-slate-200" />
+          <div className="h-10 w-full rounded-lg bg-indigo-100/70" />
+        </div>
+      )}
     </div>
   );
 };

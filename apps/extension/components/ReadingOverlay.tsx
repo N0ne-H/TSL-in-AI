@@ -52,12 +52,14 @@ type OverlayState =
       kind: 'toolbar';
       anchorRect: AnchorRect;
       text: string;
+      localMatch?: TermEntry;
       contextSentence?: string;
     }
   | {
       kind: 'card-loading';
       anchorRect: AnchorRect;
       term: string;
+      streamingPreview?: string;
       contextSentence?: string;
     }
   | {
@@ -77,6 +79,7 @@ type OverlayState =
       sourceText: string;
       loading: boolean;
       streaming: boolean;
+      offlineInstant?: boolean;
       translation?: string;
       notes?: string;
       matchedTerms: TermEntry[];
@@ -363,6 +366,7 @@ export const ReadingOverlay: React.FC<ReadingOverlayProps> = ({
             kind: 'toolbar',
             anchorRect: hit.rect,
             text: hit.word,
+            localMatch: fullMatcherRef.current.lookupExact(hit.word),
             contextSentence: hit.contextSentence,
           });
         }
@@ -398,6 +402,7 @@ export const ReadingOverlay: React.FC<ReadingOverlayProps> = ({
           kind: 'toolbar',
           anchorRect,
           text,
+          localMatch: fullMatcherRef.current.lookupExact(text),
           contextSentence,
         });
       }, 20);
@@ -486,7 +491,13 @@ export const ReadingOverlay: React.FC<ReadingOverlayProps> = ({
       });
 
       startStream({ kind: 'EXPLAIN_TERM', term, contextSentence }, (event) => {
-        if (event.type === 'done') {
+        if (event.type === 'delta') {
+          setOverlay((prev) =>
+            prev.kind === 'card-loading'
+              ? { ...prev, streamingPreview: event.text }
+              : prev,
+          );
+        } else if (event.type === 'done') {
           const entry = event.data as TermEntry;
           onTermCached(entry);
           setOverlay({
@@ -511,13 +522,33 @@ export const ReadingOverlay: React.FC<ReadingOverlayProps> = ({
   );
 
   const handleTranslateText = useCallback(
-    (sentence: string, anchorRect: AnchorRect) => {
+    (sentence: string, anchorRect: AnchorRect, forceAi = false) => {
+      if (!forceAi) {
+        const exactTerm = fullMatcherRef.current.lookupExact(sentence);
+        if (exactTerm) {
+          abortActiveStream();
+          setOverlay({
+            kind: 'translation',
+            anchorRect,
+            sourceText: sentence,
+            loading: false,
+            streaming: false,
+            offlineInstant: true,
+            translation: `${exactTerm.zhName}\n${exactTerm.briefIntuition}`,
+            notes: `作用：${exactTerm.roleInAI}`,
+            matchedTerms: [exactTerm],
+          });
+          return;
+        }
+      }
+
       setOverlay({
         kind: 'translation',
         anchorRect,
         sourceText: sentence,
         loading: true,
         streaming: true,
+        offlineInstant: false,
         matchedTerms: [],
       });
 
@@ -563,7 +594,7 @@ export const ReadingOverlay: React.FC<ReadingOverlayProps> = ({
         }
       });
     },
-    [startStream],
+    [abortActiveStream, startStream],
   );
 
   const handleAskContext = useCallback(
@@ -652,6 +683,7 @@ export const ReadingOverlay: React.FC<ReadingOverlayProps> = ({
     >
       {overlay.kind === 'toolbar' && (
         <SelectionToolbar
+          offlineEntry={overlay.localMatch}
           onExplain={() =>
             handleExplainText(overlay.text, overlay.anchorRect, overlay.contextSentence)
           }
@@ -660,7 +692,11 @@ export const ReadingOverlay: React.FC<ReadingOverlayProps> = ({
       )}
 
       {overlay.kind === 'card-loading' && (
-        <TermCardSkeleton term={overlay.term} onCancel={closeOverlay} />
+        <TermCardSkeleton
+          term={overlay.term}
+          streamingPreview={overlay.streamingPreview}
+          onCancel={closeOverlay}
+        />
       )}
 
       {overlay.kind === 'card' && (
@@ -712,6 +748,7 @@ export const ReadingOverlay: React.FC<ReadingOverlayProps> = ({
           sourceText={overlay.sourceText}
           loading={overlay.loading}
           streaming={overlay.streaming}
+          offlineInstant={overlay.offlineInstant}
           error={overlay.error}
           canOpenOptions={overlay.canOpenOptions}
           translation={overlay.translation}
@@ -727,8 +764,13 @@ export const ReadingOverlay: React.FC<ReadingOverlayProps> = ({
               contextSentence: overlay.sourceText,
             })
           }
+          onForceAiTranslate={
+            overlay.offlineInstant
+              ? () => handleTranslateText(overlay.sourceText, overlay.anchorRect, true)
+              : undefined
+          }
           onOpenOptions={handleOpenOptions}
-          onRetry={() => handleTranslateText(overlay.sourceText, overlay.anchorRect)}
+          onRetry={() => handleTranslateText(overlay.sourceText, overlay.anchorRect, true)}
           onClose={closeOverlay}
         />
       )}
