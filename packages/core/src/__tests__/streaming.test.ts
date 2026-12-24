@@ -202,6 +202,7 @@ describe('OpenAICompatibleProvider streaming & errors', () => {
       expect((err as LLMError).code).toBe('NETWORK_ERROR');
       expect((err as LLMError).canOpenSettings).toBe(true);
       expect((err as LLMError).message).toContain('Ollama');
+      expect((err as LLMError).message).toContain('Failed to fetch');
     }
   });
 });
@@ -271,5 +272,63 @@ describe('Ollama default preset & helpers', () => {
     expect(check.ok).toBe(true);
     expect(check.model).toBe('qwen2.5:7b');
     expect(check.latencyMs).toBeGreaterThanOrEqual(0);
+  });
+
+  it('does not bind this to the provider instance when calling fetchImpl', async () => {
+    async function strictBrowserFetch(
+      this: unknown,
+      url: string | URL | Request,
+    ): Promise<Response> {
+      if (this !== undefined && this !== globalThis) {
+        throw new TypeError("Failed to execute 'fetch' on 'WorkerGlobalScope': Illegal invocation");
+      }
+      if (String(url).endsWith('/models')) {
+        return new Response(JSON.stringify({ data: [{ id: 'qwen2.5:7b' }] }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      return new Response(JSON.stringify({ choices: [{ message: { content: 'OK' } }] }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    const provider = new OpenAICompatibleProvider(
+      DEFAULT_USER_SETTINGS.llm,
+      strictBrowserFetch as typeof fetch,
+    );
+    const entry = BUILTIN_GLOSSARY.find((t) => t.id === 'visual-cot')!;
+
+    await expect(provider.listModels()).resolves.toEqual(['qwen2.5:7b']);
+    await expect(provider.testConnection()).resolves.toMatchObject({
+      ok: true,
+      model: 'qwen2.5:7b',
+    });
+    await expect(
+      provider.explainInContext({ entry, contextSentence: 'Visual CoT test.' }),
+    ).resolves.toBe('OK');
+  });
+
+  it('invokes globalThis.fetch with globalThis receiver when fetchImpl is omitted', async () => {
+    const originalFetch = globalThis.fetch;
+    let seenThis: unknown = null;
+
+    globalThis.fetch = async function (this: unknown) {
+      seenThis = this;
+      return new Response(
+        JSON.stringify({ choices: [{ message: { reasoning_content: 'thinking...' } }] }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+    } as typeof fetch;
+
+    try {
+      const provider = new OpenAICompatibleProvider(DEFAULT_USER_SETTINGS.llm);
+      const res = await provider.testConnection();
+      expect(res.ok).toBe(true);
+      expect(seenThis).toBe(globalThis);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
   });
 });
