@@ -5,7 +5,7 @@ import {
   OpenAICompatibleProvider,
   extractPartialJsonStringField,
 } from '../llm/provider';
-import { LLM_PRESETS } from '../types/settings';
+import { DEFAULT_USER_SETTINGS, LLM_PRESETS } from '../types/settings';
 
 function makeSseResponse(chunks: string[]): Response {
   const encoder = new TextEncoder();
@@ -203,5 +203,73 @@ describe('OpenAICompatibleProvider streaming & errors', () => {
       expect((err as LLMError).canOpenSettings).toBe(true);
       expect((err as LLMError).message).toContain('Ollama');
     }
+  });
+});
+
+describe('Ollama default preset & helpers', () => {
+  it('defaults to local Ollama qwen2.5:7b', () => {
+    expect(DEFAULT_USER_SETTINGS.llm.presetId).toBe('ollama');
+    expect(DEFAULT_USER_SETTINGS.llm.baseUrl).toBe('http://localhost:11434/v1');
+    expect(DEFAULT_USER_SETTINGS.llm.model).toBe('qwen2.5:7b');
+    expect(DEFAULT_USER_SETTINGS.llm.apiKey).toBe('');
+  });
+
+  it('gives actionable Chinese hints for Ollama 403 and 404 responses', async () => {
+    const forbidden = new OpenAICompatibleProvider(
+      DEFAULT_USER_SETTINGS.llm,
+      (async () => new Response('forbidden', { status: 403 })) as typeof fetch,
+    );
+    await expect(forbidden.testConnection()).rejects.toMatchObject({
+      name: 'LLMError',
+      code: 'AUTH_ERROR',
+      message: expect.stringContaining('OLLAMA_ORIGINS'),
+    });
+
+    const notFound = new OpenAICompatibleProvider(
+      DEFAULT_USER_SETTINGS.llm,
+      (async () => new Response('model not found', { status: 404 })) as typeof fetch,
+    );
+    await expect(notFound.testConnection()).rejects.toMatchObject({
+      name: 'LLMError',
+      code: 'HTTP_ERROR',
+      message: expect.stringContaining('ollama pull'),
+    });
+  });
+
+  it('lists sorted unique models from /models and reports latency on testConnection', async () => {
+    const mockFetch = async (url: string | URL | Request) => {
+      const target = String(url);
+      if (target.endsWith('/models')) {
+        return new Response(
+          JSON.stringify({
+            data: [
+              { id: 'qwen2.5:7b' },
+              { id: 'llama3.1:8b' },
+              { id: 'qwen2.5:7b' },
+            ],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { content: 'OK' } }],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+    };
+
+    const provider = new OpenAICompatibleProvider(
+      DEFAULT_USER_SETTINGS.llm,
+      mockFetch as typeof fetch,
+    );
+
+    const models = await provider.listModels();
+    expect(models).toEqual(['llama3.1:8b', 'qwen2.5:7b']);
+
+    const check = await provider.testConnection();
+    expect(check.ok).toBe(true);
+    expect(check.model).toBe('qwen2.5:7b');
+    expect(check.latencyMs).toBeGreaterThanOrEqual(0);
   });
 });

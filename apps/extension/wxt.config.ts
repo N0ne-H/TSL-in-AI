@@ -9,8 +9,22 @@ export default defineConfig({
   manifest: {
     name: 'TSL-in-AI',
     description: '面向 AI 初学者的英文文献术语悬停精讲与术语校准翻译插件',
-    permissions: ['storage', 'activeTab', 'tabs'],
+    permissions: [
+      'storage',
+      'activeTab',
+      'tabs',
+      'declarativeNetRequestWithHostAccess',
+    ],
     host_permissions: ['https://*/*', 'http://localhost/*', 'http://127.0.0.1/*'],
+    declarative_net_request: {
+      rule_resources: [
+        {
+          id: 'ollama_origin_fix',
+          enabled: true,
+          path: 'rules/ollama-origin.json',
+        },
+      ],
+    },
     icons: {
       16: 'icon/16.png',
       32: 'icon/32.png',

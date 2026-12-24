@@ -1,10 +1,10 @@
 export type LLMProviderPresetId =
+  | 'ollama'
   | 'deepseek'
   | 'qwen'
   | 'zhipu'
   | 'gemini'
   | 'openai'
-  | 'ollama'
   | 'custom';
 
 export interface LLMProviderPreset {
@@ -16,6 +16,13 @@ export interface LLMProviderPreset {
 }
 
 export const LLM_PRESETS: Record<LLMProviderPresetId, LLMProviderPreset> = {
+  ollama: {
+    id: 'ollama',
+    label: 'Ollama (本地)',
+    baseUrl: 'http://localhost:11434/v1',
+    defaultModel: 'qwen2.5:7b',
+    requiresApiKey: false,
+  },
   deepseek: {
     id: 'deepseek',
     label: 'DeepSeek',
@@ -50,13 +57,6 @@ export const LLM_PRESETS: Record<LLMProviderPresetId, LLMProviderPreset> = {
     baseUrl: 'https://api.openai.com/v1',
     defaultModel: 'gpt-4o-mini',
     requiresApiKey: true,
-  },
-  ollama: {
-    id: 'ollama',
-    label: 'Ollama (本地)',
-    baseUrl: 'http://localhost:11434/v1',
-    defaultModel: 'qwen2.5:7b',
-    requiresApiKey: false,
   },
   custom: {
     id: 'custom',
@@ -102,10 +102,10 @@ export const DEFAULT_AI_SITES: string[] = [
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
   llm: {
-    presetId: 'deepseek',
-    baseUrl: LLM_PRESETS.deepseek.baseUrl,
+    presetId: 'ollama',
+    baseUrl: LLM_PRESETS.ollama.baseUrl,
     apiKey: '',
-    model: LLM_PRESETS.deepseek.defaultModel,
+    model: LLM_PRESETS.ollama.defaultModel,
   },
   autoRedirectArxivPdf: false,
   firstOccurrenceOnly: true,

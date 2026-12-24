@@ -37,6 +37,12 @@ export class LLMError extends Error {
   }
 }
 
+export interface ConnectionTestResult {
+  ok: true;
+  latencyMs: number;
+  model: string;
+}
+
 export interface LLMProvider {
   explainTerm(req: ExplainTermRequest): Promise<TermEntry>;
   translateSentence(req: TranslateSentenceRequest): Promise<TranslateSentenceResponse>;
@@ -56,6 +62,8 @@ export interface LLMProvider {
     onDelta: (accumulated: string, delta: string) => void,
     signal?: AbortSignal,
   ): Promise<string>;
+  listModels?(signal?: AbortSignal): Promise<string[]>;
+  testConnection?(signal?: AbortSignal): Promise<ConnectionTestResult>;
 }
 
 const VALID_DOMAINS: TermDomain[] = [
@@ -268,6 +276,21 @@ export class OpenAICompatibleProvider implements LLMProvider {
   }
 
   private buildHttpError(status: number, bodyText: string, statusText: string): LLMError {
+    if (status === 403 && this.config.presetId === 'ollama') {
+      return new LLMError(
+        'AUTH_ERROR',
+        'Ollama 拒绝了浏览器扩展请求 (403)。若使用了非 11434 端口或仍被拦截，请设置环境变量 OLLAMA_ORIGINS=* 并重启 Ollama。',
+        true,
+      );
+    }
+    if (status === 404 && this.config.presetId === 'ollama') {
+      const targetModel = this.config.model || LLM_PRESETS.ollama.defaultModel;
+      return new LLMError(
+        'HTTP_ERROR',
+        `Ollama 中未找到模型 "${targetModel}" (404)。请先运行 ollama pull ${targetModel}，或在设置页点击“检测本地模型”选择已拉取的模型。`,
+        true,
+      );
+    }
     if (status === 401 || status === 403) {
       return new LLMError(
         'AUTH_ERROR',
@@ -533,5 +556,95 @@ export class OpenAICompatibleProvider implements LLMProvider {
   ): Promise<string> {
     const raw = await this.chatStream(buildContextDeepDivePrompt(req), onDelta, signal);
     return raw.trim();
+  }
+
+  async listModels(signal?: AbortSignal): Promise<string[]> {
+    const preset = LLM_PRESETS[this.config.presetId];
+    const baseUrl = (this.config.baseUrl || preset?.baseUrl || '').trim().replace(/\/+$/, '');
+    if (!baseUrl) {
+      throw new LLMError('MISSING_CONFIG', '未配置 API Base URL，请先填写后再检测模型。', true);
+    }
+
+    const headers: Record<string, string> = {};
+    const apiKey = this.config.apiKey.trim();
+    if (apiKey) {
+      headers.Authorization = `Bearer ${apiKey}`;
+    }
+
+    let res: Response;
+    try {
+      res = await this.fetchImpl(`${baseUrl}/models`, {
+        method: 'GET',
+        headers,
+        signal,
+      });
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      throw this.buildNetworkError(err);
+    }
+
+    if (!res.ok) {
+      const bodyText = await res.text().catch(() => '');
+      throw this.buildHttpError(res.status, bodyText, res.statusText);
+    }
+
+    const data = (await res.json()) as {
+      data?: Array<{ id?: string }>;
+    };
+    const ids = new Set<string>();
+    for (const item of data.data ?? []) {
+      if (typeof item?.id === 'string' && item.id.trim()) {
+        ids.add(item.id.trim());
+      }
+    }
+    return Array.from(ids).sort((a, b) => a.localeCompare(b));
+  }
+
+  async testConnection(signal?: AbortSignal): Promise<ConnectionTestResult> {
+    const { baseUrl, model, apiKey } = this.assertConfigured();
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+    if (apiKey) {
+      headers.Authorization = `Bearer ${apiKey}`;
+    }
+
+    const t0 = Date.now();
+    let res: Response;
+    try {
+      res = await this.fetchImpl(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'user', content: 'Reply with OK' }],
+          max_tokens: 8,
+          temperature: 0,
+        }),
+        signal,
+      });
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      throw this.buildNetworkError(err);
+    }
+
+    if (!res.ok) {
+      const bodyText = await res.text().catch(() => '');
+      throw this.buildHttpError(res.status, bodyText, res.statusText);
+    }
+
+    const data = (await res.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const content = data.choices?.[0]?.message?.content;
+    if (!content) {
+      throw new LLMError('INVALID_RESPONSE', '连接已建立，但模型返回了空内容。');
+    }
+
+    return {
+      ok: true,
+      latencyMs: Date.now() - t0,
+      model,
+    };
   }
 }
