@@ -1,22 +1,25 @@
 # TSL-in-AI
 
-面向 **AI 初学者** 的英文文献伴读浏览器扩展（Chrome / Edge MV3）——将传统机翻查词升级为零打断的 **AI 术语/理论微卡片**，并辅以**术语校准的划句精译**。
+面向 **AI 初学者与论文阅读者** 的 AI 术语伴读工具，包含 **Chrome / Edge MV3 浏览器扩展** 与 **Windows 桌面版（Tauri v2）**——内置 **631 条 / 8 大领域** 离线 AI 与论文指标词库，并辅以**术语校准的划句精译**与**框选截图离线 OCR**。
 
-完整产品与架构设计见 [docs/DESIGN.md](docs/DESIGN.md)。
+- 产品与架构设计：[docs/DESIGN.md](docs/DESIGN.md)
+- 版本进度、决策备忘与待办：[docs/PROGRESS.md](docs/PROGRESS.md)
 
 ## 架构概览
 
 ```text
 TSL-in-AI/
 ├── docs/DESIGN.md        # 产品与架构设计文档
-├── packages/core/        # @tsl-in-ai/core：纯 TS 词库、匹配引擎、存储抽象与 BYOK LLM 适配层
+├── docs/PROGRESS.md      # 长期维护的版本进度、避坑备忘与 Roadmap
+├── packages/core/        # @tsl-in-ai/core：纯 TS 631 词库、Aho-Corasick 匹配器与流式 LLM 适配层
 ├── packages/ui/          # @tsl-in-ai/ui：可复用 React + Tailwind 术语卡片、划选工具条与译文浮窗
-└── apps/extension/       # @tsl-in-ai/extension：WXT + Chrome/Edge MV3 扩展与内置 PDF.js 阅读页
+├── apps/extension/       # @tsl-in-ai/extension：WXT + Chrome/Edge MV3 扩展与内置 PDF.js 阅读页
+└── apps/desktop/         # @tsl-in-ai/desktop：Tauri v2 + React 19 + Rust Windows 桌面版
 ```
 
 ## 快速开始
 
-环境要求：Node.js `>= 22`、`pnpm`（当前仓库配置 `pnpm@12.21.0`）。
+环境要求：Node.js `>= 22`、`pnpm`（当前仓库配置 `pnpm@12.21.0`）；桌面端开发/打包还需 Rust 与 Tauri 环境。
 
 ```bash
 pnpm install
@@ -25,40 +28,36 @@ pnpm test
 pnpm build
 ```
 
-### 本地加载扩展
+### 下载安装（GitHub Releases）
 
-1. 执行 `pnpm build:ext`（开发调试可用 `pnpm dev`）。
-2. 打开 Chrome / Edge 浏览器，访问 `chrome://extensions/`（或 `edge://extensions/`）。
-3. 开启右上角「开发者模式」，点击「加载已解压的扩展程序」。
-4. 选择目录：`apps/extension/.output/chrome-mv3`。
+前往仓库 [Releases](https://github.com/N0ne-H/TSL-in-AI/releases) 页面下载最新附件：
+
+- **Chrome / Edge 扩展**：下载 `tsl-in-ai-v*-chrome-mv3.zip` 解压到固定目录（内含 `manifest.json`），在 `chrome://extensions/`（或 `edge://extensions/`）开启「开发者模式」→「加载已解压的扩展程序」选中该文件夹。
+- **Windows 桌面版**：推荐下载 `tsl-in-ai-desktop-v*-windows-x64-setup.exe` 安装运行（或免安装便携版 `*-portable.exe`）；支持在 Chrome 原生高清 PDF、Adobe、Word、PPT 等任意软件里使用：
+  - 选中文本出现浅色 **「Extract」** 浮标，点击查词/翻译；
+  - `Alt+Q` 强制划词查词；
+  - `Alt+S` 框选截图调用 Windows 自带离线 OCR 识别查词。
 
 ### 常用命令
 
 | 命令 | 说明 |
 | --- | --- |
-| `pnpm dev` | 启动 WXT 开发模式 |
+| `pnpm dev` | 启动 Chrome 扩展 WXT 开发模式 |
 | `pnpm typecheck` | 全仓库 TypeScript 类型检查 |
 | `pnpm test` | 运行 Vitest 单元测试 |
-| `pnpm build` | 全仓库构建校验（含 MV3 扩展打包） |
+| `pnpm build` | 全仓库构建校验（含 MV3 扩展与桌面前端） |
 | `pnpm build:ext` | 构建 Chrome/Edge MV3 扩展至 `apps/extension/.output/chrome-mv3` |
 | `pnpm zip:ext` | 打包扩展压缩包 |
+| `pnpm dev:desktop` | 启动 Windows 桌面版 Tauri 开发模式 |
+| `pnpm build:desktop` | 打包 Windows 桌面版（NSIS 安装包与可执行文件） |
 
-## 当前状态
+## 当前状态与演进记录
 
-- 已完成 **M1**：开发环境、Monorepo 骨架、Shadow DOM 内容脚本框架、Popup / Options / 内置 PDF.js 阅读页与仓库级 `.agents/environment.json`。
-- 已完成 **M2**：
-  - 将精选 AI 术语库模块化扩充至 **362 条**（`packages/core/src/glossary/data/*.json`）：LLM / Transformer **78**、**视觉推理模型 75**、深度学习底座 **68**、视觉与经典 ML **51**、多模态与生成 **45**、强化学习与决策 **45**；难度分布为入门 **157** / 进阶 **148** / 前沿 **57**。
-  - 将 `TermMatcher` 升级为 **Aho-Corasick** 单趟自动机，先执行全局最长词组消歧再做 `firstOccurrenceOnly` 过滤（彻底修复复合词二现泄漏子词问题），补充连字符↔空格与 Unicode 破折号归一化、安全复数匹配、短缩写大小写保护及 `detectAiPageDensity` 页面密度检测。
-- 已完成 **M3**：
-  - **真流式 LLM 体验（SSE）**：`OpenAICompatibleProvider` 支持流式翻译、流式上下文精讲与流式新词解释，内置 `extractPartialJsonStringField` 增量解码、45s 超时与断连自动中止（MV3 `runtime.connect` 端口），并提供分类中文错误提示与「前往设置 / 重试」按钮。
-  - **增量 DOM 与防打扰交互**：抽离 `PageAnnotator`（持久 `seenTermIds`、防抖 `MutationObserver`、严格跳过 LaTeX/MathJax/KaTeX/SVG/代码块）；新增非白名单高密度 AI 页面提示条 `SitePromptToast`、跨标签页 `storage.onChanged` 即时生效、`Alt`+悬停任意词/术语、卡片「固定」与「← 返回」跳转历史、`ResizeObserver` 智能防遮挡翻转定位。
-- 已完成 **M4（MVP 收官）**：
-  - 抽取共享交互浮层 [`ReadingOverlay`](apps/extension/components/ReadingOverlay.tsx)，统一驱动网页 Content Script 与内置 PDF.js 阅读页。
-  - **PDF.js 文本层跨 Span 术语高亮**：新增 `pdfTextAnnotator.ts` 拼接跨行/连字符断词并回映射到 `<mark class="tsl-in-ai-pdf-term">`（规避 PDF.js v6 `.textLayer :is(span, br)` 绝对定位冲突），支持连字符划词清洗、缩放/页码跳转/键盘翻页、**「本页术语」** 侧栏抽屉与跨片段联动悬停高亮。
-  - 新增桌面端复用架构纯度测试（`architecturePurity.test.ts`），验证 `@tsl-in-ai/core` 零 DOM/浏览器依赖、`@tsl-in-ai/ui` 零扩展 API 依赖。
-- 不配置 API Key 时，内置离线词库可直接悬停查询；在选项页配置 DeepSeek / 通义千问 / 智谱 / Gemini / OpenAI / Ollama 等 OpenAI 兼容接口后，即可启用未收录新词解释与术语校准划句精译。
+- **内置词库**：**631 条 / 8 大领域**（含论文指标与实验方法领域 `paper-metrics`，91 条词项标注 `↑ 越高越好` / `↓ 越低越好`）。
+- **离线即用 + BYOK / Ollama**：内置词库 0 延迟离线查询；桌面版与扩展均默认对接本地 Ollama `qwen2.5:7b`（桌面版自动绕过系统代理并走 `127.0.0.1`），也可在设置页切换 DeepSeek / 通义千问 / 智谱 / Gemini / OpenAI 等兼容接口。
+- 完整的 `v0.1.0` → `v0.2.1` 改动记录、产品原则与后续 Roadmap 请见 **[docs/PROGRESS.md](docs/PROGRESS.md)**。
 
-## 桌面端复用说明（Tauri / Electron）
+## 复用架构说明
 
-- **`@tsl-in-ai/core`**：纯 TypeScript 引擎（词库、Aho-Corasick 匹配器、`detectAiPageDensity`、`OpenAICompatibleProvider` 流式接口、`StorageAdapter` 抽象），零 DOM / WXT / React 依赖，可直接在桌面端主进程或渲染进程导入。
-- **`@tsl-in-ai/ui`**：纯 React + Tailwind 卡片/浮窗组件，零 `wxt` / `chrome` 依赖，只需提供一份桌面端 `StorageAdapter`（如本地 JSON / SQLite）和 IPC 调用壳子即可复用到桌面端或独立论文阅读器。
+- **`@tsl-in-ai/core`**：纯 TypeScript 引擎（词库、Aho-Corasick 匹配器、`detectAiPageDensity`、`OpenAICompatibleProvider` 流式接口、`StorageAdapter` 抽象），零 DOM / WXT / React / PDF.js 依赖。
+- **`@tsl-in-ai/ui`**：纯 React + Tailwind 卡片/浮窗组件，零 `wxt` / `chrome` 依赖，已同时复用于 Chrome 扩展与 `apps/desktop` Windows 桌面版。
