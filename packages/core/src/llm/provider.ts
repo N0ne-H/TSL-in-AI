@@ -69,6 +69,7 @@ export interface LLMProvider {
 const VALID_DOMAINS: TermDomain[] = [
   'dl-foundations',
   'llm-transformer',
+  'infra-systems',
   'visual-reasoning',
   'multimodal-gen',
   'rl-decision',

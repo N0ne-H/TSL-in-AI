@@ -9,18 +9,19 @@ import { TermMatcher } from '../matcher/termMatcher';
 import type { TermDomain } from '../types/glossary';
 
 describe('BUILTIN_GLOSSARY', () => {
-  it('contains 300-500 validated entries with zero errors', () => {
+  it('contains 500-800 validated entries with zero errors', () => {
     const errors = validateGlossary(BUILTIN_GLOSSARY);
     expect(errors).toEqual([]);
-    expect(BUILTIN_GLOSSARY.length).toBeGreaterThanOrEqual(300);
-    expect(BUILTIN_GLOSSARY.length).toBeLessThanOrEqual(500);
+    expect(BUILTIN_GLOSSARY.length).toBeGreaterThanOrEqual(500);
+    expect(BUILTIN_GLOSSARY.length).toBeLessThanOrEqual(800);
     expect(GLOSSARY_STATS.total).toBe(BUILTIN_GLOSSARY.length);
   });
 
-  it('keeps each domain JSON pure and gives visual-reasoning deep coverage', () => {
+  it('keeps each domain JSON pure and gives infra-systems and visual-reasoning deep coverage', () => {
     const domains: TermDomain[] = [
       'dl-foundations',
       'llm-transformer',
+      'infra-systems',
       'visual-reasoning',
       'multimodal-gen',
       'rl-decision',
@@ -37,10 +38,11 @@ describe('BUILTIN_GLOSSARY', () => {
       }
     }
 
-    expect(GLOSSARY_BY_DOMAIN['visual-reasoning'].length).toBeGreaterThanOrEqual(65);
+    expect(GLOSSARY_BY_DOMAIN['infra-systems'].length).toBeGreaterThanOrEqual(60);
+    expect(GLOSSARY_BY_DOMAIN['visual-reasoning'].length).toBeGreaterThanOrEqual(80);
   });
 
-  it('preserves all original seed IDs and key visual reasoning concepts', () => {
+  it('preserves all original seed IDs and key 2025-2026 concepts', () => {
     const ids = new Set(BUILTIN_GLOSSARY.map((e) => e.id));
     for (const requiredId of [
       'backpropagation',
@@ -68,6 +70,16 @@ describe('BUILTIN_GLOSSARY', () => {
       'diffusion-model',
       'ppo',
       'vision-transformer',
+      'vllm',
+      'sglang',
+      'llm',
+      'dapo',
+      'jepa',
+      'v-jepa',
+      'swe-bench',
+      'context-engineering',
+      'disaggregated-prefill',
+      'muon-optimizer',
     ]) {
       expect(ids.has(requiredId), `Missing expected seed id: ${requiredId}`).toBe(true);
     }

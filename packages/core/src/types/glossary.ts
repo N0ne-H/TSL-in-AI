@@ -3,6 +3,7 @@ export type DifficultyLevel = 'beginner' | 'intermediate' | 'frontier';
 export type TermDomain =
   | 'dl-foundations'
   | 'llm-transformer'
+  | 'infra-systems'
   | 'visual-reasoning'
   | 'multimodal-gen'
   | 'rl-decision'
@@ -11,6 +12,7 @@ export type TermDomain =
 export const TERM_DOMAIN_LABELS: Record<TermDomain, string> = {
   'dl-foundations': '深度学习底座',
   'llm-transformer': 'LLM / Transformer',
+  'infra-systems': 'AI 推理与系统工程',
   'visual-reasoning': '视觉推理模型',
   'multimodal-gen': '多模态与生成',
   'rl-decision': '强化学习与决策',
