@@ -24,24 +24,29 @@ const INITIAL_POPUP_HEIGHT: i32 = 340;
 
 pub fn show_trigger_at_rect(app: &AppHandle, anchor_x: i32, anchor_y: i32, w: i32, h: i32) {
     let work = platform::get_monitor_work_area(anchor_x, anchor_y);
+    let scale = platform::get_monitor_scale_factor(anchor_x, anchor_y);
+    let phys_w = (w as f64 * scale).round() as i32;
+    let phys_h = (h as f64 * scale).round() as i32;
+    let offset_x = (10.0 * scale).round() as i32;
+    let offset_y = (14.0 * scale).round() as i32;
     let (x, y) = tsl_desktop_core::clamp_window_position(
         anchor_x,
         anchor_y,
-        w,
-        h,
+        phys_w,
+        phys_h,
         work.left,
         work.top,
         work.right,
         work.bottom,
-        10,
-        14,
+        offset_x,
+        offset_y,
     );
 
     if let Some(win) = app.get_webview_window("trigger") {
         #[cfg(windows)]
-        platform::set_visible_trigger_rect(Some((x, y, x + w, y + h)));
+        platform::set_visible_trigger_rect(Some((x, y, x + phys_w, y + phys_h)));
 
-        platform::show_window_no_activate(&win, x, y, w, h);
+        platform::show_window_no_activate(&win, x, y, phys_w, phys_h);
 
         let generation = app
             .state::<AppState>()
@@ -99,25 +104,27 @@ pub fn show_popup_with_payload(
     }
 
     let work = platform::get_monitor_work_area(anchor_x, anchor_y);
+    let scale = platform::get_monitor_scale_factor(anchor_x, anchor_y);
+    let phys_w = (INITIAL_POPUP_WIDTH as f64 * scale).round() as i32;
+    let phys_h = (INITIAL_POPUP_HEIGHT as f64 * scale).round() as i32;
+    let offset_x = (14.0 * scale).round() as i32;
+    let offset_y = (18.0 * scale).round() as i32;
     let (x, y) = tsl_desktop_core::clamp_window_position(
         anchor_x,
         anchor_y,
-        INITIAL_POPUP_WIDTH,
-        INITIAL_POPUP_HEIGHT,
+        phys_w,
+        phys_h,
         work.left,
         work.top,
         work.right,
         work.bottom,
-        14,
-        18,
+        offset_x,
+        offset_y,
     );
 
     if let Some(popup) = app.get_webview_window("popup") {
         let _ = popup.emit("lookup-request", &payload);
-        let _ = popup.set_size(PhysicalSize::new(
-            INITIAL_POPUP_WIDTH as u32,
-            INITIAL_POPUP_HEIGHT as u32,
-        ));
+        let _ = popup.set_size(PhysicalSize::new(phys_w.max(1) as u32, phys_h.max(1) as u32));
         let _ = popup.set_position(PhysicalPosition::new(x, y));
         let _ = popup.show();
         let _ = popup.set_focus();
@@ -343,16 +350,15 @@ fn hide_popup(app: AppHandle, force: Option<bool>) {
 #[tauri::command]
 fn resize_and_clamp_popup(app: AppHandle, width: f64, height: f64) {
     if let Some(popup) = app.get_webview_window("popup") {
-        let scale = popup.scale_factor().unwrap_or(1.0);
-        let phys_w = (width.clamp(320.0, 520.0) * scale).round() as i32;
-        let phys_h = (height.clamp(120.0, 680.0) * scale).round() as i32;
-
         let (anchor_x, anchor_y) = app
             .state::<AppState>()
             .popup_anchor
             .lock()
             .map(|g| *g)
             .unwrap_or((300, 300));
+        let scale = platform::get_monitor_scale_factor(anchor_x, anchor_y);
+        let phys_w = (width.clamp(320.0, 520.0) * scale).round() as i32;
+        let phys_h = (height.clamp(120.0, 680.0) * scale).round() as i32;
         let work = platform::get_monitor_work_area(anchor_x, anchor_y);
         let current_pos = popup
             .outer_position()

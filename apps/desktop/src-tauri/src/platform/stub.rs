@@ -16,6 +16,10 @@ pub fn get_monitor_work_area(_x: i32, _y: i32) -> MonitorRect {
     }
 }
 
+pub fn get_monitor_scale_factor(_x: i32, _y: i32) -> f64 {
+    1.0
+}
+
 pub fn get_foreground_process_info() -> Option<(u32, String)> {
     None
 }
