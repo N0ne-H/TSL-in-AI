@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "TSL-in-AI",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "identifier": "com.tslinai.desktop",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -26,8 +26,8 @@
         "label": "trigger",
         "title": "TSL-in-AI 划词浮标",
         "url": "index.html?window=trigger",
-        "width": 96,
-        "height": 40,
+        "width": 104,
+        "height": 38,
         "decorations": false,
         "transparent": true,
         "alwaysOnTop": true,

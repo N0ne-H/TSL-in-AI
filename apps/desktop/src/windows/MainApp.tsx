@@ -215,7 +215,10 @@ export const MainApp: React.FC = () => {
       llm: {
         ...prev.llm,
         presetId,
-        baseUrl: preset.baseUrl || prev.llm.baseUrl,
+        baseUrl:
+          presetId === 'ollama'
+            ? 'http://127.0.0.1:11434/v1'
+            : preset.baseUrl || prev.llm.baseUrl,
         model: preset.defaultModel || prev.llm.model,
       },
     }));
@@ -467,7 +470,7 @@ export const MainApp: React.FC = () => {
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-white/70 p-6 text-xs leading-relaxed text-slate-600 space-y-2">
                   <p className="font-semibold text-slate-800">怎么在 Chrome 原生高清 PDF 里查词？</p>
                   <p>1. 保持本软件在右下角托盘运行，照常使用 Chrome 自带 PDF 阅读器打开论文（放大再清楚也不会模糊）。</p>
-                  <p>2. 用鼠标选中任意英文单词或句子，旁边会弹出小巧的「AI 查」浮标，点一下即看解释；或者选中后直接按 <kbd className="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold">{settings.lookupShortcut}</kbd>。</p>
+                  <p>2. 用鼠标选中任意英文单词或句子，旁边会弹出小巧的「Extract」浮标，点一下即看解释；或者选中后直接按 <kbd className="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold">{settings.lookupShortcut}</kbd>。</p>
                   <p>3. 遇到论文框架图、表格或不可选中的文字，按 <kbd className="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold">{settings.snipShortcut}</kbd> 框选一下即可用 Windows 离线识别并解释。</p>
                 </div>
               )}
@@ -717,7 +720,7 @@ export const MainApp: React.FC = () => {
                       }
                       className="accent-indigo-600"
                     />
-                    <span>先出「AI 查」小浮标（推荐，防误触）</span>
+                    <span>先出「Extract」小浮标（推荐，防误触）</span>
                   </label>
                   <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 cursor-pointer">
                     <input
@@ -864,7 +867,7 @@ export const MainApp: React.FC = () => {
                       llm: { ...p.llm, baseUrl: ev.target.value },
                     }))
                   }
-                  placeholder="http://localhost:11434/v1"
+                  placeholder="http://127.0.0.1:11434/v1"
                   className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-indigo-400 focus:bg-white"
                 />
               </label>

@@ -76,9 +76,10 @@ fn build_request_builder(
         }
     }
 
-    let client = state.client_for_url(&req.url);
+    let target_url = tsl_desktop_core::normalize_loopback_url(&req.url);
+    let client = state.client_for_url(&target_url);
     let mut builder = client
-        .request(method, req.url.trim())
+        .request(method, &target_url)
         .headers(headers)
         .timeout(Duration::from_secs(timeout_secs));
 

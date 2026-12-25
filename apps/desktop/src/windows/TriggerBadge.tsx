@@ -8,15 +8,15 @@ export const TriggerBadge: React.FC = () => {
   };
 
   return (
-    <div className="flex h-full w-full items-center justify-center p-0.5">
+    <div className="flex h-full w-full items-center justify-center p-1">
       <button
         type="button"
         onClick={handleClick}
-        className="flex h-8 items-center gap-1.5 rounded-full border border-indigo-400/70 bg-gradient-to-r from-indigo-600 to-indigo-700 px-3 text-xs font-semibold text-white shadow-lg shadow-indigo-900/30 transition hover:scale-[1.03] hover:from-indigo-500 hover:to-indigo-600 active:scale-95 cursor-pointer select-none"
-        title="点击用 TSL-in-AI 查询选中内容"
+        className="flex h-7 items-center gap-1.5 rounded-full border border-slate-200/95 bg-white/95 px-3 text-[11px] font-medium tracking-wide text-slate-700 shadow-[0_6px_18px_rgba(15,23,42,0.12)] backdrop-blur-sm transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 active:bg-slate-100 cursor-pointer select-none"
+        title="Extract with TSL-in-AI"
       >
-        <Sparkles className="h-3.5 w-3.5 text-sky-300" />
-        <span>AI 查</span>
+        <Sparkles className="h-3 w-3 text-slate-400" />
+        <span>Extract</span>
       </button>
     </div>
   );

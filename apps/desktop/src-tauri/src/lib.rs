@@ -17,10 +17,21 @@ use crate::state::{
     AppState, DesktopRuntimeConfig, LookupRequestPayload, SnipReadyPayload,
 };
 
-pub const TRIGGER_WIDTH: i32 = 96;
-pub const TRIGGER_HEIGHT: i32 = 40;
+pub const TRIGGER_WIDTH: i32 = 104;
+pub const TRIGGER_HEIGHT: i32 = 38;
 const INITIAL_POPUP_WIDTH: i32 = 448;
 const INITIAL_POPUP_HEIGHT: i32 = 340;
+
+pub fn hide_trigger_window(app: &AppHandle) {
+    app.state::<AppState>()
+        .trigger_generation
+        .fetch_add(1, Ordering::SeqCst);
+    #[cfg(windows)]
+    platform::set_visible_trigger_rect(None);
+    if let Some(win) = app.get_webview_window("trigger") {
+        platform::hide_window_force(&win);
+    }
+}
 
 pub fn show_trigger_at_rect(app: &AppHandle, anchor_x: i32, anchor_y: i32, w: i32, h: i32) {
     let work = platform::get_monitor_work_area(anchor_x, anchor_y);
@@ -56,13 +67,13 @@ pub fn show_trigger_at_rect(app: &AppHandle, anchor_x: i32, anchor_y: i32, w: i3
         let app_clone = app.clone();
         thread::spawn(move || {
             thread::sleep(Duration::from_secs(5));
-            let state = app_clone.state::<AppState>();
-            if state.trigger_generation.load(Ordering::SeqCst) == generation {
-                #[cfg(windows)]
-                platform::set_visible_trigger_rect(None);
-                if let Some(w) = app_clone.get_webview_window("trigger") {
-                    let _ = w.hide();
-                }
+            let should_hide = app_clone
+                .state::<AppState>()
+                .trigger_generation
+                .load(Ordering::SeqCst)
+                == generation;
+            if should_hide {
+                hide_trigger_window(&app_clone);
             }
         });
     }
@@ -97,11 +108,7 @@ pub fn show_popup_with_payload(
         };
     }
 
-    #[cfg(windows)]
-    platform::set_visible_trigger_rect(None);
-    if let Some(trigger) = app.get_webview_window("trigger") {
-        let _ = trigger.hide();
-    }
+    hide_trigger_window(app);
 
     let work = platform::get_monitor_work_area(anchor_x, anchor_y);
     let scale = platform::get_monitor_scale_factor(anchor_x, anchor_y);
@@ -143,11 +150,7 @@ fn show_main_window(app: &AppHandle, tab: Option<&str>) {
 }
 
 fn trigger_snip_flow(app: &AppHandle) -> Result<(), String> {
-    #[cfg(windows)]
-    platform::set_visible_trigger_rect(None);
-    if let Some(trigger) = app.get_webview_window("trigger") {
-        let _ = trigger.hide();
-    }
+    hide_trigger_window(app);
     if let Some(popup) = app.get_webview_window("popup") {
         let _ = popup.hide();
     }
@@ -308,21 +311,16 @@ fn get_pending_snip_payload(state: State<'_, AppState>) -> Option<SnipReadyPaylo
 
 #[tauri::command]
 fn open_pending_lookup(app: AppHandle, state: State<'_, AppState>) {
+    hide_trigger_window(&app);
     let pending = state.pending_selection.lock().ok().and_then(|mut g| g.take());
     if let Some(sel) = pending {
         show_popup_with_payload(&app, sel.text, &sel.source, sel.anchor_x, sel.anchor_y, sel.nonce);
-    } else {
-        hide_trigger(app);
     }
 }
 
 #[tauri::command]
 fn hide_trigger(app: AppHandle) {
-    #[cfg(windows)]
-    platform::set_visible_trigger_rect(None);
-    if let Some(win) = app.get_webview_window("trigger") {
-        let _ = win.hide();
-    }
+    hide_trigger_window(&app);
 }
 
 #[tauri::command]
@@ -341,6 +339,7 @@ fn hide_popup(app: AppHandle, force: Option<bool>) {
     };
 
     if should_hide {
+        hide_trigger_window(&app);
         if let Some(win) = app.get_webview_window("popup") {
             let _ = win.hide();
         }

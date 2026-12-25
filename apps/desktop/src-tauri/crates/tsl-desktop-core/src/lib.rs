@@ -204,6 +204,57 @@ pub fn is_loopback_url(url: &str) -> bool {
     false
 }
 
+/// Rewrites `http://localhost` (or `https://localhost`) hostnames to `127.0.0.1` while preserving
+/// scheme, optional userinfo, port, path, query, and fragment. Avoids Windows IPv6 `::1` fallback
+/// latency (~800-1000ms) when connecting to IPv4-only local services such as Ollama.
+pub fn normalize_loopback_url(url: &str) -> String {
+    let trimmed = url.trim();
+    let Some((scheme, rest)) = trimmed.split_once("://") else {
+        return trimmed.to_string();
+    };
+    if !scheme.eq_ignore_ascii_case("http") && !scheme.eq_ignore_ascii_case("https") {
+        return trimmed.to_string();
+    }
+
+    let split_idx = rest
+        .find(['/', '?', '#'])
+        .unwrap_or(rest.len());
+    let (authority, tail) = rest.split_at(split_idx);
+
+    let (userinfo, host_port) = match authority.rsplit_once('@') {
+        Some((user, hp)) => (Some(user), hp),
+        None => (None, authority),
+    };
+
+    let (host, port_suffix) = if host_port.starts_with('[') {
+        return trimmed.to_string();
+    } else {
+        match host_port.split_once(':') {
+            Some((h, port)) => (h, Some(port)),
+            None => (host_port, None),
+        }
+    };
+
+    if !host.eq_ignore_ascii_case("localhost") {
+        return trimmed.to_string();
+    }
+
+    let mut out = String::with_capacity(trimmed.len() + 2);
+    out.push_str(scheme);
+    out.push_str("://");
+    if let Some(user) = userinfo {
+        out.push_str(user);
+        out.push('@');
+    }
+    out.push_str("127.0.0.1");
+    if let Some(port) = port_suffix {
+        out.push(':');
+        out.push_str(port);
+    }
+    out.push_str(tail);
+    out
+}
+
 /// Computes a window top-left position near `(anchor_x, anchor_y)` clamped strictly
 /// inside the given monitor work area with an 8px margin.
 #[allow(clippy::too_many_arguments)]
@@ -359,6 +410,43 @@ mod tests {
         assert!(!is_loopback_url("https://localhost.example.com/v1"));
         assert!(!is_loopback_url("not-a-url"));
         assert!(!is_loopback_url("http://[::1"));
+    }
+
+    #[test]
+    fn normalizes_localhost_urls_to_ipv4_loopback() {
+        assert_eq!(
+            normalize_loopback_url("http://localhost:11434/v1/chat/completions"),
+            "http://127.0.0.1:11434/v1/chat/completions"
+        );
+        assert_eq!(
+            normalize_loopback_url("  HTTP://LOCALHOST:11434/v1?foo=bar#baz  "),
+            "HTTP://127.0.0.1:11434/v1?foo=bar#baz"
+        );
+        assert_eq!(
+            normalize_loopback_url("http://localhost/v1/models"),
+            "http://127.0.0.1/v1/models"
+        );
+        assert_eq!(
+            normalize_loopback_url("http://user:pass@localhost:11434/v1"),
+            "http://user:pass@127.0.0.1:11434/v1"
+        );
+        assert_eq!(
+            normalize_loopback_url("http://127.0.0.1:11434/v1"),
+            "http://127.0.0.1:11434/v1"
+        );
+        assert_eq!(
+            normalize_loopback_url("https://localhost.example.com/v1"),
+            "https://localhost.example.com/v1"
+        );
+        assert_eq!(
+            normalize_loopback_url("https://api.deepseek.com/v1"),
+            "https://api.deepseek.com/v1"
+        );
+        assert_eq!(
+            normalize_loopback_url("http://[::1]:11434/v1"),
+            "http://[::1]:11434/v1"
+        );
+        assert_eq!(normalize_loopback_url("not-a-url"), "not-a-url");
     }
 
     #[test]
