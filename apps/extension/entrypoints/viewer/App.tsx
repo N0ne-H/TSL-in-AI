@@ -18,7 +18,10 @@ import {
   Highlighter,
   Link2,
   List,
+  Maximize2,
+  Rows3,
   Settings,
+  Square,
   X,
   ZoomIn,
   ZoomOut,
@@ -30,17 +33,23 @@ import {
 } from '../../components/ReadingOverlay';
 import type { ExtensionStatePayload, MessageResponse } from '../../utils/messaging';
 import {
+  PdfLoadError,
+  fetchPdfDocumentBytes,
+  resolvePdfSource,
+} from '../../utils/pdfSource';
+import {
   PDF_TERM_MARK_CLASS,
   annotatePdfTextLayer,
   cleanPdfSelectedText,
   clearPdfAnnotations,
   extractPdfContextSentence,
-  normalizePdfInput,
   setPdfMatchGroupHover,
   unmarkPdfTermId,
 } from '../../utils/pdfTextAnnotator';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+
+type ViewMode = 'continuous' | 'single';
 
 function isCancelError(err: unknown): boolean {
   if (!err || typeof err !== 'object') return false;
@@ -56,25 +65,243 @@ function mergeEntries(cachedTerms: Record<string, TermEntry>): Map<string, TermE
   return map;
 }
 
-const MIN_SCALE = 0.8;
-const MAX_SCALE = 2.4;
+function clampScale(next: number): number {
+  return Math.max(MIN_SCALE, Math.min(MAX_SCALE, Number(next.toFixed(2))));
+}
+
+function isPdfFile(file: File): boolean {
+  return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+}
+
+const MIN_SCALE = 0.6;
+const MAX_SCALE = 2.6;
 const SCALE_STEP = 0.2;
 
-export const App: React.FC = () => {
+interface PdfPageViewProps {
+  pdfDoc: pdfjsLib.PDFDocumentProxy;
+  pageNumber: number;
+  scale: number;
+  basePageSize: { width: number; height: number };
+  forceRender: boolean;
+  highlightEnabled: boolean;
+  annotationMatcher: TermMatcher;
+  firstOccurrenceOnly: boolean;
+  onPageAnnotated: (pageNumber: number, fullText: string, uniqueTerms: TermEntry[]) => void;
+  onRenderError: (message: string) => void;
+  registerPageEl: (pageNumber: number, el: HTMLDivElement | null) => void;
+}
+
+const PdfPageView: React.FC<PdfPageViewProps> = ({
+  pdfDoc,
+  pageNumber,
+  scale,
+  basePageSize,
+  forceRender,
+  highlightEnabled,
+  annotationMatcher,
+  firstOccurrenceOnly,
+  onPageAnnotated,
+  onRenderError,
+  registerPageEl,
+}) => {
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const textLayerRef = useRef<HTMLDivElement | null>(null);
-  const pageContainerRef = useRef<HTMLDivElement | null>(null);
-  const pageFullTextRef = useRef('');
+
+  const [inRange, setInRange] = useState(forceRender);
+  const [renderedSize, setRenderedSize] = useState<{ width: number; height: number } | null>(null);
+  const [textLayerVersion, setTextLayerVersion] = useState(0);
+
+  const setRefs = useCallback(
+    (el: HTMLDivElement | null) => {
+      wrapperRef.current = el;
+      registerPageEl(pageNumber, el);
+    },
+    [pageNumber, registerPageEl],
+  );
+
+  useEffect(() => {
+    if (forceRender) {
+      setInRange(true);
+      return;
+    }
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInRange(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setInRange(entry.isIntersecting);
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [forceRender]);
+
+  // Render HiDPI canvas + PDF.js v6 TextLayer when near the viewport; free memory when far away.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const textLayerEl = textLayerRef.current;
+    const wrapper = wrapperRef.current;
+    if (!canvas || !textLayerEl || !wrapper) return;
+
+    if (!inRange) {
+      canvas.width = 0;
+      canvas.height = 0;
+      textLayerEl.innerHTML = '';
+      setTextLayerVersion(0);
+      return;
+    }
+
+    let cancelled = false;
+    let renderTask: pdfjsLib.RenderTask | null = null;
+    let textLayer: pdfjsLib.TextLayer | null = null;
+
+    const run = async () => {
+      try {
+        const page = await pdfDoc.getPage(pageNumber);
+        if (cancelled || !canvasRef.current || !textLayerRef.current || !wrapperRef.current) return;
+
+        const viewport = page.getViewport({ scale });
+        const width = Math.floor(viewport.width);
+        const height = Math.floor(viewport.height);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        setRenderedSize((prev) =>
+          prev && prev.width === width && prev.height === height ? prev : { width, height },
+        );
+
+        const targetWrapper = wrapperRef.current;
+        targetWrapper.style.setProperty('--total-scale-factor', String(viewport.scale));
+
+        const targetCanvas = canvasRef.current;
+        const ctx = targetCanvas.getContext('2d');
+        if (!ctx) return;
+
+        targetCanvas.width = Math.floor(viewport.width * dpr);
+        targetCanvas.height = Math.floor(viewport.height * dpr);
+        targetCanvas.style.width = `${width}px`;
+        targetCanvas.style.height = `${height}px`;
+
+        const targetTextLayer = textLayerRef.current;
+        targetTextLayer.innerHTML = '';
+
+        const canvasPromise = (() => {
+          renderTask = page.render({
+            canvas: targetCanvas,
+            canvasContext: ctx,
+            viewport,
+            transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined,
+          });
+          return renderTask.promise;
+        })();
+
+        const textPromise = (async () => {
+          const textContent = await page.getTextContent();
+          if (cancelled) return;
+          textLayer = new pdfjsLib.TextLayer({
+            textContentSource: textContent,
+            container: targetTextLayer,
+            viewport,
+          });
+          await textLayer.render();
+        })();
+
+        await Promise.all([canvasPromise, textPromise]);
+        if (!cancelled) {
+          setTextLayerVersion((v) => v + 1);
+        }
+      } catch (err) {
+        if (!isCancelError(err) && !cancelled) {
+          onRenderError(err instanceof Error ? err.message : `第 ${pageNumber} 页渲染失败。`);
+        }
+      }
+    };
+
+    run();
+
+    return () => {
+      cancelled = true;
+      renderTask?.cancel();
+      textLayer?.cancel();
+    };
+  }, [pdfDoc, pageNumber, scale, inRange, onRenderError]);
+
+  // Re-annotate TextLayer without re-rendering canvas when highlight settings or cache change.
+  useEffect(() => {
+    const textLayerEl = textLayerRef.current;
+    if (!textLayerEl || !inRange || textLayerVersion === 0) return;
+
+    if (!highlightEnabled) {
+      clearPdfAnnotations(textLayerEl);
+      onPageAnnotated(pageNumber, textLayerEl.textContent ?? '', []);
+      return;
+    }
+
+    const result = annotatePdfTextLayer(textLayerEl, annotationMatcher, {
+      firstOccurrenceOnly,
+      groupPrefix: `p${pageNumber}`,
+    });
+    onPageAnnotated(pageNumber, result.fullText, result.uniqueTerms);
+  }, [
+    highlightEnabled,
+    annotationMatcher,
+    firstOccurrenceOnly,
+    pageNumber,
+    inRange,
+    textLayerVersion,
+    onPageAnnotated,
+  ]);
+
+  const width = renderedSize?.width ?? Math.floor(basePageSize.width * scale);
+  const height = renderedSize?.height ?? Math.floor(basePageSize.height * scale);
+
+  return (
+    <div
+      ref={setRefs}
+      data-page-number={pageNumber}
+      style={{ width: `${width}px`, height: `${height}px` }}
+      className="pdf-page-wrapper mx-auto rounded-lg bg-white shadow-lg"
+    >
+      <canvas ref={canvasRef} className="block rounded-lg" />
+      <div ref={textLayerRef} className="textLayer" />
+      {!inRange && (
+        <div className="pointer-events-none flex h-full w-full items-center justify-center text-xs text-slate-300">
+          第 {pageNumber} 页
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const App: React.FC = () => {
+  const mainRef = useRef<HTMLElement | null>(null);
+  const pagesContainerRef = useRef<HTMLDivElement | null>(null);
+  const pageElsRef = useRef<Map<number, HTMLDivElement>>(new Map());
+  const pageFullTextsRef = useRef<Map<number, string>>(new Map());
+  const pageTermsMapRef = useRef<Map<number, TermEntry[]>>(new Map());
+  const suppressActiveObserverUntilRef = useRef(0);
+  const dragDepthRef = useRef(0);
 
   const [pdfDoc, setPdfDoc] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
+  const [basePageSize, setBasePageSize] = useState({ width: 595, height: 842 });
   const [pageNum, setPageNum] = useState(1);
   const [pageInput, setPageInput] = useState('1');
   const [numPages, setNumPages] = useState(0);
   const [scale, setScale] = useState(1.4);
+  const [viewMode, setViewMode] = useState<ViewMode>('continuous');
   const [sourceLabel, setSourceLabel] = useState('');
   const [urlInput, setUrlInput] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
 
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_USER_SETTINGS);
   const [masteredIds, setMasteredIds] = useState<string[]>([]);
@@ -83,7 +310,6 @@ export const App: React.FC = () => {
   const [highlightEnabled, setHighlightEnabled] = useState(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [pageTerms, setPageTerms] = useState<TermEntry[]>([]);
-  const [textLayerVersion, setTextLayerVersion] = useState(0);
   const [inspectReq, setInspectReq] = useState<ExternalInspectRequest | null>(null);
 
   const entriesMap = useMemo(() => mergeEntries(cachedTerms), [cachedTerms]);
@@ -95,6 +321,52 @@ export const App: React.FC = () => {
     () => new TermMatcher(Array.from(entriesMap.values()), masteredIds),
     [entriesMap, masteredIds],
   );
+
+  const pageNumRef = useRef(pageNum);
+  pageNumRef.current = pageNum;
+
+  const registerPageEl = useCallback((p: number, el: HTMLDivElement | null) => {
+    if (el) {
+      pageElsRef.current.set(p, el);
+    } else {
+      pageElsRef.current.delete(p);
+    }
+  }, []);
+
+  const handlePageAnnotated = useCallback(
+    (p: number, fullText: string, uniqueTerms: TermEntry[]) => {
+      pageFullTextsRef.current.set(p, fullText);
+      pageTermsMapRef.current.set(p, uniqueTerms);
+      if (p === pageNumRef.current) {
+        setPageTerms(uniqueTerms);
+      }
+    },
+    [],
+  );
+
+  const handleRenderError = useCallback((message: string) => {
+    setError(message);
+  }, []);
+
+  const scrollToPage = useCallback((target: number, smooth = true) => {
+    const clamped = Math.max(1, Math.min(numPages || 1, target));
+    setPageNum(clamped);
+    setPageTerms(pageTermsMapRef.current.get(clamped) ?? []);
+
+    if (viewMode === 'continuous') {
+      const el = pageElsRef.current.get(clamped);
+      if (el) {
+        suppressActiveObserverUntilRef.current = Date.now() + 700;
+        el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      }
+    }
+  }, [numPages, viewMode]);
+
+  const handleFitWidth = useCallback(() => {
+    const containerWidth = mainRef.current?.clientWidth ?? window.innerWidth;
+    const available = Math.max(320, containerWidth - (drawerOpen ? 48 : 64));
+    setScale(clampScale(available / basePageSize.width));
+  }, [basePageSize.width, drawerOpen]);
 
   // Load extension state on mount and stay synced live with storage changes.
   useEffect(() => {
@@ -141,17 +413,52 @@ export const App: React.FC = () => {
       setError('');
       setLoading(true);
       setPageTerms([]);
-      pageFullTextRef.current = '';
+      pageFullTextsRef.current.clear();
+      pageTermsMapRef.current.clear();
+      pageElsRef.current.clear();
       try {
-        const doc = await pdfjsLib.getDocument(
-          typeof src === 'string' ? { url: src } : src,
-        ).promise;
+        let doc: pdfjsLib.PDFDocumentProxy;
+        let resolvedLabel = label;
+
+        if (typeof src === 'string') {
+          const resolved = resolvePdfSource(src);
+          if (!resolved) {
+            throw new Error('请输入有效的 arXiv ID、Google Drive 链接或 PDF 网址。');
+          }
+          resolvedLabel = resolved.displayLabel;
+
+          try {
+            const fetched = await fetchPdfDocumentBytes(resolved);
+            if (fetched.filename) {
+              resolvedLabel = fetched.filename;
+            }
+            doc = await pdfjsLib.getDocument({ data: fetched.data }).promise;
+          } catch (fetchErr) {
+            if (
+              resolved.kind === 'direct-url' &&
+              fetchErr instanceof PdfLoadError &&
+              fetchErr.code === 'NETWORK_ERROR'
+            ) {
+              doc = await pdfjsLib.getDocument({ url: resolved.url }).promise;
+            } else {
+              throw fetchErr;
+            }
+          }
+        } else {
+          doc = await pdfjsLib.getDocument(src).promise;
+        }
+
+        const firstPage = await doc.getPage(1);
+        const vp1 = firstPage.getViewport({ scale: 1 });
+        setBasePageSize({ width: vp1.width, height: vp1.height });
         setPdfDoc(doc);
         setNumPages(doc.numPages);
         setPageNum(1);
         setPageInput('1');
-        setSourceLabel(label);
+        setSourceLabel(resolvedLabel);
       } catch (err) {
+        setPdfDoc(null);
+        setNumPages(0);
         setError(err instanceof Error ? err.message : 'PDF 加载失败，请检查链接或文件是否有效。');
       } finally {
         setLoading(false);
@@ -164,139 +471,95 @@ export const App: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     const fileParam = params.get('file');
     if (fileParam) {
-      const normalized = normalizePdfInput(fileParam);
-      setUrlInput(normalized);
-      loadPdfFromSource(normalized, normalized);
+      setUrlInput(fileParam);
+      loadPdfFromSource(fileParam, fileParam);
     }
   }, [loadPdfFromSource]);
 
   useEffect(() => {
     setPageInput(String(pageNum));
+    setPageTerms(pageTermsMapRef.current.get(pageNum) ?? []);
   }, [pageNum]);
 
-  // Keyboard page navigation (ArrowLeft / ArrowRight when not typing in an input).
+  // Track the most visible page while scrolling in continuous mode.
+  useEffect(() => {
+    if (!pdfDoc || viewMode !== 'continuous' || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const ratios = new Map<number, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (Date.now() < suppressActiveObserverUntilRef.current) return;
+        for (const entry of entries) {
+          const num = Number((entry.target as HTMLElement).dataset.pageNumber);
+          if (!Number.isFinite(num) || num <= 0) continue;
+          ratios.set(num, entry.isIntersecting ? entry.intersectionRatio : 0);
+        }
+
+        let bestPage = pageNumRef.current;
+        let bestRatio = -1;
+        for (const [p, ratio] of ratios.entries()) {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestPage = p;
+          }
+        }
+        if (bestRatio > 0 && bestPage !== pageNumRef.current) {
+          setPageNum(bestPage);
+        }
+      },
+      {
+        rootMargin: '-10% 0px -45% 0px',
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+      },
+    );
+
+    for (const el of pageElsRef.current.values()) {
+      observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [pdfDoc, numPages, viewMode, scale]);
+
+  // Keyboard shortcuts: ArrowLeft / ArrowRight for pages, + / - / 0 for zoom & fit-width.
   useEffect(() => {
     if (!numPages) return;
     const handleKey = (ev: KeyboardEvent) => {
       const tag = (ev.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+
       if (ev.key === 'ArrowLeft') {
-        setPageNum((p) => Math.max(1, p - 1));
+        scrollToPage(pageNumRef.current - 1);
       } else if (ev.key === 'ArrowRight') {
-        setPageNum((p) => Math.min(numPages, p + 1));
+        scrollToPage(pageNumRef.current + 1);
+      } else if (ev.key === '+' || ev.key === '=') {
+        ev.preventDefault();
+        setScale((s) => clampScale(s + SCALE_STEP));
+      } else if (ev.key === '-') {
+        ev.preventDefault();
+        setScale((s) => clampScale(s - SCALE_STEP));
+      } else if (ev.key === '0') {
+        ev.preventDefault();
+        handleFitWidth();
       }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [numPages]);
-
-  // Render HiDPI canvas + aligned PDF.js v6 TextLayer.
-  useEffect(() => {
-    if (!pdfDoc || !canvasRef.current || !textLayerRef.current || !pageContainerRef.current) return;
-    let cancelled = false;
-    let renderTask: pdfjsLib.RenderTask | null = null;
-    let textLayer: pdfjsLib.TextLayer | null = null;
-
-    const run = async () => {
-      try {
-        const page = await pdfDoc.getPage(pageNum);
-        if (cancelled || !canvasRef.current || !textLayerRef.current || !pageContainerRef.current) {
-          return;
-        }
-
-        const viewport = page.getViewport({ scale });
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-        const wrapper = pageContainerRef.current;
-        wrapper.style.width = `${Math.floor(viewport.width)}px`;
-        wrapper.style.height = `${Math.floor(viewport.height)}px`;
-        wrapper.style.setProperty('--total-scale-factor', String(viewport.scale));
-
-        const canvas = canvasRef.current;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        canvas.width = Math.floor(viewport.width * dpr);
-        canvas.height = Math.floor(viewport.height * dpr);
-        canvas.style.width = `${Math.floor(viewport.width)}px`;
-        canvas.style.height = `${Math.floor(viewport.height)}px`;
-
-        const textLayerEl = textLayerRef.current;
-        textLayerEl.innerHTML = '';
-
-        const canvasPromise = (() => {
-          renderTask = page.render({
-            canvas,
-            canvasContext: ctx,
-            viewport,
-            transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined,
-          });
-          return renderTask.promise;
-        })();
-
-        const textPromise = (async () => {
-          const textContent = await page.getTextContent();
-          if (cancelled) return;
-          textLayer = new pdfjsLib.TextLayer({
-            textContentSource: textContent,
-            container: textLayerEl,
-            viewport,
-          });
-          await textLayer.render();
-        })();
-
-        await Promise.all([canvasPromise, textPromise]);
-        if (!cancelled) {
-          setTextLayerVersion((v) => v + 1);
-        }
-      } catch (err) {
-        if (!isCancelError(err) && !cancelled) {
-          setError(err instanceof Error ? err.message : 'PDF 页面渲染失败。');
-        }
-      }
-    };
-
-    run();
-
-    return () => {
-      cancelled = true;
-      renderTask?.cancel();
-      textLayer?.cancel();
-    };
-  }, [pdfDoc, pageNum, scale]);
-
-  // Re-annotate TextLayer without re-rendering canvas when highlight toggle, masteredIds, or cache changes.
-  useEffect(() => {
-    const textLayerEl = textLayerRef.current;
-    if (!textLayerEl || textLayerVersion === 0) return;
-
-    if (!highlightEnabled) {
-      clearPdfAnnotations(textLayerEl);
-      setPageTerms([]);
-      return;
-    }
-
-    const result = annotatePdfTextLayer(textLayerEl, annotationMatcher, {
-      firstOccurrenceOnly: settings.firstOccurrenceOnly,
-      groupPrefix: `p${pageNum}`,
-    });
-    pageFullTextRef.current = result.fullText;
-    setPageTerms(result.uniqueTerms);
-  }, [highlightEnabled, annotationMatcher, settings.firstOccurrenceOnly, pageNum, textLayerVersion]);
+  }, [numPages, scrollToPage, handleFitWidth]);
 
   const handleOpenUrl = (ev: React.FormEvent) => {
     ev.preventDefault();
-    const normalized = normalizePdfInput(urlInput);
-    if (!normalized) return;
-    setUrlInput(normalized);
-    loadPdfFromSource(normalized, normalized);
+    const trimmed = urlInput.trim();
+    if (!trimmed) return;
+    loadPdfFromSource(trimmed, trimmed);
   };
 
   const handleJumpPage = (ev: React.FormEvent) => {
     ev.preventDefault();
     const target = parseInt(pageInput, 10);
     if (!Number.isNaN(target) && numPages > 0) {
-      setPageNum(Math.max(1, Math.min(numPages, target)));
+      scrollToPage(target);
     } else {
       setPageInput(String(pageNum));
     }
@@ -307,19 +570,44 @@ export const App: React.FC = () => {
     loadPdfFromSource({ data: buffer }, file.name);
   };
 
+  const handleDragEnter = (ev: React.DragEvent) => {
+    if (!ev.dataTransfer.types.includes('Files')) return;
+    ev.preventDefault();
+    dragDepthRef.current += 1;
+    setIsDraggingFile(true);
+  };
+
+  const handleDragLeave = (ev: React.DragEvent) => {
+    ev.preventDefault();
+    dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
+    if (dragDepthRef.current === 0) {
+      setIsDraggingFile(false);
+    }
+  };
+
   const handleDrop = (ev: React.DragEvent) => {
     ev.preventDefault();
+    dragDepthRef.current = 0;
+    setIsDraggingFile(false);
     const file = ev.dataTransfer.files?.[0];
-    if (file && file.type === 'application/pdf') {
+    if (file && isPdfFile(file)) {
       handleFile(file);
+    } else if (file) {
+      setError('请拖入扩展名为 .pdf 的论文文件。');
     }
   };
 
   const handleMarkMastered = useCallback(async (id: string) => {
-    if (textLayerRef.current) {
-      unmarkPdfTermId(textLayerRef.current, id);
+    if (pagesContainerRef.current) {
+      unmarkPdfTermId(pagesContainerRef.current, id);
     }
     setMasteredIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    for (const [p, list] of pageTermsMapRef.current.entries()) {
+      pageTermsMapRef.current.set(
+        p,
+        list.filter((t) => t.id !== id),
+      );
+    }
     setPageTerms((prev) => prev.filter((t) => t.id !== id));
     await browser.runtime.sendMessage({ type: 'MARK_MASTERED', id });
   }, []);
@@ -329,17 +617,21 @@ export const App: React.FC = () => {
   }, []);
 
   const handleHoverTermElement = useCallback((el: HTMLElement | null) => {
-    if (!textLayerRef.current) return;
-    setPdfMatchGroupHover(textLayerRef.current, el?.dataset.matchGroup ?? null);
+    if (!pagesContainerRef.current) return;
+    setPdfMatchGroupHover(pagesContainerRef.current, el?.dataset.matchGroup ?? null);
   }, []);
 
   const handleExtractContext = useCallback((el: HTMLElement) => {
     const matched = el.dataset.matchedText || el.textContent || '';
-    return extractPdfContextSentence(pageFullTextRef.current, matched);
+    const pageEl = el.closest('[data-page-number]');
+    const num = pageEl ? Number(pageEl.getAttribute('data-page-number')) : pageNumRef.current;
+    const text = pageFullTextsRef.current.get(num) ?? '';
+    return extractPdfContextSentence(text, matched);
   }, []);
 
   const handleInspectDrawerTerm = (entry: TermEntry, ev: React.MouseEvent<HTMLButtonElement>) => {
     const r = ev.currentTarget.getBoundingClientRect();
+    const text = pageFullTextsRef.current.get(pageNum) ?? '';
     setInspectReq({
       entry,
       anchorRect: {
@@ -348,17 +640,34 @@ export const App: React.FC = () => {
         right: r.right,
         bottom: r.bottom,
       },
-      contextSentence: extractPdfContextSentence(pageFullTextRef.current, entry.term),
+      contextSentence: extractPdfContextSentence(text, entry.term),
       nonce: Date.now(),
     });
   };
 
+  const pageNumbers = useMemo(
+    () => (viewMode === 'single' ? [pageNum] : Array.from({ length: numPages }, (_, i) => i + 1)),
+    [viewMode, pageNum, numPages],
+  );
+
   return (
     <div
-      className="flex min-h-screen flex-col"
+      className="relative flex min-h-screen flex-col"
+      onDragEnter={handleDragEnter}
       onDragOver={(e) => e.preventDefault()}
+      onDragLeave={handleDragLeave}
       onDrop={handleDrop}
     >
+      {/* Full-window drag-and-drop overlay */}
+      {isDraggingFile && (
+        <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-indigo-900/20 backdrop-blur-[1px]">
+          <div className="rounded-2xl border-2 border-dashed border-indigo-500 bg-white/95 px-10 py-8 text-center shadow-2xl">
+            <FileUp className="mx-auto h-10 w-10 text-indigo-600" />
+            <p className="mt-3 text-sm font-semibold text-indigo-900">松开即可打开本地 PDF 论文</p>
+          </div>
+        </div>
+      )}
+
       {/* Top toolbar */}
       <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200 bg-white px-4 py-2 shadow-sm">
         <div className="flex items-center gap-2 shrink-0">
@@ -375,7 +684,7 @@ export const App: React.FC = () => {
               type="text"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
-              placeholder="arXiv ID（如 2305.13245）或 PDF 链接"
+              placeholder="arXiv ID、Google Drive 链接或 PDF 链接"
               className="w-full rounded-lg border border-slate-300 bg-slate-50 py-1.5 pl-8 pr-3 text-xs focus:border-indigo-500 focus:bg-white focus:outline-none"
             />
           </div>
@@ -390,25 +699,26 @@ export const App: React.FC = () => {
             本地 PDF
             <input
               type="file"
-              accept="application/pdf"
+              accept="application/pdf,.pdf"
               className="hidden"
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) handleFile(file);
+                e.target.value = '';
               }}
             />
           </label>
         </form>
 
         {/* Controls */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           {numPages > 0 && (
             <>
               <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-1 py-0.5 text-xs text-slate-700">
                 <button
                   type="button"
                   disabled={pageNum <= 1}
-                  onClick={() => setPageNum((p) => Math.max(1, p - 1))}
+                  onClick={() => scrollToPage(pageNum - 1)}
                   className="rounded p-1 hover:bg-white disabled:opacity-40 cursor-pointer"
                   aria-label="上一页"
                 >
@@ -428,7 +738,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   disabled={pageNum >= numPages}
-                  onClick={() => setPageNum((p) => Math.min(numPages, p + 1))}
+                  onClick={() => scrollToPage(pageNum + 1)}
                   className="rounded p-1 hover:bg-white disabled:opacity-40 cursor-pointer"
                   aria-label="下一页"
                 >
@@ -440,9 +750,10 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   disabled={scale <= MIN_SCALE}
-                  onClick={() => setScale((s) => Math.max(MIN_SCALE, Number((s - SCALE_STEP).toFixed(2))))}
+                  onClick={() => setScale((s) => clampScale(s - SCALE_STEP))}
                   className="rounded p-1 hover:bg-white disabled:opacity-40 cursor-pointer"
                   aria-label="缩小"
+                  title="缩小（快捷键 -）"
                 >
                   <ZoomOut className="h-3.5 w-3.5" />
                 </button>
@@ -450,13 +761,42 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   disabled={scale >= MAX_SCALE}
-                  onClick={() => setScale((s) => Math.min(MAX_SCALE, Number((s + SCALE_STEP).toFixed(2))))}
+                  onClick={() => setScale((s) => clampScale(s + SCALE_STEP))}
                   className="rounded p-1 hover:bg-white disabled:opacity-40 cursor-pointer"
                   aria-label="放大"
+                  title="放大（快捷键 +）"
                 >
                   <ZoomIn className="h-3.5 w-3.5" />
                 </button>
+                <button
+                  type="button"
+                  onClick={handleFitWidth}
+                  className="inline-flex items-center gap-0.5 rounded px-1.5 py-1 text-[11px] font-medium hover:bg-white cursor-pointer"
+                  title="适应窗口宽度（快捷键 0）"
+                >
+                  <Maximize2 className="h-3 w-3" />
+                  适宽
+                </button>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setViewMode((m) => (m === 'continuous' ? 'single' : 'continuous'))}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                title={viewMode === 'continuous' ? '切换为单页翻页模式' : '切换为连续滚动阅读模式'}
+              >
+                {viewMode === 'continuous' ? (
+                  <>
+                    <Rows3 className="h-3.5 w-3.5 text-indigo-600" />
+                    连续滚动
+                  </>
+                ) : (
+                  <>
+                    <Square className="h-3.5 w-3.5 text-slate-500" />
+                    单页模式
+                  </>
+                )}
+              </button>
 
               <button
                 type="button"
@@ -466,7 +806,7 @@ export const App: React.FC = () => {
                     ? 'border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                 }`}
-                title="开关当前页 AI 术语虚线下划线"
+                title="开关 AI 术语虚线下划线"
               >
                 <Highlighter className="h-3.5 w-3.5" />
                 术语高亮
@@ -501,10 +841,24 @@ export const App: React.FC = () => {
 
       {/* Main layout */}
       <div className="relative flex flex-1">
-        <main className="flex flex-1 flex-col items-center overflow-auto p-6">
+        <main ref={mainRef} className="flex flex-1 flex-col items-center overflow-auto p-6">
           {error && (
-            <div className="mb-4 max-w-xl rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">
-              {error}
+            <div className="mb-4 flex max-w-xl flex-col gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs leading-relaxed text-rose-700 sm:flex-row sm:items-center sm:justify-between">
+              <span>{error}</span>
+              <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100">
+                <FileUp className="h-3.5 w-3.5" />
+                选择本地 PDF
+                <input
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) handleFile(file);
+                    e.target.value = '';
+                  }}
+                />
+              </label>
             </div>
           )}
 
@@ -514,27 +868,38 @@ export const App: React.FC = () => {
             <div className="mt-10 flex max-w-lg flex-col items-center rounded-2xl border-2 border-dashed border-slate-300 bg-white px-10 py-14 text-center">
               <FileUp className="h-10 w-10 text-indigo-500" />
               <h2 className="mt-4 text-base font-semibold text-slate-800">
-                拖入本地 PDF，或粘贴 arXiv ID / 链接
+                拖入本地 PDF，或粘贴 arXiv ID / Google Drive / OpenReview 链接
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-slate-500">
-                已完整接入 PDF.js 文本层跨词组术语高亮、悬停精讲卡片、Alt+悬停与流式划句术语校准翻译（零外部 CDN）。
+                已完整接入连续滚动阅读、PDF.js 文本层跨词组术语高亮、↑/↓ 指标方向徽标、悬停精讲与流式划句翻译（零外部 CDN）。
               </p>
             </div>
           )}
 
           {pdfDoc && (
-            <div className="space-y-2">
+            <div className="w-full space-y-4">
               {sourceLabel && (
                 <p className="mx-auto max-w-4xl truncate text-center text-[11px] text-slate-500">
                   {sourceLabel}
                 </p>
               )}
-              <div
-                ref={pageContainerRef}
-                className="pdf-page-wrapper mx-auto rounded-lg bg-white shadow-lg"
-              >
-                <canvas ref={canvasRef} className="block rounded-lg" />
-                <div ref={textLayerRef} className="textLayer" />
+              <div ref={pagesContainerRef} className="space-y-6 pb-10">
+                {pageNumbers.map((num) => (
+                  <PdfPageView
+                    key={num}
+                    pdfDoc={pdfDoc}
+                    pageNumber={num}
+                    scale={scale}
+                    basePageSize={basePageSize}
+                    forceRender={viewMode === 'single'}
+                    highlightEnabled={highlightEnabled}
+                    annotationMatcher={annotationMatcher}
+                    firstOccurrenceOnly={settings.firstOccurrenceOnly}
+                    onPageAnnotated={handlePageAnnotated}
+                    onRenderError={handleRenderError}
+                    registerPageEl={registerPageEl}
+                  />
+                ))}
               </div>
             </div>
           )}

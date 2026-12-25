@@ -17,7 +17,21 @@ import {
   collectVisibleSampleText,
 } from '../../utils/domAnnotator';
 import type { ExtensionStatePayload, MessageResponse } from '../../utils/messaging';
+import { extractGoogleDriveFileId, isAdobeAcrobatWebUrl } from '../../utils/pdfSource';
 import './style.css';
+
+const NON_PDF_TITLE_EXT_RE =
+  /\.(?:png|jpe?g|gif|webp|mp4|mov|zip|rar|docx?|xlsx?|pptx?|csv)(?:\s|$|-)/i;
+
+function isDriveOrAcrobatHost(host: string): boolean {
+  return (
+    host === 'drive.google.com' ||
+    host === 'acrobat.adobe.com' ||
+    host.endsWith('.acrobat.adobe.com') ||
+    host === 'documentcloud.adobe.com' ||
+    host.endsWith('.documentcloud.adobe.com')
+  );
+}
 
 function sendRuntimeMessage<T>(msg: unknown): Promise<MessageResponse<T>> {
   return browser.runtime.sendMessage(msg) as Promise<MessageResponse<T>>;
@@ -49,8 +63,66 @@ const ContentApp: React.FC<ContentAppProps> = ({ initialState }) => {
     termCount: 0,
   });
   const [promptDismissed, setPromptDismissed] = useState(false);
+  const [pdfPrompt, setPdfPrompt] = useState<{
+    mode: 'drive' | 'adobe';
+    url: string;
+  } | null>(null);
+  const [dismissedPdfUrls, setDismissedPdfUrls] = useState<string[]>([]);
 
   const annotatorRef = useRef<PageAnnotator | null>(null);
+  const onDriveOrAcrobat = useMemo(() => isDriveOrAcrobatHost(hostname), [hostname]);
+
+  const dismissedPdfUrlsRef = useRef(dismissedPdfUrls);
+  dismissedPdfUrlsRef.current = dismissedPdfUrls;
+
+  // Lightweight URL watcher only on Google Drive / Adobe Acrobat Web (handles SPA navigation).
+  useEffect(() => {
+    if (!onDriveOrAcrobat) {
+      setPdfPrompt(null);
+      return;
+    }
+
+    const evaluate = () => {
+      const currentUrl = window.location.href;
+      if (dismissedPdfUrlsRef.current.includes(currentUrl)) {
+        setPdfPrompt(null);
+        return;
+      }
+
+      const driveRef = extractGoogleDriveFileId(currentUrl);
+      if (driveRef) {
+        if (NON_PDF_TITLE_EXT_RE.test(document.title)) {
+          setPdfPrompt(null);
+          return;
+        }
+        setPdfPrompt((prev) =>
+          prev?.mode === 'drive' && prev.url === currentUrl
+            ? prev
+            : { mode: 'drive', url: currentUrl },
+        );
+        return;
+      }
+
+      if (isAdobeAcrobatWebUrl(currentUrl)) {
+        setPdfPrompt((prev) =>
+          prev?.mode === 'adobe' && prev.url === currentUrl
+            ? prev
+            : { mode: 'adobe', url: currentUrl },
+        );
+        return;
+      }
+
+      setPdfPrompt(null);
+    };
+
+    evaluate();
+    const timer = window.setInterval(evaluate, 1000);
+    window.addEventListener('popstate', evaluate);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('popstate', evaluate);
+    };
+  }, [onDriveOrAcrobat, dismissedPdfUrls]);
 
   const entriesMap = useMemo(() => mergeEntries(cachedTerms), [cachedTerms]);
   const fullMatcher = useMemo(
@@ -146,7 +218,7 @@ const ContentApp: React.FC<ContentAppProps> = ({ initialState }) => {
 
   // High-density AI page prompt on non-whitelisted, non-blocked pages.
   useEffect(() => {
-    if (activeOnSite || isBlocked || promptDismissed || !hostname) {
+    if (activeOnSite || isBlocked || promptDismissed || !hostname || onDriveOrAcrobat) {
       setPromptInfo((prev) => (prev.visible ? { ...prev, visible: false } : prev));
       return;
     }
@@ -231,6 +303,41 @@ const ContentApp: React.FC<ContentAppProps> = ({ initialState }) => {
               setPromptDismissed(true);
             }}
           />
+        </div>
+      )}
+
+      {pdfPrompt && (
+        <div style={{ position: 'fixed', right: 16, bottom: 16, zIndex: 2147483646 }}>
+          <div className="flex items-center gap-2 rounded-xl border border-indigo-200 bg-white/95 px-3 py-2 text-xs text-slate-800 shadow-lg backdrop-blur-sm">
+            <button
+              type="button"
+              onClick={() => {
+                sendRuntimeMessage({
+                  type: 'OPEN_PDF_VIEWER',
+                  pdfUrl: pdfPrompt.mode === 'drive' ? pdfPrompt.url : undefined,
+                });
+              }}
+              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-700 cursor-pointer"
+            >
+              {pdfPrompt.mode === 'drive'
+                ? '用 TSL-in-AI 论文阅读器打开'
+                : 'Adobe 网页不支持划词 · 打开 TSL-in-AI 阅读器'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDismissedPdfUrls((prev) =>
+                  prev.includes(pdfPrompt.url) ? prev : [...prev, pdfPrompt.url],
+                );
+                setPdfPrompt(null);
+              }}
+              className="rounded-md px-1.5 py-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+              aria-label="关闭提示"
+              title="在当前页面隐藏"
+            >
+              ×
+            </button>
+          </div>
         </div>
       )}
     </>
