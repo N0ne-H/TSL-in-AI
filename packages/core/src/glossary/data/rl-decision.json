@@ -838,6 +838,7 @@
     "zhName": "k 次尝试通过率",
     "domain": "rl-decision",
     "difficulty": "beginner",
+    "metricDirection": "higher",
     "briefIntuition": "同一个难题让模型独立蒙/写 k 次，只要有至少 1 次跑过测试就算过关；Pass@1 看第一把准不准，Pass@64 看潜力天花板有多高。",
     "roleInAI": "评估代码生成、数学推理及分析强化学习“到底学会新本事还是只是提纯老本事”的关键指标。",
     "analogy": "像投篮测试，Pass@1 看平时第一投进不进，Pass@10 看连投十球有没有进过至少一球。",

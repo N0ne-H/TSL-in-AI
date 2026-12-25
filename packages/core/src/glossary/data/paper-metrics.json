@@ -1,0 +1,2229 @@
+[
+  {
+    "id": "psnr",
+    "term": "PSNR",
+    "aliases": [
+      "Peak Signal-to-Noise Ratio"
+    ],
+    "zhName": "峰值信噪比",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "按像素逐点比较生成图和原图差多少，数值越大（↑ 越高越好，单位 dB），说明像素数值越接近原图。",
+    "roleInAI": "超分辨率、去噪、图像压缩与 NeRF/3DGS 新视角合成表格中最常见的像素级保真指标。",
+    "analogy": "像拿两张同尺寸描图纸叠在一起算每个格子的色差平均值，再换算成分贝刻度。",
+    "formalDefinition": "基于像素最大可能值平方与均方误差（MSE）之比的对数指标，单位为分贝（dB）。",
+    "mechanismIntuition": "公式为 10·log10(MAX²/MSE)，方向 ↑。常见坑：PSNR 对微小错位极敏感，而且偏向平滑模糊结果，高 PSNR 不一定代表人眼看着锐利逼真。",
+    "prerequisites": [
+      "Mean Squared Error"
+    ],
+    "relatedTerms": [
+      "SSIM",
+      "LPIPS",
+      "NeRF",
+      "3D Gaussian Splatting"
+    ]
+  },
+  {
+    "id": "ssim",
+    "term": "SSIM",
+    "aliases": [
+      "Structural Similarity",
+      "MS-SSIM"
+    ],
+    "zhName": "结构相似性指数",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "不死磕单个像素差值，而是综合看两张图的亮度、对比度和结构纹理像不像，范围多在 0–1（↑ 越高越好）。",
+    "roleInAI": "几乎总是和 PSNR 成对出现在图像重建、修复与 3D 渲染论文的实验表格里。",
+    "analogy": "像评判两幅临摹画不像，不仅看颜料色号，还看明暗关系和线条轮廓有没有对上。",
+    "formalDefinition": "在局部滑动窗口内综合评估亮度、对比度与结构协方差相关性的图像质量指标；MS-SSIM 为多尺度版本。",
+    "mechanismIntuition": "范围 [-1, 1]（通常 0–1），方向 ↑。常见坑：对严重语义伪影或轻微几何畸变仍不够敏感，前沿论文常补报 LPIPS。",
+    "prerequisites": [
+      "PSNR"
+    ],
+    "relatedTerms": [
+      "LPIPS",
+      "NeRF",
+      "3D Gaussian Splatting"
+    ]
+  },
+  {
+    "id": "lpips",
+    "term": "LPIPS",
+    "aliases": [
+      "Learned Perceptual Image Patch Similarity"
+    ],
+    "zhName": "感知图像块相似度",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "把两张图都丢进预训练视觉网络里比深层特征像不像，比肉眼盲比 PSNR 更贴近人的观感（↓ 越低越好）。",
+    "roleInAI": "判断生成图、超分图和 3D 渲染画面“看起来自不自然、糊不糊”的主流感知指标。",
+    "analogy": "像请一位受过美术训练的鉴赏师对比两幅画的质感与神韵，而不是拿色度计逐毫米测像素。",
+    "formalDefinition": "提取预训练 CNN（如 VGG/AlexNet）多层激活特征并计算加权 L2 距离的感知差异指标。",
+    "mechanismIntuition": "方向 ↓（0 表示完全一致）。常见坑：不同骨干网络（AlexNet vs. VGG）算出的绝对值不可直接跨表对比，需确认作者注明了哪种。",
+    "prerequisites": [
+      "Convolutional Neural Network"
+    ],
+    "relatedTerms": [
+      "PSNR",
+      "SSIM",
+      "Fréchet Inception Distance"
+    ]
+  },
+  {
+    "id": "fvd",
+    "term": "FVD",
+    "aliases": [
+      "Fréchet Video Distance"
+    ],
+    "zhName": "视频分布距离指标",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "相当于视频版的 FID：同时衡量生成视频“单帧画质好不好”和“动作连不连贯”，数值越小越好（↓）。",
+    "roleInAI": "文生视频、图生视频与视觉世界模型论文评估时序分布逼真度的传统标准指标。",
+    "analogy": "像比较两批电影片段：不只抽一帧看海报漂不漂亮，还要连播看镜头运动和物理动作像不像真拍的。",
+    "formalDefinition": "用预训练视频网络（通常为 I3D）提取时空特征并计算真实视频与生成视频多元高斯分布间的 Fréchet 距离。",
+    "mechanismIntuition": "方向 ↓。常见坑：对抽帧帧率、视频时长和样本数量极敏感，且难以精细评判复杂文字指令遵循，近年常辅以 VBench。",
+    "prerequisites": [
+      "Fréchet Inception Distance",
+      "Video Generation"
+    ],
+    "relatedTerms": [
+      "VBench",
+      "Visual World Model"
+    ]
+  },
+  {
+    "id": "inception-score",
+    "term": "Inception Score",
+    "aliases": [
+      "IS Score"
+    ],
+    "zhName": "Inception 生成质量分数",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "用经典分类器检查生成图“单张清不清楚（能一眼认出是什么类别）”以及“整批多不多样”，越高越好（↑）。",
+    "roleInAI": "早期 GAN 与 ImageNet 条件生图论文的经典指标，如今多作为 FID 的补充历史参考。",
+    "analogy": "像让考官认一组作品：如果每幅画都让人一眼叫出名字，而且全班画的种类都很丰富，总分就高。",
+    "formalDefinition": "基于 Inception 网络预测条件类别分布与边缘类别分布之间 KL 散度指数期望值的无参考生成评估指标。",
+    "mechanismIntuition": "公式 exp(E[KL(p(y|x)||p(y))])，方向 ↑。常见坑：它完全不看真实参考图分布，类别内过拟合也能刷高分；缩写易与英文词 is 撞车，本词库仅匹配全称或 IS Score。",
+    "prerequisites": [
+      "KL Divergence",
+      "Generative Adversarial Network"
+    ],
+    "relatedTerms": [
+      "Fréchet Inception Distance",
+      "KID"
+    ]
+  },
+  {
+    "id": "kid",
+    "term": "KID",
+    "aliases": [
+      "Kernel Inception Distance"
+    ],
+    "zhName": "核 Inception 距离",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "FID 的小样本友好改进版，不用死板假设特征服从正态分布，哪怕只有几百张测试图也算得稳（↓ 越低越好）。",
+    "roleInAI": "少样本图像生成、风格迁移与域适应论文中避免 FID 样本量偏差的常用替代指标。",
+    "analogy": "像人数不多时不再强行画钟形曲线比均值，而是直接比两拨人两两之间的综合相似度。",
+    "formalDefinition": "在 Inception 特征空间上采用三次多项式核最大均值差异（MMD²）的无偏估计量来度量真实与生成分布距离。",
+    "mechanismIntuition": "方向 ↓，通常报告为 ×1000 或 ×100 数值。优势是期望无偏，小数据集比 FID 可靠得多。",
+    "prerequisites": [
+      "Fréchet Inception Distance"
+    ],
+    "relatedTerms": [
+      "Inception Score",
+      "CLIP Score"
+    ]
+  },
+  {
+    "id": "niqe",
+    "term": "NIQE",
+    "aliases": [
+      "Natural Image Quality Evaluator"
+    ],
+    "zhName": "自然图像质量评估器",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "不需要找“原图标准答案”，光看一张照片本身符不符合真实自然照片的统计规律，越自然分数越低（↓）。",
+    "roleInAI": "真实场景盲超分辨率、老照片修复与手机拍照画质增强论文中的无参考指标。",
+    "analogy": "像经验丰富的摄影师不用看原景，光扫一眼成片噪点和锐化痕迹就能判断是不是自然拍出来的。",
+    "formalDefinition": "基于自然场景统计（NSS）特征分布距离计算的无参考（No-Reference）图像质量客观评估指标。",
+    "mechanismIntuition": "方向 ↓。常见坑：无参考指标有时会被过度锐化或高频伪影骗到高评价，需配合人工主观对比。",
+    "prerequisites": [
+      "PSNR"
+    ],
+    "relatedTerms": [
+      "SSIM",
+      "LPIPS",
+      "Aesthetic Score"
+    ]
+  },
+  {
+    "id": "vbench",
+    "term": "VBench",
+    "aliases": [],
+    "zhName": "VBench 视频生成综合基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "把视频生成体检拆成十几道单项：主体一不一致、闪不闪烁、动作顺不顺、物理合不合理，汇总打总分（↑ 越高越好）。",
+    "roleInAI": "2024–2026 年 Sora、Wan、Kling、Veo 等视频生成论文必晒的多维细粒度评测套件。",
+    "analogy": "像给选手拍短片做奥运体操评分，技术动作、镜头美感和画面稳定性分别打分再看雷达图。",
+    "formalDefinition": "将视频生成质量解耦为视觉质量、时序一致性、运动幅度、语义遵循等 16 个以上细粒度维度的自动化评测框架。",
+    "mechanismIntuition": "方向 ↑。常见坑：某些模型静止不动也能拿很高的一致性分，读表时务必同时看“运动幅度（Dynamic Degree）”。",
+    "prerequisites": [
+      "Video Generation"
+    ],
+    "relatedTerms": [
+      "FVD",
+      "Audio-Video Joint Generation",
+      "Visual World Model"
+    ]
+  },
+  {
+    "id": "chamfer-distance",
+    "term": "Chamfer Distance",
+    "aliases": [],
+    "zhName": "倒角距离",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "对比两团 3D 点云有多贴合：让 A 里的每个点找 B 里最近的邻居算距离，再反过来算一遍求平均（↓ 越低越好）。",
+    "roleInAI": "3D 点云补全、单图生成 3D 物体与几何重建论文最核心的距离损失和评估指标。",
+    "analogy": "像让两队站在广场上的同学各自找对方队里离自己最近的人量步数，再把平均距离报出来。",
+    "formalDefinition": "两个无序点集之间对称的平均最近邻欧氏距离平方和（或距离和），用于度量三维几何表面差异。",
+    "mechanismIntuition": "方向 ↓。常见坑：对孤立离群飞点不敏感，两团点哪怕部分堆在一起也可能刷低 CD，常与 Earth Mover's Distance 或 F-Score 联报。",
+    "prerequisites": [
+      "Point Cloud"
+    ],
+    "relatedTerms": [
+      "Earth Mover's Distance",
+      "3D Gaussian Splatting",
+      "NeRF"
+    ]
+  },
+  {
+    "id": "earth-movers-distance",
+    "term": "Earth Mover's Distance",
+    "aliases": [
+      "EMD",
+      "Wasserstein Distance"
+    ],
+    "zhName": "推土机距离 / Wasserstein 距离",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "把一个分布想象成一堆土，问“最少花多少搬运功才能把它推成另一个分布的形状”，越省力说明越像（↓ 越低越好）。",
+    "roleInAI": "广泛用于 3D 点云匹配、WGAN、生成分布对齐与图像检索评价。",
+    "analogy": "像把操场东边的沙堆铲到西边重新堆成同样造型，所有沙粒搬运距离加起来最少的那套方案就是距离。",
+    "formalDefinition": "基于最优传输理论求解将概率分布 P 质量一一映射到 Q 所需最小期望代价的度量指标。",
+    "mechanismIntuition": "方向 ↓。相比 Chamfer Distance 更强调一对一密度匹配，不易出现点云挤成一团的作弊解，但计算复杂度更高。",
+    "prerequisites": [
+      "Point Cloud",
+      "KL Divergence"
+    ],
+    "relatedTerms": [
+      "Chamfer Distance",
+      "Fréchet Inception Distance"
+    ]
+  },
+  {
+    "id": "aesthetic-score",
+    "term": "Aesthetic Score",
+    "aliases": [
+      "LAION Aesthetic Score"
+    ],
+    "zhName": "美学评分",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "用专门在人类“好不好看”打分数据上训练过的小打分器，给 AI 生成的图片快速估一个 1–10 的颜值分（↑ 越高越好）。",
+    "roleInAI": "生图模型筛选高质量训练集以及论文评估视觉美感提升的轻量自动指标。",
+    "analogy": "像请一位常刷摄影社区的速成评委，扫一眼构图光线顺手打出 1 到 10 的观感分。",
+    "formalDefinition": "基于 CLIP 图像嵌入接入线性/MLP 回归头拟合人类主观审美偏好分数的自动美学评估分数。",
+    "mechanismIntuition": "方向 ↑。常见坑：非常偏爱高饱和度、居中人像与油画光影风，不能反映提示词对不对或文字有没有拼错。",
+    "prerequisites": [
+      "CLIP",
+      "Text-to-Image"
+    ],
+    "relatedTerms": [
+      "HPSv2",
+      "CLIP Score",
+      "GenEval"
+    ]
+  },
+  {
+    "id": "gen-eval",
+    "term": "GenEval",
+    "aliases": [],
+    "zhName": "GenEval 文生图指令遵循基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "专门查画图模型“有没有听懂你的话”——比如让你画“两只蓝猫在红沙发左边”，直接用目标检测器逐个核对数量、颜色和位置（↑ 越高越好）。",
+    "roleInAI": "2024–2026 年 Flux、SD3 与原生多模态生图模型检验组合语义控制力的标配基准。",
+    "analogy": "像美术老师拿着验收清单打勾：“猫有没有两只？颜色对不对？位置在不在左边？”",
+    "formalDefinition": "借助预训练目标检测、实例分割与颜色分类模型自动验证生成图像是否准确满足对象共现、计数、属性与空间关系的评测协议。",
+    "mechanismIntuition": "方向 ↑。比单纯 CLIP Score 更能揪出“颜色张冠李戴”与“数错个数”的组合推理失误。",
+    "prerequisites": [
+      "Text-to-Image",
+      "Object Detection"
+    ],
+    "relatedTerms": [
+      "CLIP Score",
+      "HPSv2",
+      "Native Multimodal"
+    ]
+  },
+  {
+    "id": "hps-v2",
+    "term": "HPSv2",
+    "aliases": [
+      "Human Preference Score",
+      "ImageReward"
+    ],
+    "zhName": "人类偏好生图评分",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "用几十万次真实人类“左图还是右图更好”投票训出的自动裁判，把画质、审美和听不听提示词揉成一个综合偏好分（↑ 越高越好）。",
+    "roleInAI": "生图模型 DPO/RL 后训练奖励模型及论文人类偏好对齐评估的核心指标。",
+    "analogy": "像积累了几十万次盲选经验的超级选美评审，一看就知道哪张图更讨真实用户喜欢。",
+    "formalDefinition": "在大型成对人类偏好数据集上微调视觉语言主干拟合人类对图文对齐及视觉质感偏好的打分指标（HPSv2 / ImageReward 等族）。",
+    "mechanismIntuition": "方向 ↑。常见坑：若直接把它当作强化学习奖励狂刷，易出现过饱和与套路化光影（Reward Hacking）。",
+    "prerequisites": [
+      "CLIP Score",
+      "Reward Model"
+    ],
+    "relatedTerms": [
+      "Aesthetic Score",
+      "GenEval",
+      "Reward Hacking"
+    ]
+  },
+  {
+    "id": "dreamsim",
+    "term": "DreamSim",
+    "aliases": [
+      "Perceptual Similarity"
+    ],
+    "zhName": "DreamSim 语义感知相似度",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "LPIPS 偏看底层纹理，CLIP 偏看高层词义；DreamSim 把两者折中调教到最贴近人类觉得“两张图总体长得像不像”的距离（↓ 越低越好）。",
+    "roleInAI": "可控图像编辑、角色一致性生成与风格参考检索论文中新兴的感知评价指标。",
+    "analogy": "像问人“这两张照片是不是同一个风格和构图”，综合看主体姿态、布局与颜色氛围。",
+    "formalDefinition": "融合 DINO、OpenCLIP 等多视觉表征并在人类三元组相似性判断上微调得到的感知距离度量。",
+    "mechanismIntuition": "方向 ↓（0 表示高度相似）。在评估图像编辑与布局保持任务时比纯 LPIPS 更符合人眼。",
+    "prerequisites": [
+      "LPIPS",
+      "CLIP",
+      "DINOv2"
+    ],
+    "relatedTerms": [
+      "SSIM",
+      "CLIP Score"
+    ]
+  },
+  {
+    "id": "miou",
+    "term": "mIoU",
+    "aliases": [
+      "Mean Intersection over Union",
+      "Mean IoU"
+    ],
+    "zhName": "平均交并比",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "把图像里“天空、马路、行人、汽车”每个类别预测区和真实区的重合度分别算一遍 IoU，再取全类别平均（↑ 越高越好）。",
+    "roleInAI": "语义分割、自动驾驶感知与三维占据网络论文里最具统治力的第一核心指标。",
+    "analogy": "像涂色本打分：给每种颜色分别看“涂出界和漏涂扣掉后重合几成”，最后把所有颜色平均。",
+    "formalDefinition": "对数据集中所有语义类别分别计算预测掩码与真值掩码的交集/并集比值后求算术平均（常以百分比汇报）。",
+    "mechanismIntuition": "方向 ↑。相比 Pixel Accuracy，它不会被占画面 60% 的背景（如马路/天空）淹没小目标（如红绿灯/行人）的表现。",
+    "prerequisites": [
+      "Intersection over Union",
+      "Image Segmentation"
+    ],
+    "relatedTerms": [
+      "Dice Score",
+      "Pixel Accuracy",
+      "Boundary IoU"
+    ]
+  },
+  {
+    "id": "dice-score",
+    "term": "Dice Score",
+    "aliases": [
+      "Dice Coefficient",
+      "DSC"
+    ],
+    "zhName": "Dice 相似系数",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "和 IoU 非常像的重合度打分，但给重合部分双倍权重，范围 0–1（↑ 越高越好），医学影像切肿瘤病灶论文里几乎天天见。",
+    "roleInAI": "医学图像分割、细胞识别与极小目标前景分割任务的黄金标准指标。",
+    "analogy": "像核对两份划出来的重点范围，公式上等同于逐像素版的 F1 分数。",
+    "formalDefinition": "定义为 2|A∩B| / (|A| + |B|)，等价于二分类语义分割像素级 F1 分数。",
+    "mechanismIntuition": "方向 ↑。数学上与 IoU 严格单调等价：Dice = 2·IoU/(1+IoU)，所以同结果下 Dice 数值通常比 IoU 看起来略高。",
+    "prerequisites": [
+      "Intersection over Union",
+      "F1 Score"
+    ],
+    "relatedTerms": [
+      "mIoU",
+      "Image Segmentation"
+    ]
+  },
+  {
+    "id": "ap50-ap75",
+    "term": "AP50 / AP75",
+    "aliases": [
+      "AP50",
+      "AP75",
+      "AP@50",
+      "AP@75",
+      "mAP@0.5",
+      "mAP@0.5:0.95"
+    ],
+    "zhName": "不同阈值平均精度",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "AP50 表示预测框和真框只要重合超过 50% 就算“画对了”；AP75 要求严苛到 75%；COCO 的 mAP@0.5:0.95 则从松到严考十档求平均（↑ 越高越好）。",
+    "roleInAI": "目标检测、实例分割与开放词汇定位（Grounding）论文实验表格的绝对主角。",
+    "analogy": "像射箭打靶：AP50 算擦中大环就算分，AP75 只认正中十环附近，综合 AP 则把所有环线标准全算平均。",
+    "formalDefinition": "在指定交并比（IoU）判定阈值（0.50、0.75 或 0.50:0.05:0.95 均值）下计算的跨类别平均检测精度（AP）。",
+    "mechanismIntuition": "方向 ↑。读表诀窍：如果某模型 AP50 很高但 AP75 很低，说明它“找得到物体但框画得歪”。",
+    "prerequisites": [
+      "Mean Average Precision",
+      "Intersection over Union"
+    ],
+    "relatedTerms": [
+      "Object Detection",
+      "Zero-Shot Object Detection"
+    ]
+  },
+  {
+    "id": "panoptic-quality",
+    "term": "Panoptic Quality",
+    "aliases": [
+      "PQ Score"
+    ],
+    "zhName": "全景分割质量指标",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "同时考核“背景大块（天空/马路）”和“单个物体（每辆车/每个人）”分得准不准，把分割贴合度和识别抓全度乘到一起（↑ 越高越好）。",
+    "roleInAI": "全景分割统一架构论文（如 Mask2Former 类）评估整体场景解析的核心分数。",
+    "analogy": "像城市测绘评分：既要看道路绿地涂对没有，还要数清每栋房子和每辆车有没有分别圈对不粘连。",
+    "formalDefinition": "分割质量（匹配实例平均 IoU，SQ）与识别质量（F1 匹配率，RQ）的乘积指标，统一衡量 stuff 与 things 类别。",
+    "mechanismIntuition": "PQ = SQ × RQ，方向 ↑。常见坑：缩写 PQ 较短易误伤，词库按全称与 PQ Score 匹配；看论文时可拆开 SQ 和 RQ 判断短板在“边界不准”还是“漏检/错类”。",
+    "prerequisites": [
+      "mIoU",
+      "F1 Score",
+      "Image Segmentation"
+    ],
+    "relatedTerms": [
+      "Boundary IoU",
+      "Occupancy Network"
+    ]
+  },
+  {
+    "id": "mota",
+    "term": "MOTA",
+    "aliases": [
+      "Multiple Object Tracking Accuracy"
+    ],
+    "zhName": "多目标追踪准确度",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "一边数视频里漏检多少、误报多少，一边罚“跟丢换号（ID Switch）”，扣完除以真实目标总数（↑ 越高越好，极端差时甚至可以是负数）。",
+    "roleInAI": "自动驾驶与监控视频多目标追踪（MOT）领域最经典的历史基础指标。",
+    "analogy": "像体育统计员记全场球员：漏看人要扣分、多看幻影扣分、把 5 号球员认成 8 号再扣分。",
+    "formalDefinition": "综合漏检（FN）、误报（FP）与身份切换（IDSW）的帧级多目标追踪准确度：1 − (FN+FP+IDSW)/GT。",
+    "mechanismIntuition": "方向 ↑，范围 (-∞, 100%]。常见坑：它其实更看重每一帧“框全不全”，对长期跟错人 ID 切换惩罚太轻，现代论文必同时看 IDF1 与 HOTA。",
+    "prerequisites": [
+      "Object Detection",
+      "Recall",
+      "Precision"
+    ],
+    "relatedTerms": [
+      "IDF1",
+      "HOTA"
+    ]
+  },
+  {
+    "id": "idf1",
+    "term": "IDF1",
+    "aliases": [
+      "ID F1 Score"
+    ],
+    "zhName": "身份保持 F1 分数",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "专门盯“从头到尾你有没有把同一个人死死认准成同一个编号”，哪怕中途钻过树后依然算对（↑ 越高越好）。",
+    "roleInAI": "补足 MOTA 忽略长时身份关联短板的多目标追踪核心指标。",
+    "analogy": "像跟拍马拉松运动员，最重要的不是拍了多少脚印，而是整场比赛有没有始终给同一个人挂对号码牌。",
+    "formalDefinition": "基于全局最优二分图轨迹匹配计算的身份精确率（IDP）与身份召回率（IDR）的调和平均数。",
+    "mechanismIntuition": "方向 ↑。如果 MOTA 高但 IDF1 低，说明检测框不错但频繁跟丢换 ID。",
+    "prerequisites": [
+      "F1 Score",
+      "MOTA"
+    ],
+    "relatedTerms": [
+      "HOTA",
+      "SAM 2"
+    ]
+  },
+  {
+    "id": "hota",
+    "term": "HOTA",
+    "aliases": [
+      "Higher Order Tracking Accuracy"
+    ],
+    "zhName": "高阶追踪准确度",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "把“框得准不准（检测）”和“跟得对不对（关联）”公平打包开根号，克服 MOTA 偏检测、IDF1 偏关联的毛病（↑ 越高越好）。",
+    "roleInAI": "2021 年起逐步取代 MOTA 成为多目标追踪顶会与榜单的首要综合评判标尺。",
+    "analogy": "像给追踪系统同时考“抓拍视力（DetA）”和“认脸记忆（AssA）”，两者偏科哪个总分都会被拉下来。",
+    "formalDefinition": "在不同定位阈值上对检测准确度（DetA）与关联准确度（AssA）求几何平均并积分的平衡追踪指标。",
+    "mechanismIntuition": "HOTA = √(DetA × AssA)，方向 ↑。读实验表时可直接拆开 DetA 与 AssA 定位改进来自哪一环。",
+    "prerequisites": [
+      "MOTA",
+      "IDF1"
+    ],
+    "relatedTerms": [
+      "Intersection over Union",
+      "Object Detection"
+    ]
+  },
+  {
+    "id": "ade-fde",
+    "term": "ADE / FDE",
+    "aliases": [
+      "ADE",
+      "FDE",
+      "Average Displacement Error",
+      "Final Displacement Error"
+    ],
+    "zhName": "平均/终点位移误差",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "轨迹预测里，ADE 看整条预测路线和真实走法平均偏了几米，FDE 只看“最后那一刻终点差了几米”（↓ 越低越好）。",
+    "roleInAI": "自动驾驶车辆/行人轨迹预测与机器人动作预测实验表的标准双指标（常加 minADE_K / minFDE_K）。",
+    "analogy": "像预测快递车未来 5 分钟路线：ADE 算每秒位置偏差均值，FDE 看 5 分钟后它停的地方离终点差几步。",
+    "formalDefinition": "预测轨迹与真实轨迹在全部未来时刻的平均欧氏距离（ADE）及末帧欧氏距离（FDE），单位多为米。",
+    "mechanismIntuition": "方向 ↓。带下标 K（如 minADE6）表示允许模型猜 6 条可能路线并挑最好那条记分，跨表比较前务必看清 K 是否相同。",
+    "prerequisites": [
+      "Mean Squared Error"
+    ],
+    "relatedTerms": [
+      "NDS",
+      "Visual World Model"
+    ]
+  },
+  {
+    "id": "nds",
+    "term": "NDS",
+    "aliases": [
+      "nuScenes Detection Score"
+    ],
+    "zhName": "nuScenes 综合检测分数",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "自动驾驶 3D 检测不能只看有没有框住车，还要看位置、尺寸、车头朝向、速度预测准不准；NDS 把 mAP 和这些误差打包成一个总分（↑ 越高越好）。",
+    "roleInAI": "nuScenes 基准上 BEV 感知与纯视觉自动驾驶 3D 检测论文的官方主排行指标。",
+    "analogy": "像考倒车雷达不只问“有没扫到车”，还要把“距离偏多少厘米、朝向歪几度、车速估准没”一起算总评。",
+    "formalDefinition": "以 0.5 权重的 mAP 与 0.5 权重的五项真阳误差（平移/尺度/方向/速度/属性 mTP）互补分加权合成的 3D 检测指标。",
+    "mechanismIntuition": "NDS = [5·mAP + Σ(1−min(1, mTP))] / 10，方向 ↑。即使不怎么漏检，车速或航向预测差也会大幅拖累 NDS。",
+    "prerequisites": [
+      "Mean Average Precision",
+      "Point Cloud"
+    ],
+    "relatedTerms": [
+      "Occupancy Network",
+      "ADE / FDE"
+    ]
+  },
+  {
+    "id": "absrel",
+    "term": "AbsRel",
+    "aliases": [
+      "Absolute Relative Error"
+    ],
+    "zhName": "绝对相对误差",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "测深度估计时，离镜头 1 米偏 0.2 米很严重，离 100 米偏 0.2 米却微不足道；AbsRel 按真实距离除以误差算百分比偏差（↓ 越低越好）。",
+    "roleInAI": "单目深度估计（如 Depth Anything）与度量深度论文最核心的误差指标。",
+    "analogy": "像估身高体重按相对百分比看准不准，而不是拿同一把死板尺子衡量蚂蚁和大象。",
+    "formalDefinition": "预测深度与真实深度绝对差值除以真实深度后的全像素平均值：mean(|d − d*| / d*)。",
+    "mechanismIntuition": "方向 ↓。常见坑：区分“有真实米尺度度量深度”还是“仿射对齐后的相对深度”，二者数字不可混比。",
+    "prerequisites": [
+      "Metric Depth Estimation"
+    ],
+    "relatedTerms": [
+      "RMSE",
+      "Mean Absolute Error"
+    ]
+  },
+  {
+    "id": "pck",
+    "term": "PCK",
+    "aliases": [
+      "Percentage of Correct Keypoints",
+      "PCKh"
+    ],
+    "zhName": "正确关键点百分比",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "人体或物体关键点定位里，只要预测的“膝盖/手肘/鼻尖”落在真实点附近规定半径内就算抓准了，统计答对的比例（↑ 越高越好）。",
+    "roleInAI": "2D 人体姿态估计、动物关键点与视觉特征对应点匹配任务的经典指标。",
+    "analogy": "像在照片上贴眼耳口鼻贴纸，偏离不超过半个指甲盖就算贴成功，看最后贴对几成。",
+    "formalDefinition": "预测关键点与真值距离小于归一化阈值（如人体框或头部长度 PCKh 的 α 倍）的关键点占比。",
+    "mechanismIntuition": "方向 ↑。阈值 α（如 PCK@0.05 vs. PCKh@0.5）会显著改变分数高低，读表必须核对阈值说明。",
+    "prerequisites": [
+      "Precision",
+      "Recall"
+    ],
+    "relatedTerms": [
+      "MPJPE",
+      "Object Detection"
+    ]
+  },
+  {
+    "id": "mpjpe",
+    "term": "MPJPE",
+    "aliases": [
+      "Mean Per Joint Position Error"
+    ],
+    "zhName": "平均关节点位置误差",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "把 3D 人体骨架的每个关节（手腕、脚踝、肩膀）预测位置和真值比偏差多少毫米，再取所有关节均值（↓ 越低越好）。",
+    "roleInAI": "单目/多视角 3D 人体姿态估计与数字人动作捕捉论文的第一核心指标。",
+    "analogy": "像比对真人木偶和 AI 捏出来的木偶，量一下所有关节平均错位了多少毫米。",
+    "formalDefinition": "在对齐骨盆根节点后，所有三维人体关节点预测坐标与真实坐标欧氏距离的均值（常以 mm 为单位）。",
+    "mechanismIntuition": "方向 ↓。论文里常同时报 PA-MPJPE（做过 Procrustes 刚体旋转缩放对齐），后者数值一定更低，不能与原始 MPJPE 混淆。",
+    "prerequisites": [
+      "PCK",
+      "Point Cloud"
+    ],
+    "relatedTerms": [
+      "3D-Aware VLM",
+      "ADE / FDE"
+    ]
+  },
+  {
+    "id": "pixel-accuracy",
+    "term": "Pixel Accuracy",
+    "aliases": [
+      "mAcc",
+      "Mean Pixel Accuracy"
+    ],
+    "zhName": "像素准确率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "最直观的分割打分：整张图一百万个像素里，到底有多少比例猜对了类别标签（↑ 越高越好）。",
+    "roleInAI": "语义分割基础参考指标；mAcc 则按每个类别单独算完再平均。",
+    "analogy": "像给像素点填色测验，直接数整张网格纸里填对颜色的格子占几成。",
+    "formalDefinition": "语义分割中分类正确像素数占总有效像素数的比例；mAcc（Mean Accuracy）为各类别像素召回率均值。",
+    "mechanismIntuition": "方向 ↑。常见坑：严重受类别不均衡误导——即使全预测成背景，Pixel Accuracy 也可能高达 90%，务必以 mIoU 为准。",
+    "prerequisites": [
+      "Image Segmentation"
+    ],
+    "relatedTerms": [
+      "mIoU",
+      "Class Imbalance",
+      "Balanced Accuracy"
+    ]
+  },
+  {
+    "id": "boundary-iou",
+    "term": "Boundary IoU",
+    "aliases": [
+      "BIoU"
+    ],
+    "zhName": "边界交并比",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "普通 IoU 会被大物体肚子里大片好猜的像素掩盖边缘毛刺；Boundary IoU 只死磕物体外轮廓那一圈细边的贴合度（↑ 越高越好）。",
+    "roleInAI": "高精细抠图、SAM/SAM 2 与高分辨率实例分割评估边缘锯齿和漏边问题的严苛指标。",
+    "analogy": "像验收剪纸手艺，不看纸片中间留得完不完整，专门凑近放大检查边缘剪得滑不滑顺。",
+    "formalDefinition": "仅在真值与预测掩码各自边界内缩带宽 d 的带状区域上计算的交并比。",
+    "mechanismIntuition": "方向 ↑。物体越大时普通 IoU 越难拉开差距，Boundary IoU 能灵敏暴露粗糙边界。",
+    "prerequisites": [
+      "Intersection over Union",
+      "Image Segmentation"
+    ],
+    "relatedTerms": [
+      "mIoU",
+      "Panoptic Quality",
+      "SAM 2"
+    ]
+  },
+  {
+    "id": "exact-match",
+    "term": "Exact Match",
+    "aliases": [
+      "EM Score"
+    ],
+    "zhName": "精确匹配率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "最死板也最硬核的判卷标准：答案去完标点和大小写后必须和参考答案一字不差才得 1 分，差一个字都是 0 分（↑ 越高越好）。",
+    "roleInAI": "抽取式问答（SQuAD）、短答案知识问答与数学填空评测的基础指标。",
+    "analogy": "像填空题标准阅卷，写“北京”满分，写“北京市”可能就直接判错。",
+    "formalDefinition": "标准化预处理后的模型预测字符串与任一参考标准答案完全相等的样本占比。",
+    "mechanismIntuition": "方向 ↑。常见坑：对现代喜欢写解释的大模型过于严苛（常常需要结合 LLM-as-a-Judge 或 Token F1）。缩写 EM 易与斜体强调等混淆，仅匹配全称与 EM Score。",
+    "prerequisites": [
+      "Precision",
+      "Recall"
+    ],
+    "relatedTerms": [
+      "Token F1",
+      "Pass@k",
+      "LLM-as-a-Judge"
+    ]
+  },
+  {
+    "id": "cider",
+    "term": "CIDEr",
+    "aliases": [
+      "CIDEr-D"
+    ],
+    "zhName": "CIDEr 共识图像描述指标",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "评看图说话时，自动把“a / the / is”这些没营养的高频词降权，谁猜中了人类反复提到的独特关键细节词，分数就高（↑ 越高越好）。",
+    "roleInAI": "图像字幕（Image Captioning）与多模态视觉描述基准（如 COCO Caption）的头号指标。",
+    "analogy": "像给影评打分：大家都会写的“这部电影很好看”不算本事，精准说出主角特色词才加高分。",
+    "formalDefinition": "基于候选描述与多条人类参考描述的 TF-IDF 加权 n-gram 余弦相似度计算的共识度评价指标；CIDEr-D 为防刷分修正版。",
+    "mechanismIntuition": "方向 ↑，数值可超过 100（常见如 130+）。常见坑：只认字面重合且偏好 COCO 标注短句风，容易惩罚生动详细的长描述。",
+    "prerequisites": [
+      "BLEU",
+      "ROUGE"
+    ],
+    "relatedTerms": [
+      "METEOR",
+      "SPICE",
+      "CLIP Score"
+    ]
+  },
+  {
+    "id": "meteor",
+    "term": "METEOR",
+    "aliases": [
+      "METEOR Score"
+    ],
+    "zhName": "METEOR 翻译与描述指标",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "比只死板查字面的 BLEU 聪明一点：认识词根变形和同义词（比如 big ≈ large），而且更重视把关键意思写全（↑ 越高越好）。",
+    "roleInAI": "机器翻译与图像/视频字幕论文中常与 BLEU、ROUGE、CIDEr 并排汇报的传统指标。",
+    "analogy": "像老师改翻译，学生用了恰当的同义词或单复数变形也算答对，还会罚语序太散的译文。",
+    "formalDefinition": "融合精确匹配、词干匹配、同义词对齐、召回率偏重加权调和平均及语序碎片惩罚的文本生成指标。",
+    "mechanismIntuition": "方向 ↑，范围 [0, 1]。与单句级别人类判断的相关性通常高于 BLEU。",
+    "prerequisites": [
+      "BLEU",
+      "ROUGE"
+    ],
+    "relatedTerms": [
+      "CIDEr",
+      "BERTScore",
+      "chrF"
+    ]
+  },
+  {
+    "id": "bertscore",
+    "term": "BERTScore",
+    "aliases": [
+      "BERT Score"
+    ],
+    "zhName": "BERT 语义相似度分数",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "不再死数重合了多少单词，而是把生成句和参考句转成语义向量算相似度——哪怕换了一套完全不同的同义说法照样得高分（↑ 越高越好）。",
+    "roleInAI": "开放摘要、对话改写与医学/法律文本生成中克服字面指标盲区的主流自动指标。",
+    "analogy": "像懂意思的英语老师批作文，只要表达的含义一样，不会因为用了不同词汇就扣光分。",
+    "formalDefinition": "利用预训练编码器上下文嵌入计算候选与参考 Token 间贪心最大余弦相似度并汇总精确率、召回率与 F1 的指标。",
+    "mechanismIntuition": "方向 ↑。常见坑：分数常常挤在 0.85–0.95 很窄的区间，读表需关注基线差异或 rescale 版本，同时它对数字正负号和事实幻觉有时不敏感。",
+    "prerequisites": [
+      "Embedding",
+      "Cosine Similarity"
+    ],
+    "relatedTerms": [
+      "BLEU",
+      "ROUGE",
+      "COMET Score"
+    ]
+  },
+  {
+    "id": "spice",
+    "term": "SPICE",
+    "aliases": [
+      "SPICE Score"
+    ],
+    "zhName": "场景图语义命题评估",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "看图说话打分时，先把句子拆成“物体、颜色属性、物体关系”小卡片，再比和标准答案卡片对上了几张（↑ 越高越好）。",
+    "roleInAI": "图像描述与视觉关系推理论文中检验语义结构而非文风修辞的互补指标。",
+    "analogy": "像把句子画成“黑猫—坐在—红椅子上”的思维导图，再和标准答案导图逐条连线对账。",
+    "formalDefinition": "将候选与参考文本解析为语义场景图（对象、属性、关系三元组）并计算命题重合 F1 的评测指标。",
+    "mechanismIntuition": "方向 ↑。常见坑：极度依赖句法解析器质量，长句和语法非常规句子可能被拆错丢分，通常与 CIDEr 同报。",
+    "prerequisites": [
+      "CIDEr",
+      "F1 Score"
+    ],
+    "relatedTerms": [
+      "BLEU",
+      "METEOR",
+      "Visual Grounding"
+    ]
+  },
+  {
+    "id": "chrf",
+    "term": "chrF",
+    "aliases": [
+      "chrF++"
+    ],
+    "zhName": "字符级 n-gram F 分数",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "不按整个单词对比，而是按“几个连续字母/汉字”的重合度算 F 分数，特别适合词形变化复杂或没空格的语言（↑ 越高越好）。",
+    "roleInAI": "WMT 机器翻译顶会和多语言大模型评测中比 BLEU 更稳定的字面基准指标。",
+    "analogy": "像核对单词拼写片段而不是非得整个长单词一字不差，哪怕词尾变化了一点也给部分分数。",
+    "formalDefinition": "基于字符级 n-gram 精确率与召回率加权调和平均的翻译评估指标；chrF++ 额外纳入词级 n-gram。",
+    "mechanismIntuition": "方向 ↑，多在 0–100 标度汇报。免去了分词器差异导致的 BLEU 不可比问题。",
+    "prerequisites": [
+      "BLEU",
+      "F1 Score"
+    ],
+    "relatedTerms": [
+      "COMET Score",
+      "METEOR"
+    ]
+  },
+  {
+    "id": "comet-metric",
+    "term": "COMET Score",
+    "aliases": [
+      "COMET-22",
+      "xCOMET"
+    ],
+    "zhName": "COMET 神经机器翻译评分",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "直接训练一个多语言神经网络当翻译阅卷官，同时看着原文、译文和参考译文综合打分，比传统 BLEU 贴合人类专家得多（↑ 越高越好）。",
+    "roleInAI": "2023–2026 年大模型多语言机器翻译论文几乎必报的新一代神经评测指标。",
+    "analogy": "像请一位通晓双语的资深翻译审校员对着原文打分，一眼抓出漏译和语法生硬。",
+    "formalDefinition": "基于多语言预训练编码器并在人类翻译质量评分（MQM/DA）数据上回归微调的学习型机器翻译指标。",
+    "mechanismIntuition": "方向 ↑（多在 0–1 区间）。甚至有免参考译文的 QE（COMETKiwi）版本，但可能对同源模型有微小偏爱。",
+    "prerequisites": [
+      "BERTScore",
+      "BLEU"
+    ],
+    "relatedTerms": [
+      "chrF",
+      "LLM-as-a-Judge"
+    ]
+  },
+  {
+    "id": "win-rate",
+    "term": "Win Rate",
+    "aliases": [
+      "LC Win Rate",
+      "Length-Controlled Win Rate"
+    ],
+    "zhName": "成对胜率 / 控长胜率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "把你的新模型和基线模型同题 PK 一百次，看赢了多少次占几成；控长胜率（LC）则专门剔除“靠写得又臭又长骗高分”的水分（↑ 越高越好）。",
+    "roleInAI": "AlpacaEval、Arena-Hard 与大模型后训练论文对比指令遵循与文风体验的标配指标。",
+    "analogy": "像打羽毛球系列赛看赢球百分比，并且给爱拖延时间磨洋工的选手去掉无效加分。",
+    "formalDefinition": "候选模型在人类或 LLM 裁判成对盲评中击败基准模型的比例；LC 版本通过回归模型去除回答长度混淆效应。",
+    "mechanismIntuition": "方向 ↑（50% 表示平手）。读论文切记看清楚有没有做“去位置偏置”和“控长度”，否则话痨模型虚高极严重。",
+    "prerequisites": [
+      "LLM-as-a-Judge"
+    ],
+    "relatedTerms": [
+      "Elo Rating",
+      "LMArena",
+      "RLHF"
+    ]
+  },
+  {
+    "id": "elo-rating",
+    "term": "Elo Rating",
+    "aliases": [
+      "Arena Elo",
+      "Bradley-Terry Score"
+    ],
+    "zhName": "Elo 等级分",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "源自国际象棋的天梯分：打赢比你强的对手涨分暴多，输给弱的掉分惨痛，用来排全局实力强弱（↑ 越高越好）。",
+    "roleInAI": "LMArena（Chatbot Arena）以及生图/生视频盲测擂台赛的全球排名统计引擎。",
+    "analogy": "像游戏排位赛隐藏分，新手打赢王者局立刻飙分，王者虐菜只加一两分。",
+    "formalDefinition": "根据成对胜负对局估计潜实力分数的统计评级系统，现代榜单多采用顺序无关的 Bradley-Terry 极大似然拟合。",
+    "mechanismIntuition": "方向 ↑。常见坑：分差只是相对胜率概率（差 100 分 ≈ 64% 胜率），而且只有在同一批对局池内才可以直接比较。",
+    "prerequisites": [
+      "Win Rate",
+      "LMArena"
+    ],
+    "relatedTerms": [
+      "Confidence Interval",
+      "LLM-as-a-Judge"
+    ]
+  },
+  {
+    "id": "bits-per-character",
+    "term": "Bits Per Character",
+    "aliases": [
+      "BPC",
+      "Bits Per Byte",
+      "BPB"
+    ],
+    "zhName": "每字符/字节比特数",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "换算成信息论语言：模型把文章压缩存下来，平均每个字母/字节最少要花多少个 0/1 比特？花得越少说明预测越神（↓ 越低越好）。",
+    "roleInAI": "跨不同分词器（Tokenizer）公平对比大模型预训练压缩效率与语言建模能力的标准指标。",
+    "analogy": "像比两个速记员谁更懂文章套路：越懂的人能把同样一页纸用越短的暗号完整记下来。",
+    "formalDefinition": "语料负对数似然（以 2 为底）除以总字符数（BPC）或总 UTF-8 字节数（BPB）。",
+    "mechanismIntuition": "方向 ↓。为什么有时不用 Perplexity？因为词表大小不同会让 PPL 完全不可比，而 BPB 把基准统一到字节。",
+    "prerequisites": [
+      "Perplexity",
+      "Tokenization"
+    ],
+    "relatedTerms": [
+      "Negative Log-Likelihood",
+      "Cross-Entropy Loss"
+    ]
+  },
+  {
+    "id": "negative-log-likelihood",
+    "term": "Negative Log-Likelihood",
+    "aliases": [
+      "NLL"
+    ],
+    "zhName": "负对数似然",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "给正确答案分配的概率越大，NLL 就越靠近 0；要是自信满满地给正确答案打了 0.001 的低分，NLL 就会暴涨重罚（↓ 越低越好）。",
+    "roleInAI": "概率模型、语言模型验证集评估与模型置信度校准中最纯粹的对数评分规则。",
+    "analogy": "像押注比赛：你给真冠军押了 90% 信心就几乎不扣分，给真冠军只押 1% 就会被重扣。",
+    "formalDefinition": "样本真实标签在模型预测分布下概率对数的相反数均值：−(1/N) Σ log p(y_i | x_i)。",
+    "mechanismIntuition": "方向 ↓。在标准分类和语言建模中它与交叉熵损失等价，且 exp(NLL) = Perplexity。",
+    "prerequisites": [
+      "Cross-Entropy Loss",
+      "Maximum Likelihood Estimation"
+    ],
+    "relatedTerms": [
+      "Perplexity",
+      "Bits Per Character",
+      "Brier Score"
+    ]
+  },
+  {
+    "id": "token-f1",
+    "term": "Token F1",
+    "aliases": [
+      "SQuAD F1"
+    ],
+    "zhName": "词元级 F1 分数",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "问答不要求一字不差，只要预测答案和标准答案拆成词袋后重合比例越高，就拿越高的部分分（↑ 越高越好）。",
+    "roleInAI": "开放域问答、RAG 评测与抽取式阅读理解论文中常和 Exact Match 配对报告。",
+    "analogy": "像改简答题按踩中几个关键词给步骤分，少写了半句修饰词也能拿到 0.8 分而不是 0 分。",
+    "formalDefinition": "将预测文本与标准答案分词为词集合后计算精确率与召回率的调和平均数。",
+    "mechanismIntuition": "方向 ↑，范围 [0, 1]。常见坑：不看语序也不懂否定义——多加个“不”字照样可能拿到极高 Token F1。",
+    "prerequisites": [
+      "F1 Score",
+      "Exact Match"
+    ],
+    "relatedTerms": [
+      "BLEU",
+      "ROUGE",
+      "RAG"
+    ]
+  },
+  {
+    "id": "hallucination-rate",
+    "term": "Hallucination Rate",
+    "aliases": [
+      "Faithfulness Score"
+    ],
+    "zhName": "幻觉率 / 忠实度",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "数一数 AI 输出的事实陈述或摘要里有几成是“没证据瞎编出来的”，幻觉率越低越让人放心（↓ 越低越好）。",
+    "roleInAI": "RAG 系统、医疗/法律落地与多模态看图问答（如 POPE/HallusionBench）安全评估的核心指标。",
+    "analogy": "像给新闻稿做事实核查，统计全文十句话里有几句是记者瞎编找不到来源的。",
+    "formalDefinition": "生成内容中与参考证据/画面事实相悖或无法被验证支撑的原子陈述占比（忠实度 Faithfulness 则为其互补，↑ 越高越好）。",
+    "mechanismIntuition": "方向 ↓（本词条以幻觉率计）。读表务必留意作者写的是“Hallucination Rate (↓)”还是“Non-Hallucination / Faithfulness (↑)”。",
+    "prerequisites": [
+      "Hallucination",
+      "Visual Hallucination"
+    ],
+    "relatedTerms": [
+      "POPE",
+      "RAG",
+      "LLM-as-a-Judge"
+    ]
+  },
+  {
+    "id": "ifeval",
+    "term": "IFEval",
+    "aliases": [
+      "Instruction-Following Eval"
+    ],
+    "zhName": "IFEval 指令遵循基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "专门考模型“听不听格式规矩”，比如“必须写 3 段、不准出现逗号、结尾必须用 JSON”，全靠死板程序判对错不带主观水分（↑ 越高越好）。",
+    "roleInAI": "各大基础与对话模型发布时汇报硬性指令遵循能力的最常用基准。",
+    "analogy": "像公文排版验收，不管文采多好，先用尺子量字号、段落数和禁用词有没有违规。",
+    "formalDefinition": "包含数百条可程序化自动核验约束条件（长度、关键词、排版格式、语言等）的指令遵循评测集。",
+    "mechanismIntuition": "方向 ↑。常见区分 Prompt-level（整题全约束过）与 Instruction-level（单条约束通过率），以及 Strict 与 Loose（去前后 markdown 寒暄）四种口径。",
+    "prerequisites": [
+      "Instruction Tuning",
+      "Verifiable Rewards"
+    ],
+    "relatedTerms": [
+      "Constrained Decoding",
+      "MMLU"
+    ]
+  },
+  {
+    "id": "wer",
+    "term": "WER",
+    "aliases": [
+      "Word Error Rate"
+    ],
+    "zhName": "词错误率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "语音转文字里，对比听写稿和原文一共错改、多写、漏写了多少个英文单词除以总词数（↓ 越低越好）。",
+    "roleInAI": "Whisper 等自动语音识别（ASR）论文绝对统治级的黄金指标。",
+    "analogy": "像听写改错本：把漏字、多字和写错的词全加起来算错题率，偶尔错太多还会超过 100%。",
+    "formalDefinition": "识别文本与参考文本之间的最小词级编辑距离（替换 S + 删除 D + 插入 I）除以参考总词数 N。",
+    "mechanismIntuition": "公式 (S+D+I)/N，方向 ↓。常见坑：受标点大小写规范化（normalizer）影响很大，且可能大于 1.0。",
+    "prerequisites": [
+      "Speech-to-Speech"
+    ],
+    "relatedTerms": [
+      "CER",
+      "MOS",
+      "RTF"
+    ]
+  },
+  {
+    "id": "cer",
+    "term": "CER",
+    "aliases": [
+      "Character Error Rate"
+    ],
+    "zhName": "字错误率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "WER 的“按单字计”版本——中文、日文等没有空格分词的语言和 OCR 认字论文必用它（↓ 越低越好）。",
+    "roleInAI": "中文语音识别与光学字符识别（OCR）/ 文档解析论文的第一核心错误率指标。",
+    "analogy": "像小学生听写汉字，按错掉、多出、漏写的单个字数来算扣分比例。",
+    "formalDefinition": "预测文本与参考文本的字符级最小编辑距离（S+D+I）除以参考总字符数。",
+    "mechanismIntuition": "方向 ↓。中文场景下若用英文按空格分的 WER 指标根本没法算，因此必须改看 CER。",
+    "prerequisites": [
+      "WER",
+      "OCR"
+    ],
+    "relatedTerms": [
+      "OCR-Free Document Understanding",
+      "Document VQA"
+    ]
+  },
+  {
+    "id": "mos",
+    "term": "MOS",
+    "aliases": [
+      "Mean Opinion Score"
+    ],
+    "zhName": "平均主观意见分",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "最直接的“耳朵收货”评分：请一群真人听众给合成语音的自然度打 1–5 分（1 像机器人，5 像真人），然后取平均值（↑ 越高越好）。",
+    "roleInAI": "语音合成（TTS）、语音转换与实时语音通话论文里最具说服力的主观质量标尺。",
+    "analogy": "像好声音盲听打星，大家听着顺不顺耳、有没有电流味全按真实听感投票。",
+    "formalDefinition": "在标准主观听测协议下由多名受试者按 1–5 级李克特量表对音频质量打分的算术平均值（常附 95% 置信区间）。",
+    "mechanismIntuition": "方向 ↑（满分 5.0）。常见坑：不同论文聘请的听众、回放耳机和参考录音不同，跨论文绝对分不能硬比，应看相对真声 GT 的差距。",
+    "prerequisites": [
+      "Speech-to-Speech"
+    ],
+    "relatedTerms": [
+      "UTMOS",
+      "Confidence Interval",
+      "PESQ"
+    ]
+  },
+  {
+    "id": "utmos",
+    "term": "UTMOS",
+    "aliases": [
+      "DNSMOS"
+    ],
+    "zhName": "自动语音主观质量预测分",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "真人听众太贵太慢，于是先用神经网络学人类怎么打 MOS，以后自动给音频估一个 1–5 的自然度分（↑ 越高越好）。",
+    "roleInAI": "语音合成（TTS）与语音降噪论文规模化筛数据和快速对比迭代的实用自动替代指标。",
+    "analogy": "像训练了一位“替身调音师”，听一段录音就能秒估真人听众大概会给它几颗星。",
+    "formalDefinition": "在大量人类主观评分语料上训练的免参考深度语音自然度预测器（UTMOS 面向 TTS，DNSMOS 面向降噪）。",
+    "mechanismIntuition": "方向 ↑。常见坑：擅长抓杂音与失真，但对说话内容有没有念错字或情绪符不符合语境不敏感，常与 WER/SIM 联报。",
+    "prerequisites": [
+      "MOS"
+    ],
+    "relatedTerms": [
+      "WER",
+      "PESQ",
+      "STOI"
+    ]
+  },
+  {
+    "id": "pesq",
+    "term": "PESQ",
+    "aliases": [
+      "Perceptual Evaluation of Speech Quality"
+    ],
+    "zhName": "语音质量感知评估",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "电信行业留下的老牌听觉打分尺：拿着干净原声和处理后的声音对比，模拟人耳听觉模型打分，范围多在 −0.5 到 4.5（↑ 越高越好）。",
+    "roleInAI": "语音增强、降噪、回声消除与音频编解码（Codec）论文的常青客观指标。",
+    "analogy": "像电话公司的质检仪，把通话前后的声音叠起来测杂音和闷声损毁程度。",
+    "formalDefinition": "ITU-T P.862 国际标准定义的有参考宽带/窄带感知语音质量客观评价算法。",
+    "mechanismIntuition": "方向 ↑。常见坑：需要严格时间对齐且主要为传统通信畸变设计，评估现代神经生成语音时常结合 DNSMOS/MOS。",
+    "prerequisites": [
+      "Discrete Audio Tokens"
+    ],
+    "relatedTerms": [
+      "STOI",
+      "MOS",
+      "UTMOS"
+    ]
+  },
+  {
+    "id": "stoi",
+    "term": "STOI",
+    "aliases": [
+      "Short-Time Objective Intelligibility"
+    ],
+    "zhName": "短时客观语音可懂度",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "不纠结音色悦不悦耳，专门测“在吵杂环境里人还能不能听清他说的是哪几个词”，0 到 1 之间（↑ 越高越好）。",
+    "roleInAI": "语音降噪、助听器算法与多人声分离论文的经典必报指标。",
+    "analogy": "像菜市场里听电话，哪怕声音干巴巴不好听，只要每个字都听得明白就拿高分。",
+    "formalDefinition": "通过计算参考干净语音与受噪/增强语音在短时时频子带包络之间的线性相关度来度量可懂度。",
+    "mechanismIntuition": "方向 ↑（1 为完全清晰）。与偏重整体舒适度的 PESQ 互补。",
+    "prerequisites": [
+      "PESQ"
+    ],
+    "relatedTerms": [
+      "WER",
+      "MOS"
+    ]
+  },
+  {
+    "id": "real-time-factor",
+    "term": "Real-Time Factor",
+    "aliases": [
+      "RTF"
+    ],
+    "zhName": "实时率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "处理 10 秒钟的音频模型花了多少秒算力？如果只花 1 秒，RTF 就是 0.1；只要小于 1 才能追上实时通话不卡顿（↓ 越低越好）。",
+    "roleInAI": "语音识别、语音合成、音频编解码与流式多模态模型部署速度的关键指标。",
+    "analogy": "像速记员打字速度：对方说一分钟话，如果你 6 秒就敲完，实时率就是 0.1，绰绰有余。",
+    "formalDefinition": "系统完成音频推理耗时与输入（或输出）音频本身物理时长之比。",
+    "mechanismIntuition": "RTF = 处理耗时 / 音频时长，方向 ↓。常见坑：有些论文改报倒数 RTFx（越大越好），读表前一定看清符号是 RTF 还是 RTFx。",
+    "prerequisites": [
+      "Speech-to-Speech"
+    ],
+    "relatedTerms": [
+      "P99 Latency",
+      "Inference Throughput",
+      "Wall-Clock Speedup"
+    ]
+  },
+  {
+    "id": "frechet-audio-distance",
+    "term": "Fréchet Audio Distance",
+    "aliases": [
+      "FAD"
+    ],
+    "zhName": "Fréchet 音频距离",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "音频和音乐版的 FID：把真音乐库和生成音乐库提取特征比分布像不像，越小越好（↓）。",
+    "roleInAI": "文生音乐、环境音效生成与音视频联合生成论文的标配客观保真指标。",
+    "analogy": "像比较两张唱片合集的曲风和录音质感总体靠不靠近，不用逐轨死板比声波。",
+    "formalDefinition": "利用预训练音频编码器（如 VGGish 或 CLAP）提取特征后计算的真实与生成音频多元高斯分布间 Fréchet 距离。",
+    "mechanismIntuition": "方向 ↓。不同音频嵌入器（VGGish vs. CLAP）得到的数值差距很大，跨表对比须保持同款编码器。",
+    "prerequisites": [
+      "Fréchet Inception Distance"
+    ],
+    "relatedTerms": [
+      "Audio-Video Joint Generation",
+      "FVD"
+    ]
+  },
+  {
+    "id": "recall-at-k",
+    "term": "Recall@K",
+    "aliases": [
+      "R@1",
+      "R@5",
+      "R@10",
+      "R@K",
+      "Recall@1",
+      "Recall@5",
+      "Recall@10"
+    ],
+    "zhName": "前 K 召回率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "搜东西时排名前 K 个结果里，到底抓住了真实正确答案的几成？比如 R@1 看第一名就蒙中没，R@10 看前十页有没有找到（↑ 越高越好）。",
+    "roleInAI": "图文跨模态检索、RAG 文档召回、推荐系统与向量数据库基准中最常霸屏的指标。",
+    "analogy": "像在图书馆搜索，R@5 就是问“最靠前的 5 本书里有没有把我要找的那本翻出来”。",
+    "formalDefinition": "全部相关目标项中落入系统排名前 K 个返回结果的比例（单目标查询下等价于前 K 命中率）。",
+    "mechanismIntuition": "方向 ↑，K 越大分数天然越高。读论文注意：不能拿别人的 R@10 去比自己的 R@5。",
+    "prerequisites": [
+      "Recall",
+      "Hybrid Search"
+    ],
+    "relatedTerms": [
+      "Precision@K",
+      "MRR",
+      "NDCG",
+      "Hit Rate"
+    ]
+  },
+  {
+    "id": "precision-at-k",
+    "term": "Precision@K",
+    "aliases": [
+      "P@1",
+      "P@5",
+      "P@10",
+      "P@K"
+    ],
+    "zhName": "前 K 精确率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "系统排在最前面的 K 条结果里，到底有几成是真的相关干货、没掺杂无关噪音（↑ 越高越好）。",
+    "roleInAI": "推荐系统首页信息流、RAG 片段精筛与重排（Reranker）评估的直观指标。",
+    "analogy": "像你只想挑前 10 个搜索结果看，P@10 衡量这 10 条里有几条真没白点。",
+    "formalDefinition": "返回列表前 K 位中相关文档数除以截断位置 K。",
+    "mechanismIntuition": "方向 ↑。常见坑：忽略了前 K 名内部谁排第 1 谁排第 10，关注排序靠前程度应补充 MRR 或 NDCG。",
+    "prerequisites": [
+      "Precision",
+      "Reranker"
+    ],
+    "relatedTerms": [
+      "Recall@K",
+      "MAP@K",
+      "NDCG"
+    ]
+  },
+  {
+    "id": "mrr",
+    "term": "MRR",
+    "aliases": [
+      "Mean Reciprocal Rank",
+      "MRR@10"
+    ],
+    "zhName": "平均倒数排名",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "只盯第一个正确答案排第几：排第 1 得 1 分，排第 2 得 0.5 分，排第 10 只得 0.1 分，所有问题求平均（↑ 越高越好）。",
+    "roleInAI": "问答检索、代码搜索与单标准答案 RAG 排序评估（如 MS MARCO）的经典标尺。",
+    "analogy": "像查词典翻页：第一眼就翻到给满分，翻到第二页才看到就只给一半。",
+    "formalDefinition": "各查询首个相关结果排名位置倒数（1/rank）的算术平均值。",
+    "mechanismIntuition": "方向 ↑，范围 [0, 1]。常见坑：只关心“第一个”答案，如果任务需要凑齐多份证据，需看 Recall@K 或 NDCG。",
+    "prerequisites": [
+      "Recall@K"
+    ],
+    "relatedTerms": [
+      "NDCG",
+      "MAP@K",
+      "Hit Rate"
+    ]
+  },
+  {
+    "id": "ndcg",
+    "term": "NDCG",
+    "aliases": [
+      "nDCG",
+      "NDCG@K",
+      "NDCG@10",
+      "Normalized Discounted Cumulative Gain"
+    ],
+    "zhName": "归一化折损累计增益",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "支持给搜索结果打多档相关分（非常相关/一般/无关），并且越靠后的结果权重打折越狠，最后除以完美排序做归一化（↑ 越高越好）。",
+    "roleInAI": "搜索引擎、推荐系统与向量嵌入基准（MTEB / BEIR）最具含金量的排序主指标。",
+    "analogy": "像发奖牌：最干货的文章摆头条价值满分，同样干货挤到第 10 条就被狠打折扣，和最理想排法比得分。",
+    "formalDefinition": "将各位置相关性增益按 1/log2(i+1) 位置折损求和（DCG）后再除以理想降序排列最大增益（IDCG）。",
+    "mechanismIntuition": "方向 ↑，范围 [0, 1]。相比 MRR 和 Recall@K，它同时兼顾多档相关度与完整前 K 位排序顺序。",
+    "prerequisites": [
+      "MRR",
+      "Recall@K"
+    ],
+    "relatedTerms": [
+      "MAP@K",
+      "MTEB",
+      "Reranker"
+    ]
+  },
+  {
+    "id": "hit-rate",
+    "term": "Hit Rate",
+    "aliases": [
+      "HR@10",
+      "Hit@K"
+    ],
+    "zhName": "命中率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "只要前 K 个推荐/检索结果里出现至少 1 个正确目标，这道题就算“命中”（1 分），看总命中比例（↑ 越高越好）。",
+    "roleInAI": "推荐系统、知识图谱补全与 RAG 粗召回阶段非常直观的检查指标。",
+    "analogy": "像套圈游戏：扔出去 K 个圈，只要有一个套中大奖就记成功。",
+    "formalDefinition": "在所有查询或用户样本中，前 K 个预测项包含至少一个正样本的比例。",
+    "mechanismIntuition": "方向 ↑。常见坑：不管命中在排第 1 还是第 10 得分都一样，因此常与 MRR 或 NDCG 配对使用。",
+    "prerequisites": [
+      "Recall@K"
+    ],
+    "relatedTerms": [
+      "MRR",
+      "NDCG",
+      "Precision@K"
+    ]
+  },
+  {
+    "id": "map-at-k",
+    "term": "MAP@K",
+    "aliases": [
+      "Mean Average Precision@K",
+      "MAP@10"
+    ],
+    "zhName": "前 K 平均精度均值",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "如果一个问题有好几个正确答案，它每抓到一个就在那个位置算一次 Precision 再求平均，逼模型把全部对的都尽量往最前面挤（↑ 越高越好）。",
+    "roleInAI": "信息检索、推荐排序与多正例商品/文献召回竞赛的经典排名指标。",
+    "analogy": "像老师找全班所有优等生：不只是看抓了几个，还要看有没有把他们尽量都排在点名册最前面。",
+    "formalDefinition": "对每个查询在前 K 位内各相关位置上的 Precision@i 取平均得 AP@K，再对全部查询求均值。",
+    "mechanismIntuition": "方向 ↑，范围 [0, 1]。针对二元（相关/不相关）标签很合适；若是多级打分请优先用 NDCG。",
+    "prerequisites": [
+      "Mean Average Precision",
+      "Precision@K"
+    ],
+    "relatedTerms": [
+      "NDCG",
+      "MRR",
+      "Recall@K"
+    ]
+  },
+  {
+    "id": "median-rank",
+    "term": "Median Rank",
+    "aliases": [
+      "MedR",
+      "MeanR"
+    ],
+    "zhName": "中位排名 / 平均排名",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "把每条查询找到正确答案时它排在第几位统计出来，取中间值（MedR）或平均值（MeanR），越靠前数字越小（↓ 越低越好）。",
+    "roleInAI": "图文跨模态匹配与视频-文本检索论文里常紧跟 R@1/R@5/R@10 出现的辅助指标。",
+    "analogy": "像查全班同学找到自己失物排第几位：中位数排第 2 说明一半人都在前 2 名里找回了。",
+    "formalDefinition": "检索系统中目标真值所获排序位置的中位数（MedR）或算术均值（MeanR）。",
+    "mechanismIntuition": "方向 ↓（最小为 1）。MeanR 容易被个别排到第 5000 名的极端差例拉爆，因此通常优先看 MedR。",
+    "prerequisites": [
+      "Recall@K"
+    ],
+    "relatedTerms": [
+      "MRR",
+      "Hit Rate"
+    ]
+  },
+  {
+    "id": "mteb",
+    "term": "MTEB",
+    "aliases": [
+      "Massive Text Embedding Benchmark"
+    ],
+    "zhName": "MTEB 文本嵌入综合基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "向量模型圈的“全能铁人七项”：把分类、聚类、检索、重排、语义相似等几十套数据集全测一遍看总平均分（↑ 越高越好）。",
+    "roleInAI": "选型 RAG 向量模型（Embedding Model）时几乎所有人都会先翻的权威排行榜。",
+    "analogy": "像招通识助理不只考背书，而是检索、归档、比相似和分类全套测完算总分。",
+    "formalDefinition": "覆盖检索、语义相似度、分类、聚类、重排与摘要等 8 大类数十种语言任务的综合嵌入表征评测榜单。",
+    "mechanismIntuition": "方向 ↑。常见坑：选型做 RAG 时不要光盯着总分榜第一，建议重点看其中的 Retrieval 子项分（主用 NDCG@10）。",
+    "prerequisites": [
+      "Embedding",
+      "NDCG"
+    ],
+    "relatedTerms": [
+      "RAG",
+      "Reranker",
+      "Hybrid Search"
+    ]
+  },
+  {
+    "id": "top-1-accuracy",
+    "term": "Top-1 Accuracy",
+    "aliases": [
+      "Top-1 Acc",
+      "Top-1"
+    ],
+    "zhName": "Top-1 准确率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "模型只能猜唯一一个最有把握的类别，猜对就是对、猜错就是错，最硬碰硬的分类及格率（↑ 越高越好）。",
+    "roleInAI": "ImageNet 图像分类与多分类任务论文报告模型核心性能的默认基准数字。",
+    "analogy": "像单选考场里只能涂一个答案，涂中标准选项才拿分。",
+    "formalDefinition": "模型预测概率最高（Rank-1）的单一类别恰与真实标签相等的样本比例。",
+    "mechanismIntuition": "方向 ↑。常见坑：类别极度不均衡时容易虚高，而且在含上千相近类别数据集（如不同犬种）上常搭配 Top-5 Accuracy 查看。",
+    "prerequisites": [
+      "Softmax"
+    ],
+    "relatedTerms": [
+      "Top-5 Accuracy",
+      "Balanced Accuracy",
+      "Class Imbalance"
+    ]
+  },
+  {
+    "id": "top-5-accuracy",
+    "term": "Top-5 Accuracy",
+    "aliases": [
+      "Top-5 Acc",
+      "Top-5"
+    ],
+    "zhName": "Top-5 准确率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "允许模型报出它最看好的前 5 个候选类别，只要真实答案藏在这 5 个里面就算答对（↑ 越高越好）。",
+    "roleInAI": "ImageNet-1K 等大类别视觉分类及多标签候选召回中衡量模型“至少八九不离十”的能力。",
+    "analogy": "像猜动物游戏给 5 次作答机会，能从一千种动物里在前 5 个猜中目标就算过关。",
+    "formalDefinition": "真实标签位于模型输出概率降序前 5 个类别之内的样本比例。",
+    "mechanismIntuition": "方向 ↑，数学上必然 ≥ Top-1 Accuracy。若 Top-5 很高但 Top-1 低，说明模型分不清细粒度相似子类。",
+    "prerequisites": [
+      "Top-1 Accuracy"
+    ],
+    "relatedTerms": [
+      "Recall@K",
+      "Hit Rate"
+    ]
+  },
+  {
+    "id": "pr-auc",
+    "term": "PR-AUC",
+    "aliases": [
+      "AUPRC",
+      "Average Precision-Recall"
+    ],
+    "zhName": "精确率-召回率曲线下面积",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "当坏人或罕见病只占 1% 时，ROC-AUC 经常虚高到 0.99 骗人；PR-AUC 死盯少数正例抓得准不准、全不全（↑ 越高越好）。",
+    "roleInAI": "风控反欺诈、医疗罕见病筛查与异常检测等极度不均衡二分类任务的首选指标。",
+    "analogy": "像在十万份正常邮件里找几封钓鱼邮件，PR-AUC 不被九万多封正常邮件蒙蔽双眼，专查漏掉和误抓。",
+    "formalDefinition": "以召回率（Recall）为横轴、精确率（Precision）为纵轴绘制曲线的积分面积（常近似于 Average Precision）。",
+    "mechanismIntuition": "方向 ↑。随机瞎猜基线不再是固定 0.5，而是等于正例占比（如正例 2% 时随机基线仅 0.02）。",
+    "prerequisites": [
+      "Precision",
+      "Recall",
+      "ROC-AUC"
+    ],
+    "relatedTerms": [
+      "Class Imbalance",
+      "F1 Score",
+      "MCC"
+    ]
+  },
+  {
+    "id": "mcc",
+    "term": "MCC",
+    "aliases": [
+      "Matthews Correlation Coefficient"
+    ],
+    "zhName": "马修斯相关系数",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "把混淆矩阵四个格子（真阳、真阴、假阳、假阴）全都公平算进来的平衡总分，−1 最反、0 瞎蒙、+1 完美（↑ 越高越好）。",
+    "roleInAI": "生物信息学与极不均衡二分类学术论文里常被推崇为比 F1 和 Accuracy 更公正的单一指标。",
+    "analogy": "像评判裁判公平性，不只看抓了多少犯规，还要看是不是没放走清白球员、也没放过恶意犯规。",
+    "formalDefinition": "将二分类真实标签与预测标签视作变量计算出的皮尔逊相关系数，等价于 (TP·TN−FP·FN)/√((TP+FP)(TP+FN)(TN+FP)(TN+FN))。",
+    "mechanismIntuition": "方向 ↑，范围 [-1, +1]。只有正类和负类预测都靠谱时才能拿接近 1 的高分。",
+    "prerequisites": [
+      "Confusion Matrix",
+      "F1 Score"
+    ],
+    "relatedTerms": [
+      "Class Imbalance",
+      "Balanced Accuracy",
+      "Cohen's Kappa"
+    ]
+  },
+  {
+    "id": "cohens-kappa",
+    "term": "Cohen's Kappa",
+    "aliases": [
+      "Kappa Score"
+    ],
+    "zhName": "科恩 Kappa 一致性系数",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "衡量两位标注员（或模型和人类）的分类结果有多默契，并贴心扣掉了“纯靠蒙正好撞一样”的运气分（↑ 越高越好）。",
+    "roleInAI": "评估标注数据集质量、医学分级任务与 LLM 裁判人类一致性时最经典的统计指标。",
+    "analogy": "像两个人同时猜硬币正反面，就算有一半一样也只是运气；Kappa 只给高出瞎蒙运气的真默契打分。",
+    "formalDefinition": "κ = (p_o − p_e) / (1 − p_e)，其中 p_o 为观察一致率，p_e 为随机独立期望一致率。",
+    "mechanismIntuition": "方向 ↑，通常 >0.6 算较好、>0.8 算高度一致。多于两名标注员时改用 Fleiss' Kappa。",
+    "prerequisites": [
+      "Confusion Matrix"
+    ],
+    "relatedTerms": [
+      "Inter-Annotator Agreement",
+      "MCC"
+    ]
+  },
+  {
+    "id": "rmse",
+    "term": "RMSE",
+    "aliases": [
+      "Root Mean Squared Error"
+    ],
+    "zhName": "均方根误差",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "把均方误差 MSE 开个平方根，让误差单位重新变回跟预测值一样（比如米、摄氏度），对偶尔离谱的大错惩罚极狠（↓ 越低越好）。",
+    "roleInAI": "房价/销量时序预测、深度估计与天气预报大模型评估连续数值误差的主力指标。",
+    "analogy": "像考射击偏靶环数，偏 10 环的失误按平方罚得特别痛，再开根号折回厘米方便直观阅读。",
+    "formalDefinition": "预测值与真实值差值平方平均后的算术平方根：√((1/N) Σ (y_i − ŷ_i)²)。",
+    "mechanismIntuition": "方向 ↓。与 Mean Absolute Error 对比：如果表格里 RMSE 远高于 L1 误差，说明模型虽然平时挺准，但存在少数极端离群大错。",
+    "prerequisites": [
+      "Mean Squared Error"
+    ],
+    "relatedTerms": [
+      "Mean Absolute Error",
+      "AbsRel"
+    ]
+  },
+  {
+    "id": "mean-absolute-error",
+    "term": "Mean Absolute Error",
+    "aliases": [
+      "L1 Error"
+    ],
+    "zhName": "平均绝对误差",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "预测值和真实值差多少就取正数直接求平均，不把大错平方放大，非常稳健抗噪（↓ 越低越好）。",
+    "roleInAI": "回归预测、时序建模、深度估计与图像重建中与 RMSE 并排报告的核心误差指标。",
+    "analogy": "像记每天天气预报和实际温度差几度，差 3 度就记 3，月末求个简单平均值。",
+    "formalDefinition": "预测值与真实值之差绝对值的算术平均：(1/N) Σ |y_i − ŷ_i|。",
+    "mechanismIntuition": "方向 ↓。特别提示：论文里常将其缩写为 MAE，但在视觉自监督论文中 MAE 通常指 Masked Autoencoder（掩码自编码器），词库为防碰撞此处不绑定裸 MAE，请结合上下文区分。",
+    "prerequisites": [
+      "Mean Squared Error"
+    ],
+    "relatedTerms": [
+      "RMSE",
+      "Masked Image Modeling",
+      "AbsRel"
+    ]
+  },
+  {
+    "id": "brier-score",
+    "term": "Brier Score",
+    "aliases": [],
+    "zhName": "Brier 概率校准分数",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "相当于“预测概率的均方误差”：如果真发生的事你报了 0.9 概率只扣 0.01，报了 0.1 就狠扣 0.81（↓ 越低越好）。",
+    "roleInAI": "天气预报、医学风险预测与大模型置信度校准论文里和 ECE 并列的严格评分规则。",
+    "analogy": "像给气象台预报“明天 80% 下雨”算账，用结果 1 或 0 和概率差平方打分。",
+    "formalDefinition": "事件发生二元指示值 o_i∈{0,1} 与预测概率 p_i 差值平方的均值：(1/N) Σ (p_i − o_i)²。",
+    "mechanismIntuition": "方向 ↓，范围 [0, 1]。相比 NLL，它不会因为单条错判赋予概率 0 而炸到无穷大。",
+    "prerequisites": [
+      "Model Calibration",
+      "Mean Squared Error"
+    ],
+    "relatedTerms": [
+      "Negative Log-Likelihood",
+      "ECE"
+    ]
+  },
+  {
+    "id": "equal-error-rate",
+    "term": "Equal Error Rate",
+    "aliases": [
+      "EER"
+    ],
+    "zhName": "等错误率",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "lower",
+    "briefIntuition": "调节门禁灵敏度阈值，直到“放进冒牌货的概率”和“误拒真主人的概率”正好相等时的那个错误率（↓ 越低越好）。",
+    "roleInAI": "声纹识别、人脸核验、反深度伪造（Deepfake 检测）论文的头号行业标尺。",
+    "analogy": "像指纹锁找平衡点：既别把别人当成机主放进来，也别老把自己拒之门外，两者一样低才牛。",
+    "formalDefinition": "ROC/DET 曲线上假接受率（FAR / FPR）与假拒绝率（FRR / FNR）相等处的共同误差率取值。",
+    "mechanismIntuition": "方向 ↓，常以百分比汇报（越逼近 0% 越安全可靠）。",
+    "prerequisites": [
+      "ROC-AUC",
+      "FPR / FNR"
+    ],
+    "relatedTerms": [
+      "Confidence Interval"
+    ]
+  },
+  {
+    "id": "balanced-accuracy",
+    "term": "Balanced Accuracy",
+    "aliases": [
+      "Macro Recall"
+    ],
+    "zhName": "平衡准确率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "别管某大类有多少万张图、某小类只有十张图，先把每一类的召回率单独算出来再平等求平均（↑ 越高越好）。",
+    "roleInAI": "类别不均衡分类、长尾识别与医疗多病种诊断论文避免“多数类作弊”的基础指标。",
+    "analogy": "像全校评优秀，不是看哪班人多就只听大班平均分，而是每个班先算各自及格率再按班平等平均。",
+    "formalDefinition": "所有类别召回率（真阳率）的算术平均值；二分类中即 (TPR + TNR) / 2。",
+    "mechanismIntuition": "方向 ↑。如果普通 Accuracy 95% 但 Balanced Accuracy 只有 50%，说明模型基本只会无脑猜多数类。",
+    "prerequisites": [
+      "Recall",
+      "Class Imbalance"
+    ],
+    "relatedTerms": [
+      "Macro-F1 / Micro-F1",
+      "MCC",
+      "Pixel Accuracy"
+    ]
+  },
+  {
+    "id": "macro-micro-f1",
+    "term": "Macro-F1 / Micro-F1",
+    "aliases": [
+      "Macro-F1",
+      "Micro-F1",
+      "Weighted-F1"
+    ],
+    "zhName": "宏平均 / 微平均 F1",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "Macro-F1 让小类别和大类别一视同仁各占一票，Micro-F1 把所有样本倒进一个大锅按总次数算，读表要防混用（↑ 越高越好）。",
+    "roleInAI": "多分类文本标注、命名实体识别与长尾分类论文最常见的汇总 F1 口径。",
+    "analogy": "像评省市平均收入：Macro 是每个县平等算一票，Micro 是把全省所有人放一块算整体人均。",
+    "formalDefinition": "Macro-F1 对各类别 F1 算术平均；Micro-F1 先汇总全局 TP/FP/FN 再计算整体 F1；Weighted-F1 则按类别样本量加权。",
+    "mechanismIntuition": "方向 ↑。长尾任务里小类弱时 Macro-F1 会很难看，而 Micro-F1 会被大类掩盖显得很好看。",
+    "prerequisites": [
+      "F1 Score",
+      "Class Imbalance"
+    ],
+    "relatedTerms": [
+      "Balanced Accuracy",
+      "Long-Tail Distribution"
+    ]
+  },
+  {
+    "id": "fpr-fnr",
+    "term": "FPR / FNR",
+    "aliases": [
+      "FPR",
+      "FNR",
+      "False Positive Rate",
+      "False Negative Rate",
+      "FPR95"
+    ],
+    "zhName": "假阳性率 / 假阴性率",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "FPR 是“把好人冤枉成坏人”的误报率，FNR 是“把坏人漏放过去”的漏报率；FPR95 表示强行抓到 95% 异常时误报了多少正常样本（↓ 越低越好）。",
+    "roleInAI": "分布外检测（OOD Detection）、内容安全审核与医疗筛查论文的核心权衡指标。",
+    "analogy": "像机场安检：FPR 是误拦了多少正常旅客开箱，FNR 是漏放了几把真违禁品。",
+    "formalDefinition": "FPR = FP/(FP+TN) 度量负例被误判为正例比例；FNR = FN/(TP+FN) 度量正例被漏判比例；FPR95 即 TPR=95% 时的 FPR。",
+    "mechanismIntuition": "方向 ↓。在安全审核与疾病筛查里通常宁愿适当压低 FNR，容忍稍高一点 FPR 交由人工复核。",
+    "prerequisites": [
+      "Confusion Matrix",
+      "Out-of-Distribution"
+    ],
+    "relatedTerms": [
+      "Equal Error Rate",
+      "ROC-AUC",
+      "Guardrails"
+    ]
+  },
+  {
+    "id": "p-value",
+    "term": "p-value",
+    "aliases": [
+      "Statistical Significance"
+    ],
+    "zhName": "p 值 / 统计显著性",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "假设新方法其实跟老方法没任何差别，单靠“纯运气”撞出这么大涨点的概率有多小？通常 p < 0.05 才敢说不是蒙的。",
+    "roleInAI": "论文反驳“你这涨的 0.5% 该不会是换了个随机种子碰巧抖出来的吧”的统计依据。",
+    "analogy": "像连抛硬币 10 次全正面，你会算“要是公平硬币撞出这结果的概率不到千分之一”，从而怀疑硬币有问题。",
+    "formalDefinition": "在零假设成立前提下，观测到当前或更极端检验统计量结果的概率值。",
+    "mechanismIntuition": "常见坑：p < 0.05 只说明“不太像纯运气”，并不代表涨点在工程上真的够大有用；大样本下 0.01% 的微小差异也能刷出极小 p 值。",
+    "prerequisites": [
+      "Confidence Interval"
+    ],
+    "relatedTerms": [
+      "Reproducibility",
+      "Baseline"
+    ]
+  },
+  {
+    "id": "confidence-interval",
+    "term": "Confidence Interval",
+    "aliases": [
+      "Error Bar",
+      "95% CI"
+    ],
+    "zhName": "置信区间 / 误差棒",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "论文柱状图上顶着的那根小工字短线（±），告诉你多次重复测出来的成绩大概在这个区间内晃动；两根棒子重叠一大半时就别吹稳赢了。",
+    "roleInAI": "现代严谨大模型基准（如 LMArena）与强化学习实验区分“真提升”还是“噪声波动”的标准呈现。",
+    "analogy": "像报身高说“175 ± 2 厘米”，把测量抖动也老老实实交代出来，比硬说“精准 175.13”更诚实。",
+    "formalDefinition": "基于样本统计量构建、在重复抽样意义下以特定置信水平（如 95%）包含真实总体参数的估计区间。",
+    "mechanismIntuition": "无单一 ↑/↓ 方向，但区间越窄说明估计越稳。读表时若方法 A 为 72.1±1.5、方法 B 为 71.8±1.4，二者其实在统计上难分高下。",
+    "prerequisites": [
+      "p-value"
+    ],
+    "relatedTerms": [
+      "Reproducibility",
+      "Elo Rating",
+      "MOS"
+    ]
+  },
+  {
+    "id": "rank-correlation",
+    "term": "Spearman Correlation",
+    "aliases": [
+      "Pearson Correlation",
+      "Kendall's Tau"
+    ],
+    "zhName": "斯皮尔曼/皮尔逊相关系数",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "检验“AI 自动打的分”和“人类专家排的名次”到底是不是同涨同跌：+1 表示完全同步，0 表示八竿子打不着，−1 表示完全唱反调。",
+    "roleInAI": "新评估指标（如 BERTScore、COMET、LLM-as-a-Judge）论文证明自己“确实靠谱”的必跑元评测指标。",
+    "analogy": "像比较两份电影排行榜：Spearman 看名次顺序一不一致，Pearson 还看具体分值比例是不是呈一条直线。",
+    "formalDefinition": "Pearson 度量线性相关度；Spearman 基于排序秩次度量单调相关度；Kendall's Tau 基于同序/逆序对比例度量一致性。",
+    "mechanismIntuition": "范围 [-1, +1]，通常追求绝对值接近 +1（高正相关）。由于指标值常非线性缩放，评估自动裁判时论文多优先看 Spearman 或 Kendall。",
+    "prerequisites": [
+      "LLM-as-a-Judge"
+    ],
+    "relatedTerms": [
+      "COMET Score",
+      "BERTScore",
+      "Inter-Annotator Agreement"
+    ]
+  },
+  {
+    "id": "inter-annotator-agreement",
+    "term": "Inter-Annotator Agreement",
+    "aliases": [
+      "IAA",
+      "Fleiss' Kappa"
+    ],
+    "zhName": "标注者间一致性",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "找好几位人类标注员独立做同一批题，看大家答案商量一致的比例有多高——要是连人类自己都吵成一团，那模型天花板也就那样了（↑ 越高越好）。",
+    "roleInAI": "发布新基准数据集、构造 RLHF 人类偏好集论文检验数据质量可信度的必报项。",
+    "analogy": "像三位语文老师分别批改同一摞作文，打出来的分数越接近说明评分标准越清楚。",
+    "formalDefinition": "度量多名独立人类标注员在相同样本上标签吻合程度的统计指标族（常用 Cohen's Kappa、Fleiss' Kappa 与 Krippendorff's Alpha）。",
+    "mechanismIntuition": "方向 ↑。如果新数据集没报 IAA，通常要警惕题目是不是存在大量歧义或主观争议。",
+    "prerequisites": [
+      "Cohen's Kappa"
+    ],
+    "relatedTerms": [
+      "RLHF",
+      "Human Evaluation",
+      "Oracle Upper Bound"
+    ]
+  },
+  {
+    "id": "sota",
+    "term": "SOTA",
+    "aliases": [
+      "State-of-the-Art",
+      "State of the Art"
+    ],
+    "zhName": "当前最优水平",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "某道考题在目前公开发表的所有方法里拿下的“全球最高分纪录”，论文里经常用它来喊出“我们刷新了最佳成绩”。",
+    "roleInAI": "阅读论文 Abstract 和实验主表时最高频的定位词，用于标示新方法相对前沿的突破幅度。",
+    "analogy": "像田径百米世界纪录，谁跑得比现有数字更好谁就是新的 SOTA。",
+    "formalDefinition": "在指定数据集、协议与约束条件下当前已知公开方法所达到的最优实测性能水平。",
+    "mechanismIntuition": "常见坑：读表先看作者是不是靠“用了更大模型、更多数据或不同分辨率”才声称 SOTA——公平同量级对比才见真功夫。",
+    "prerequisites": [
+      "Baseline"
+    ],
+    "relatedTerms": [
+      "Ablation Study",
+      "Oracle Upper Bound",
+      "Data Contamination"
+    ]
+  },
+  {
+    "id": "baseline",
+    "term": "Baseline",
+    "aliases": [
+      "Baseline Model"
+    ],
+    "zhName": "基线方法 / 参照组",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "用来和新发明作对比的“老选手”或最朴素的简单方案——不赢过靠谱的基线，谁也没法相信你的新模块真有用。",
+    "roleInAI": "一切机器学习与 AI 论文实验设计的参照锚点，决定结论站不站得住脚。",
+    "analogy": "像新药临床试验必须拉一个“现有常规药或安慰剂对照组”一起测才能证明真有效。",
+    "formalDefinition": "在相同数据划分与评测指标下作为性能比较起点的既有代表方法或极简参考实现。",
+    "mechanismIntuition": "读论文批判性思维：如果作者只挑了三年前的老弱基线而不比强对手（Strong Baseline），结果含金量要打折扣。",
+    "prerequisites": [
+      "Ablation Study"
+    ],
+    "relatedTerms": [
+      "SOTA",
+      "Oracle Upper Bound",
+      "Reproducibility"
+    ]
+  },
+  {
+    "id": "backbone",
+    "term": "Backbone",
+    "aliases": [
+      "Backbone Network"
+    ],
+    "zhName": "骨干网络 / 主干模型",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "整套系统里干重活的“底盘发动机”，负责把图片或文本抽成通用特征（比如 ViT、ResNet、Llama），外面再挂任务头。",
+    "roleInAI": "论文实验表里常标注的参数之一，用来确保不同方法是在相同底座规模下公平较量。",
+    "analogy": "像汽车底盘和发动机，不同车型都在同一副底盘上换装越野轮胎或货箱外壳。",
+    "formalDefinition": "网络架构中承担主要特征提取与表征编码任务的核心预训练主干模块。",
+    "mechanismIntuition": "换一个更强的 Backbone 往往就能白捡好几个点，因此消融与对比表必须锁死相同 Backbone。",
+    "prerequisites": [
+      "Vision Transformer",
+      "Convolutional Neural Network"
+    ],
+    "relatedTerms": [
+      "Baseline",
+      "Ablation Study",
+      "Parameter Count"
+    ]
+  },
+  {
+    "id": "oracle-upper-bound",
+    "term": "Oracle Upper Bound",
+    "aliases": [
+      "Oracle Baseline",
+      "Upper Bound"
+    ],
+    "zhName": "先知上界 / 理论天花板",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "briefIntuition": "故意作弊把某一步直接喂给“真值标准答案”（比如跳过检索直接给正确文档），测出剩下的模块最多能跑到几分，帮你摸清瓶颈在哪。",
+    "roleInAI": "诊断多阶段流水线（如 RAG、目标检测+分割、VLM 工具调用）误差来源的经典分析手段。",
+    "analogy": "像做数学题先把已知条件全翻译对再让助手算，如果他还是算错，就知道锅不在翻译而在计算。",
+    "formalDefinition": "假设系统中某子模块完全无误（直接接入 Ground Truth）时测得的下游任务性能上限参考值。",
+    "mechanismIntuition": "常放在表格最底行用灰色斜体展示，切记它使用了未来或真值信息，不能拿来和普通方法比谁高。",
+    "prerequisites": [
+      "Baseline",
+      "Ablation Study"
+    ],
+    "relatedTerms": [
+      "SOTA",
+      "Human Evaluation"
+    ]
+  },
+  {
+    "id": "class-imbalance",
+    "term": "Class Imbalance",
+    "aliases": [
+      "Label Imbalance"
+    ],
+    "zhName": "类别不均衡",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "数据里 99% 都是正常样本、只有 1% 是异常样本，这时候一个瞎子模型哪怕闭着眼全猜“正常”也能刷出 99% 准确率。",
+    "roleInAI": "工业质检、医疗诊断、风控检测与多标签视觉识别中最常见的评估陷阱与训练难题。",
+    "analogy": "像抓百里挑一的瑕疵品，质检员干脆闭眼全喊“合格”都能蒙对 99%。",
+    "formalDefinition": "训练或评测集中各标签类别的样本数量分布极度悬殊的数据分布特性。",
+    "mechanismIntuition": "遇到此类论文时务必跳过普通 Accuracy，转而看 PR-AUC、F1、MCC 或 Balanced Accuracy。",
+    "prerequisites": [
+      "Precision",
+      "Recall"
+    ],
+    "relatedTerms": [
+      "PR-AUC",
+      "Balanced Accuracy",
+      "Long-Tail Distribution"
+    ]
+  },
+  {
+    "id": "long-tail-distribution",
+    "term": "Long-Tail Distribution",
+    "aliases": [
+      "Long-Tailed Recognition"
+    ],
+    "zhName": "长尾分布",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "真实世界里少数常见类别占了大半照片（头部），剩下几百种罕见物体每类只有寥寥几张图拖成一条细长尾巴。",
+    "roleInAI": "自动驾驶偶发障碍物、商品推荐与开放世界视觉识别论文的核心挑战。",
+    "analogy": "像书店畅销榜，前十名卖走一半销量，后面几千本冷门书加起来形成一条长长的尾巴。",
+    "formalDefinition": "类别频率呈现幂律或Zipf分布的样本结构，特征为少量头部高频类与大量尾部低频罕见类并存。",
+    "mechanismIntuition": "论文常将性能拆成 Many-shot（头）、Medium-shot（中）、Few-shot（尾）三列报告，避免尾部崩溃被总均值掩盖。",
+    "prerequisites": [
+      "Class Imbalance"
+    ],
+    "relatedTerms": [
+      "Macro-F1 / Micro-F1",
+      "Out-of-Distribution",
+      "Few-Shot"
+    ]
+  },
+  {
+    "id": "data-leakage",
+    "term": "Data Leakage",
+    "aliases": [
+      "Train-Test Leakage"
+    ],
+    "zhName": "数据泄漏",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "把原本只该留在期末考场上的测试集信息，提前偷偷漏进了训练或调参步骤里，导致纸面成绩虚高、一上线就崩盘。",
+    "roleInAI": "比单一概念更广义的机器学习实验红线问题（包括预处理全局归一化、未来时间穿越等）。",
+    "analogy": "像运动员赛前不仅偷看了题目，甚至连裁判计分器参数都提前拿来练习过。",
+    "formalDefinition": "评估阶段本应不可见的测试集或未来标签信息通过特征工程、重复样本或归一化步骤不当流入训练与模型选择过程的现象。",
+    "mechanismIntuition": "与 Data Contamination 高度相关，但后者多指大模型网页预训练混入公开基准，Data Leakage 还包含划分错误与时间穿越。",
+    "prerequisites": [
+      "Data Contamination",
+      "Overfitting"
+    ],
+    "relatedTerms": [
+      "Baseline",
+      "Reproducibility"
+    ]
+  },
+  {
+    "id": "qualitative-quantitative",
+    "term": "Qualitative vs. Quantitative",
+    "aliases": [
+      "Qualitative Evaluation",
+      "Quantitative Evaluation"
+    ],
+    "zhName": "定性评估与定量评估",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "定量评估是“甩硬核分数表格”，定性评估是“贴出几张对比效果图或对话案例让你肉眼看画质和细节”。",
+    "roleInAI": "几乎每篇 AI 论文 Experiments 章节都会成对出现的两大支柱写法。",
+    "analogy": "像买相机先看跑分参数表（定量），再翻摄影师拍出来的实拍样张（定性）。",
+    "formalDefinition": "定量评估依赖数值指标在完整基准集上做统计对比；定性评估通过典型案例可视化、错误分析与人眼观察揭示模型行为特征。",
+    "mechanismIntuition": "常见坑：警惕“挑樱桃（Cherry-picking）”——作者放出来的几张定性案例永远是最漂亮的那几张，判断整体实力要靠定量表。",
+    "prerequisites": [
+      "Baseline",
+      "Ablation Study"
+    ],
+    "relatedTerms": [
+      "MOS",
+      "LPIPS",
+      "Error Analysis"
+    ]
+  },
+  {
+    "id": "reproducibility",
+    "term": "Reproducibility",
+    "aliases": [
+      "Seed Variance",
+      "Random Seed"
+    ],
+    "zhName": "可复现性与随机种子方差",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "别人拿你的代码、参数和另一组随机种子重新跑一遍，能不能稳定跑出差不多一样的成绩，而不是一次抽奖碰巧爆高。",
+    "roleInAI": "强化学习与小样本微调论文审稿人最爱追问的科学严谨性标准。",
+    "analogy": "像好菜谱谁照着做都好吃，而不是大厨自己都做不出第二次同样的味道。",
+    "formalDefinition": "在相同数据、代码与公开超参配置下独立重复运行（或更换随机种子）获得统计一致实验结果的能力。",
+    "mechanismIntuition": "RL 与小数据集实验波动较大，优质论文通常报告 ≥3–5 个随机种子的均值与标准差（Confidence Interval）。",
+    "prerequisites": [
+      "Confidence Interval",
+      "p-value"
+    ],
+    "relatedTerms": [
+      "Baseline",
+      "Ablation Study"
+    ]
+  },
+  {
+    "id": "flops",
+    "term": "FLOPs",
+    "aliases": [
+      "GFLOPs",
+      "TFLOPs",
+      "FLOP",
+      "MACs"
+    ],
+    "zhName": "浮点运算次数",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "衡量模型算一次前向或训练一共要做多少次加减乘除（如 10^9 次为 GFLOPs，10^12 次为 TFLOPs），用来估算算力账单。",
+    "roleInAI": "论文比较计算效率、轻量化架构与估算预训练总开销（如 6ND 经验公式）的通用单位。",
+    "analogy": "像搬家一共需要搬多少趟箱子——箱子越少（FLOPs 越低），理论工作量就越小。",
+    "formalDefinition": "完成指定计算任务所需的浮点算术操作总数（注意小写 s 的 FLOPs 指工作量，而 FLOPS 常指每秒算力峰值）；1 MAC（乘加）约等于 2 FLOPs。",
+    "mechanismIntuition": "常见坑：低 FLOPs 不一定真跑得快！因为 GPU 上真正卡脖子的常常是显存读写带宽和算子调度（见 Arithmetic Intensity / MFU）。",
+    "prerequisites": [
+      "Arithmetic Intensity",
+      "Model FLOPs Utilization"
+    ],
+    "relatedTerms": [
+      "Parameter Count",
+      "Compute-Optimal",
+      "Wall-Clock Speedup"
+    ]
+  },
+  {
+    "id": "parameter-count",
+    "term": "Parameter Count",
+    "aliases": [
+      "Params",
+      "Active Parameters"
+    ],
+    "zhName": "参数量 / 激活参数量",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "模型脑海里一共存了多少亿个可调数字（如 7B = 70 亿）；对于 MoE 模型还要看“每算一个字实际唤醒其中多少亿”（激活参数）。",
+    "roleInAI": "评估模型体量、显存底线门槛与同量级公平对比的第一标签。",
+    "analogy": "像大医院总共有 600 名医生（总参数），但你每次看病只叫来 37 位对口专家会诊（激活参数）。",
+    "formalDefinition": "神经网络全部可学习权重张量元素总数（Total Params）以及稀疏模型单次前向实际参与计算的权重数（Active Params）。",
+    "mechanismIntuition": "FP16/BF16 下光装模型权重约需 2 GB/B 显存；对比 MoE 与稠密模型时通常要同时列出 Total 和 Active Params。",
+    "prerequisites": [
+      "Mixture of Experts",
+      "Transformer"
+    ],
+    "relatedTerms": [
+      "FLOPs",
+      "Peak Memory",
+      "Compute-Optimal"
+    ]
+  },
+  {
+    "id": "inference-throughput",
+    "term": "Inference Throughput",
+    "aliases": [
+      "Tokens/s",
+      "Tokens per Second",
+      "tok/s"
+    ],
+    "zhName": "推理吞吐量",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "模型一秒钟能狂吐出多少个 Token，决定整张显卡或集群同一时间能养活多少并发用户（↑ 越高越好）。",
+    "roleInAI": "vLLM、SGLang、量化与投机解码论文用来炫耀加速成果的最直观系统指标。",
+    "analogy": "像食堂打饭窗口一分钟能出多少份餐，窗口吞吐越高排队就越短。",
+    "formalDefinition": "推理系统在单位时间内生成的总输出 Token 数（或总处理 Token 数），常区分单并发与高并发批处理吞吐。",
+    "mechanismIntuition": "方向 ↑。常见坑：吞吐高不一定单用户体验快（大批量会拉高延迟），要与 TTFT、ITL 和 Goodput 一起看。",
+    "prerequisites": [
+      "Goodput",
+      "Inter-Token Latency"
+    ],
+    "relatedTerms": [
+      "Time to First Token",
+      "Wall-Clock Speedup",
+      "P99 Latency"
+    ]
+  },
+  {
+    "id": "p99-latency",
+    "term": "P99 Latency",
+    "aliases": [
+      "Tail Latency",
+      "P95 Latency",
+      "P50 Latency"
+    ],
+    "zhName": "尾延迟（P99 / P95 / P50）",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "平均延迟常常掩盖偶尔的严重卡顿；P99 表示“100 个请求里最慢那 1 个”也要在多少毫秒内答完（↓ 越低越好）。",
+    "roleInAI": "线上大模型服务、PD 分离与推理调度论文衡量稳定体验与 SLA 达标率的核心指标。",
+    "analogy": "像等外卖，平均 25 分钟听着不错，但如果 P99 要等 90 分钟，总有一批倒霉顾客要饿哭。",
+    "formalDefinition": "将观测响应时间按升序排列后处于第 99（或 95/50）百分位处的延迟阈值，用于刻画最差尾端体验。",
+    "mechanismIntuition": "方向 ↓。P50 即中位数看日常手感，P95/P99 看最糟卡顿；长输入 Prefill 抢占 Decode 是造成高 P99 的元凶。",
+    "prerequisites": [
+      "Goodput",
+      "Inter-Token Latency"
+    ],
+    "relatedTerms": [
+      "Chunked Prefill",
+      "Disaggregated Prefill",
+      "Inference Throughput"
+    ]
+  },
+  {
+    "id": "peak-memory",
+    "term": "Peak Memory",
+    "aliases": [
+      "Peak VRAM",
+      "VRAM",
+      "GPU Memory"
+    ],
+    "zhName": "峰值显存占用",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "整场训练或长文本推理跑下来最吃紧那一瞬间占掉了多少 GB 显卡内存——只要超过卡容量一点点就会直接 OOM 报错崩溃（↓ 越低越好）。",
+    "roleInAI": "FlashAttention、ZeRO、LoRA、量化与 KV Cache 压缩论文展示“能塞进更少显卡”的核心账单指标。",
+    "analogy": "像搬家货车平时只装一半，但拐角装大沙发那一秒车厢能不能塞下，就看峰值高度。",
+    "formalDefinition": "训练或推理生命周期内 GPU 高带宽显存（HBM/VRAM）已分配字节数的全局最大值。",
+    "mechanismIntuition": "方向 ↓。通常包含模型权重、优化器状态、梯度、前向激活值以及推理期 KV Cache（长上下文常由后者主导）。",
+    "prerequisites": [
+      "HBM",
+      "KV Cache"
+    ],
+    "relatedTerms": [
+      "Parameter Count",
+      "ZeRO",
+      "FlashAttention"
+    ]
+  },
+  {
+    "id": "compute-optimal",
+    "term": "Compute-Optimal",
+    "aliases": [
+      "IsoFLOP",
+      "IsoFLOP Curve"
+    ],
+    "zhName": "算力最优配比 / 等算力曲线",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "briefIntuition": "预算死死固定成那么多电费和显卡小时，到底该把钱花在“练一个更大的模型少看点数据”，还是“练小一点多喂海量数据”，才能压出最低损失？",
+    "roleInAI": "指导当代大模型预训练规模规划与新架构公平对比的核心方法论（IsoFLOP 曲线）。",
+    "analogy": "像预算十万元开餐馆，要在“租大店面”和“多买好食材”之间找到总利润最高的黄金配比。",
+    "formalDefinition": "在给定总训练计算预算 C（FLOPs）约束下，使最终验证损失最小化的参数量 N 与训练 Token 数 D 最优分配关系。",
+    "mechanismIntuition": "注：推理成本极高的今天，工业界常故意“过度训练（Over-training）”较小模型（喂远超 Chinchilla 比例的数据）以换取上线后更低推理开销。",
+    "prerequisites": [
+      "Chinchilla Scaling",
+      "FLOPs",
+      "Scaling Laws"
+    ],
+    "relatedTerms": [
+      "Parameter Count",
+      "Data Mixture"
+    ]
+  },
+  {
+    "id": "wall-clock-speedup",
+    "term": "Wall-Clock Speedup",
+    "aliases": [
+      "Inference Speedup",
+      "Throughput Speedup"
+    ],
+    "zhName": "实测挂钟加速比",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "不吹理论上少算了一半 FLOPs，而是真的掐表看墙上的秒表：新方法比旧方法实际快了几倍（↑ 越高越好，如 2.4×）。",
+    "roleInAI": "识别“纸面提速但显卡真跑起来反而变慢”的算法泡沫，是系统与高效 AI 论文的照妖镜。",
+    "analogy": "像别光说抄了近道少走两公里，直接看手机秒表是不是真的提前十分钟到家。",
+    "formalDefinition": "在同一目标硬件与实测端到端负载下，基线方法实际耗时与优化方法实际耗时之比（T_baseline / T_new）。",
+    "mechanismIntuition": "方向 ↑（>1× 表示真提速）。许多非结构化剪枝或稀疏注意力算子理论 FLOPs 省很多，但因访存不连续，Wall-Clock 加速比可能低于 1×。",
+    "prerequisites": [
+      "FLOPs",
+      "Arithmetic Intensity"
+    ],
+    "relatedTerms": [
+      "Inference Throughput",
+      "CUDA Graph",
+      "Kernel Fusion"
+    ]
+  }
+]

@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type {
-  TermEntry,
-  TermMatcher,
-  TranslateSentenceResponse,
+import {
+  METRIC_DIRECTION_LABELS,
+  type TermEntry,
+  type TermMatcher,
+  type TranslateSentenceResponse,
 } from '@tsl-in-ai/core';
 import {
   SelectionToolbar,
@@ -534,7 +535,11 @@ export const ReadingOverlay: React.FC<ReadingOverlayProps> = ({
             loading: false,
             streaming: false,
             offlineInstant: true,
-            translation: `${exactTerm.zhName}\n${exactTerm.briefIntuition}`,
+            translation: `${exactTerm.zhName}${
+              exactTerm.metricDirection
+                ? `（${METRIC_DIRECTION_LABELS[exactTerm.metricDirection]}）`
+                : ''
+            }\n${exactTerm.briefIntuition}`,
             notes: `作用：${exactTerm.roleInAI}`,
             matchedTerms: [exactTerm],
           });

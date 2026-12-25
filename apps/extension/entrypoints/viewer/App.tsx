@@ -5,6 +5,7 @@ import {
   BUILTIN_GLOSSARY,
   DEFAULT_USER_SETTINGS,
   DIFFICULTY_LABELS,
+  METRIC_DIRECTION_LABELS,
   TERM_DOMAIN_LABELS,
   TermMatcher,
   type TermEntry,
@@ -581,9 +582,22 @@ export const App: React.FC = () => {
                       <span className="truncate text-xs font-semibold text-slate-900">
                         {term.zhName}
                       </span>
-                      <span className="shrink-0 rounded-full border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] text-slate-600">
-                        {DIFFICULTY_LABELS[term.difficulty]}
-                      </span>
+                      <div className="flex shrink-0 items-center gap-1">
+                        {term.metricDirection && (
+                          <span
+                            className={`rounded-full border px-1.5 py-0.5 text-[10px] font-medium ${
+                              term.metricDirection === 'higher'
+                                ? 'border-teal-200 bg-teal-50 text-teal-700'
+                                : 'border-amber-200 bg-amber-50 text-amber-700'
+                            }`}
+                          >
+                            {METRIC_DIRECTION_LABELS[term.metricDirection]}
+                          </span>
+                        )}
+                        <span className="rounded-full border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] text-slate-600">
+                          {DIFFICULTY_LABELS[term.difficulty]}
+                        </span>
+                      </div>
                     </div>
                     <p className="mt-0.5 truncate text-[11px] text-slate-500">
                       {term.term} · {TERM_DOMAIN_LABELS[term.domain]}

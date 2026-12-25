@@ -497,6 +497,7 @@
     "zhName": "首字延迟",
     "domain": "llm-transformer",
     "difficulty": "beginner",
+    "metricDirection": "lower",
     "briefIntuition": "从你按下发送键，到屏幕蹦出回答第一个字中间干等的那几毫秒或几秒。",
     "roleInAI": "衡量聊天体验和实时视觉交互响应快慢的首要系统指标。",
     "analogy": "像餐厅点完菜到端上第一道前菜的时间。",

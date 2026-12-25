@@ -1,4 +1,4 @@
-import type { TermDomain, DifficultyLevel, TermEntry } from '../types/glossary';
+import type { TermDomain, DifficultyLevel, MetricDirection, TermEntry } from '../types/glossary';
 import { LLM_PRESETS, type LLMConfig } from '../types/settings';
 import {
   buildContextDeepDivePrompt,
@@ -74,9 +74,11 @@ const VALID_DOMAINS: TermDomain[] = [
   'multimodal-gen',
   'rl-decision',
   'cv-classic-ml',
+  'paper-metrics',
 ];
 
 const VALID_DIFFICULTIES: DifficultyLevel[] = ['beginner', 'intermediate', 'frontier'];
+const VALID_METRIC_DIRECTIONS: MetricDirection[] = ['higher', 'lower'];
 const STREAM_TIMEOUT_MS = 60_000;
 
 function stripLeadingFence(raw: string): string {
@@ -228,6 +230,9 @@ function parseTermEntry(raw: string, fallbackTerm: string): TermEntry {
   const difficulty = VALID_DIFFICULTIES.includes(parsed.difficulty as DifficultyLevel)
     ? (parsed.difficulty as DifficultyLevel)
     : 'intermediate';
+  const metricDirection = VALID_METRIC_DIRECTIONS.includes(parsed.metricDirection as MetricDirection)
+    ? (parsed.metricDirection as MetricDirection)
+    : undefined;
 
   return {
     id: toTermId(term),
@@ -236,6 +241,7 @@ function parseTermEntry(raw: string, fallbackTerm: string): TermEntry {
     zhName: String(parsed.zhName || term),
     domain,
     difficulty,
+    ...(metricDirection ? { metricDirection } : {}),
     briefIntuition: String(parsed.briefIntuition || ''),
     roleInAI: String(parsed.roleInAI || ''),
     analogy: String(parsed.analogy || ''),

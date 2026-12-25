@@ -321,6 +321,14 @@ export class TermMatcher {
     const direct = this.lookupNormalized(cleaned);
     if (direct) return direct;
 
+    // Paper-table @K / @threshold metric lookup: Recall@10 -> Recall@k / Recall, mAP@0.5 -> mAP
+    if (/@[0-9]+(?:\.[0-9]+)?$/.test(cleaned)) {
+      const asK = this.lookupNormalized(cleaned.replace(/@[0-9]+(?:\.[0-9]+)?$/, '@k'));
+      if (asK) return asK;
+      const base = this.lookupNormalized(cleaned.replace(/@[0-9]+(?:\.[0-9]+)?$/, ''));
+      if (base) return base;
+    }
+
     // Regular -s plural: Transformers -> Transformer, LLMs -> LLM, embeddings -> embedding
     if (cleaned.endsWith('s') && !cleaned.endsWith('ss') && cleaned.length >= 4) {
       const singular = this.lookupNormalized(cleaned.slice(0, -1));
