@@ -77,6 +77,8 @@ export interface LLMConfig {
 export interface UserSettings {
   llm: LLMConfig;
   autoRedirectArxivPdf: boolean;
+  autoTakeoverPdf: boolean;
+  enableOnLocalFiles: boolean;
   firstOccurrenceOnly: boolean;
   hoverDelayMs: number;
   aiSiteAllowlist: string[];
@@ -108,6 +110,8 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
     model: LLM_PRESETS.ollama.defaultModel,
   },
   autoRedirectArxivPdf: false,
+  autoTakeoverPdf: true,
+  enableOnLocalFiles: true,
   firstOccurrenceOnly: true,
   hoverDelayMs: 180,
   aiSiteAllowlist: [...DEFAULT_AI_SITES],

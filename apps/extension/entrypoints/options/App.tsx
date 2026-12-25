@@ -53,6 +53,7 @@ export const App: React.FC = () => {
   const [selectedDomain, setSelectedDomain] = useState<TermDomain | 'all'>('all');
   const [expandedTermId, setExpandedTermId] = useState<string | null>(null);
   const [showAllTerms, setShowAllTerms] = useState(false);
+  const [fileAccessAllowed, setFileAccessAllowed] = useState<boolean | null>(null);
   const glossarySectionRef = useRef<HTMLElement | null>(null);
 
   const loadCounts = async () => {
@@ -67,6 +68,11 @@ export const App: React.FC = () => {
   useEffect(() => {
     storage.getSettings().then(setSettings);
     loadCounts();
+    Promise.resolve(browser.extension?.isAllowedFileSchemeAccess?.())
+      .then((allowed) => {
+        if (typeof allowed === 'boolean') setFileAccessAllowed(allowed);
+      })
+      .catch(() => undefined);
     if (window.location.hash === '#glossary') {
       window.setTimeout(() => {
         glossarySectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -360,21 +366,74 @@ export const App: React.FC = () => {
           <label className="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox"
-              checked={settings.autoRedirectArxivPdf}
+              checked={settings.autoTakeoverPdf}
               onChange={(e) =>
-                setSettings((prev) => ({ ...prev, autoRedirectArxivPdf: e.target.checked }))
+                setSettings((prev) => ({
+                  ...prev,
+                  autoTakeoverPdf: e.target.checked,
+                  autoRedirectArxivPdf: e.target.checked,
+                }))
               }
               className="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
             />
             <span>
               <span className="block text-sm font-medium text-slate-800">
-                自动接管 arxiv.org/pdf/* 并用内置阅读页打开
+                自动用 TSL-in-AI 论文阅读器打开浏览器中的 PDF
               </span>
               <span className="block text-xs text-slate-500">
-                默认关闭。关闭时可在原生 PDF 标签页点击插件图标手动打开。
+                默认开启。自动接管 arXiv / OpenReview / 任意网页 PDF 及本地 file:// PDF，阅读器右上角可随时一键切回 Chrome 原生阅读器。
               </span>
             </span>
           </label>
+
+          <label className="flex items-start gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={settings.enableOnLocalFiles}
+              onChange={(e) =>
+                setSettings((prev) => ({ ...prev, enableOnLocalFiles: e.target.checked }))
+              }
+              className="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+            />
+            <span>
+              <span className="block text-sm font-medium text-slate-800">
+                在 Chrome 打开的本地文件（HTML / TXT / Markdown / LaTeX）中自动启用术语高亮
+              </span>
+              <span className="block text-xs text-slate-500">
+                默认开启。开启下方本地文件访问权限后即可直接对本地论文源码与笔记生效。
+              </span>
+            </span>
+          </label>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="font-medium text-slate-700">本地文件（file://）访问权限</span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                  fileAccessAllowed === true
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : fileAccessAllowed === false
+                      ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                      : 'bg-slate-100 text-slate-500 border border-slate-200'
+                }`}
+              >
+                {fileAccessAllowed === true
+                  ? '已开启'
+                  : fileAccessAllowed === false
+                    ? '未开启'
+                    : '请在扩展详情中查看'}
+              </span>
+            </div>
+            {fileAccessAllowed !== true && (
+              <button
+                type="button"
+                onClick={() => browser.runtime.sendMessage({ type: 'OPEN_EXTENSION_SETTINGS_PAGE' })}
+                className="rounded-lg border border-indigo-200 bg-white px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-50 cursor-pointer"
+              >
+                前往扩展详情开启
+              </button>
+            )}
+          </div>
         </section>
 
         {/* Save & Test bar */}

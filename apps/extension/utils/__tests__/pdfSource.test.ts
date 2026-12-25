@@ -194,4 +194,31 @@ describe('fetchPdfDocumentBytes', () => {
       code: 'DRIVE_AUTH_OR_PERMISSION',
     } satisfies Partial<PdfLoadError>);
   });
+
+  it('resolves local file:// PDF URLs and raises FILE_ACCESS_REQUIRED when unreadable', async () => {
+    const localPdf = resolvePdfSource('file:///Users/demo/%E8%AE%BA%E6%96%87.pdf');
+    expect(localPdf).toEqual({
+      kind: 'local-file-url',
+      url: 'file:///Users/demo/%E8%AE%BA%E6%96%87.pdf',
+      displayLabel: '论文.pdf',
+      originalInput: 'file:///Users/demo/%E8%AE%BA%E6%96%87.pdf',
+      canOpenDirectly: true,
+    });
+
+    const okBytes = await fetchPdfDocumentBytes(
+      localPdf!,
+      async () => new Response(pdfBytes(), { status: 200 }),
+    );
+    expect(isPdfMagicBytes(okBytes.data)).toBe(true);
+    expect(okBytes.filename).toBe('论文.pdf');
+
+    await expect(
+      fetchPdfDocumentBytes(localPdf!, async () => {
+        throw new TypeError('Failed to fetch');
+      }),
+    ).rejects.toMatchObject({
+      name: 'PdfLoadError',
+      code: 'FILE_ACCESS_REQUIRED',
+    } satisfies Partial<PdfLoadError>);
+  });
 });

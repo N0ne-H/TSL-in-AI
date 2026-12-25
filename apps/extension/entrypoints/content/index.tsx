@@ -15,6 +15,7 @@ import {
   PageAnnotator,
   TERM_SPAN_CLASS,
   collectVisibleSampleText,
+  isPlainTextDocument,
 } from '../../utils/domAnnotator';
 import type { ExtensionStatePayload, MessageResponse } from '../../utils/messaging';
 import { extractGoogleDriveFileId, isAdobeAcrobatWebUrl } from '../../utils/pdfSource';
@@ -134,16 +135,22 @@ const ContentApp: React.FC<ContentAppProps> = ({ initialState }) => {
     [entriesMap, masteredIds],
   );
 
+  const isLocalFile = window.location.protocol === 'file:';
+  const allowRootPre = useMemo(() => isPlainTextDocument(document), []);
   const isWhitelisted = useMemo(() => isAiSite(hostname, settings), [hostname, settings]);
   const isBlocked = useMemo(
     () =>
-      settings.siteBlocklist.some((domain) => {
-        const clean = domain.trim().toLowerCase();
-        return clean && (hostname === clean || hostname.endsWith(`.${clean}`));
-      }),
-    [hostname, settings.siteBlocklist],
+      isLocalFile
+        ? settings.siteBlocklist.includes('local-file')
+        : settings.siteBlocklist.some((domain) => {
+            const clean = domain.trim().toLowerCase();
+            return clean && (hostname === clean || hostname.endsWith(`.${clean}`));
+          }),
+    [hostname, isLocalFile, settings.siteBlocklist],
   );
-  const activeOnSite = isWhitelisted || sessionEnabled;
+  const activeOnSite = isLocalFile
+    ? (settings.enableOnLocalFiles && !isBlocked) || sessionEnabled
+    : isWhitelisted || sessionEnabled;
 
   const fullMatcherRef = useRef(fullMatcher);
   fullMatcherRef.current = fullMatcher;
@@ -186,10 +193,12 @@ const ContentApp: React.FC<ContentAppProps> = ({ initialState }) => {
   const initialAnnotateRef = useRef({
     annotationMatcher,
     firstOccurrenceOnly: settings.firstOccurrenceOnly,
+    allowRootPre,
   });
   initialAnnotateRef.current = {
     annotationMatcher,
     firstOccurrenceOnly: settings.firstOccurrenceOnly,
+    allowRootPre,
   };
 
   useEffect(() => {
@@ -200,25 +209,35 @@ const ContentApp: React.FC<ContentAppProps> = ({ initialState }) => {
     }
 
     setPromptInfo((prev) => (prev.visible ? { ...prev, visible: false } : prev));
-    const { annotationMatcher: matcher, firstOccurrenceOnly } = initialAnnotateRef.current;
+    const {
+      annotationMatcher: matcher,
+      firstOccurrenceOnly,
+      allowRootPre: rootPre,
+    } = initialAnnotateRef.current;
 
     if (!annotatorRef.current) {
-      const annotator = new PageAnnotator(matcher, firstOccurrenceOnly);
+      const annotator = new PageAnnotator(matcher, firstOccurrenceOnly, rootPre);
       annotator.start(document.body);
       annotatorRef.current = annotator;
     } else {
-      annotatorRef.current.restart(matcher, firstOccurrenceOnly, document.body);
+      annotatorRef.current.restart(matcher, firstOccurrenceOnly, document.body, rootPre);
     }
-  }, [activeOnSite, masteredKey, settings.firstOccurrenceOnly]);
+  }, [activeOnSite, masteredKey, settings.firstOccurrenceOnly, allowRootPre]);
 
   // Keep dynamic MutationObserver matcher fresh without restarting full-page annotation.
   useEffect(() => {
-    annotatorRef.current?.updateConfig(annotationMatcher, settings.firstOccurrenceOnly);
-  }, [annotationMatcher, settings.firstOccurrenceOnly]);
+    annotatorRef.current?.updateConfig(annotationMatcher, settings.firstOccurrenceOnly, allowRootPre);
+  }, [annotationMatcher, settings.firstOccurrenceOnly, allowRootPre]);
 
   // High-density AI page prompt on non-whitelisted, non-blocked pages.
   useEffect(() => {
-    if (activeOnSite || isBlocked || promptDismissed || !hostname || onDriveOrAcrobat) {
+    if (
+      activeOnSite ||
+      isBlocked ||
+      promptDismissed ||
+      (!hostname && !isLocalFile) ||
+      onDriveOrAcrobat
+    ) {
       setPromptInfo((prev) => (prev.visible ? { ...prev, visible: false } : prev));
       return;
     }
@@ -226,7 +245,7 @@ const ContentApp: React.FC<ContentAppProps> = ({ initialState }) => {
     let retryTimer: number | null = null;
 
     const runCheck = (): boolean => {
-      const sample = collectVisibleSampleText(12_000);
+      const sample = collectVisibleSampleText(12_000, allowRootPre);
       if (!sample) return false;
       const density = detectAiPageDensity(sample, fullMatcherRef.current);
       if (density.isHighDensityAiPage) {

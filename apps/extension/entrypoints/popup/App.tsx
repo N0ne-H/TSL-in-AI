@@ -11,6 +11,7 @@ export const App: React.FC = () => {
   const [settings, setSettings] = useState<UserSettings | null>(null);
   const [masteredCount, setMasteredCount] = useState(0);
   const [cachedCount, setCachedCount] = useState(0);
+  const [fileAccessAllowed, setFileAccessAllowed] = useState<boolean | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -18,7 +19,8 @@ export const App: React.FC = () => {
       storage.getSettings(),
       storage.getMasteredIds(),
       storage.getCachedTerms(),
-    ]).then(([tabs, loadedSettings, masteredIds, cachedTerms]) => {
+      Promise.resolve(browser.extension?.isAllowedFileSchemeAccess?.()).catch(() => null),
+    ]).then(([tabs, loadedSettings, masteredIds, cachedTerms, allowed]) => {
       const url = tabs[0]?.url ?? '';
       setTabUrl(url);
       try {
@@ -29,17 +31,51 @@ export const App: React.FC = () => {
       setSettings(loadedSettings);
       setMasteredCount(masteredIds.length);
       setCachedCount(Object.keys(cachedTerms).length);
+      if (typeof allowed === 'boolean') {
+        setFileAccessAllowed(allowed);
+      }
     });
   }, []);
 
-  const active = settings && hostname ? isAiSite(hostname, settings) : false;
+  const isLocalFile = tabUrl.toLowerCase().startsWith('file://');
+  const localFileName = (() => {
+    if (!isLocalFile) return '';
+    try {
+      const decoded = decodeURIComponent(new URL(tabUrl).pathname);
+      return decoded.split('/').filter(Boolean).pop() ?? decoded;
+    } catch {
+      return tabUrl.split('/').pop() ?? tabUrl;
+    }
+  })();
+
+  const localFileActive = Boolean(
+    settings && settings.enableOnLocalFiles && !settings.siteBlocklist.includes('local-file'),
+  );
+  const active = isLocalFile
+    ? localFileActive
+    : settings && hostname
+      ? isAiSite(hostname, settings)
+      : false;
   const resolvedPdf = resolvePdfSource(tabUrl);
   const isDrivePdf = resolvedPdf?.kind === 'google-drive';
   const isDirectPdf = Boolean(resolvedPdf?.canOpenDirectly);
   const isAdobeNoDrive = isAdobeAcrobatWebUrl(tabUrl) && !isDrivePdf;
 
   const toggleSite = async () => {
-    if (!settings || !hostname) return;
+    if (!settings) return;
+    if (isLocalFile) {
+      const nextBlocklist = settings.siteBlocklist.filter((d) => d !== 'local-file');
+      const nextEnable = !localFileActive;
+      const updated = await storage.saveSettings({
+        ...settings,
+        enableOnLocalFiles: nextEnable,
+        siteBlocklist: nextBlocklist,
+      });
+      setSettings(updated);
+      return;
+    }
+
+    if (!hostname) return;
     let nextAllowlist = [...settings.aiSiteAllowlist];
     let nextBlocklist = [...settings.siteBlocklist];
 
@@ -63,6 +99,11 @@ export const App: React.FC = () => {
       type: 'OPEN_PDF_VIEWER',
       pdfUrl: isDirectPdf ? tabUrl : undefined,
     });
+    window.close();
+  };
+
+  const openExtensionSettings = async () => {
+    await browser.runtime.sendMessage({ type: 'OPEN_EXTENSION_SETTINGS_PAGE' });
     window.close();
   };
 
@@ -98,17 +139,21 @@ export const App: React.FC = () => {
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <p className="truncate text-xs font-medium text-slate-800">
-              {hostname || '非网页标签页'}
+              {isLocalFile ? `本地文件 · ${localFileName}` : hostname || '非网页标签页'}
             </p>
             <p className="mt-0.5 text-[11px] text-slate-500">
-              {hostname
+              {isLocalFile
                 ? active
-                  ? '已启用自动术语下划线'
-                  : '当前站点保持静默（划选仍可用）'
-                : '可打开内置 PDF 阅读页阅读论文'}
+                  ? '本地文件已启用自动术语下划线'
+                  : '本地文件高亮已暂停（划选仍可用）'
+                : hostname
+                  ? active
+                    ? '已启用自动术语下划线'
+                    : '当前站点保持静默（划选仍可用）'
+                  : '可打开内置 PDF 阅读页阅读论文'}
             </p>
           </div>
-          {hostname && (
+          {(hostname || isLocalFile) && (
             <button
               type="button"
               onClick={toggleSite}
@@ -124,6 +169,20 @@ export const App: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Local file access shortcut */}
+      {fileAccessAllowed === false && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-800 flex items-center justify-between gap-2">
+          <span>未开启本地文件（file://）权限，无法自动接管本地 PDF。</span>
+          <button
+            type="button"
+            onClick={openExtensionSettings}
+            className="shrink-0 rounded-md border border-amber-300 bg-white px-2 py-1 text-[10px] font-medium text-amber-900 hover:bg-amber-100 cursor-pointer"
+          >
+            去开启
+          </button>
+        </div>
+      )}
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-2 text-center">

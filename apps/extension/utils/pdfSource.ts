@@ -19,9 +19,20 @@ export type ResolvedPdfSource =
       displayLabel: string;
       originalInput: string;
       canOpenDirectly: boolean;
+    }
+  | {
+      kind: 'local-file-url';
+      url: string;
+      displayLabel: string;
+      originalInput: string;
+      canOpenDirectly: boolean;
     };
 
-export type PdfLoadErrorCode = 'DRIVE_AUTH_OR_PERMISSION' | 'NOT_PDF' | 'NETWORK_ERROR';
+export type PdfLoadErrorCode =
+  | 'DRIVE_AUTH_OR_PERMISSION'
+  | 'FILE_ACCESS_REQUIRED'
+  | 'NOT_PDF'
+  | 'NETWORK_ERROR';
 
 export class PdfLoadError extends Error {
   readonly code: PdfLoadErrorCode;
@@ -267,6 +278,27 @@ export function resolvePdfSource(input: string): ResolvedPdfSource | null {
     };
   }
 
+  if (/^file:\/\//i.test(trimmed)) {
+    const parsed = parseUrlSafe(trimmed);
+    const decodedPath = (() => {
+      if (!parsed) return trimmed;
+      try {
+        return decodeURIComponent(parsed.pathname);
+      } catch {
+        return parsed.pathname;
+      }
+    })();
+    const basename = decodedPath.split('/').filter(Boolean).pop() ?? decodedPath;
+    const canOpenDirectly = decodedPath.toLowerCase().endsWith('.pdf');
+    return {
+      kind: 'local-file-url',
+      url: trimmed,
+      displayLabel: basename || trimmed,
+      originalInput: trimmed,
+      canOpenDirectly,
+    };
+  }
+
   if (/^https?:\/\//i.test(trimmed)) {
     const lower = trimmed.toLowerCase();
     const canOpenDirectly = lower.includes('.pdf');
@@ -427,6 +459,56 @@ export async function fetchPdfDocumentBytes(
       throw lastError;
     }
     throw new PdfLoadError('DRIVE_AUTH_OR_PERMISSION', DRIVE_AUTH_ERROR_MESSAGE);
+  }
+
+  if (source.kind === 'local-file-url') {
+    const readWithXhr = (): Promise<ArrayBuffer> =>
+      new Promise((resolve, reject) => {
+        if (typeof XMLHttpRequest === 'undefined') {
+          reject(new Error('XMLHttpRequest unavailable'));
+          return;
+        }
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', source.url, true);
+        xhr.responseType = 'arraybuffer';
+        xhr.onload = () => {
+          const ok = xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300);
+          if (ok && xhr.response instanceof ArrayBuffer && xhr.response.byteLength > 0) {
+            resolve(xhr.response);
+          } else {
+            reject(new Error(`XHR failed with status ${xhr.status}`));
+          }
+        };
+        xhr.onerror = () => reject(new Error('XHR network error'));
+        xhr.send();
+      });
+
+    let buffer: ArrayBuffer | null = null;
+    try {
+      const res = await fetchImpl(source.url, { redirect: 'follow' });
+      if (res.ok || res.status === 0) {
+        buffer = await res.arrayBuffer();
+      }
+    } catch {
+      // Fallback to XMLHttpRequest for file:// access in Chromium.
+    }
+
+    if (!buffer) {
+      try {
+        buffer = await readWithXhr();
+      } catch {
+        // Handled below as FILE_ACCESS_REQUIRED.
+      }
+    }
+
+    if (!buffer || !isPdfMagicBytes(buffer)) {
+      throw new PdfLoadError(
+        'FILE_ACCESS_REQUIRED',
+        '无法读取本地 file:// PDF：请先在 Chrome 扩展详情页开启「允许访问文件网址」，或直接将 PDF 文件拖入当前页面。',
+      );
+    }
+
+    return { data: buffer, filename: source.displayLabel };
   }
 
   try {

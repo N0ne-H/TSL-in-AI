@@ -80,19 +80,85 @@ export function injectHostUnderlineStyle(): void {
   document.head.appendChild(style);
 }
 
-export function extractSurroundingSentence(el: Element): string {
-  const block = el.closest('p, li, td, blockquote, h1, h2, h3, article, section, div') ?? el;
-  const text = (block.textContent ?? '').replace(/\s+/g, ' ').trim();
-  return text.slice(0, 600);
+const PLAIN_TEXT_CONTENT_TYPES = new Set([
+  'text/plain',
+  'text/markdown',
+  'text/x-tex',
+  'application/x-tex',
+]);
+
+/**
+ * Detects browser-rendered plain text, Markdown, or LaTeX documents where Chrome wraps
+ * the entire file inside a single top-level `<pre>` element directly under `document.body`.
+ */
+export function isPlainTextDocument(doc: Document = document): boolean {
+  const ct = (doc.contentType ?? '').split(';')[0]?.trim().toLowerCase() ?? '';
+  if (PLAIN_TEXT_CONTENT_TYPES.has(ct)) return true;
+  if (!doc.body) return false;
+  return (
+    doc.body.children.length === 1 &&
+    doc.body.firstElementChild?.tagName.toUpperCase() === 'PRE'
+  );
 }
 
-function isSkippedElement(el: Element | null): boolean {
+function isRootPlainTextPre(el: Element, allowRootPre: boolean): boolean {
+  if (!allowRootPre) return false;
+  const doc = el.ownerDocument ?? document;
+  return el === doc.body?.firstElementChild && el.tagName.toUpperCase() === 'PRE';
+}
+
+export function extractSurroundingSentence(el: Element): string {
+  const block = el.closest('p, li, td, blockquote, h1, h2, h3, article, section, div') ?? el;
+  const fullBlockText = (block.textContent ?? '').replace(/\s+/g, ' ').trim();
+  const inPre = Boolean(el.closest('pre'));
+
+  // For large blocks or root <pre> plain-text files, build a local window around `el`.
+  if (inPre || fullBlockText.length > 600) {
+    const center = (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const budget = Math.max(0, Math.floor((350 - center.length) / 2));
+
+    let before = '';
+    let prev: Node | null = el.previousSibling;
+    while (prev && before.length < budget) {
+      before = (prev.textContent ?? '') + before;
+      prev = prev.previousSibling;
+    }
+    before = before.replace(/\s+/g, ' ');
+    if (before.length > budget) {
+      before = before.slice(-budget);
+    }
+
+    let after = '';
+    let next: Node | null = el.nextSibling;
+    while (next && after.length < budget) {
+      after += next.textContent ?? '';
+      next = next.nextSibling;
+    }
+    after = after.replace(/\s+/g, ' ');
+    if (after.length > budget) {
+      after = after.slice(0, budget);
+    }
+
+    const windowText = `${before}${center}${after}`.replace(/\s+/g, ' ').trim();
+    if (windowText) return windowText.slice(0, 420);
+  }
+
+  return fullBlockText.slice(0, 600);
+}
+
+function isSkippedElement(el: Element | null, allowRootPre = false): boolean {
   if (!el) return true;
-  if (SKIP_TAGS.has(el.tagName.toUpperCase())) return true;
+  if (isRootPlainTextPre(el, allowRootPre)) {
+    return (el as HTMLElement).isContentEditable || Boolean(el.closest(SKIP_ANCESTOR_SELECTOR));
+  }
+  const tag = el.tagName.toUpperCase();
+  if (SKIP_TAGS.has(tag)) return true;
   if ((el as HTMLElement).isContentEditable) return true;
   if (el.closest(SKIP_ANCESTOR_SELECTOR)) return true;
   // Also skip SVG/MATH descendants whose tagName might be lowercase in XML/HTML namespaces.
-  if (el.closest('svg, math, code, pre, textarea, input, select, button')) return true;
+  if (el.closest('svg, math, code, textarea, input, select, button')) return true;
+  const closestPre = el.closest('pre');
+  if (closestPre && !isRootPlainTextPre(closestPre, allowRootPre)) return true;
   return false;
 }
 
@@ -107,11 +173,11 @@ function isOurNode(node: Node): boolean {
   return Boolean(node.parentElement?.closest('tsl-in-ai-ui'));
 }
 
-export function collectVisibleSampleText(maxChars = 12_000): string {
+export function collectVisibleSampleText(maxChars = 12_000, allowRootPre = false): string {
   if (!document.body) return '';
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      if (isSkippedElement(node.parentElement)) return NodeFilter.FILTER_REJECT;
+      if (isSkippedElement(node.parentElement, allowRootPre)) return NodeFilter.FILTER_REJECT;
       const val = node.nodeValue;
       if (!val || val.trim().length < 2) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
@@ -135,20 +201,25 @@ export function collectVisibleSampleText(maxChars = 12_000): string {
 export class PageAnnotator {
   private matcher: TermMatcher;
   private firstOccurrenceOnly: boolean;
+  private allowRootPre: boolean;
   private seenTermIds = new Set<string>();
   private observer: MutationObserver | null = null;
   private pendingNodes = new Set<Node>();
   private debounceTimer: number | null = null;
   private active = false;
 
-  constructor(matcher: TermMatcher, firstOccurrenceOnly: boolean) {
+  constructor(matcher: TermMatcher, firstOccurrenceOnly: boolean, allowRootPre = false) {
     this.matcher = matcher;
     this.firstOccurrenceOnly = firstOccurrenceOnly;
+    this.allowRootPre = allowRootPre;
   }
 
-  updateConfig(matcher: TermMatcher, firstOccurrenceOnly: boolean): void {
+  updateConfig(matcher: TermMatcher, firstOccurrenceOnly: boolean, allowRootPre?: boolean): void {
     this.matcher = matcher;
     this.firstOccurrenceOnly = firstOccurrenceOnly;
+    if (allowRootPre !== undefined) {
+      this.allowRootPre = allowRootPre;
+    }
   }
 
   isActive(): boolean {
@@ -182,10 +253,18 @@ export class PageAnnotator {
     this.observer.observe(root, { childList: true, subtree: true });
   }
 
-  restart(matcher: TermMatcher, firstOccurrenceOnly: boolean, root: Node = document.body): void {
+  restart(
+    matcher: TermMatcher,
+    firstOccurrenceOnly: boolean,
+    root: Node = document.body,
+    allowRootPre?: boolean,
+  ): void {
     this.stop(true);
     this.matcher = matcher;
     this.firstOccurrenceOnly = firstOccurrenceOnly;
+    if (allowRootPre !== undefined) {
+      this.allowRootPre = allowRootPre;
+    }
     this.start(root);
   }
 
@@ -252,20 +331,21 @@ export class PageAnnotator {
   annotateSubtree(root: Node): void {
     if (!root.isConnected && root !== document.body) return;
 
+    const allowRootPre = this.allowRootPre;
     const textNodes: Text[] = [];
     if (root.nodeType === Node.TEXT_NODE) {
       const textNode = root as Text;
       if (
-        !isSkippedElement(textNode.parentElement) &&
+        !isSkippedElement(textNode.parentElement, allowRootPre) &&
         (textNode.nodeValue?.trim().length ?? 0) >= 2
       ) {
         textNodes.push(textNode);
       }
     } else if (root.nodeType === Node.ELEMENT_NODE) {
-      if (isSkippedElement(root as Element)) return;
+      if (isSkippedElement(root as Element, allowRootPre)) return;
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
-          if (isSkippedElement(node.parentElement)) return NodeFilter.FILTER_REJECT;
+          if (isSkippedElement(node.parentElement, allowRootPre)) return NodeFilter.FILTER_REJECT;
           const value = node.nodeValue;
           if (!value || value.trim().length < 2) return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
@@ -336,7 +416,8 @@ export function extractWordOrTermAtPoint(
   if (parent.closest('tsl-in-ai-ui, .katex, .MathJax, mjx-container, [contenteditable="true"]')) {
     return null;
   }
-  if (SKIP_TAGS.has(parent.tagName.toUpperCase())) return null;
+  const allowRootPre = isPlainTextDocument(parent.ownerDocument ?? document);
+  if (isSkippedElement(parent, allowRootPre)) return null;
 
   const text = node.nodeValue ?? '';
   if (!text) return null;

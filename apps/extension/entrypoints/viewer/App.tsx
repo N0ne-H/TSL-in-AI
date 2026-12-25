@@ -14,6 +14,7 @@ import {
 import {
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   FileUp,
   Highlighter,
   Link2,
@@ -36,6 +37,7 @@ import {
   PdfLoadError,
   fetchPdfDocumentBytes,
   resolvePdfSource,
+  type PdfLoadErrorCode,
 } from '../../utils/pdfSource';
 import {
   PDF_TERM_MARK_CLASS,
@@ -298,8 +300,11 @@ export const App: React.FC = () => {
   const [scale, setScale] = useState(1.4);
   const [viewMode, setViewMode] = useState<ViewMode>('continuous');
   const [sourceLabel, setSourceLabel] = useState('');
+  const [activeSourceUrl, setActiveSourceUrl] = useState<string | null>(null);
   const [urlInput, setUrlInput] = useState('');
   const [error, setError] = useState('');
+  const [errorCode, setErrorCode] = useState<PdfLoadErrorCode | null>(null);
+  const [fileAccessAllowed, setFileAccessAllowed] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(false);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
 
@@ -368,6 +373,15 @@ export const App: React.FC = () => {
     setScale(clampScale(available / basePageSize.width));
   }, [basePageSize.width, drawerOpen]);
 
+  const handleOpenNativePdf = useCallback(async () => {
+    if (!activeSourceUrl) return;
+    await browser.runtime.sendMessage({ type: 'OPEN_NATIVE_PDF', url: activeSourceUrl });
+  }, [activeSourceUrl]);
+
+  const handleOpenExtensionSettings = useCallback(async () => {
+    await browser.runtime.sendMessage({ type: 'OPEN_EXTENSION_SETTINGS_PAGE' });
+  }, []);
+
   // Load extension state on mount and stay synced live with storage changes.
   useEffect(() => {
     (browser.runtime.sendMessage({ type: 'GET_STATE' }) as Promise<MessageResponse<ExtensionStatePayload>>)
@@ -381,6 +395,12 @@ export const App: React.FC = () => {
       .catch(() => {
         // Ignore if opened outside normal extension messaging context.
       });
+
+    Promise.resolve(browser.extension?.isAllowedFileSchemeAccess?.())
+      .then((allowed) => {
+        if (typeof allowed === 'boolean') setFileAccessAllowed(allowed);
+      })
+      .catch(() => undefined);
 
     const handleStorageChange = (
       changes: Record<string, Browser.storage.StorageChange>,
@@ -411,6 +431,7 @@ export const App: React.FC = () => {
   const loadPdfFromSource = useCallback(
     async (src: string | { data: ArrayBuffer }, label: string) => {
       setError('');
+      setErrorCode(null);
       setLoading(true);
       setPageTerms([]);
       pageFullTextsRef.current.clear();
@@ -419,13 +440,16 @@ export const App: React.FC = () => {
       try {
         let doc: pdfjsLib.PDFDocumentProxy;
         let resolvedLabel = label;
+        let nextActiveUrl: string | null = null;
 
         if (typeof src === 'string') {
           const resolved = resolvePdfSource(src);
           if (!resolved) {
-            throw new Error('请输入有效的 arXiv ID、Google Drive 链接或 PDF 网址。');
+            throw new Error('请输入有效的 arXiv ID、Google Drive 链接、本地 file:// 或 PDF 网址。');
           }
           resolvedLabel = resolved.displayLabel;
+          nextActiveUrl =
+            resolved.kind === 'google-drive' ? resolved.originalInput : resolved.url;
 
           try {
             const fetched = await fetchPdfDocumentBytes(resolved);
@@ -456,9 +480,12 @@ export const App: React.FC = () => {
         setPageNum(1);
         setPageInput('1');
         setSourceLabel(resolvedLabel);
+        setActiveSourceUrl(nextActiveUrl);
       } catch (err) {
         setPdfDoc(null);
         setNumPages(0);
+        setActiveSourceUrl(typeof src === 'string' ? src : null);
+        setErrorCode(err instanceof PdfLoadError ? err.code : null);
         setError(err instanceof Error ? err.message : 'PDF 加载失败，请检查链接或文件是否有效。');
       } finally {
         setLoading(false);
@@ -824,6 +851,18 @@ export const App: React.FC = () => {
                 <List className="h-3.5 w-3.5" />
                 本页术语 ({pageTerms.length})
               </button>
+
+              {activeSourceUrl && (
+                <button
+                  type="button"
+                  onClick={handleOpenNativePdf}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  title="切回 Chrome 原生 PDF 阅读器打开当前文档"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  原生打开
+                </button>
+              )}
             </>
           )}
 
@@ -843,22 +882,33 @@ export const App: React.FC = () => {
       <div className="relative flex flex-1">
         <main ref={mainRef} className="flex flex-1 flex-col items-center overflow-auto p-6">
           {error && (
-            <div className="mb-4 flex max-w-xl flex-col gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs leading-relaxed text-rose-700 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-4 flex max-w-2xl flex-col gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs leading-relaxed text-rose-700 sm:flex-row sm:items-center sm:justify-between">
               <span>{error}</span>
-              <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100">
-                <FileUp className="h-3.5 w-3.5" />
-                选择本地 PDF
-                <input
-                  type="file"
-                  accept="application/pdf,.pdf"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) handleFile(file);
-                    e.target.value = '';
-                  }}
-                />
-              </label>
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
+                {errorCode === 'FILE_ACCESS_REQUIRED' && (
+                  <button
+                    type="button"
+                    onClick={handleOpenExtensionSettings}
+                    className="inline-flex items-center justify-center rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 hover:bg-amber-100 cursor-pointer"
+                  >
+                    去开启本地文件权限
+                  </button>
+                )}
+                <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100">
+                  <FileUp className="h-3.5 w-3.5" />
+                  选择本地 PDF
+                  <input
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) handleFile(file);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+              </div>
             </div>
           )}
 
@@ -873,6 +923,18 @@ export const App: React.FC = () => {
               <p className="mt-2 text-xs leading-relaxed text-slate-500">
                 已完整接入连续滚动阅读、PDF.js 文本层跨词组术语高亮、↑/↓ 指标方向徽标、悬停精讲与流式划句翻译（零外部 CDN）。
               </p>
+              {fileAccessAllowed === false && (
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[11px] text-amber-800">
+                  <span>开启「允许访问文件网址」即可自动接管双击/拖入 Chrome 的任意本地 PDF</span>
+                  <button
+                    type="button"
+                    onClick={handleOpenExtensionSettings}
+                    className="rounded-md border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-medium text-amber-900 hover:bg-amber-100 cursor-pointer"
+                  >
+                    去开启
+                  </button>
+                </div>
+              )}
             </div>
           )}
 

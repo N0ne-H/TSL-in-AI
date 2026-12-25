@@ -16,9 +16,18 @@ import {
 } from '../utils/messaging';
 import { storage } from '../utils/storage';
 import { resolvePdfSource } from '../utils/pdfSource';
+import {
+  NativeBypassTracker,
+  appendNativeBypassHash,
+  isLocalPdfFileUrl,
+  shouldTakeoverHttpPdfResponse,
+  shouldTakeoverTabUrl,
+} from '../utils/pdfTakeover';
+import type { UserSettings } from '@tsl-in-ai/core';
 
-const ARXIV_PDF_RE = /^https?:\/\/arxiv\.org\/pdf\/([^?#]+?)(?:\.pdf)?(?:[?#].*)?$/i;
 const PDF_VIEWER_MENU_ID = 'tsl-open-in-pdf-viewer';
+const nativeBypass = new NativeBypassTracker();
+let autoTakeoverPdfCache = true;
 
 let cachedMatcherKey: string | null = null;
 let cachedMatcher: TermMatcher | null = null;
@@ -65,7 +74,10 @@ async function handleSiteRule(hostname: string, mode: 'allow' | 'block'): Promis
   return { ok: true, data: updated };
 }
 
-async function handleMessage(message: ExtensionMessage): Promise<MessageResponse> {
+async function handleMessage(
+  message: ExtensionMessage,
+  sender?: { tab?: { id?: number } },
+): Promise<MessageResponse> {
   switch (message.type) {
     case 'GET_STATE': {
       const [masteredIds, cachedTerms, settings] = await Promise.all([
@@ -133,6 +145,22 @@ async function handleMessage(message: ExtensionMessage): Promise<MessageResponse
       return { ok: true };
     }
 
+    case 'OPEN_NATIVE_PDF': {
+      const tabId = sender?.tab?.id;
+      if (typeof tabId === 'number') {
+        nativeBypass.mark(tabId, message.url);
+        await browser.tabs.update(tabId, { url: message.url });
+      } else {
+        await browser.tabs.create({ url: appendNativeBypassHash(message.url) });
+      }
+      return { ok: true };
+    }
+
+    case 'OPEN_EXTENSION_SETTINGS_PAGE': {
+      await browser.tabs.create({ url: `chrome://extensions/?id=${browser.runtime.id}` });
+      return { ok: true };
+    }
+
     case 'OPEN_OPTIONS': {
       await browser.runtime.openOptionsPage();
       return { ok: true };
@@ -157,6 +185,13 @@ async function handleMessage(message: ExtensionMessage): Promise<MessageResponse
 }
 
 export default defineBackground(() => {
+  storage
+    .getSettings()
+    .then((settings) => {
+      autoTakeoverPdfCache = settings.autoTakeoverPdf;
+    })
+    .catch(() => undefined);
+
   browser.runtime.onInstalled.addListener(() => {
     Promise.resolve(browser.contextMenus?.removeAll?.())
       .catch(() => undefined)
@@ -178,14 +213,19 @@ export default defineBackground(() => {
   });
 
   browser.storage.onChanged.addListener((changes, areaName) => {
-    if (areaName === 'local' && changes.tsl_cached_terms) {
+    if (areaName !== 'local') return;
+    if (changes.tsl_cached_terms) {
       invalidateMatcherCache();
+    }
+    if (changes.tsl_settings?.newValue) {
+      const next = changes.tsl_settings.newValue as Partial<UserSettings>;
+      autoTakeoverPdfCache = next.autoTakeoverPdf ?? true;
     }
   });
 
-  browser.runtime.onMessage.addListener((rawMessage, _sender, sendResponse) => {
+  browser.runtime.onMessage.addListener((rawMessage, sender, sendResponse) => {
     const message = rawMessage as ExtensionMessage;
-    handleMessage(message)
+    handleMessage(message, sender)
       .then((res) => sendResponse(res))
       .catch((err: unknown) => {
         const text = err instanceof Error ? err.message : String(err);
@@ -303,15 +343,58 @@ export default defineBackground(() => {
     });
   });
 
-  // Optional auto-redirect for arxiv.org/pdf/* (disabled by default in settings).
-  browser.tabs.onUpdated.addListener((tabId, changeInfo) => {
-    if (!changeInfo.url) return;
-    if (!ARXIV_PDF_RE.test(changeInfo.url)) return;
-    if (changeInfo.url.startsWith(browser.runtime.getURL('/viewer.html'))) return;
+  const maybeTakeoverTabUrl = (tabId: number | undefined, rawUrl: string | undefined) => {
+    if (typeof tabId !== 'number' || tabId < 0 || !rawUrl) return;
+    const viewerBase = browser.runtime.getURL('/viewer.html');
+    if (rawUrl.startsWith(viewerBase)) return;
+    if (!shouldTakeoverTabUrl(rawUrl)) return;
+    if (nativeBypass.isBypassed(tabId, rawUrl)) return;
 
-    storage.getSettings().then((settings) => {
-      if (!settings.autoRedirectArxivPdf) return;
-      browser.tabs.update(tabId, { url: getViewerUrl(changeInfo.url) });
+    storage.getSettings().then(async (settings) => {
+      if (!settings.autoTakeoverPdf) return;
+      if (nativeBypass.isBypassed(tabId, rawUrl)) return;
+      if (isLocalPdfFileUrl(rawUrl)) {
+        try {
+          const allowed = await browser.extension?.isAllowedFileSchemeAccess?.();
+          if (allowed === false) return;
+        } catch {
+          // Proceed if API is unavailable.
+        }
+      }
+      browser.tabs.update(tabId, { url: getViewerUrl(rawUrl) });
     });
+  };
+
+  browser.tabs.onUpdated.addListener((tabId, changeInfo) => {
+    if (changeInfo.url) {
+      maybeTakeoverTabUrl(tabId, changeInfo.url);
+    }
   });
+
+  browser.tabs.onCreated?.addListener((tab) => {
+    const candidate = tab.pendingUrl || tab.url;
+    if (candidate) {
+      maybeTakeoverTabUrl(tab.id, candidate);
+    }
+  });
+
+  browser.tabs.onRemoved?.addListener((tabId) => {
+    nativeBypass.clearTab(tabId);
+  });
+
+  // Non-blocking HTTP header inspection catches any inline PDF URL (even without .pdf suffix).
+  browser.webRequest?.onHeadersReceived?.addListener(
+    (details) => {
+      if (details.tabId < 0) return undefined;
+      if (!autoTakeoverPdfCache) return undefined;
+      if (nativeBypass.isBypassed(details.tabId, details.url)) return undefined;
+      if (!shouldTakeoverHttpPdfResponse(details)) return undefined;
+      if (details.url.startsWith(browser.runtime.getURL('/viewer.html'))) return undefined;
+
+      browser.tabs.update(details.tabId, { url: getViewerUrl(details.url) });
+      return undefined;
+    },
+    { urls: ['http://*/*', 'https://*/*'], types: ['main_frame'] },
+    ['responseHeaders'],
+  );
 });

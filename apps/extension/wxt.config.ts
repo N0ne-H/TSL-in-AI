@@ -14,9 +14,10 @@ export default defineConfig({
       'activeTab',
       'tabs',
       'contextMenus',
+      'webRequest',
       'declarativeNetRequestWithHostAccess',
     ],
-    host_permissions: ['https://*/*', 'http://localhost/*', 'http://127.0.0.1/*'],
+    host_permissions: ['http://*/*', 'https://*/*', 'file://*/*'],
     declarative_net_request: {
       rule_resources: [
         {

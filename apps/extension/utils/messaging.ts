@@ -20,6 +20,8 @@ export type ExtensionMessage =
   | { type: 'TRANSLATE_SENTENCE'; sentence: string }
   | { type: 'EXPLAIN_IN_CONTEXT'; entry: TermEntry; contextSentence: string }
   | { type: 'OPEN_PDF_VIEWER'; pdfUrl?: string }
+  | { type: 'OPEN_NATIVE_PDF'; url: string }
+  | { type: 'OPEN_EXTENSION_SETTINGS_PAGE' }
   | { type: 'OPEN_OPTIONS' }
   | { type: 'SET_SITE_RULE'; hostname: string; mode: 'allow' | 'block' }
   | { type: 'TEST_LLM_CONNECTION'; config: LLMConfig }
