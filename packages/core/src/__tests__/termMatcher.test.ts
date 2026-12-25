@@ -193,6 +193,46 @@ describe('TermMatcher', () => {
     ]);
   });
 
+  it('matches paper-table metrics with @K, arrows, and units while avoiding lowercase false positives', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+    expect(matcher.lookupExact('PSNR ↑')?.id).toBe('psnr');
+    expect(matcher.lookupExact('LPIPS ↓')?.id).toBe('lpips');
+    expect(matcher.lookupExact('mIoU (%)')?.id).toBe('miou');
+    expect(matcher.lookupExact('Recall@10')?.id).toBe('recall-at-k');
+    expect(matcher.lookupExact('R@20')?.id).toBe('recall-at-k');
+    expect(matcher.lookupExact('NDCG@20')?.id).toBe('ndcg');
+    expect(matcher.lookupExact('Pass@64')?.id).toBe('pass-at-k');
+    expect(matcher.lookupExact('mAP@0.5')?.id).toBe('ap50-ap75');
+    expect(matcher.lookupExact('AP50')?.id).toBe('ap50-ap75');
+    expect(matcher.lookupExact('WER')?.id).toBe('wer');
+    expect(matcher.lookupExact('CIDEr')?.id).toBe('cider');
+    expect(matcher.lookupExact('BERTScore')?.id).toBe('bertscore');
+    expect(matcher.lookupExact('SOTA')?.id).toBe('sota');
+    expect(matcher.lookupExact('FLOPs')?.id).toBe('flops');
+    expect(matcher.lookupExact('P99 Latency')?.id).toBe('p99-latency');
+    expect(matcher.lookupExact('Mean Absolute Error')?.id).toBe('mean-absolute-error');
+
+    const tableMatches = matcher.findMatches(
+      'Our SOTA model achieves higher PSNR, SSIM, mIoU, CIDEr, and BERTScore with lower LPIPS, WER, and P99 Latency at 12 GFLOPs.',
+    );
+    expect(tableMatches.map((m) => m.entry.id)).toEqual([
+      'sota',
+      'psnr',
+      'ssim',
+      'miou',
+      'cider',
+      'bertscore',
+      'lpips',
+      'wer',
+      'p99-latency',
+      'flops',
+    ]);
+
+    expect(
+      matcher.findMatches('The kid saw a fad, wer, mos, sota, and flop in casual prose.'),
+    ).toEqual([]);
+  });
+
   it('scans a ~50KB paper text in under 100ms via Aho-Corasick', () => {
     const matcher = new TermMatcher(BUILTIN_GLOSSARY);
     const paragraph =

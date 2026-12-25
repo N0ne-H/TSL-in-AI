@@ -5,6 +5,7 @@ import {
   DIFFICULTY_LABELS,
   GLOSSARY_STATS,
   LLM_PRESETS,
+  METRIC_DIRECTION_LABELS,
   TERM_DOMAIN_LABELS,
   type ConnectionTestResult,
   type LLMProviderPresetId,
@@ -546,6 +547,17 @@ export const App: React.FC = () => {
                         <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] text-indigo-700">
                           {DIFFICULTY_LABELS[entry.difficulty]}
                         </span>
+                        {entry.metricDirection && (
+                          <span
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-medium ${
+                              entry.metricDirection === 'higher'
+                                ? 'border-teal-200 bg-teal-50 text-teal-700'
+                                : 'border-amber-200 bg-amber-50 text-amber-700'
+                            }`}
+                          >
+                            {METRIC_DIRECTION_LABELS[entry.metricDirection]}
+                          </span>
+                        )}
                       </div>
                       <p className="mt-1 line-clamp-1 text-xs text-slate-500">
                         {entry.briefIntuition}

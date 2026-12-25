@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   DIFFICULTY_LABELS,
+  METRIC_DIRECTION_LABELS,
   TERM_DOMAIN_LABELS,
   type TermEntry,
 } from '@tsl-in-ai/core';
@@ -32,6 +33,11 @@ const DIFFICULTY_BADGE_CLASSES = {
   beginner: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   intermediate: 'bg-sky-50 text-sky-700 border-sky-200',
   frontier: 'bg-violet-50 text-violet-700 border-violet-200',
+} as const;
+
+const METRIC_DIRECTION_BADGE_CLASSES = {
+  higher: 'bg-teal-50 text-teal-700 border-teal-200',
+  lower: 'bg-amber-50 text-amber-700 border-amber-200',
 } as const;
 
 export const TermCardSkeleton: React.FC<TermCardSkeletonProps> = ({
@@ -194,6 +200,13 @@ export const TermCard: React.FC<TermCardProps> = ({
         >
           {DIFFICULTY_LABELS[entry.difficulty]}
         </span>
+        {entry.metricDirection && (
+          <span
+            className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${METRIC_DIRECTION_BADGE_CLASSES[entry.metricDirection]}`}
+          >
+            {METRIC_DIRECTION_LABELS[entry.metricDirection]}
+          </span>
+        )}
       </div>
 
       {/* Compact layer */}

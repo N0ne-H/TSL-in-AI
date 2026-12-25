@@ -5,15 +5,18 @@ import visualReasoning from './data/visual-reasoning.json' with { type: 'json' }
 import multimodalGen from './data/multimodal-gen.json' with { type: 'json' };
 import rlDecision from './data/rl-decision.json' with { type: 'json' };
 import cvClassicMl from './data/cv-classic-ml.json' with { type: 'json' };
+import paperMetrics from './data/paper-metrics.json' with { type: 'json' };
 import {
   TERM_DOMAIN_LABELS,
   type DifficultyLevel,
+  type MetricDirection,
   type TermDomain,
   type TermEntry,
 } from '../types/glossary';
 
 const VALID_DOMAINS = new Set<TermDomain>(Object.keys(TERM_DOMAIN_LABELS) as TermDomain[]);
 const VALID_DIFFICULTIES = new Set<DifficultyLevel>(['beginner', 'intermediate', 'frontier']);
+const VALID_METRIC_DIRECTIONS = new Set<MetricDirection>(['higher', 'lower']);
 const CJK_CHAR_RE = /[\u4e00-\u9fff]/;
 
 function markBuiltin(entries: unknown): TermEntry[] {
@@ -31,6 +34,7 @@ export const GLOSSARY_BY_DOMAIN: Record<TermDomain, TermEntry[]> = {
   'multimodal-gen': markBuiltin(multimodalGen),
   'rl-decision': markBuiltin(rlDecision),
   'cv-classic-ml': markBuiltin(cvClassicMl),
+  'paper-metrics': markBuiltin(paperMetrics),
 };
 
 export const BUILTIN_GLOSSARY: TermEntry[] = (
@@ -52,6 +56,7 @@ export const GLOSSARY_STATS: GlossaryStats = (() => {
     'multimodal-gen': 0,
     'rl-decision': 0,
     'cv-classic-ml': 0,
+    'paper-metrics': 0,
   };
   const byDifficulty: Record<DifficultyLevel, number> = {
     beginner: 0,
@@ -104,6 +109,14 @@ export function validateGlossary(entries: TermEntry[]): string[] {
     }
     if (!VALID_DIFFICULTIES.has(entry.difficulty)) {
       errors.push(`Entry "${entry.id}" has invalid difficulty: "${String(entry.difficulty)}".`);
+    }
+    if (
+      entry.metricDirection !== undefined &&
+      !VALID_METRIC_DIRECTIONS.has(entry.metricDirection)
+    ) {
+      errors.push(
+        `Entry "${entry.id}" has invalid metricDirection: "${String(entry.metricDirection)}".`,
+      );
     }
 
     const richFields: Array<['briefIntuition' | 'roleInAI' | 'analogy' | 'formalDefinition', string | undefined]> = [

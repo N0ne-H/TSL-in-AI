@@ -33,9 +33,10 @@ export function buildExplainTermPrompt(req: ExplainTermRequest): ChatPromptMessa
         '请严格按以下字段顺序输出（便于流式展示）：' +
         'zhName (标准中文名), briefIntuition (一句话白话直觉，≤35字), roleInAI (在 AI 中的作用，≤35字), ' +
         'analogy (1个生活类比，≤35字), formalDefinition (严谨学术定义，≤60字), ' +
-        'domain (dl-foundations | llm-transformer | infra-systems | visual-reasoning | multimodal-gen | rl-decision | cv-classic-ml 之一), ' +
+        'domain (dl-foundations | llm-transformer | infra-systems | visual-reasoning | multimodal-gen | rl-decision | cv-classic-ml | paper-metrics 之一), ' +
         'difficulty (beginner | intermediate | frontier 之一), term (英文原词), ' +
-        'aliases (string[]，最多2个), prerequisites (string[]，最多3个英文术语), relatedTerms (string[]，最多3个英文术语)。',
+        'aliases (string[]，最多2个), prerequisites (string[]，最多3个英文术语), relatedTerms (string[]，最多3个英文术语), ' +
+        'metricDirection ("higher" | "lower"，仅评估指标词条输出，否则省略)。',
     },
     {
       role: 'user',

@@ -9,15 +9,16 @@ import { TermMatcher } from '../matcher/termMatcher';
 import type { TermDomain } from '../types/glossary';
 
 describe('BUILTIN_GLOSSARY', () => {
-  it('contains 500-800 validated entries with zero errors', () => {
+  it('contains 600-900 validated entries with zero errors', () => {
     const errors = validateGlossary(BUILTIN_GLOSSARY);
     expect(errors).toEqual([]);
-    expect(BUILTIN_GLOSSARY.length).toBeGreaterThanOrEqual(500);
-    expect(BUILTIN_GLOSSARY.length).toBeLessThanOrEqual(800);
+    expect(BUILTIN_GLOSSARY.length).toBeGreaterThanOrEqual(600);
+    expect(BUILTIN_GLOSSARY.length).toBeLessThanOrEqual(900);
     expect(GLOSSARY_STATS.total).toBe(BUILTIN_GLOSSARY.length);
+    expect(BUILTIN_GLOSSARY.filter((e) => e.metricDirection).length).toBeGreaterThanOrEqual(60);
   });
 
-  it('keeps each domain JSON pure and gives infra-systems and visual-reasoning deep coverage', () => {
+  it('keeps each domain JSON pure and gives infra-systems, visual-reasoning, and paper-metrics deep coverage', () => {
     const domains: TermDomain[] = [
       'dl-foundations',
       'llm-transformer',
@@ -26,6 +27,7 @@ describe('BUILTIN_GLOSSARY', () => {
       'multimodal-gen',
       'rl-decision',
       'cv-classic-ml',
+      'paper-metrics',
     ];
 
     for (const domain of domains) {
@@ -40,9 +42,10 @@ describe('BUILTIN_GLOSSARY', () => {
 
     expect(GLOSSARY_BY_DOMAIN['infra-systems'].length).toBeGreaterThanOrEqual(60);
     expect(GLOSSARY_BY_DOMAIN['visual-reasoning'].length).toBeGreaterThanOrEqual(80);
+    expect(GLOSSARY_BY_DOMAIN['paper-metrics'].length).toBeGreaterThanOrEqual(80);
   });
 
-  it('preserves all original seed IDs and key 2025-2026 concepts', () => {
+  it('preserves all original seed IDs and key 2025-2026 & paper-metrics concepts', () => {
     const ids = new Set(BUILTIN_GLOSSARY.map((e) => e.id));
     for (const requiredId of [
       'backpropagation',
@@ -80,6 +83,20 @@ describe('BUILTIN_GLOSSARY', () => {
       'context-engineering',
       'disaggregated-prefill',
       'muon-optimizer',
+      'psnr',
+      'ssim',
+      'lpips',
+      'miou',
+      'wer',
+      'ndcg',
+      'mrr',
+      'cider',
+      'bertscore',
+      'rmse',
+      'mean-absolute-error',
+      'sota',
+      'flops',
+      'p99-latency',
     ]) {
       expect(ids.has(requiredId), `Missing expected seed id: ${requiredId}`).toBe(true);
     }
