@@ -166,6 +166,33 @@ describe('TermMatcher', () => {
     expect(matcher.findMatches('We saw mllms, vlms, moes, and vits casually.')).toEqual([]);
   });
 
+  it('matches newly added inference systems and 2025-2026 frontier terms', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+    expect(matcher.lookupExact('vLLM')?.id).toBe('vllm');
+    expect(matcher.lookupExact('vllm')?.id).toBe('vllm');
+    expect(matcher.lookupExact('SGLang')?.id).toBe('sglang');
+    expect(matcher.lookupExact('LLMs')?.id).toBe('llm');
+    expect(matcher.lookupExact('DAPO')?.id).toBe('dapo');
+    expect(matcher.lookupExact('RadixAttention')?.id).toBe('radix-attention');
+    expect(matcher.lookupExact('TensorRT-LLM')?.id).toBe('tensorrt-llm');
+    expect(matcher.lookupExact('SWE-bench')?.id).toBe('swe-bench');
+    expect(matcher.lookupExact('VL-JEPA')?.id).toBe('vl-jepa');
+
+    const found = matcher.findMatches(
+      'We serve LLMs with vLLM, SGLang (RadixAttention), and TensorRT-LLM, then evaluate DAPO on SWE-bench and VL-JEPA.',
+    );
+    expect(found.map((m) => m.entry.id)).toEqual([
+      'llm',
+      'vllm',
+      'sglang',
+      'radix-attention',
+      'tensorrt-llm',
+      'dapo',
+      'swe-bench',
+      'vl-jepa',
+    ]);
+  });
+
   it('scans a ~50KB paper text in under 100ms via Aho-Corasick', () => {
     const matcher = new TermMatcher(BUILTIN_GLOSSARY);
     const paragraph =

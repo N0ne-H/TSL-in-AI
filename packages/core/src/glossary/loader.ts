@@ -1,5 +1,6 @@
 import dlFoundations from './data/dl-foundations.json' with { type: 'json' };
 import llmTransformer from './data/llm-transformer.json' with { type: 'json' };
+import infraSystems from './data/infra-systems.json' with { type: 'json' };
 import visualReasoning from './data/visual-reasoning.json' with { type: 'json' };
 import multimodalGen from './data/multimodal-gen.json' with { type: 'json' };
 import rlDecision from './data/rl-decision.json' with { type: 'json' };
@@ -25,6 +26,7 @@ function markBuiltin(entries: unknown): TermEntry[] {
 export const GLOSSARY_BY_DOMAIN: Record<TermDomain, TermEntry[]> = {
   'dl-foundations': markBuiltin(dlFoundations),
   'llm-transformer': markBuiltin(llmTransformer),
+  'infra-systems': markBuiltin(infraSystems),
   'visual-reasoning': markBuiltin(visualReasoning),
   'multimodal-gen': markBuiltin(multimodalGen),
   'rl-decision': markBuiltin(rlDecision),
@@ -45,6 +47,7 @@ export const GLOSSARY_STATS: GlossaryStats = (() => {
   const byDomain: Record<TermDomain, number> = {
     'dl-foundations': 0,
     'llm-transformer': 0,
+    'infra-systems': 0,
     'visual-reasoning': 0,
     'multimodal-gen': 0,
     'rl-decision': 0,

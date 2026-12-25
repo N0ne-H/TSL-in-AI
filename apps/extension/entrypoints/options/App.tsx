@@ -1,18 +1,26 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  BUILTIN_GLOSSARY,
   DEFAULT_USER_SETTINGS,
+  DIFFICULTY_LABELS,
+  GLOSSARY_STATS,
   LLM_PRESETS,
+  TERM_DOMAIN_LABELS,
   type ConnectionTestResult,
   type LLMProviderPresetId,
+  type TermDomain,
   type UserSettings,
 } from '@tsl-in-ai/core';
 import {
   AlertCircle,
+  BookOpen,
   CheckCircle2,
+  ChevronDown,
   Loader2,
   RefreshCw,
   RotateCcw,
   Save,
+  Search,
   Zap,
 } from 'lucide-react';
 import { browser } from 'wxt/browser';
@@ -20,6 +28,8 @@ import type { MessageResponse } from '../../utils/messaging';
 import { storage } from '../../utils/storage';
 
 const PRESET_LIST = Object.values(LLM_PRESETS);
+const DOMAIN_LIST = Object.keys(TERM_DOMAIN_LABELS) as TermDomain[];
+const DEFAULT_VISIBLE_TERMS = 40;
 
 export const App: React.FC = () => {
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_USER_SETTINGS);
@@ -38,6 +48,12 @@ export const App: React.FC = () => {
   const [detectedModels, setDetectedModels] = useState<string[] | null>(null);
   const [detectError, setDetectError] = useState('');
 
+  const [glossaryQuery, setGlossaryQuery] = useState('');
+  const [selectedDomain, setSelectedDomain] = useState<TermDomain | 'all'>('all');
+  const [expandedTermId, setExpandedTermId] = useState<string | null>(null);
+  const [showAllTerms, setShowAllTerms] = useState(false);
+  const glossarySectionRef = useRef<HTMLElement | null>(null);
+
   const loadCounts = async () => {
     const [mastered, cached] = await Promise.all([
       storage.getMasteredIds(),
@@ -50,7 +66,32 @@ export const App: React.FC = () => {
   useEffect(() => {
     storage.getSettings().then(setSettings);
     loadCounts();
+    if (window.location.hash === '#glossary') {
+      window.setTimeout(() => {
+        glossarySectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
   }, []);
+
+  const filteredTerms = useMemo(() => {
+    const query = glossaryQuery.trim().toLowerCase();
+    return BUILTIN_GLOSSARY.filter((entry) => {
+      if (selectedDomain !== 'all' && entry.domain !== selectedDomain) {
+        return false;
+      }
+      if (!query) return true;
+      return (
+        entry.term.toLowerCase().includes(query) ||
+        entry.zhName.toLowerCase().includes(query) ||
+        entry.briefIntuition.toLowerCase().includes(query) ||
+        entry.aliases.some((alias) => alias.toLowerCase().includes(query))
+      );
+    });
+  }, [glossaryQuery, selectedDomain]);
+
+  const visibleTerms = showAllTerms
+    ? filteredTerms
+    : filteredTerms.slice(0, DEFAULT_VISIBLE_TERMS);
 
   const handlePresetChange = (presetId: LLMProviderPresetId) => {
     const preset = LLM_PRESETS[presetId];
@@ -406,6 +447,162 @@ export const App: React.FC = () => {
             重置已掌握词与缓存
           </button>
         </div>
+      </section>
+
+      {/* Built-in Glossary Browser */}
+      <section
+        id="glossary"
+        ref={glossarySectionRef}
+        className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 space-y-4 scroll-mt-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <BookOpen className="h-4 w-4 text-indigo-600" />
+            <h2 className="text-base font-semibold text-slate-900">
+              内置离线术语库（{BUILTIN_GLOSSARY.length} 词）
+            </h2>
+          </div>
+          <span className="text-xs text-slate-500">
+            匹配 {filteredTerms.length} 条
+          </span>
+        </div>
+
+        {/* Search input */}
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            type="search"
+            value={glossaryQuery}
+            onChange={(e) => {
+              setGlossaryQuery(e.target.value);
+              setShowAllTerms(false);
+            }}
+            placeholder="搜索英文术语、缩写、别名、中文名或直觉解释（如 vLLM、DAPO、JEPA）…"
+            className="w-full rounded-xl border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-indigo-500 focus:outline-none"
+          />
+        </div>
+
+        {/* Domain filter pills */}
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedDomain('all');
+              setShowAllTerms(false);
+            }}
+            className={`rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
+              selectedDomain === 'all'
+                ? 'border-indigo-600 bg-indigo-600 text-white'
+                : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            全部 ({GLOSSARY_STATS.total})
+          </button>
+          {DOMAIN_LIST.map((domain) => {
+            const active = selectedDomain === domain;
+            return (
+              <button
+                key={domain}
+                type="button"
+                onClick={() => {
+                  setSelectedDomain(domain);
+                  setShowAllTerms(false);
+                }}
+                className={`rounded-full border px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
+                  active
+                    ? 'border-indigo-600 bg-indigo-600 text-white'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                }`}
+              >
+                {TERM_DOMAIN_LABELS[domain]} ({GLOSSARY_STATS.byDomain[domain]})
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Term list */}
+        <div className="max-h-[460px] overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-200">
+          {visibleTerms.length === 0 ? (
+            <p className="p-6 text-center text-xs text-slate-500">
+              未找到匹配的内置术语，可尝试更短的关键词或切换领域。
+            </p>
+          ) : (
+            visibleTerms.map((entry) => {
+              const expanded = expandedTermId === entry.id;
+              return (
+                <div key={entry.id} className="bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setExpandedTermId(expanded ? null : entry.id)}
+                    className="flex w-full items-start justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-50 cursor-pointer"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <span className="text-sm font-semibold text-slate-900">{entry.term}</span>
+                        <span className="text-xs text-slate-600">{entry.zhName}</span>
+                        <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">
+                          {TERM_DOMAIN_LABELS[entry.domain]}
+                        </span>
+                        <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] text-indigo-700">
+                          {DIFFICULTY_LABELS[entry.difficulty]}
+                        </span>
+                      </div>
+                      <p className="mt-1 line-clamp-1 text-xs text-slate-500">
+                        {entry.briefIntuition}
+                      </p>
+                    </div>
+                    <ChevronDown
+                      className={`mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+                        expanded ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {expanded && (
+                    <div className="space-y-2 border-t border-slate-100 bg-slate-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700">
+                      {entry.aliases.length > 0 && (
+                        <p>
+                          <span className="font-medium text-slate-500">别名 / 缩写：</span>
+                          {entry.aliases.join('、')}
+                        </p>
+                      )}
+                      <p>
+                        <span className="font-medium text-indigo-700">一句话直觉：</span>
+                        {entry.briefIntuition}
+                      </p>
+                      <p>
+                        <span className="font-medium text-slate-800">在 AI 中的角色：</span>
+                        {entry.roleInAI}
+                      </p>
+                      <p>
+                        <span className="font-medium text-amber-700">生活类比：</span>
+                        {entry.analogy}
+                      </p>
+                      <p className="text-slate-500">
+                        <span className="font-medium text-slate-600">正式定义：</span>
+                        {entry.formalDefinition}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {filteredTerms.length > DEFAULT_VISIBLE_TERMS && (
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllTerms((prev) => !prev)}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 cursor-pointer"
+            >
+              {showAllTerms
+                ? `收起至前 ${DEFAULT_VISIBLE_TERMS} 条`
+                : `显示全部 ${filteredTerms.length} 条`}
+            </button>
+          </div>
+        )}
       </section>
     </div>
   );

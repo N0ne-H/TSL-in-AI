@@ -124,10 +124,20 @@ export const App: React.FC = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-2 text-center">
-        <div className="rounded-lg border border-slate-200 bg-white py-2">
+        <button
+          type="button"
+          onClick={async () => {
+            await browser.tabs.create({
+              url: `${browser.runtime.getURL('/options.html')}#glossary`,
+            });
+            window.close();
+          }}
+          title="点击浏览全部内置术语"
+          className="rounded-lg border border-slate-200 bg-white py-2 transition hover:border-indigo-300 hover:bg-indigo-50/70 cursor-pointer"
+        >
           <p className="text-sm font-semibold text-indigo-700">{BUILTIN_GLOSSARY.length}</p>
           <p className="text-[10px] text-slate-500">内置术语</p>
-        </div>
+        </button>
         <div className="rounded-lg border border-slate-200 bg-white py-2">
           <p className="text-sm font-semibold text-amber-600">{cachedCount}</p>
           <p className="text-[10px] text-slate-500">AI 缓存</p>
