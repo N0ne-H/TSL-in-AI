@@ -45,9 +45,9 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
 use windows::Win32::UI::WindowsAndMessaging::{
     CallNextHookEx, DispatchMessageW, GetCursorPos, GetForegroundWindow, GetMessageW,
     GetWindowLongPtrW, GetWindowThreadProcessId, SetWindowLongPtrW, SetWindowPos,
-    SetWindowsHookExW, TranslateMessage, UnhookWindowsHookEx, GWL_EXSTYLE, HWND_TOPMOST, MSG,
-    MSLLHOOKSTRUCT, SWP_NOACTIVATE, SWP_SHOWWINDOW, WH_MOUSE_LL, WM_LBUTTONDOWN, WM_LBUTTONUP,
-    WM_MBUTTONDOWN, WM_MOUSEWHEEL, WM_RBUTTONDOWN, WS_EX_TOOLWINDOW,
+    SetWindowsHookExW, ShowWindow, TranslateMessage, UnhookWindowsHookEx, GWL_EXSTYLE,
+    HWND_TOPMOST, MSG, MSLLHOOKSTRUCT, SWP_NOACTIVATE, SW_HIDE, SW_SHOWNOACTIVATE, WH_MOUSE_LL,
+    WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MOUSEWHEEL, WM_RBUTTONDOWN, WS_EX_TOOLWINDOW,
 };
 
 use crate::platform::MonitorRect;
@@ -373,10 +373,21 @@ pub fn show_window_no_activate(window: &WebviewWindow, x: i32, y: i32, width: i3
                 y,
                 width.max(1),
                 height.max(1),
-                SWP_NOACTIVATE | SWP_SHOWWINDOW,
+                SWP_NOACTIVATE,
             );
+            let _ = ShowWindow(hwnd, SW_SHOWNOACTIVATE);
         }
     }
+}
+
+pub fn hide_window_force(window: &WebviewWindow) {
+    if let Ok(raw_hwnd) = window.hwnd() {
+        unsafe {
+            let hwnd = HWND(raw_hwnd.0 as *mut c_void);
+            let _ = ShowWindow(hwnd, SW_HIDE);
+        }
+    }
+    let _ = window.hide();
 }
 
 unsafe extern "system" fn mouse_hook_proc(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
@@ -535,10 +546,7 @@ pub fn start_mouse_selection_hook(app: AppHandle) {
 }
 
 fn hide_trigger_now(app: &AppHandle) {
-    set_visible_trigger_rect(None);
-    if let Some(win) = app.get_webview_window("trigger") {
-        let _ = win.hide();
-    }
+    crate::hide_trigger_window(app);
 }
 
 fn encode_rgba_png_data_url(rgba: &[u8], width: u32, height: u32) -> Result<String, String> {

@@ -74,7 +74,7 @@ jobs:
           ### 2. Windows 桌面版（支持 Chrome 原生高清 PDF / Adobe / Word 划词与截图查词）
           - **安装包（推荐）**：\`tsl-in-ai-desktop-${TAG}-windows-x64-setup.exe\`，双击安装后即可使用（默认最小化到右下角托盘）。
           - **免安装便携版**：\`tsl-in-ai-desktop-${TAG}-windows-x64-portable.exe\`，下载双击直接运行。
-          - **常用操作**：选中文本自动出「AI 查」浮标 · \`Alt+Q\` 强制划词查词 · \`Alt+S\` 框选截图离线识别（Windows 自带 OCR）。
+          - **常用操作**：选中文本自动出「Extract」浮标 · \`Alt+Q\` 强制划词查词 · \`Alt+S\` 框选截图离线识别（Windows 自带 OCR）。
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then

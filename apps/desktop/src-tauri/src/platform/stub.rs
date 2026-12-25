@@ -34,6 +34,10 @@ pub fn show_window_no_activate(window: &WebviewWindow, x: i32, y: i32, width: i3
     let _ = window.show();
 }
 
+pub fn hide_window_force(window: &WebviewWindow) {
+    let _ = window.hide();
+}
+
 pub fn start_mouse_selection_hook(_app: AppHandle) {}
 
 pub fn capture_active_monitor() -> Result<(CapturedMonitor, String), String> {

@@ -92,6 +92,8 @@ impl AppState {
     pub fn new(initial_runtime: DesktopRuntimeConfig) -> Self {
         let local_client = reqwest::Client::builder()
             .no_proxy()
+            .tcp_nodelay(true)
+            .pool_idle_timeout(std::time::Duration::from_secs(90))
             .build()
             .unwrap_or_else(|_| reqwest::Client::new());
         let remote_client = reqwest::Client::builder()

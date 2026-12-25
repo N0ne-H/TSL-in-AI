@@ -17,7 +17,7 @@ export interface DesktopSettings {
 export const DEFAULT_DESKTOP_SETTINGS: DesktopSettings = {
   llm: {
     presetId: 'ollama',
-    baseUrl: LLM_PRESETS.ollama.baseUrl,
+    baseUrl: 'http://127.0.0.1:11434/v1',
     apiKey: '',
     model: LLM_PRESETS.ollama.defaultModel,
   },
