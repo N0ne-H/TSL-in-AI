@@ -67,11 +67,91 @@ jobs:
           TAG: ${{ steps.asset.outputs.tag }}
           ASSET: ${{ steps.asset.outputs.asset }}
         run: |
+          NOTES=$(cat <<EOF
+          ### 1. Chrome / Edge 浏览器插件（\`${ASSET}\`）
+          下载解压到固定文件夹（确保目录内直接包含 \`manifest.json\`），在 \`chrome://extensions/\`（或 \`edge://extensions/\`）开启「开发者模式」后点击「加载已解压的扩展程序」选中解压后的文件夹即可。
+
+          ### 2. Windows 桌面版（支持 Chrome 原生高清 PDF / Adobe / Word 划词与截图查词）
+          - **安装包（推荐）**：\`tsl-in-ai-desktop-${TAG}-windows-x64-setup.exe\`，双击安装后即可使用（默认最小化到右下角托盘）。
+          - **免安装便携版**：\`tsl-in-ai-desktop-${TAG}-windows-x64-portable.exe\`，下载双击直接运行。
+          - **常用操作**：选中文本自动出「AI 查」浮标 · \`Alt+Q\` 强制划词查词 · \`Alt+S\` 框选截图离线识别（Windows 自带 OCR）。
+          EOF
+          )
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$ASSET" --clobber
+            gh release edit "$TAG" --notes "$NOTES"
           else
             gh release create "$TAG" "$ASSET" \
               --target "${{ github.sha }}" \
               --title "TSL-in-AI ${TAG}" \
-              --notes "下载附件 \`${ASSET}\` 并解压到固定文件夹（确保目录内直接包含 \`manifest.json\`），在 Chrome/Edge 打开 \`chrome://extensions/\`（或 \`edge://extensions/\`），开启「开发者模式」后点击「加载已解压的扩展程序」选中解压后的文件夹即可。"
+              --notes "$NOTES"
           fi
+
+  release-desktop-windows:
+    needs: release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Tauri Windows app and NSIS installer
+        run: pnpm --filter @tsl-in-ai/desktop tauri build --bundles nsis
+
+      - name: Prepare desktop release assets
+        id: desktop_asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          PORTABLE_SRC="apps/desktop/src-tauri/target/release/tsl-in-ai-desktop.exe"
+          SETUP_SRC="$(ls apps/desktop/src-tauri/target/release/bundle/nsis/*-setup.exe | head -n 1)"
+          PORTABLE_ASSET="tsl-in-ai-desktop-${TAG}-windows-x64-portable.exe"
+          SETUP_ASSET="tsl-in-ai-desktop-${TAG}-windows-x64-setup.exe"
+          cp "$PORTABLE_SRC" "$PORTABLE_ASSET"
+          cp "$SETUP_SRC" "$SETUP_ASSET"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "portable=$PORTABLE_ASSET" >> "$GITHUB_OUTPUT"
+          echo "setup=$SETUP_ASSET" >> "$GITHUB_OUTPUT"
+
+      - name: Upload desktop workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tsl-in-ai-desktop-${{ steps.desktop_asset.outputs.tag }}-windows-x64
+          path: |
+            ${{ steps.desktop_asset.outputs.setup }}
+            ${{ steps.desktop_asset.outputs.portable }}
+
+      - name: Attach Windows desktop assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.desktop_asset.outputs.tag }}
+          SETUP_ASSET: ${{ steps.desktop_asset.outputs.setup }}
+          PORTABLE_ASSET: ${{ steps.desktop_asset.outputs.portable }}
+        shell: bash
+        run: |
+          gh release upload "$TAG" "$SETUP_ASSET" "$PORTABLE_ASSET" --clobber
+

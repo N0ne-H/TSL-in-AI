@@ -1,0 +1,90 @@
+import { LLM_PRESETS, type LLMConfig } from '@tsl-in-ai/core';
+
+export type SelectionTriggerMode = 'icon' | 'direct';
+export type LookupSource = 'selection' | 'hotkey' | 'ocr' | 'manual';
+export type MainTab = 'workbench' | 'glossary' | 'settings';
+
+export interface DesktopSettings {
+  llm: LLMConfig;
+  autoSelectionEnabled: boolean;
+  selectionTriggerMode: SelectionTriggerMode;
+  lookupShortcut: string;
+  snipShortcut: string;
+  skipTerminals: boolean;
+  startMinimized: boolean;
+}
+
+export const DEFAULT_DESKTOP_SETTINGS: DesktopSettings = {
+  llm: {
+    presetId: 'ollama',
+    baseUrl: LLM_PRESETS.ollama.baseUrl,
+    apiKey: '',
+    model: LLM_PRESETS.ollama.defaultModel,
+  },
+  autoSelectionEnabled: true,
+  selectionTriggerMode: 'icon',
+  lookupShortcut: 'Alt+Q',
+  snipShortcut: 'Alt+S',
+  skipTerminals: true,
+  startMinimized: false,
+};
+
+export const LOOKUP_SHORTCUT_PRESETS = [
+  'Alt+Q',
+  'Alt+D',
+  'Ctrl+Alt+Q',
+  'Ctrl+Shift+D',
+  'F2',
+] as const;
+
+export const SNIP_SHORTCUT_PRESETS = [
+  'Alt+S',
+  'Alt+X',
+  'Ctrl+Alt+S',
+  'Ctrl+Shift+S',
+  'F4',
+] as const;
+
+export interface LookupHistoryItem {
+  id: string;
+  query: string;
+  mode: 'term' | 'translate';
+  summary: string;
+  source: LookupSource;
+  timestamp: number;
+}
+
+export interface LookupPayload {
+  text: string;
+  source: LookupSource;
+  nonce: number;
+  anchorX: number;
+  anchorY: number;
+}
+
+export interface SnipReadyPayload {
+  imageDataUrl: string;
+  width: number;
+  height: number;
+  nonce: number;
+}
+
+export interface RuntimeConfigPayload {
+  autoSelectionEnabled: boolean;
+  selectionTriggerMode: SelectionTriggerMode;
+  lookupShortcut: string;
+  snipShortcut: string;
+  skipTerminals: boolean;
+  startMinimized: boolean;
+}
+
+export function toRuntimeConfig(settings: DesktopSettings): RuntimeConfigPayload {
+  return {
+    autoSelectionEnabled: settings.autoSelectionEnabled,
+    selectionTriggerMode: settings.selectionTriggerMode,
+    lookupShortcut: settings.lookupShortcut,
+    snipShortcut: settings.snipShortcut,
+    skipTerminals: settings.skipTerminals,
+    startMinimized: settings.startMinimized,
+  };
+}

@@ -10,6 +10,8 @@
     "build": "pnpm -r build",
     "build:ext": "pnpm --filter @tsl-in-ai/extension build",
     "zip:ext": "pnpm --filter @tsl-in-ai/extension zip",
+    "dev:desktop": "pnpm --filter @tsl-in-ai/desktop tauri dev",
+    "build:desktop": "pnpm --filter @tsl-in-ai/desktop tauri build",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "test:watch": "vitest"

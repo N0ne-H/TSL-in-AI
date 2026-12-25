@@ -1,0 +1,102 @@
+name: Desktop CI
+
+on:
+  pull_request:
+    paths:
+      - 'apps/desktop/**'
+      - 'packages/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.base.json'
+      - '.github/workflows/desktop-ci.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/desktop/**'
+      - 'packages/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.base.json'
+      - '.github/workflows/desktop-ci.yml'
+
+jobs:
+  verify-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run typecheck, tests, and frontend builds
+        run: |
+          pnpm typecheck
+          pnpm test
+          pnpm build
+
+      - name: Test tsl-desktop-core Rust crate
+        run: cargo test --manifest-path apps/desktop/src-tauri/crates/tsl-desktop-core/Cargo.toml
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Tauri Windows app and NSIS installer
+        run: pnpm --filter @tsl-in-ai/desktop tauri build --bundles nsis
+
+      - name: Verify and stage Windows artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist-win
+          PORTABLE_SRC="apps/desktop/src-tauri/target/release/tsl-in-ai-desktop.exe"
+          SETUP_SRC="$(ls apps/desktop/src-tauri/target/release/bundle/nsis/*-setup.exe | head -n 1)"
+          test -f "$PORTABLE_SRC"
+          test -f "$SETUP_SRC"
+          cp "$PORTABLE_SRC" dist-win/tsl-in-ai-desktop-windows-x64-portable.exe
+          cp "$SETUP_SRC" dist-win/tsl-in-ai-desktop-windows-x64-setup.exe
+          ls -lh dist-win
+
+      - name: Upload Windows build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tsl-in-ai-desktop-windows-x64
+          path: dist-win/*.exe

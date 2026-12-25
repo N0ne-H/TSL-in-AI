@@ -1,0 +1,88 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TSL-in-AI",
+  "version": "0.2.0",
+  "identifier": "com.tslinai.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "TSL-in-AI 桌面版",
+        "url": "index.html?window=main",
+        "width": 920,
+        "height": 680,
+        "minWidth": 700,
+        "minHeight": 540,
+        "center": true,
+        "visible": false
+      },
+      {
+        "label": "trigger",
+        "title": "TSL-in-AI 划词浮标",
+        "url": "index.html?window=trigger",
+        "width": 96,
+        "height": 40,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "shadow": false,
+        "visible": false
+      },
+      {
+        "label": "popup",
+        "title": "TSL-in-AI 释义卡片",
+        "url": "index.html?window=popup",
+        "width": 448,
+        "height": 360,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "shadow": false,
+        "visible": false
+      },
+      {
+        "label": "snip",
+        "title": "TSL-in-AI 截图查词",
+        "url": "index.html?window=snip",
+        "width": 800,
+        "height": 600,
+        "decorations": false,
+        "transparent": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "shadow": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "languages": ["SimpChinese", "English"],
+        "installMode": "currentUser"
+      }
+    }
+  }
+}
