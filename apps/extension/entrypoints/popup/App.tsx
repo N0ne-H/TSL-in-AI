@@ -3,6 +3,7 @@ import { BUILTIN_GLOSSARY, isAiSite, type UserSettings } from '@tsl-in-ai/core';
 import { BookOpen, FileText, Power, Settings } from 'lucide-react';
 import { browser } from 'wxt/browser';
 import { storage } from '../../utils/storage';
+import { isAdobeAcrobatWebUrl, resolvePdfSource } from '../../utils/pdfSource';
 
 export const App: React.FC = () => {
   const [hostname, setHostname] = useState('');
@@ -32,6 +33,10 @@ export const App: React.FC = () => {
   }, []);
 
   const active = settings && hostname ? isAiSite(hostname, settings) : false;
+  const resolvedPdf = resolvePdfSource(tabUrl);
+  const isDrivePdf = resolvedPdf?.kind === 'google-drive';
+  const isDirectPdf = Boolean(resolvedPdf?.canOpenDirectly);
+  const isAdobeNoDrive = isAdobeAcrobatWebUrl(tabUrl) && !isDrivePdf;
 
   const toggleSite = async () => {
     if (!settings || !hostname) return;
@@ -54,11 +59,9 @@ export const App: React.FC = () => {
   };
 
   const openPdfViewer = async () => {
-    const looksLikePdf =
-      tabUrl.toLowerCase().includes('.pdf') || /^https?:\/\/arxiv\.org\/pdf\//i.test(tabUrl);
     await browser.runtime.sendMessage({
       type: 'OPEN_PDF_VIEWER',
-      pdfUrl: looksLikePdf ? tabUrl : undefined,
+      pdfUrl: isDirectPdf ? tabUrl : undefined,
     });
     window.close();
   };
@@ -148,6 +151,13 @@ export const App: React.FC = () => {
         </div>
       </div>
 
+      {/* Adobe Acrobat Web hint */}
+      {isAdobeNoDrive && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-800">
+          Adobe Acrobat 网页版限制扩展直接划词。建议回到 Google Drive 预览页一键打开（或右键菜单），或者先下载 PDF 再拖入下方阅读器。
+        </div>
+      )}
+
       {/* PDF Viewer CTA */}
       <button
         type="button"
@@ -155,7 +165,11 @@ export const App: React.FC = () => {
         className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3 py-2.5 text-xs font-medium text-white transition hover:bg-indigo-700 cursor-pointer"
       >
         <FileText className="h-4 w-4" />
-        在内置 PDF 阅读器中打开
+        {isDrivePdf
+          ? '用内置阅读器打开此 Google Drive PDF'
+          : isDirectPdf
+            ? '用内置阅读器打开此论文'
+            : '打开内置 PDF 论文阅读器'}
       </button>
 
       <p className="text-center text-[10px] text-slate-400">

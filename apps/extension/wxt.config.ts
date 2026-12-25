@@ -13,6 +13,7 @@ export default defineConfig({
       'storage',
       'activeTab',
       'tabs',
+      'contextMenus',
       'declarativeNetRequestWithHostAccess',
     ],
     host_permissions: ['https://*/*', 'http://localhost/*', 'http://127.0.0.1/*'],

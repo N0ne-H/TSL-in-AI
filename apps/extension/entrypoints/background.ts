@@ -15,8 +15,10 @@ import {
   type StreamRequest,
 } from '../utils/messaging';
 import { storage } from '../utils/storage';
+import { resolvePdfSource } from '../utils/pdfSource';
 
 const ARXIV_PDF_RE = /^https?:\/\/arxiv\.org\/pdf\/([^?#]+?)(?:\.pdf)?(?:[?#].*)?$/i;
+const PDF_VIEWER_MENU_ID = 'tsl-open-in-pdf-viewer';
 
 let cachedMatcherKey: string | null = null;
 let cachedMatcher: TermMatcher | null = null;
@@ -155,6 +157,26 @@ async function handleMessage(message: ExtensionMessage): Promise<MessageResponse
 }
 
 export default defineBackground(() => {
+  browser.runtime.onInstalled.addListener(() => {
+    Promise.resolve(browser.contextMenus?.removeAll?.())
+      .catch(() => undefined)
+      .finally(() => {
+        browser.contextMenus?.create?.({
+          id: PDF_VIEWER_MENU_ID,
+          title: '用 TSL-in-AI 论文阅读器打开',
+          contexts: ['link', 'page'],
+        });
+      });
+  });
+
+  browser.contextMenus?.onClicked?.addListener((info, tab) => {
+    if (info.menuItemId !== PDF_VIEWER_MENU_ID) return;
+    const candidate = info.linkUrl || info.pageUrl || tab?.url || '';
+    const resolved = resolvePdfSource(candidate);
+    const targetUrl = resolved?.canOpenDirectly ? getViewerUrl(candidate) : getViewerUrl();
+    browser.tabs.create({ url: targetUrl });
+  });
+
   browser.storage.onChanged.addListener((changes, areaName) => {
     if (areaName === 'local' && changes.tsl_cached_terms) {
       invalidateMatcherCache();
