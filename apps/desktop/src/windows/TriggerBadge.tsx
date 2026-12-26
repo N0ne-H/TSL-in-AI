@@ -1,5 +1,4 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
 import { safeInvoke } from '../utils/tauri';
 
 export const TriggerBadge: React.FC = () => {
@@ -12,10 +11,13 @@ export const TriggerBadge: React.FC = () => {
       <button
         type="button"
         onClick={handleClick}
-        className="flex h-7 items-center gap-1.5 rounded-full border border-slate-200/95 bg-white/95 px-3 text-[11px] font-medium tracking-wide text-slate-700 shadow-[0_6px_18px_rgba(15,23,42,0.12)] backdrop-blur-sm transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 active:bg-slate-100 cursor-pointer select-none"
+        className="flex h-[30px] items-center gap-1.5 rounded-full border border-slate-900/[0.11] bg-white/95 px-3.5 text-[13px] font-medium tracking-[-0.01em] text-slate-800 shadow-[0_8px_22px_-6px_rgba(15,23,42,0.18)] backdrop-blur-md transition-[background-color,border-color,color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:border-slate-900/[0.2] hover:bg-[#fbfcfe] hover:text-slate-950 active:scale-[0.97] cursor-pointer select-none whitespace-nowrap"
         title="Extract with TSL-in-AI"
       >
-        <Sparkles className="h-3 w-3 text-slate-400" />
+        <span
+          aria-hidden="true"
+          className="inline-flex h-2 w-2 rounded-full bg-gradient-to-tr from-[#2f5bea] via-[#0891b2] to-[#d97706]"
+        />
         <span>Extract</span>
       </button>
     </div>
