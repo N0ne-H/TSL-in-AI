@@ -9,20 +9,20 @@
 
 | 模块 | 目录 | 最新已发布 | 当前 `main` 状态 |
 | --- | --- | --- | --- |
-| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.6`（含在 `v0.2.2` Release 附件） | 随内置词库扩容待发 `v0.1.7` |
-| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.2` | 浅色画廊风 + 流动彩色数字符号背景已发布；内置词库扩容待发 `v0.2.3` |
-| 内置离线 AI 词库 | `packages/core/` | **1029 条 / 8 大领域**（待合入 PR #17） | 含 138 条 `metricDirection`（`↑ 越高越好` / `↓ 越低越好`）标注，只增不删 |
+| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.7`（含在 `v0.2.3` Release 附件） | 与 `v0.2.3` Release 同步（含 1,029 词库、138 条论文指标方向、`@tsl-in-ai/ui` 浅色画廊风升级、Google Drive / Acrobat 快捷入口、连续滚动阅读器） |
+| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.3` | 与 `v0.2.3` Release 同步（含 1,029 词库、浅色画廊风 + 流动彩色数字符号背景与浮窗排版重设计） |
+| 内置离线 AI 词库 | `packages/core/` | **1029 条 / 8 大领域** | 含 138 条 `metricDirection`（`↑ 越高越好` / `↓ 越低越好`）标注，只增不删 |
 | 共享 UI 组件 | `packages/ui/` | `@tsl-in-ai/ui` | 零扩展 API 依赖；新增 `MathGlyphFlowBackground`，同时服务扩展与桌面端 |
 
-- **当前分支基线**：`main`（`c215c7e`，PR #16 已合并）
-- **最近已发布 Release**：`v0.2.2`（含 `v0.1.6` Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
-- **待发布版本**：`v0.2.3` / `v0.1.7`（内置词库扩容 631 → 1029，待合入 PR #17 后统一打 tag 发布）
+- **当前分支基线**：`main`（PR #17 已合并）
+- **最近已发布 Release**：`v0.2.3`（含 `v0.1.7` Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
+- **待发布版本**：无（`main` 与最新 Release `v0.2.3` 同步）
 
 ---
 
 ## 2. 完整版本演进记录
 
-### `v0.2.3` / `v0.1.7`（待合入 PR #17）
+### `v0.2.3` / `v0.1.7`（PR #17 · 已发布）
 - **内置离线词库大幅扩容 631 → 1029（+398 条零冲突新词，只增不删）**，`metricDirection` 标注从 **91 → 138 条**，全库精确术语图谱连通率提升至 **99.20%**：
   - `llm-transformer`（131 → 208，+77）：稀疏注意力（MoBA / DSA / MSA）、Engram 条件记忆、Mamba-3、BLT、潜空间推理、GenRM、Rubric 奖励、Agent 记忆与安全（Sycophancy / Emergent Misalignment / Sandbagging / Sleeper Agent / CoT Monitoring / Refusal Direction）及机制可解释性（Circuit Discovery / Superposition / Transcoder / CLT / Crosscoder）。
   - `dl-foundations`（81 → 138，+57）：初始化、归一化、正则与损失（Focal / Huber / Dice / Triplet / ArcFace）、ELBO / Score SDE / Neural ODE、WSD 调度、Lion / Adafactor / Shampoo、NTK / Spectral Bias、GNN / RNN / LSTM / GRU、MAE / SimCLR / MoCo / BYOL / DINO、元学习 / 持续学习 / 联邦学习与差分隐私。
@@ -110,6 +110,6 @@
 - [x] **桌面版与共享 UI 首轮视觉重设计**（PR #16：浅色画廊底 + 流动彩色数字符号背景、`@tsl-in-ai/ui` 核心浮窗排版升级、去嵌套边框与多视口自检）
 - [x] 合并 PR #16 并打标发布 **`v0.2.2`** Release（含 `v0.1.6` 扩展包与 Windows 双 `.exe`）
 - [x] **内置离线词库扩容 631 → 1029（+398 条）**（覆盖 2025–2026 前沿架构/Agent/安全/可解释性、推理系统/内核/量化、流与视频/3D/语音生成、具身与三维几何、RL/MARL、经典 ML/CV 及基准与统计指标）
-- [ ] 提交合并词库扩容 PR 并打标发布 **`v0.2.3`** Release（含 `v0.1.7` 扩展包与 Windows 双 `.exe`）
+- [x] 合并 PR #17 并打标发布 **`v0.2.3`** Release（含 `v0.1.7` 扩展包与 Windows 双 `.exe`）
 - [ ] 结合日常读论文反馈持续微调划词触发、截图 OCR 与多模型切换体验（含轻量化本地模型 / 云端快模型引导）
 - [ ] （暂缓 / 可选）鼠标悬停感应查词（`Alt` 悬停局部截图 OCR）
