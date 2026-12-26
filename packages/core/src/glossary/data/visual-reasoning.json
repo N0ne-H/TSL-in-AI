@@ -2,7 +2,10 @@
   {
     "id": "visual-cot",
     "term": "Visual Chain-of-Thought",
-    "aliases": ["Visual CoT", "VCoT"],
+    "aliases": [
+      "Visual CoT",
+      "VCoT"
+    ],
     "zhName": "视觉思维链",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -11,13 +14,23 @@
     "analogy": "像侦探看案发现场照片，先用红笔圈出桌角钥匙和窗边脚印，再按线索推导发生了什么。",
     "formalDefinition": "引导视觉语言模型在输出最终答案前显式生成关键图像区域（如边界框或局部裁剪）及对应的中间视觉-文本推理步骤。",
     "mechanismIntuition": "常见流程为“定位关键区域 → 聚焦局部细节（Zoom-in）→ 综合推理得出答案”。",
-    "prerequisites": ["Visual Grounding", "Chain-of-Thought"],
-    "relatedTerms": ["Thinking with Images", "Multimodal Chain-of-Thought", "Set-of-Mark"]
+    "prerequisites": [
+      "Visual Grounding",
+      "Chain-of-Thought"
+    ],
+    "relatedTerms": [
+      "Thinking with Images",
+      "Multimodal Chain-of-Thought",
+      "Set-of-Mark"
+    ]
   },
   {
     "id": "thinking-with-images",
     "term": "Thinking with Images",
-    "aliases": ["Visual Thinking", "Interleaved Visual Reasoning"],
+    "aliases": [
+      "Visual Thinking",
+      "Interleaved Visual Reasoning"
+    ],
     "zhName": "带图思考 / 交错视觉推理",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -26,13 +39,23 @@
     "analogy": "像解几何题时不能光靠干想，而是会拿起尺子和放大镜在图上做标记、量角度再继续推演。",
     "formalDefinition": "在多步推理轨迹中原生交错视觉操作工具（裁剪、缩放、旋转、绘图或代码渲染）与文本思考 token，将更新后的视觉观察持续反馈给模型。",
     "mechanismIntuition": "通过强化学习训练模型自主决策“何时放大看哪里、何时信息已足够作答”。",
-    "prerequisites": ["Visual Chain-of-Thought", "Dynamic Resolution"],
-    "relatedTerms": ["Zoom-in Mechanism", "Code-Augmented Visual Reasoning", "R1-V"]
+    "prerequisites": [
+      "Visual Chain-of-Thought",
+      "Dynamic Resolution"
+    ],
+    "relatedTerms": [
+      "Zoom-in Mechanism",
+      "Code-Augmented Visual Reasoning",
+      "R1-V"
+    ]
   },
   {
     "id": "multimodal-cot",
     "term": "Multimodal Chain-of-Thought",
-    "aliases": ["Multimodal CoT", "MCoT"],
+    "aliases": [
+      "Multimodal CoT",
+      "MCoT"
+    ],
     "zhName": "多模态思维链",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -41,13 +64,22 @@
     "analogy": "像做物理图文应用题时，先在草稿纸上列出图中读到的条件，再逐步列公式算出结果。",
     "formalDefinition": "将视觉特征与文本上下文融合后分阶段生成中间推理理由（rationale）并据此推断最终答案的推理框架。",
     "mechanismIntuition": "两阶段（先理由、后答案）训练常能减少小参数多模态模型的幻觉与逻辑跳跃。",
-    "prerequisites": ["Chain-of-Thought", "Embedding"],
-    "relatedTerms": ["Visual Chain-of-Thought", "Spatial Reasoning", "Language Prior Bias"]
+    "prerequisites": [
+      "Chain-of-Thought",
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "Visual Chain-of-Thought",
+      "Spatial Reasoning",
+      "Language Prior Bias"
+    ]
   },
   {
     "id": "visual-scratchpad",
     "term": "Visual Scratchpad",
-    "aliases": ["Sketchpad Reasoning"],
+    "aliases": [
+      "Sketchpad Reasoning"
+    ],
     "zhName": "视觉草稿纸",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -56,13 +88,20 @@
     "analogy": "像学生做平面几何题绝不会空想，总要在原图上画一条虚线辅助线一看就豁然开朗。",
     "formalDefinition": "在推理循环中维护可编辑的外部图像画布，允许模型调用绘图或视觉模型向画布叠加中间视觉线索并重新观测。",
     "mechanismIntuition": "将复杂隐式空间变换外显化为人类可读且可验证的图像状态。",
-    "prerequisites": ["Thinking with Images"],
-    "relatedTerms": ["Code-Augmented Visual Reasoning", "Diagram Reasoning"]
+    "prerequisites": [
+      "Thinking with Images"
+    ],
+    "relatedTerms": [
+      "Code-Augmented Visual Reasoning",
+      "Diagram Reasoning"
+    ]
   },
   {
     "id": "visual-thought",
     "term": "Visual Thought",
-    "aliases": ["Imagined Visual State"],
+    "aliases": [
+      "Imagined Visual State"
+    ],
     "zhName": "视觉思维状态",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -71,13 +110,20 @@
     "analogy": "像你搬沙发进门前不用说话，脑子里已经自动把沙发竖起来试旋转了一遍。",
     "formalDefinition": "在推理过程中生成离散视觉 token、潜在视觉表征或中间渲染图像作为后续推理条件的状态表达。",
     "mechanismIntuition": "与纯文本 CoT 相比，对几何变换与物理动态状态更具无损表达力。",
-    "prerequisites": ["Unified Multimodal Model"],
-    "relatedTerms": ["Latent Visual Reasoning", "Thinking with Images"]
+    "prerequisites": [
+      "Unified Multimodal Model"
+    ],
+    "relatedTerms": [
+      "Latent Visual Reasoning",
+      "Thinking with Images"
+    ]
   },
   {
     "id": "latent-visual-reasoning",
     "term": "Latent Visual Reasoning",
-    "aliases": ["Continuous Visual Thought"],
+    "aliases": [
+      "Continuous Visual Thought"
+    ],
     "zhName": "潜在空间视觉推理",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -86,13 +132,21 @@
     "analogy": "像老木匠瞄一眼木榫就知道差两毫米，脑子里直接做空间比对根本不用念出来。",
     "formalDefinition": "令多模态模型在连续隐藏状态或压缩视觉潜向量上循环迭代推理步骤，而非每步解码为离散文本 token。",
     "mechanismIntuition": "大幅减少解码 token 数并保留连续视觉细节，但可读性与调试难度更高。",
-    "prerequisites": ["Latent Space", "Visual Thought"],
-    "relatedTerms": ["Visual Token Compression", "Thinking with Images"]
+    "prerequisites": [
+      "Latent Space",
+      "Visual Thought"
+    ],
+    "relatedTerms": [
+      "Visual Token Compression",
+      "Thinking with Images"
+    ]
   },
   {
     "id": "iterative-visual-refinement",
     "term": "Iterative Visual Refinement",
-    "aliases": ["Multi-Turn Visual Reasoning"],
+    "aliases": [
+      "Multi-Turn Visual Reasoning"
+    ],
     "zhName": "迭代视觉精炼",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -101,12 +155,18 @@
     "analogy": "像找钥匙时先扫一眼整个客厅，发现沙发缝反光再凑近扒开细看确认。",
     "formalDefinition": "通过多轮“假设生成 → 局部视觉证据重采样 → 结论更新”循环逐步收敛最终答案的推理策略。",
     "mechanismIntuition": "与单次前向编码相比，能有效突破单次视觉 token 预算的注意力稀释问题。",
-    "relatedTerms": ["Visual Re-inspection", "Zoom-in Mechanism", "Visual Self-Correction"]
+    "relatedTerms": [
+      "Visual Re-inspection",
+      "Zoom-in Mechanism",
+      "Visual Self-Correction"
+    ]
   },
   {
     "id": "grounded-visual-reasoning",
     "term": "Grounded Visual Reasoning",
-    "aliases": ["Evidence-Grounded Reasoning"],
+    "aliases": [
+      "Evidence-Grounded Reasoning"
+    ],
     "zhName": "有据视觉推理",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -115,13 +175,21 @@
     "analogy": "像写学术论文每引用一个数据都必须标注“见图 3 右上角柱状图”，有据可查。",
     "formalDefinition": "要求中间推理步骤与最终结论中的关键实体均显式关联至图像空间坐标、掩码或帧时间戳的推理范式。",
     "mechanismIntuition": "既便于下游自动化核验（如 IoU 校验），也方便人类快速审计模型是否真看对了。",
-    "prerequisites": ["Visual Grounding"],
-    "relatedTerms": ["Grounded Captioning", "Visual Faithfulness", "Visual Hallucination"]
+    "prerequisites": [
+      "Visual Grounding"
+    ],
+    "relatedTerms": [
+      "Grounded Captioning",
+      "Visual Faithfulness",
+      "Visual Hallucination"
+    ]
   },
   {
     "id": "visual-verification",
     "term": "Visual Verification",
-    "aliases": ["Visual Fact-Checking"],
+    "aliases": [
+      "Visual Fact-Checking"
+    ],
     "zhName": "视觉核验",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -130,12 +198,18 @@
     "analogy": "像算完应用题把得数代回原图里的刻度尺再核对一眼有没有看错单位。",
     "formalDefinition": "利用自身反思或独立验证器对照原始视觉输入校验中间命题或候选结论真实性的机制。",
     "mechanismIntuition": "常结合局部裁剪重看避免因全局缩图导致核验也一起看走眼。",
-    "relatedTerms": ["Visual Self-Correction", "Visual Hallucination", "Visual Process Reward Model"]
+    "relatedTerms": [
+      "Visual Self-Correction",
+      "Visual Hallucination",
+      "Visual Process Reward Model"
+    ]
   },
   {
     "id": "visual-self-correction",
     "term": "Visual Self-Correction",
-    "aliases": ["Visual Reflection Loop"],
+    "aliases": [
+      "Visual Reflection Loop"
+    ],
     "zhName": "视觉自我纠错",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -144,13 +218,21 @@
     "analogy": "像做选择题写到一半自己瞥一眼图例发现看反了颜色，立刻划掉重写正确答案。",
     "formalDefinition": "模型在单条推理轨迹内基于重新审视图像证据主动识别先验假设错误并修正后续推导的行为。",
     "mechanismIntuition": "真正有效的自纠错必须依赖新视觉信息回看，而非空泛的纯文字“Wait”复读。",
-    "prerequisites": ["Visual Verification"],
-    "relatedTerms": ["Visual Reflection", "Aha Moment in VLM", "Test-Time Visual Scaling"]
+    "prerequisites": [
+      "Visual Verification"
+    ],
+    "relatedTerms": [
+      "Visual Reflection",
+      "Aha Moment in VLM",
+      "Test-Time Visual Scaling"
+    ]
   },
   {
     "id": "test-time-visual-scaling",
     "term": "Test-Time Visual Scaling",
-    "aliases": ["Visual Test-Time Scaling"],
+    "aliases": [
+      "Visual Test-Time Scaling"
+    ],
     "zhName": "视觉测试时扩展",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -159,13 +241,21 @@
     "analogy": "像看一张密密麻麻的工程图纸，允许多拿放大镜检查五分钟比限一秒扫一眼准得多。",
     "formalDefinition": "在视觉推理阶段联合扩展思考 token 长度、主动视觉采样次数/分辨率及并行搜索路径以提升性能的规律。",
     "mechanismIntuition": "关键挑战在于平衡新增视觉 token 的显存成本与有效信息增益。",
-    "prerequisites": ["Test-Time Compute", "Test-Time Scaling"],
-    "relatedTerms": ["Thinking with Images", "Visual Self-Correction"]
+    "prerequisites": [
+      "Test-Time Compute",
+      "Test-Time Scaling"
+    ],
+    "relatedTerms": [
+      "Thinking with Images",
+      "Visual Self-Correction"
+    ]
   },
   {
     "id": "slow-thinking-for-vision",
     "term": "Slow Thinking for Vision",
-    "aliases": ["System 2 Visual Reasoning"],
+    "aliases": [
+      "System 2 Visual Reasoning"
+    ],
     "zhName": "视觉慢思考（系统 2 推理）",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -174,12 +264,18 @@
     "analogy": "认熟人靠一瞥直觉（快思考），数清一盘密集零件并核对型号则必须慢下来逐一清点（慢思考）。",
     "formalDefinition": "在视觉理解中通过显式长思维链、回溯检查与工具交互替代单次直觉映射的多步推理范式。",
     "mechanismIntuition": "在常规简单识图上可能略嫌啰嗦，但在数学几何、科学图表与空间推理上收益巨大。",
-    "relatedTerms": ["Visual Chain-of-Thought", "Visual Reflection", "Test-Time Visual Scaling"]
+    "relatedTerms": [
+      "Visual Chain-of-Thought",
+      "Visual Reflection",
+      "Test-Time Visual Scaling"
+    ]
   },
   {
     "id": "abstract-visual-reasoning",
     "term": "Abstract Visual Reasoning",
-    "aliases": ["AVR"],
+    "aliases": [
+      "AVR"
+    ],
     "zhName": "抽象视觉推理",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -188,12 +284,17 @@
     "analogy": "像瑞文智力测验或 ARC 网格谜题，不考你认不认识猫，只考你能不能悟出图形变换规则。",
     "formalDefinition": "从符号化或几何化视觉序列中归纳隐藏变换规律并预测未见图形状态的推理任务。",
     "mechanismIntuition": "许多擅长自然照片描述的大模型在这类零常识纯逻辑题上表现意外薄弱。",
-    "relatedTerms": ["Compositional Visual Reasoning", "Counterfactual Visual Reasoning"]
+    "relatedTerms": [
+      "Compositional Visual Reasoning",
+      "Counterfactual Visual Reasoning"
+    ]
   },
   {
     "id": "compositional-visual-reasoning",
     "term": "Compositional Visual Reasoning",
-    "aliases": ["Compositional Reasoning"],
+    "aliases": [
+      "Compositional Reasoning"
+    ],
     "zhName": "组合式视觉推理",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -202,12 +303,18 @@
     "analogy": "像按订单挑“大号、冰镇、无糖、加珍珠”奶茶，漏绑一个属性就会抓错杯子。",
     "formalDefinition": "将复杂场景分解为原子物体、属性与关系子查询，并按逻辑结构组合求解的推理能力。",
     "mechanismIntuition": "CLIP 等全球对比编码器易出现“词袋混淆”（如把红车蓝房认成蓝车红房）。",
-    "relatedTerms": ["Visual Program Synthesis", "Spatial Reasoning", "Scene Graph"]
+    "relatedTerms": [
+      "Visual Program Synthesis",
+      "Spatial Reasoning",
+      "Scene Graph"
+    ]
   },
   {
     "id": "counterfactual-visual-reasoning",
     "term": "Counterfactual Visual Reasoning",
-    "aliases": ["Counterfactual VQA"],
+    "aliases": [
+      "Counterfactual VQA"
+    ],
     "zhName": "反事实视觉推理",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -216,12 +323,19 @@
     "analogy": "像做物理思想实验：“假设现在图里没有太阳伞，椅子上的影子还会不会存在？”",
     "formalDefinition": "基于给定视觉场景施加假想干预修改某实体或条件，推断结果如何变化的因果推理任务。",
     "mechanismIntuition": "能有效揭穿只靠背诵统计共现瞎猜的模型。",
-    "relatedTerms": ["Language Prior Bias", "World Model", "Spatial Reasoning"]
+    "relatedTerms": [
+      "Language Prior Bias",
+      "World Model",
+      "Spatial Reasoning"
+    ]
   },
   {
     "id": "r1-v",
     "term": "R1-V",
-    "aliases": ["Visual RL", "RLVR for Vision"],
+    "aliases": [
+      "Visual RL",
+      "RLVR for Vision"
+    ],
     "zhName": "视觉可验证奖励强化学习",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -230,13 +344,22 @@
     "analogy": "像给学生发一堆带标准答案的几何习题，不强迫照抄解题模板，只要推对结论就加分，慢慢练出举一反三。",
     "formalDefinition": "使用基于规则或可验证结果（精确匹配、数值容差、IoU 等）的奖励函数，配合 GRPO 等 RL 算法直接优化 VLM 推理策略的范式。",
     "mechanismIntuition": "常见“少量冷启动或直接 RL + 格式与结果双重可验证奖励”，OOD 泛化常显著优于纯 SFT。",
-    "prerequisites": ["GRPO", "Verifiable Rewards"],
-    "relatedTerms": ["Verifiable Visual Reward", "IoU Reward", "Cold-Start Visual SFT"]
+    "prerequisites": [
+      "GRPO",
+      "Verifiable Rewards"
+    ],
+    "relatedTerms": [
+      "Verifiable Visual Reward",
+      "IoU Reward",
+      "Cold-Start Visual SFT"
+    ]
   },
   {
     "id": "verifiable-visual-reward",
     "term": "Verifiable Visual Reward",
-    "aliases": ["Visual Verifiable Reward"],
+    "aliases": [
+      "Visual Verifiable Reward"
+    ],
     "zhName": "可验证视觉奖励",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -245,13 +368,21 @@
     "analogy": "像给看图计数题直接拿标准个数比对，给找物体框题直接量重叠面积，毫无争议。",
     "formalDefinition": "面向多模态推理任务、通过确定性几何/数值/结构校验函数生成的客观标量奖励信号。",
     "mechanismIntuition": "通常组合格式奖励（如 `<think>...</think>` 与框格式）和任务准确度奖励。",
-    "prerequisites": ["Verifiable Rewards"],
-    "relatedTerms": ["IoU Reward", "R1-V", "Reward Hacking"]
+    "prerequisites": [
+      "Verifiable Rewards"
+    ],
+    "relatedTerms": [
+      "IoU Reward",
+      "R1-V",
+      "Reward Hacking"
+    ]
   },
   {
     "id": "visual-prm",
     "term": "Visual Process Reward Model",
-    "aliases": ["Visual PRM"],
+    "aliases": [
+      "Visual PRM"
+    ],
     "zhName": "视觉过程奖励模型",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -260,13 +391,22 @@
     "analogy": "像阅卷老师拿着原图逐行批改学生的几何证明步骤，第一步看错角就直接圈出来。",
     "formalDefinition": "以图像及当前多步图文推理前缀为输入，预测每一步中间视觉引用与逻辑推导正确性的过程验证模型。",
     "mechanismIntuition": "缓解纯靠最终结果奖励带来的“过程胡扯但碰巧蒙对”现象。",
-    "prerequisites": ["Process Reward Model", "Visual Chain-of-Thought"],
-    "relatedTerms": ["Visual Verification", "R1-V", "Test-Time Visual Scaling"]
+    "prerequisites": [
+      "Process Reward Model",
+      "Visual Chain-of-Thought"
+    ],
+    "relatedTerms": [
+      "Visual Verification",
+      "R1-V",
+      "Test-Time Visual Scaling"
+    ]
   },
   {
     "id": "iou-reward",
     "term": "IoU Reward",
-    "aliases": ["Box IoU Reward"],
+    "aliases": [
+      "Box IoU Reward"
+    ],
     "zhName": "交并比定位奖励",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -275,13 +415,22 @@
     "analogy": "像射箭打环，套得跟标准圈越严丝合缝，拿到的赏分就越高。",
     "formalDefinition": "以预测边界框与真实标注框之间的 Intersection over Union（或其阈值/GIoU 变体）构造的连续或分段 RL 奖励。",
     "mechanismIntuition": "连续 IoU 奖励比 0/1 严苛命中奖励更容易帮模型在早期冷启动时爬坡收敛。",
-    "prerequisites": ["Intersection over Union", "Verifiable Visual Reward"],
-    "relatedTerms": ["R1-V", "Visual Grounding", "Dense Reward"]
+    "prerequisites": [
+      "Intersection over Union",
+      "Verifiable Visual Reward"
+    ],
+    "relatedTerms": [
+      "R1-V",
+      "Visual Grounding",
+      "Dense Reward"
+    ]
   },
   {
     "id": "cold-start-visual-sft",
     "term": "Cold-Start Visual SFT",
-    "aliases": ["Visual Cold Start"],
+    "aliases": [
+      "Visual Cold Start"
+    ],
     "zhName": "视觉推理冷启动监督微调",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -290,13 +439,21 @@
     "analogy": "像进健身房做大重量对抗训练前，先跟着教练练几组标准热身姿势免得受伤。",
     "formalDefinition": "在视觉 RL 优化之前使用精选少量含显式观察-推理-答案轨迹的数据对基座 VLM 进行短暂 SFT 的初始化阶段。",
     "mechanismIntuition": "数据量不必庞大，关键是推理格式清晰且涵盖多样视觉题型。",
-    "prerequisites": ["Supervised Fine-Tuning", "R1-V"],
-    "relatedTerms": ["Curriculum Learning", "Rejection Sampling"]
+    "prerequisites": [
+      "Supervised Fine-Tuning",
+      "R1-V"
+    ],
+    "relatedTerms": [
+      "Curriculum Learning",
+      "Rejection Sampling"
+    ]
   },
   {
     "id": "multimodal-preference-alignment",
     "term": "Multimodal Preference Alignment",
-    "aliases": ["VLM Alignment"],
+    "aliases": [
+      "VLM Alignment"
+    ],
     "zhName": "多模态偏好对齐",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -305,13 +462,21 @@
     "analogy": "像同时给模型看两份看图作文，圈出“老实描述画面”表扬，划掉“凭空脑补猫狗”批评。",
     "formalDefinition": "在图文输入下收集忠实度、推理准确性或安全性偏好对并应用 DPO/PPO/GRPO 对齐 VLM 输出分布的方法。",
     "mechanismIntuition": "常通过扰动图像或构造细微幻觉负样本精准惩罚“不看图说话”。",
-    "prerequisites": ["Direct Preference Optimization", "RLHF"],
-    "relatedTerms": ["Visual Hallucination", "Visual Faithfulness"]
+    "prerequisites": [
+      "Direct Preference Optimization",
+      "RLHF"
+    ],
+    "relatedTerms": [
+      "Visual Hallucination",
+      "Visual Faithfulness"
+    ]
   },
   {
     "id": "visual-reflection",
     "term": "Visual Reflection",
-    "aliases": ["Re-check Visual Evidence"],
+    "aliases": [
+      "Re-check Visual Evidence"
+    ],
     "zhName": "视觉反思",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -320,12 +485,18 @@
     "analogy": "像校对表格时先算一遍总和，再倒过头重新数一眼图片里的柱子根数。",
     "formalDefinition": "在推理轨迹中显式重新审视或质疑先前的视觉观测结论并尝试替代解释的元认知步骤。",
     "mechanismIntuition": "结合真实局部重新观察（Zoom-in）比单纯口头反思有效得多。",
-    "relatedTerms": ["Visual Self-Correction", "Aha Moment in VLM", "Slow Thinking for Vision"]
+    "relatedTerms": [
+      "Visual Self-Correction",
+      "Aha Moment in VLM",
+      "Slow Thinking for Vision"
+    ]
   },
   {
     "id": "aha-moment-in-vlm",
     "term": "Aha Moment in VLM",
-    "aliases": ["Visual Aha Moment"],
+    "aliases": [
+      "Visual Aha Moment"
+    ],
     "zhName": "多模态顿悟时刻",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -334,13 +505,22 @@
     "analogy": "像孩子刷几何题突然一拍脑袋喊“哦！原来把图倒过来看就全明白啦！”",
     "formalDefinition": "在视觉 RLVR 训练中模型自发涌现推理链延长、自我质疑、回溯核验并伴随准确率跃升的阶段性现象。",
     "mechanismIntuition": "研究界也强调需区分真视觉核验顿悟与纯粹语言模板化的虚假延长。",
-    "prerequisites": ["R1-V"],
-    "relatedTerms": ["Visual Self-Correction", "Visual Reflection", "Emergent Abilities"]
+    "prerequisites": [
+      "R1-V"
+    ],
+    "relatedTerms": [
+      "Visual Self-Correction",
+      "Visual Reflection",
+      "Emergent Abilities"
+    ]
   },
   {
     "id": "set-of-mark",
     "term": "Set-of-Mark",
-    "aliases": ["SoM", "Set-of-Mark Prompting"],
+    "aliases": [
+      "SoM",
+      "Set-of-Mark Prompting"
+    ],
     "zhName": "标记集合提示",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -349,13 +529,22 @@
     "analogy": "像在全家福上给每个人头顶标个数字号码，你说“3 号递东西给 5 号”绝不会说混。",
     "formalDefinition": "借助 SAM 等视觉分割模型将图像划分为语义掩码，在原图叠加离散数字/字母标记后送入 VLM 推理的视觉提示法。",
     "mechanismIntuition": "把大模型不擅长的精确像素坐标预测转化为擅长的离散编号引用。",
-    "prerequisites": ["Visual Grounding", "Segment Anything Model"],
-    "relatedTerms": ["Visual Prompting", "Visual Chain-of-Thought", "GUI Grounding"]
+    "prerequisites": [
+      "Visual Grounding",
+      "Segment Anything Model"
+    ],
+    "relatedTerms": [
+      "Visual Prompting",
+      "Visual Chain-of-Thought",
+      "GUI Grounding"
+    ]
   },
   {
     "id": "visual-prompting",
     "term": "Visual Prompting",
-    "aliases": ["Visual Prompt"],
+    "aliases": [
+      "Visual Prompt"
+    ],
     "zhName": "视觉提示",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -364,12 +553,19 @@
     "analogy": "像看诊时直接用手指点一下疼的位置，比口头描述半天方位准确多了。",
     "formalDefinition": "通过在输入图像像素空间叠加点、框、掩码、涂鸦、编号或可学习视觉 token 来条件化引导模型推理的提示技术。",
     "mechanismIntuition": "既可免训练直接叠加在图片上，也可通过少量训练强化模型读懂视觉标记。",
-    "relatedTerms": ["Set-of-Mark", "Pointing Grounding", "Region-Level Understanding"]
+    "relatedTerms": [
+      "Set-of-Mark",
+      "Pointing Grounding",
+      "Region-Level Understanding"
+    ]
   },
   {
     "id": "visual-grounding",
     "term": "Visual Grounding",
-    "aliases": ["Referring Expression Comprehension", "REC"],
+    "aliases": [
+      "Referring Expression Comprehension",
+      "REC"
+    ],
     "zhName": "视觉定位 / 图文对齐定位",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -378,13 +574,22 @@
     "analogy": "像玩“大家来找茬”或“找威利”，听完“穿红白条纹衫站在船头的人”立刻用手指出来。",
     "formalDefinition": "给定图像与自然语言指代表达式，预测目标区域精确空间位置（边界框 [x1,y1,x2,y2] 或掩码）的跨模态任务。",
     "mechanismIntuition": "在视觉推理模型中通常以离散坐标 token 或特殊定位标记自回归输出。",
-    "prerequisites": ["Vision Transformer", "Embedding"],
-    "relatedTerms": ["Referring Expression Generation", "Visual Chain-of-Thought", "Set-of-Mark"]
+    "prerequisites": [
+      "Vision Transformer",
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "Referring Expression Generation",
+      "Visual Chain-of-Thought",
+      "Set-of-Mark"
+    ]
   },
   {
     "id": "referring-expression-generation",
     "term": "Referring Expression Generation",
-    "aliases": ["REG"],
+    "aliases": [
+      "REG"
+    ],
     "zhName": "指代表达式生成",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -393,13 +598,20 @@
     "analogy": "如果照片里有三只猫，不能只说“猫”，得说“趴在蓝色靠垫上打哈欠的那只橘猫”。",
     "formalDefinition": "给定图像及特定目标区域边界框，生成能够无歧义区分该目标与其余物体的自然语言描述的任务。",
     "mechanismIntuition": "常与 REC 联合训练形成“描述-定位”双向闭环。",
-    "prerequisites": ["Visual Grounding"],
-    "relatedTerms": ["Region-Level Understanding", "Grounded Captioning"]
+    "prerequisites": [
+      "Visual Grounding"
+    ],
+    "relatedTerms": [
+      "Region-Level Understanding",
+      "Grounded Captioning"
+    ]
   },
   {
     "id": "grounded-captioning",
     "term": "Grounded Captioning",
-    "aliases": ["Dense Grounded Captioning"],
+    "aliases": [
+      "Dense Grounded Captioning"
+    ],
     "zhName": "带定位图像描述",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -408,13 +620,20 @@
     "analogy": "像博物馆语音导览，讲到“左上角的骏马”时画框灯光正好打到那匹马上。",
     "formalDefinition": "在生成自然语言图像描述的同时为文中提及的名词短语输出对应图像区域边界框或掩码的任务。",
     "mechanismIntuition": "迫使语言解码器在描述每个实体时显式查验空间证据。",
-    "prerequisites": ["Visual Grounding"],
-    "relatedTerms": ["Grounded Visual Reasoning", "Visual Hallucination"]
+    "prerequisites": [
+      "Visual Grounding"
+    ],
+    "relatedTerms": [
+      "Grounded Visual Reasoning",
+      "Visual Hallucination"
+    ]
   },
   {
     "id": "bounding-box-prediction",
     "term": "Bounding Box Prediction",
-    "aliases": ["BBox Prediction"],
+    "aliases": [
+      "BBox Prediction"
+    ],
     "zhName": "边界框坐标预测",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -423,12 +642,18 @@
     "analogy": "像用透明尺子在照片上报出“横着从 2 厘米到 5 厘米，竖着从 3 厘米到 8 厘米”。",
     "formalDefinition": "将图像区域矩形框表示为归一化或绝对像素坐标元组 [x1, y1, x2, y2] 并以回归或自回归 token 输出。",
     "mechanismIntuition": "现代 VLM 常将坐标归一化至 [0, 1000] 整数区间以兼容不同长宽比。",
-    "relatedTerms": ["Visual Grounding", "IoU Reward", "Pointing Grounding"]
+    "relatedTerms": [
+      "Visual Grounding",
+      "IoU Reward",
+      "Pointing Grounding"
+    ]
   },
   {
     "id": "region-level-understanding",
     "term": "Region-Level Understanding",
-    "aliases": ["Region-Level VLM"],
+    "aliases": [
+      "Region-Level VLM"
+    ],
     "zhName": "区域级视觉理解",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -437,13 +662,21 @@
     "analogy": "像拿放大镜只罩住手表表盘那一小块，仔细报出指针指着几分几秒。",
     "formalDefinition": "面向任意用户指定子区域（框、点、掩码或自由涂抹）提取局部上下文特征并回答语义问题的多模态能力。",
     "mechanismIntuition": "常借助 RoI 特征提取或叠加视觉提示实现。",
-    "prerequisites": ["Visual Prompting"],
-    "relatedTerms": ["Referring Expression Generation", "Zoom-in Mechanism"]
+    "prerequisites": [
+      "Visual Prompting"
+    ],
+    "relatedTerms": [
+      "Referring Expression Generation",
+      "Zoom-in Mechanism"
+    ]
   },
   {
     "id": "pointing-grounding",
     "term": "Pointing Grounding",
-    "aliases": ["Visual Pointing", "Point-Level Grounding"],
+    "aliases": [
+      "Visual Pointing",
+      "Point-Level Grounding"
+    ],
     "zhName": "点级视觉定位",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -452,12 +685,19 @@
     "analogy": "像在平板电脑上直接用手指戳“确认下单”按钮中心点。",
     "formalDefinition": "针对自然语言查询输出目标物体或可交互控件内部二维中心点坐标 (x, y) 的定位任务。",
     "mechanismIntuition": "在计数任务中让模型先逐个报出每个物体的点坐标，准确率远高于直接报总数。",
-    "relatedTerms": ["GUI Grounding", "Bounding Box Prediction", "Visual Grounding"]
+    "relatedTerms": [
+      "GUI Grounding",
+      "Bounding Box Prediction",
+      "Visual Grounding"
+    ]
   },
   {
     "id": "zoom-in-mechanism",
     "term": "Zoom-in Mechanism",
-    "aliases": ["Crop-and-Look", "Visual Zoom-in"],
+    "aliases": [
+      "Crop-and-Look",
+      "Visual Zoom-in"
+    ],
     "zhName": "局部放大重看机制",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -466,13 +706,23 @@
     "analogy": "像看大合照想看清后排同学戴没戴眼镜，你肯定会双指张开放大那张脸。",
     "formalDefinition": "根据初步视觉注意力或定位框从原始高分辨率图像裁剪目标子图重新编码并追加进推理上下文的机制。",
     "mechanismIntuition": "与一次性强塞整张 4K 图切片相比，显著节省视觉 token 开销。",
-    "prerequisites": ["Dynamic Resolution", "Visual Grounding"],
-    "relatedTerms": ["Thinking with Images", "Visual Search", "Iterative Visual Refinement"]
+    "prerequisites": [
+      "Dynamic Resolution",
+      "Visual Grounding"
+    ],
+    "relatedTerms": [
+      "Thinking with Images",
+      "Visual Search",
+      "Iterative Visual Refinement"
+    ]
   },
   {
     "id": "visual-program-synthesis",
     "term": "Visual Program Synthesis",
-    "aliases": ["VisProg", "ViperGPT"],
+    "aliases": [
+      "VisProg",
+      "ViperGPT"
+    ],
     "zhName": "视觉程序合成",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -481,13 +731,21 @@
     "analogy": "像项目经理自己不拧螺丝，而是写一张清楚的派工单指挥检测工、尺子工和计算器配合完工。",
     "formalDefinition": "由 LLM 将复杂视觉问题翻译为可执行代码程序，按顺序调用外部视觉 API 与逻辑算子得出答案的神经符号范式。",
     "mechanismIntuition": "透明可调试且逻辑严谨，但受限于底层调用视觉小模型的自身误差。",
-    "prerequisites": ["Function Calling"],
-    "relatedTerms": ["Code-Augmented Visual Reasoning", "Tool-Augmented VLM", "Compositional Visual Reasoning"]
+    "prerequisites": [
+      "Function Calling"
+    ],
+    "relatedTerms": [
+      "Code-Augmented Visual Reasoning",
+      "Tool-Augmented VLM",
+      "Compositional Visual Reasoning"
+    ]
   },
   {
     "id": "code-augmented-visual-reasoning",
     "term": "Code-Augmented Visual Reasoning",
-    "aliases": ["Code-Assisted VLM"],
+    "aliases": [
+      "Code-Assisted VLM"
+    ],
     "zhName": "代码增强视觉推理",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -496,13 +754,21 @@
     "analogy": "像分析师不光拿肉眼看报表图，还当场开 Python 算准同比百分比并把关键区截屏放大。",
     "formalDefinition": "在视觉思维链中执行动态生成的图像处理或数值计算代码并将输出图像/数值结果回喂模型的推理范式。",
     "mechanismIntuition": "相比固定 API 的程序合成，通用代码沙箱可完成旋转、透视矫正、像素直方图统计等任意操作。",
-    "prerequisites": ["Thinking with Images", "Visual Program Synthesis"],
-    "relatedTerms": ["Visual Scratchpad", "Tool-Augmented VLM"]
+    "prerequisites": [
+      "Thinking with Images",
+      "Visual Program Synthesis"
+    ],
+    "relatedTerms": [
+      "Visual Scratchpad",
+      "Tool-Augmented VLM"
+    ]
   },
   {
     "id": "tool-augmented-vlm",
     "term": "Tool-Augmented VLM",
-    "aliases": ["Visual Tool Use"],
+    "aliases": [
+      "Visual Tool Use"
+    ],
     "zhName": "工具增强视觉语言模型",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -511,13 +777,22 @@
     "analogy": "像侦探出门带齐放大镜、卷尺和数据库终端，而不是只靠裸眼和记忆破案。",
     "formalDefinition": "能够自主选择并调用外部视觉感知工具、代码解释器或网络检索接口以辅助完成视觉任务的 VLM 系统。",
     "mechanismIntuition": "正从手工编排工具流演化为由 RL 自主学习何时调工具的端到端智能体。",
-    "prerequisites": ["Function Calling", "Vision-Language Model"],
-    "relatedTerms": ["Code-Augmented Visual Reasoning", "Visual Search", "Thinking with Images"]
+    "prerequisites": [
+      "Function Calling",
+      "Vision-Language Model"
+    ],
+    "relatedTerms": [
+      "Code-Augmented Visual Reasoning",
+      "Visual Search",
+      "Thinking with Images"
+    ]
   },
   {
     "id": "visual-search",
     "term": "Visual Search",
-    "aliases": ["Guided Visual Search"],
+    "aliases": [
+      "Guided Visual Search"
+    ],
     "zhName": "视觉搜索（主动寻物推理）",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -526,12 +801,18 @@
     "analogy": "像你在客厅找遥控器，不会盲扫天花板，而是优先翻沙发垫和茶几下面。",
     "formalDefinition": "利用语义上下文先验指导在大型高分辨率图像或长视频中高效定位目标视觉证据的启发式搜索机制。",
     "mechanismIntuition": "大幅减少无效局部图块扫描，兼顾速度与极小目标召回。",
-    "relatedTerms": ["Zoom-in Mechanism", "Active Visual Perception", "Visual Re-inspection"]
+    "relatedTerms": [
+      "Zoom-in Mechanism",
+      "Active Visual Perception",
+      "Visual Re-inspection"
+    ]
   },
   {
     "id": "active-visual-perception",
     "term": "Active Visual Perception",
-    "aliases": ["Active Vision"],
+    "aliases": [
+      "Active Vision"
+    ],
     "zhName": "主动视觉感知",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -540,13 +821,21 @@
     "analogy": "像你看不清盒子的背面有没有字，会主动伸手把盒子转过来看看。",
     "formalDefinition": "智能体根据当前任务不确定性主动控制传感器视角、缩放区域或采样帧位置以最大化信息增益的感知范式。",
     "mechanismIntuition": "把被动单帧视觉升级为决策闭环中的主动信息采集。",
-    "prerequisites": ["Partial Observability"],
-    "relatedTerms": ["Thinking with Images", "Visual Search", "Embodied Visual Reasoning"]
+    "prerequisites": [
+      "Partial Observability"
+    ],
+    "relatedTerms": [
+      "Thinking with Images",
+      "Visual Search",
+      "Embodied Visual Reasoning"
+    ]
   },
   {
     "id": "visual-re-inspection",
     "term": "Visual Re-inspection",
-    "aliases": ["Visual Revisit"],
+    "aliases": [
+      "Visual Revisit"
+    ],
     "zhName": "视觉重检 / 回看机制",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -555,12 +844,19 @@
     "analogy": "像写看图说话写到第二段，抬头再瞟一眼原画防止把裙子颜色记错。",
     "formalDefinition": "在长序列解码中通过重注入图像 token、重加权跨模态注意力或局部重裁剪强化后期对原始视觉证据关注的技术。",
     "mechanismIntuition": "实验发现随着推理文本变长，VLM 对视觉 token 的注意力比例往往显著衰减。",
-    "relatedTerms": ["Language Prior Bias", "Visual Hallucination", "Iterative Visual Refinement"]
+    "relatedTerms": [
+      "Language Prior Bias",
+      "Visual Hallucination",
+      "Iterative Visual Refinement"
+    ]
   },
   {
     "id": "dynamic-resolution",
     "term": "Dynamic Resolution",
-    "aliases": ["AnyRes", "Any-Resolution"],
+    "aliases": [
+      "AnyRes",
+      "Any-Resolution"
+    ],
     "zhName": "动态高分辨率切片",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -569,13 +865,21 @@
     "analogy": "像浏览大幅世界地图时先看一眼全局轮廓，同时把关键地区放大打印成高清分册。",
     "formalDefinition": "根据输入图像原始长宽比动态选择最优网格切分，将局部高分辨率子图与全局低分辨率视图共同编码拼接的策略。",
     "mechanismIntuition": "保留纵横比与细节，但视觉 token 数量陡增，常与 token 压缩技术联用。",
-    "prerequisites": ["Vision Transformer"],
-    "relatedTerms": ["Native Resolution ViT", "Tile-Based Encoding", "Vision Token Compression"]
+    "prerequisites": [
+      "Vision Transformer"
+    ],
+    "relatedTerms": [
+      "Native Resolution ViT",
+      "Tile-Based Encoding",
+      "Vision Token Compression"
+    ]
   },
   {
     "id": "native-resolution-vit",
     "term": "Native Resolution ViT",
-    "aliases": ["NaViT"],
+    "aliases": [
+      "NaViT"
+    ],
     "zhName": "原生分辨率视觉 Transformer",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -584,13 +888,22 @@
     "analogy": "像给相册定制各种尺寸的原比例相框，横照横放、竖照竖放，毫不裁切变形。",
     "formalDefinition": "通过变长序列打包（Patch n' Pack）与二维旋转位置编码支持任意分辨率和长宽比直接输入编码的 ViT 架构。",
     "mechanismIntuition": "同时省掉了低效的固定填充 padding 并保留精确几何纵横比。",
-    "prerequisites": ["Vision Transformer", "Rotary Position Embedding"],
-    "relatedTerms": ["Dynamic Resolution", "Patch Merging"]
+    "prerequisites": [
+      "Vision Transformer",
+      "Rotary Position Embedding"
+    ],
+    "relatedTerms": [
+      "Dynamic Resolution",
+      "Patch Merging"
+    ]
   },
   {
     "id": "vision-token-compression",
     "term": "Vision Token Compression",
-    "aliases": ["Visual Token Merging", "Token Pruning"],
+    "aliases": [
+      "Visual Token Merging",
+      "Token Pruning"
+    ],
     "zhName": "视觉 Token 压缩",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -599,13 +912,22 @@
     "analogy": "像拍风景视频时天空十秒没变，记笔记只写“蓝天不变”而不必每秒重抄一遍。",
     "formalDefinition": "在视觉编码器与 LLM 之间或浅层解码器内，通过合并、剪枝、池化或重采样减少视觉 token 长度的技术。",
     "mechanismIntuition": "核心权衡在于压缩比与极细小 OCR / 密集定位精度的保留。",
-    "prerequisites": ["Dynamic Resolution", "KV Cache"],
-    "relatedTerms": ["Token Merging", "FastV", "Q-Former"]
+    "prerequisites": [
+      "Dynamic Resolution",
+      "KV Cache"
+    ],
+    "relatedTerms": [
+      "Token Merging",
+      "FastV",
+      "Q-Former"
+    ]
   },
   {
     "id": "token-merging",
     "term": "Token Merging",
-    "aliases": ["ToMe"],
+    "aliases": [
+      "ToMe"
+    ],
     "zhName": "令牌合并加速",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -614,13 +936,20 @@
     "analogy": "像整理照片发现连着十张都是同一面纯白墙，打包成一个文件夹代表就行。",
     "formalDefinition": "在 Transformer 各层中按特征余弦相似度执行二分图软匹配并加权合并冗余 token 的技术。",
     "mechanismIntuition": "相比粗暴直接丢弃（pruning），合并能保留背景区域的整体平均统计信息。",
-    "prerequisites": ["Vision Token Compression"],
-    "relatedTerms": ["FastV", "Patch Merging"]
+    "prerequisites": [
+      "Vision Token Compression"
+    ],
+    "relatedTerms": [
+      "FastV",
+      "Patch Merging"
+    ]
   },
   {
     "id": "fastv",
     "term": "FastV",
-    "aliases": ["Attention-Based Token Pruning"],
+    "aliases": [
+      "Attention-Based Token Pruning"
+    ],
     "zhName": "基于注意力的浅层视觉 Token 剪枝",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -629,13 +958,21 @@
     "analogy": "像读完报纸头版目录发现第三版全是空白广告，后面几十页就不用一页页精读了。",
     "formalDefinition": "在 LLM 极浅层（如第 2 层）依据平均注意力得分识别并裁剪低关注视觉 token 以大幅降低 FLOPs 的免训练方法。",
     "mechanismIntuition": "与纯视觉侧压缩不同，它直接利用了当前文本问题的引导注意力。",
-    "prerequisites": ["Vision Token Compression", "Self-Attention"],
-    "relatedTerms": ["Token Merging", "Prefill Phase"]
+    "prerequisites": [
+      "Vision Token Compression",
+      "Self-Attention"
+    ],
+    "relatedTerms": [
+      "Token Merging",
+      "Prefill Phase"
+    ]
   },
   {
     "id": "q-former",
     "term": "Q-Former",
-    "aliases": ["Querying Transformer"],
+    "aliases": [
+      "Querying Transformer"
+    ],
     "zhName": "查询式 Transformer 桥接器",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -644,13 +981,22 @@
     "analogy": "像派 32 个记者去上万字素材的发布会现场，只带回最核心的 32 条摘要交给总编辑。",
     "formalDefinition": "由固定数量可学习查询向量组成，经交叉注意力从图像特征中抽取定长表征并对齐至 LLM 空间的桥接模块。",
     "mechanismIntuition": "极省视觉 token 长度，但在密集小字 OCR 与像素级定位任务上容易损失细节。",
-    "prerequisites": ["Cross-Attention", "Vision Transformer"],
-    "relatedTerms": ["Perceiver Resampler", "Vision-Language Projector", "Vision Token Compression"]
+    "prerequisites": [
+      "Cross-Attention",
+      "Vision Transformer"
+    ],
+    "relatedTerms": [
+      "Perceiver Resampler",
+      "Vision-Language Projector",
+      "Vision Token Compression"
+    ]
   },
   {
     "id": "perceiver-resampler",
     "term": "Perceiver Resampler",
-    "aliases": ["Latent Resampler"],
+    "aliases": [
+      "Latent Resampler"
+    ],
     "zhName": "感知器重采样器",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -659,13 +1005,21 @@
     "analogy": "像不管会议开了半小时还是三天，秘书最后都统一交出一页固定长度的纪要卡。",
     "formalDefinition": "使用固定数量潜在查询向量反复交叉注意任意变长视觉/时空特征序列以输出定长 token 的重采样器。",
     "mechanismIntuition": "与 Q-Former 思路高度相似，但更聚焦轻量视觉-语言映射。",
-    "prerequisites": ["Cross-Attention"],
-    "relatedTerms": ["Q-Former", "Vision Token Compression"]
+    "prerequisites": [
+      "Cross-Attention"
+    ],
+    "relatedTerms": [
+      "Q-Former",
+      "Vision Token Compression"
+    ]
   },
   {
     "id": "vision-language-projector",
     "term": "Vision-Language Projector",
-    "aliases": ["MLP Projector", "Modality Connector"],
+    "aliases": [
+      "MLP Projector",
+      "Modality Connector"
+    ],
     "zhName": "视觉-语言投影器",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -674,13 +1028,22 @@
     "analogy": "像插在相机和电脑中间的一根极简转接线，负责把信号电平对齐。",
     "formalDefinition": "将视觉编码器输出特征向量映射至语言模型词嵌入维度与语义空间的线性层或轻量 MLP 模块。",
     "mechanismIntuition": "相比强压缩的 Q-Former，保留了更完整空间细节，但往往输出更多 token。",
-    "prerequisites": ["Multi-Layer Perceptron", "Vision-Language Model"],
-    "relatedTerms": ["LLaVA", "Q-Former", "Patch Merging"]
+    "prerequisites": [
+      "Multi-Layer Perceptron",
+      "Vision-Language Model"
+    ],
+    "relatedTerms": [
+      "LLaVA",
+      "Q-Former",
+      "Patch Merging"
+    ]
   },
   {
     "id": "siglip",
     "term": "SigLIP",
-    "aliases": ["Sigmoid Loss for Language-Image Pre-training"],
+    "aliases": [
+      "Sigmoid Loss for Language-Image Pre-training"
+    ],
     "zhName": "Sigmoid 图文对比视觉编码器",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -689,13 +1052,21 @@
     "analogy": "从全班排大队打名次改成每对搭档单独判“是/否匹配”，小班大班都能灵活高效训。",
     "formalDefinition": "采用逐对 Sigmoid 损失替代 Softmax 对比归一化训练语言-图像双塔模型的视觉编码框架。",
     "mechanismIntuition": "在中小 batch 下表现更稳，且对图文细粒度对齐与文字识别友好。",
-    "prerequisites": ["CLIP", "Image-Text Contrastive Learning"],
-    "relatedTerms": ["DINOv2", "Dual Vision Encoder"]
+    "prerequisites": [
+      "CLIP",
+      "Image-Text Contrastive Learning"
+    ],
+    "relatedTerms": [
+      "DINOv2",
+      "Dual Vision Encoder"
+    ]
   },
   {
     "id": "dinov2",
     "term": "DINOv2",
-    "aliases": ["Self-Distilled ViT"],
+    "aliases": [
+      "Self-Distilled ViT"
+    ],
     "zhName": "DINOv2 自监督视觉编码器",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -704,13 +1075,23 @@
     "analogy": "像只看大量实物不用背文字名词，就能一眼摸透物体几何轮廓和前后遮挡的雕塑家眼睛。",
     "formalDefinition": "基于大规模精选无标注图像、采用师生自蒸馏与 patch 级掩码目标训练的通用自监督视觉表征模型。",
     "mechanismIntuition": "CLIP 强在高层语义词汇，DINOv2 强在像素空间几何与对应关系，二者互补极佳。",
-    "prerequisites": ["Self-Supervised Learning", "Vision Transformer"],
-    "relatedTerms": ["SigLIP", "Dual Vision Encoder", "Spatial Reasoning"]
+    "prerequisites": [
+      "Self-Supervised Learning",
+      "Vision Transformer"
+    ],
+    "relatedTerms": [
+      "SigLIP",
+      "Dual Vision Encoder",
+      "Spatial Reasoning"
+    ]
   },
   {
     "id": "dual-vision-encoder",
     "term": "Dual Vision Encoder",
-    "aliases": ["Hybrid Vision Encoder", "MoE Vision Encoder"],
+    "aliases": [
+      "Hybrid Vision Encoder",
+      "MoE Vision Encoder"
+    ],
     "zhName": "双视觉编码器融合",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -719,13 +1100,21 @@
     "analogy": "像既带了一位翻译官认商标，又带了一位测量师量尺寸。",
     "formalDefinition": "并行接入两种互补视觉先验的编码器（如语义对齐型与自监督几何型）并融合其特征输入 LLM 的设计。",
     "mechanismIntuition": "会增加前端编码计算，但对视觉推理和空间定位增益显著。",
-    "prerequisites": ["SigLIP", "DINOv2"],
-    "relatedTerms": ["Spatial Reasoning", "Visual Feature Alignment"]
+    "prerequisites": [
+      "SigLIP",
+      "DINOv2"
+    ],
+    "relatedTerms": [
+      "Spatial Reasoning",
+      "Visual Feature Alignment"
+    ]
   },
   {
     "id": "visual-feature-alignment",
     "term": "Visual Feature Alignment",
-    "aliases": ["Visual-Text Alignment"],
+    "aliases": [
+      "Visual-Text Alignment"
+    ],
     "zhName": "视觉特征对齐",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -734,13 +1123,22 @@
     "analogy": "像接上新耳机先调试蓝牙配对和音量校准，免得一开会满屏杂音。",
     "formalDefinition": "冻结或微调视觉编码器与 LLM 主体，优先训练跨模态投影模块使视觉表征与语言嵌入空间兼容的阶段。",
     "mechanismIntuition": "避免随机初始化投影器产生的大梯度破坏预训练 LLM 的语言常识。",
-    "prerequisites": ["Cross-Modal Alignment", "Vision-Language Projector"],
-    "relatedTerms": ["LLaVA", "Modality Gap"]
+    "prerequisites": [
+      "Cross-Modal Alignment",
+      "Vision-Language Projector"
+    ],
+    "relatedTerms": [
+      "LLaVA",
+      "Modality Gap"
+    ]
   },
   {
     "id": "patch-merging",
     "term": "Patch Merging",
-    "aliases": ["Pixel Shuffle Merging", "Pixel Unshuffle"],
+    "aliases": [
+      "Pixel Shuffle Merging",
+      "Pixel Unshuffle"
+    ],
     "zhName": "图块合并（空间降采样）",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -749,13 +1147,21 @@
     "analogy": "像把四张小便利贴叠成一沓合写在一格索引里，占的桌子面积瞬间小了 4 倍。",
     "formalDefinition": "将相邻 k×k 空间网格的视觉特征拼接进通道维并通过投影层映射降维的操作。",
     "mechanismIntuition": "比直接平均池化更能保留局部子块的相对方位信息。",
-    "prerequisites": ["Vision Transformer"],
-    "relatedTerms": ["Vision Token Compression", "Native Resolution ViT"]
+    "prerequisites": [
+      "Vision Transformer"
+    ],
+    "relatedTerms": [
+      "Vision Token Compression",
+      "Native Resolution ViT"
+    ]
   },
   {
     "id": "tile-based-encoding",
     "term": "Tile-Based Encoding",
-    "aliases": ["Image Tiling", "Sub-Image Cropping"],
+    "aliases": [
+      "Image Tiling",
+      "Sub-Image Cropping"
+    ],
     "zhName": "分块切片编码",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -764,12 +1170,17 @@
     "analogy": "像用小扫描仪扫一张大地图，分左中右上下扫描六次再拼成高清电子版。",
     "formalDefinition": "将高分辨率图像划分为固定尺寸局部瓦片（tiles）并独立经 ViT 编码后与全局缩略图拼接的预处理方案。",
     "mechanismIntuition": "注意瓦片接缝处的物体容易被切半，因此通常需要同时保留全局视图或重叠边界。",
-    "relatedTerms": ["Dynamic Resolution", "Patch Merging"]
+    "relatedTerms": [
+      "Dynamic Resolution",
+      "Patch Merging"
+    ]
   },
   {
     "id": "spatial-reasoning",
     "term": "Spatial Reasoning",
-    "aliases": ["Visual Spatial Reasoning"],
+    "aliases": [
+      "Visual Spatial Reasoning"
+    ],
     "zhName": "空间推理",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -778,13 +1189,22 @@
     "analogy": "像看房间照片时脑补出“沙发背后还有一条过道，从门口走过去会先碰到茶几”。",
     "formalDefinition": "模型基于二维或多视角视觉观测，推断物体相对方位、深度次序、距离尺度、遮挡关系及视角变换几何的能力。",
     "mechanismIntuition": "单纯图文描述训练常忽略方位词，因此前沿常结合深度图、3D 标注或几何 RL 加强。",
-    "prerequisites": ["Visual Grounding"],
-    "relatedTerms": ["3D Spatial Understanding", "Perspective Taking", "Depth-Aware Reasoning"]
+    "prerequisites": [
+      "Visual Grounding"
+    ],
+    "relatedTerms": [
+      "3D Spatial Understanding",
+      "Perspective Taking",
+      "Depth-Aware Reasoning"
+    ]
   },
   {
     "id": "3d-spatial-understanding",
     "term": "3D Spatial Understanding",
-    "aliases": ["3D Reasoning", "Spatial Intelligence"],
+    "aliases": [
+      "3D Reasoning",
+      "Spatial Intelligence"
+    ],
     "zhName": "三维空间理解",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -793,13 +1213,21 @@
     "analogy": "像进毛坯房拍一圈视频，大脑就能估出客厅能摆下多长的沙发。",
     "formalDefinition": "从单目/多视角图像、点云或视频中恢复场景三维几何结构、物体 3D 位姿与度量距离的跨模态推理能力。",
     "mechanismIntuition": "常见加强手段是注入相机位姿、深度特征或 3D 边界框监督。",
-    "prerequisites": ["Spatial Reasoning"],
-    "relatedTerms": ["Depth-Aware Reasoning", "Embodied Visual Reasoning", "3D Gaussian Splatting"]
+    "prerequisites": [
+      "Spatial Reasoning"
+    ],
+    "relatedTerms": [
+      "Depth-Aware Reasoning",
+      "Embodied Visual Reasoning",
+      "3D Gaussian Splatting"
+    ]
   },
   {
     "id": "depth-aware-reasoning",
     "term": "Depth-Aware Reasoning",
-    "aliases": ["Depth-Guided Reasoning"],
+    "aliases": [
+      "Depth-Guided Reasoning"
+    ],
     "zhName": "深度感知推理",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -808,13 +1236,21 @@
     "analogy": "像戴上能显示距离热力图的智能眼镜，一眼就知道哪颗苹果最靠前伸手就够得着。",
     "formalDefinition": "在视觉推理管线中显式引入单目/双目深度估计特征或深度辅助线索以增强远近关系推断的方法。",
     "mechanismIntuition": "既可作为额外工具调用，也可在编码阶段融合深度先验。",
-    "prerequisites": ["Depth Estimation", "Spatial Reasoning"],
-    "relatedTerms": ["3D Spatial Understanding", "Visual Affordance"]
+    "prerequisites": [
+      "Depth Estimation",
+      "Spatial Reasoning"
+    ],
+    "relatedTerms": [
+      "3D Spatial Understanding",
+      "Visual Affordance"
+    ]
   },
   {
     "id": "perspective-taking",
     "term": "Perspective Taking",
-    "aliases": ["Viewpoint Transformation"],
+    "aliases": [
+      "Viewpoint Transformation"
+    ],
     "zhName": "视角转换推理",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -823,13 +1259,20 @@
     "analogy": "像跟朋友面对面坐着聊天，他说“往我左边挪”时你得脑补镜像翻成你的右边。",
     "formalDefinition": "从当前相机观测推断假想移动到另一观察点与朝向后场景内各物体相对方位变化的能力。",
     "mechanismIntuition": "当前大多数 VLM 在多步视角转换题上依然明显弱于人类。",
-    "prerequisites": ["Spatial Reasoning"],
-    "relatedTerms": ["3D Spatial Understanding", "Counterfactual Visual Reasoning"]
+    "prerequisites": [
+      "Spatial Reasoning"
+    ],
+    "relatedTerms": [
+      "3D Spatial Understanding",
+      "Counterfactual Visual Reasoning"
+    ]
   },
   {
     "id": "scene-graph",
     "term": "Scene Graph",
-    "aliases": ["Visual Scene Graph"],
+    "aliases": [
+      "Visual Scene Graph"
+    ],
     "zhName": "场景图",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -838,12 +1281,17 @@
     "analogy": "像把一段热闹街景画成一张人物关系思维导图：“男孩 —骑着→ 自行车 —停在→ 树下”。",
     "formalDefinition": "以有向图 G=(V,E) 显式表示图像中实体节点 V、节点属性及成对语义/空间关系边 E 的结构化表示。",
     "mechanismIntuition": "让视觉推理模型先输出迷你场景图再答题常能大幅降低关系混淆。",
-    "relatedTerms": ["Visual Relation Detection", "Compositional Visual Reasoning"]
+    "relatedTerms": [
+      "Visual Relation Detection",
+      "Compositional Visual Reasoning"
+    ]
   },
   {
     "id": "visual-relation-detection",
     "term": "Visual Relation Detection",
-    "aliases": ["VRD"],
+    "aliases": [
+      "VRD"
+    ],
     "zhName": "视觉关系检测",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -852,12 +1300,17 @@
     "analogy": "像看新闻照不仅认出有哪些人，还要读懂他们是在握手庆祝还是在争吵。",
     "formalDefinition": "预测图像中物体对的 <主体, 谓词关系, 客体> 三元组及其对应边界框的视觉理解任务。",
     "mechanismIntuition": "长尾谓词极多，常结合语言语义先验缓解罕见关系样本稀疏。",
-    "relatedTerms": ["Scene Graph", "Visual Grounding"]
+    "relatedTerms": [
+      "Scene Graph",
+      "Visual Grounding"
+    ]
   },
   {
     "id": "diagram-reasoning",
     "term": "Diagram Reasoning",
-    "aliases": ["Scientific Diagram Reasoning"],
+    "aliases": [
+      "Scientific Diagram Reasoning"
+    ],
     "zhName": "图示 / 几何流程图推理",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -866,12 +1319,19 @@
     "analogy": "像顺着电路图里的开关、电阻和连线判断按下按钮后哪个灯泡会亮。",
     "formalDefinition": "解析包含符号、连接线、标注与拓扑关系的非自然示意图并执行多步科学/数学逻辑推断的任务。",
     "mechanismIntuition": "极度依赖精准箭头指向识别、细小符号 OCR 与分步符号推导。",
-    "relatedTerms": ["Chart Understanding", "MathVista", "Visual Scratchpad"]
+    "relatedTerms": [
+      "Chart Understanding",
+      "MathVista",
+      "Visual Scratchpad"
+    ]
   },
   {
     "id": "chart-understanding",
     "term": "Chart Understanding",
-    "aliases": ["ChartQA", "Chart Reasoning"],
+    "aliases": [
+      "ChartQA",
+      "Chart Reasoning"
+    ],
     "zhName": "统计图表理解",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -880,12 +1340,19 @@
     "analogy": "像看股票 K 线或公司季度业绩柱状图，先找准红柱代表哪一年再算出涨了百分之几。",
     "formalDefinition": "从可视化统计图表中恢复底层数据结构、图例映射关系并回答数值读取或趋势分析问题的任务。",
     "mechanismIntuition": "结合代码计算或高分辨率切片能大幅减少读错刻度与心算翻车。",
-    "relatedTerms": ["Diagram Reasoning", "Document Visual QA", "Dynamic Resolution"]
+    "relatedTerms": [
+      "Diagram Reasoning",
+      "Document Visual QA",
+      "Dynamic Resolution"
+    ]
   },
   {
     "id": "document-vqa",
     "term": "Document Visual QA",
-    "aliases": ["DocVQA", "Document Understanding"],
+    "aliases": [
+      "DocVQA",
+      "Document Understanding"
+    ],
     "zhName": "文档视觉问答",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -894,13 +1361,23 @@
     "analogy": "像直接看一眼体检报告单表格对齐的行和列就能准确报出某项指标结果。",
     "formalDefinition": "针对扫描文档、表单、多栏论文与表格图像综合版面布局与文字语义进行问答的任务。",
     "mechanismIntuition": "高度考验模型的原生高分辨率切片与版面二维空间对齐能力。",
-    "prerequisites": ["Optical Character Recognition", "Visual Question Answering"],
-    "relatedTerms": ["Chart Understanding", "Native Resolution ViT", "Dynamic Resolution"]
+    "prerequisites": [
+      "Optical Character Recognition",
+      "Visual Question Answering"
+    ],
+    "relatedTerms": [
+      "Chart Understanding",
+      "Native Resolution ViT",
+      "Dynamic Resolution"
+    ]
   },
   {
     "id": "gui-grounding",
     "term": "GUI Grounding",
-    "aliases": ["GUI Agent", "Screen Grounding"],
+    "aliases": [
+      "GUI Agent",
+      "Screen Grounding"
+    ],
     "zhName": "界面元素定位（GUI 智能体）",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -909,13 +1386,22 @@
     "analogy": "像教新同事用软件时远程看他屏幕说“点右上角那个小小齿轮”。",
     "formalDefinition": "根据自然语言操作指令在网页、桌面或移动端界面截图中定位目标可交互控件坐标并预测操作动作的任务。",
     "mechanismIntuition": "图标极小且文字密集，极度受益于点级定位（Pointing）和局部放大重看。",
-    "prerequisites": ["Pointing Grounding", "LLM Agent"],
-    "relatedTerms": ["Set-of-Mark", "Dynamic Resolution"]
+    "prerequisites": [
+      "Pointing Grounding",
+      "LLM Agent"
+    ],
+    "relatedTerms": [
+      "Set-of-Mark",
+      "Dynamic Resolution"
+    ]
   },
   {
     "id": "video-temporal-grounding",
     "term": "Video Temporal Grounding",
-    "aliases": ["Temporal Grounding", "Moment Retrieval"],
+    "aliases": [
+      "Temporal Grounding",
+      "Moment Retrieval"
+    ],
     "zhName": "视频时序定位",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -924,12 +1410,18 @@
     "analogy": "像在电影进度条上直接精准拖出你最想回看的那 6 秒钟片段。",
     "formalDefinition": "给定未剪辑视频与自然语言查询，预测对应事件发生的起止时间戳区间 [t_start, t_end] 的任务。",
     "mechanismIntuition": "常与 R1-V 类时间 IoU 可验证奖励结合激发精准回溯。",
-    "relatedTerms": ["Keyframe Selection", "Spatio-Temporal Reasoning", "IoU Reward"]
+    "relatedTerms": [
+      "Keyframe Selection",
+      "Spatio-Temporal Reasoning",
+      "IoU Reward"
+    ]
   },
   {
     "id": "keyframe-selection",
     "term": "Keyframe Selection",
-    "aliases": ["Adaptive Frame Sampling"],
+    "aliases": [
+      "Adaptive Frame Sampling"
+    ],
     "zhName": "关键帧筛选",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -938,12 +1430,17 @@
     "analogy": "像看两小时球赛想分析进球瞬间，快进跳过散步镜头只定格在射门那几秒。",
     "formalDefinition": "依据运动显著性、视觉差异或问题相关性从长视频中自适应抽取稀疏代表性帧子集送入 VLM 的策略。",
     "mechanismIntuition": "与视觉空间 Token 压缩形成“时间 + 空间”双重压缩互补。",
-    "relatedTerms": ["Video Temporal Grounding", "Vision Token Compression"]
+    "relatedTerms": [
+      "Video Temporal Grounding",
+      "Vision Token Compression"
+    ]
   },
   {
     "id": "spatio-temporal-reasoning",
     "term": "Spatio-Temporal Reasoning",
-    "aliases": ["Video Reasoning"],
+    "aliases": [
+      "Video Reasoning"
+    ],
     "zhName": "时空推理",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -952,13 +1449,21 @@
     "analogy": "像看篮球回放，不光看清谁在哪个位置，还得按先后顺序看清谁先挡拆才把球传空位。",
     "formalDefinition": "联合建模视频帧内空间几何关系与跨帧时间演化因果规律以回答动作、顺序及意图问题的推理能力。",
     "mechanismIntuition": "需警惕单靠几张静态关键帧蒙答案导致时间顺序颠倒混淆。",
-    "prerequisites": ["Spatial Reasoning"],
-    "relatedTerms": ["Video Temporal Grounding", "Keyframe Selection", "World Model"]
+    "prerequisites": [
+      "Spatial Reasoning"
+    ],
+    "relatedTerms": [
+      "Video Temporal Grounding",
+      "Keyframe Selection",
+      "World Model"
+    ]
   },
   {
     "id": "embodied-visual-reasoning",
     "term": "Embodied Visual Reasoning",
-    "aliases": ["Embodied Reasoning"],
+    "aliases": [
+      "Embodied Reasoning"
+    ],
     "zhName": "具身视觉推理",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -967,13 +1472,23 @@
     "analogy": "看视频评球很简单，自己亲自上场接球躲人还要顺手传球就叫具身推理。",
     "formalDefinition": "面向具备物理身体与环境交互能力的智能体，结合第一视角视觉观测与物理约束规划可执行动作的推理范式。",
     "mechanismIntuition": "极度依赖 3D 空间理解、物体可操作性（Affordance）及实时闭环纠偏。",
-    "prerequisites": ["Spatial Reasoning", "Active Visual Perception"],
-    "relatedTerms": ["Vision-Language-Action", "Visual Affordance", "World Model"]
+    "prerequisites": [
+      "Spatial Reasoning",
+      "Active Visual Perception"
+    ],
+    "relatedTerms": [
+      "Vision-Language-Action",
+      "Visual Affordance",
+      "World Model"
+    ]
   },
   {
     "id": "vision-language-action",
     "term": "Vision-Language-Action",
-    "aliases": ["VLA", "VLA Model"],
+    "aliases": [
+      "VLA",
+      "VLA Model"
+    ],
     "zhName": "视觉-语言-动作模型",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -982,13 +1497,22 @@
     "analogy": "像一个长了眼睛、听懂人话又能直接指挥自己双手干活的智能管家。",
     "formalDefinition": "以预训练 VLM 为骨干、将机器人连续或离散控制动作统一纳入输出 token 或动作头的具身策略模型。",
     "mechanismIntuition": "常借助模仿学习（行为克隆）与扩散/流匹配动作头输出平滑高频控制指令。",
-    "prerequisites": ["Vision-Language Model", "Imitation Learning"],
-    "relatedTerms": ["Embodied Visual Reasoning", "Visual Affordance", "Behavior Cloning"]
+    "prerequisites": [
+      "Vision-Language Model",
+      "Imitation Learning"
+    ],
+    "relatedTerms": [
+      "Embodied Visual Reasoning",
+      "Visual Affordance",
+      "Behavior Cloning"
+    ]
   },
   {
     "id": "visual-affordance",
     "term": "Visual Affordance",
-    "aliases": ["Affordance Prediction"],
+    "aliases": [
+      "Affordance Prediction"
+    ],
     "zhName": "视觉可操作性 / 功用性",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -997,12 +1521,18 @@
     "analogy": "即使第一次见到某种怪形状茶杯，你也能本能地知道手指该伸进那个环里提。",
     "formalDefinition": "预测场景中物体表面可支持特定物理交互行为（如抓取、推、拉、倾倒、放置）的区域热图或关键点。",
     "mechanismIntuition": "常以点级或掩码级热图方式与 VLM 推理结合输出。",
-    "relatedTerms": ["Vision-Language-Action", "Embodied Visual Reasoning", "Pointing Grounding"]
+    "relatedTerms": [
+      "Vision-Language-Action",
+      "Embodied Visual Reasoning",
+      "Pointing Grounding"
+    ]
   },
   {
     "id": "visual-hallucination",
     "term": "Visual Hallucination",
-    "aliases": ["Object Hallucination"],
+    "aliases": [
+      "Object Hallucination"
+    ],
     "zhName": "视觉幻觉",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -1011,13 +1541,21 @@
     "analogy": "像看一眼厨房照片，脑子里自动补出“灶台上应该有口锅”就嘴快答出来了，其实灶台是空的。",
     "formalDefinition": "视觉语言模型生成与实际图像像素内容矛盾的物体存在性、属性、计数或空间关系的现象。",
     "mechanismIntuition": "常见成因包括语言先验过强、视觉分辨率不足与长文本衰减忽略图像。",
-    "prerequisites": ["Hallucination"],
-    "relatedTerms": ["Language Prior Bias", "Visual Faithfulness", "POPE"]
+    "prerequisites": [
+      "Hallucination"
+    ],
+    "relatedTerms": [
+      "Language Prior Bias",
+      "Visual Faithfulness",
+      "POPE"
+    ]
   },
   {
     "id": "visual-faithfulness",
     "term": "Visual Faithfulness",
-    "aliases": ["Grounded Faithfulness"],
+    "aliases": [
+      "Grounded Faithfulness"
+    ],
     "zhName": "视觉忠实度",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -1026,12 +1564,19 @@
     "analogy": "像检验学生有没有偷看答案抄过程：遮掉图片他就答不对，才证明他是真看图推出来的。",
     "formalDefinition": "衡量模型推理过程与最终输出真实依赖并忠实反映输入视觉证据的程度指标。",
     "mechanismIntuition": "常用“屏蔽/替换关键区域后答案是否相应翻转”的因果干预实验来评估。",
-    "relatedTerms": ["Visual Hallucination", "Language Prior Bias", "Grounded Visual Reasoning"]
+    "relatedTerms": [
+      "Visual Hallucination",
+      "Language Prior Bias",
+      "Grounded Visual Reasoning"
+    ]
   },
   {
     "id": "language-prior-bias",
     "term": "Language Prior Bias",
-    "aliases": ["Language Bias", "Shortcut Bias"],
+    "aliases": [
+      "Language Bias",
+      "Shortcut Bias"
+    ],
     "zhName": "语言先验偏置",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -1040,12 +1585,18 @@
     "analogy": "像平时刷惯套路题的考生，没仔细读改过的条件就顺手按老背诵公式写上答案。",
     "formalDefinition": "多模态模型在融合决策中过度依赖文本统计共现先验而忽视或压制实际视觉输入证据的偏置现象。",
     "mechanismIntuition": "用纯文本基线对比有图得分、或在反事实编辑图上评测即可迅速暴露。",
-    "relatedTerms": ["Visual Hallucination", "Visual Faithfulness", "Counterfactual Visual Reasoning"]
+    "relatedTerms": [
+      "Visual Hallucination",
+      "Visual Faithfulness",
+      "Counterfactual Visual Reasoning"
+    ]
   },
   {
     "id": "mathvista",
     "term": "MathVista",
-    "aliases": ["MathVista Benchmark"],
+    "aliases": [
+      "MathVista Benchmark"
+    ],
     "zhName": "MathVista 视觉数学基准",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -1054,12 +1605,18 @@
     "analogy": "像视觉 AI 界的“数学综合模拟高考卷”。",
     "formalDefinition": "涵盖几何、图表、代数与逻辑谜题等多源视觉数学推理任务的综合评测基准集。",
     "mechanismIntuition": "对精细读图与符号推理的结合要求极高。",
-    "relatedTerms": ["MMMU", "Diagram Reasoning", "Chart Understanding"]
+    "relatedTerms": [
+      "MMMU",
+      "Diagram Reasoning",
+      "Chart Understanding"
+    ]
   },
   {
     "id": "mmmu",
     "term": "MMMU",
-    "aliases": ["Massive Multi-discipline Multimodal Understanding"],
+    "aliases": [
+      "Massive Multi-discipline Multimodal Understanding"
+    ],
     "zhName": "MMMU 大规模多学科多模态基准",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -1068,12 +1625,18 @@
     "analogy": "像把医学院、工学院、商学院和音乐学院的带图压轴题全汇成一份总考卷。",
     "formalDefinition": "源自大学教材与考试、覆盖 30 门学科与 183 个子领域的专业多模态理解与推理基准。",
     "mechanismIntuition": "不仅考验视觉看图能力，也高度考验跨学科深层专业知识融合。",
-    "relatedTerms": ["MathVista", "MMStar", "Diagram Reasoning"]
+    "relatedTerms": [
+      "MathVista",
+      "MMStar",
+      "Diagram Reasoning"
+    ]
   },
   {
     "id": "mmstar",
     "term": "MMStar",
-    "aliases": ["MMStar Benchmark"],
+    "aliases": [
+      "MMStar Benchmark"
+    ],
     "zhName": "MMStar 无泄漏严选多模态基准",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -1082,13 +1645,21 @@
     "analogy": "像为了防止考生蒙题，专门删光常识送分题，只出必须盯着图表细节才能答对的题目。",
     "formalDefinition": "经过严格视觉必要性筛选与数据泄漏过滤、用于评估多模态真实视觉理解增益的精简基准。",
     "mechanismIntuition": "配套衡量指标会减去纯文本 LLM 得分以剥离语言先验水分。",
-    "prerequisites": ["Language Prior Bias"],
-    "relatedTerms": ["MMMU", "POPE", "Visual Faithfulness"]
+    "prerequisites": [
+      "Language Prior Bias"
+    ],
+    "relatedTerms": [
+      "MMMU",
+      "POPE",
+      "Visual Faithfulness"
+    ]
   },
   {
     "id": "pope",
     "term": "POPE",
-    "aliases": ["Polling-based Object Probing Evaluation"],
+    "aliases": [
+      "Polling-based Object Probing Evaluation"
+    ],
     "zhName": "POPE 物体幻觉探测基准",
     "domain": "visual-reasoning",
     "difficulty": "beginner",
@@ -1097,13 +1668,21 @@
     "analogy": "像安检盘问，专门穿插几个图里根本没有的干扰物体，看模型会不会胡乱点头说“有”。",
     "formalDefinition": "将物体幻觉评估转化为基于二元是非轮询问题的平衡准确率与 F1 探测协议。",
     "mechanismIntuition": "特别设置了对抗负样本（与画面高频共现但实际不存在的物体）揭穿先验幻觉。",
-    "prerequisites": ["Visual Hallucination"],
-    "relatedTerms": ["Language Prior Bias", "MMStar", "Visual Faithfulness"]
+    "prerequisites": [
+      "Visual Hallucination"
+    ],
+    "relatedTerms": [
+      "Language Prior Bias",
+      "MMStar",
+      "Visual Faithfulness"
+    ]
   },
   {
     "id": "jepa",
     "term": "JEPA",
-    "aliases": ["Joint-Embedding Predictive Architecture"],
+    "aliases": [
+      "Joint-Embedding Predictive Architecture"
+    ],
     "zhName": "联合嵌入预测架构",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -1112,13 +1691,22 @@
     "analogy": "像预测抛出的球落向哪里，只需要记住球的轨迹和速度，不用费心画清球面上的每一粒灰尘。",
     "formalDefinition": "通过将目标观测编码为抽象表征并在潜空间中直接预测该表征（而非像素重建），以学习世界动态规律的联合嵌入自监督架构。",
     "mechanismIntuition": "用正则项或指数滑动平均目标编码器防止表征坍缩成常数。",
-    "prerequisites": ["Self-Supervised Learning", "World Model"],
-    "relatedTerms": ["V-JEPA", "VL-JEPA", "Visual World Model"]
+    "prerequisites": [
+      "Self-Supervised Learning",
+      "World Model"
+    ],
+    "relatedTerms": [
+      "V-JEPA",
+      "VL-JEPA",
+      "Visual World Model"
+    ]
   },
   {
     "id": "v-jepa",
     "term": "V-JEPA",
-    "aliases": ["V-JEPA 2"],
+    "aliases": [
+      "V-JEPA 2"
+    ],
     "zhName": "视频联合嵌入预测架构",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -1127,13 +1715,22 @@
     "analogy": "像看别人甩出杯子只看到前半秒，你脑海里自动知道接下来它会往下掉而不是飞上天，无需逐帧作画。",
     "formalDefinition": "将掩码预测拓展到视频时空潜表征空间的联合嵌入预测模型，支持零样本动作预测与物理常识推理。",
     "mechanismIntuition": "V-JEPA 2 引入动作条件预测器后，仅用少量机器人交互数据即可完成物体抓取与放置规划。",
-    "prerequisites": ["JEPA", "Masked Image Modeling"],
-    "relatedTerms": ["VL-JEPA", "Visual World Model", "Vision-Language-Action"]
+    "prerequisites": [
+      "JEPA",
+      "Masked Image Modeling"
+    ],
+    "relatedTerms": [
+      "VL-JEPA",
+      "Visual World Model",
+      "Vision-Language-Action"
+    ]
   },
   {
     "id": "vl-jepa",
     "term": "VL-JEPA",
-    "aliases": ["Vision-Language JEPA"],
+    "aliases": [
+      "Vision-Language JEPA"
+    ],
     "zhName": "视觉语言联合嵌入预测架构",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -1142,13 +1739,22 @@
     "analogy": "像听懂眼神和手势立刻在心里抓到对方意思，不用先在脑子里默写一长串完整台词。",
     "formalDefinition": "基于视觉输入与文本查询在连续语义嵌入空间直接预测目标文本表征、按需触发解码的非自回归多模态预测架构。",
     "mechanismIntuition": "在实时视频事件检测等任务中仅当表征显著变化时才唤醒文本解码器，推理效率大幅优于逐 Token 生成 VLM。",
-    "prerequisites": ["JEPA", "Vision-Language Model"],
-    "relatedTerms": ["V-JEPA", "CLIP", "Spatial Reasoning"]
+    "prerequisites": [
+      "JEPA",
+      "Vision-Language Model"
+    ],
+    "relatedTerms": [
+      "V-JEPA",
+      "CLIP",
+      "Spatial Reasoning"
+    ]
   },
   {
     "id": "visual-tool-calling",
     "term": "Visual Tool Calling",
-    "aliases": ["Zoom-in Reasoning"],
+    "aliases": [
+      "Zoom-in Reasoning"
+    ],
     "zhName": "视觉工具调用 / 放大再看",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -1157,13 +1763,22 @@
     "analogy": "像侦探查案拿出放大镜凑近照片角落确认门牌号，而不是站十米外硬眯着眼猜。",
     "formalDefinition": "允许视觉语言模型在推理链中自主调用裁剪、缩放、旋转、对比度增强或目标检测/OCR 工具并把新像素结果回灌上下文的闭环视觉推理机制。",
     "mechanismIntuition": "与纯文本工具不同，常通过 Agentic RL 训练何时裁剪、裁剪框坐标是否精确以及是否需要多轮检视。",
-    "prerequisites": ["Thinking with Images", "Tool Use"],
-    "relatedTerms": ["Tool-Integrated Reasoning", "Visual Grounding", "Agentic RL"]
+    "prerequisites": [
+      "Thinking with Images",
+      "Tool Use"
+    ],
+    "relatedTerms": [
+      "Tool-Integrated Reasoning",
+      "Visual Grounding",
+      "Agentic RL"
+    ]
   },
   {
     "id": "interleaved-multimodal-generation",
     "term": "Interleaved Multimodal Generation",
-    "aliases": ["Interleaved Reasoning"],
+    "aliases": [
+      "Interleaved Reasoning"
+    ],
     "zhName": "交错多模态生成",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -1172,13 +1787,21 @@
     "analogy": "像老师在黑板上讲几何压轴题，嘴里讲着思路，手里同步画辅助线并标注角度。",
     "formalDefinition": "在同一自回归或混合生成序列中自由交替输出文本 Token 与图像/草图 Token，并使后续推理显式以先前生成画面为条件的范式。",
     "mechanismIntuition": "要求统一的多模态词表与强图文对齐训练，才能避免文字推理与自画草图自相矛盾。",
-    "prerequisites": ["Native Multimodal", "Thinking with Images"],
-    "relatedTerms": ["Visual Chain-of-Thought", "Multimodal CoT"]
+    "prerequisites": [
+      "Native Multimodal",
+      "Thinking with Images"
+    ],
+    "relatedTerms": [
+      "Visual Chain-of-Thought",
+      "Multimodal CoT"
+    ]
   },
   {
     "id": "visual-world-model",
     "term": "Visual World Model",
-    "aliases": ["Video World Model"],
+    "aliases": [
+      "Video World Model"
+    ],
     "zhName": "视觉世界模型",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -1187,13 +1810,22 @@
     "analogy": "像脑海里的迷你物理游戏引擎，动手前先在里面试推演一遍结果会怎样。",
     "formalDefinition": "在动作或控制信号条件下预测未来视觉状态（像素视频帧或潜空间表征）并保持几何、时空与物理因果一致性的模型。",
     "mechanismIntuition": "目前形成两条主线：像素生成派（可控视频扩散）与潜空间预测派（JEPA 类）。",
-    "prerequisites": ["World Model", "Spatial Reasoning"],
-    "relatedTerms": ["V-JEPA", "4D Generation", "Occupancy Network"]
+    "prerequisites": [
+      "World Model",
+      "Spatial Reasoning"
+    ],
+    "relatedTerms": [
+      "V-JEPA",
+      "4D Generation",
+      "Occupancy Network"
+    ]
   },
   {
     "id": "3d-aware-vlm",
     "term": "3D-Aware VLM",
-    "aliases": ["Spatial VLM"],
+    "aliases": [
+      "Spatial VLM"
+    ],
     "zhName": "三维感知视觉语言模型",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -1202,13 +1834,22 @@
     "analogy": "像戴上能感知景深的立体眼镜看照片，心里立刻建起整间屋子的沙盘模型。",
     "formalDefinition": "融合深度估计、相机位姿、点云或 3D 边界框几何监督的视觉语言模型，具备度量距离估计、视角变换与 3D 物体关系推理能力。",
     "mechanismIntuition": "常借助 Metric Depth Estimation 或多视角几何一致数据缓解单目平面视觉的深度幻觉。",
-    "prerequisites": ["Vision-Language Model", "Spatial Reasoning"],
-    "relatedTerms": ["Metric Depth Estimation", "Point Cloud", "Occupancy Network"]
+    "prerequisites": [
+      "Vision-Language Model",
+      "Spatial Reasoning"
+    ],
+    "relatedTerms": [
+      "Metric Depth Estimation",
+      "Point Cloud",
+      "Occupancy Network"
+    ]
   },
   {
     "id": "egocentric-vision",
     "term": "Egocentric Vision",
-    "aliases": ["First-Person Vision"],
+    "aliases": [
+      "First-Person Vision"
+    ],
     "zhName": "第一视角视觉",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -1217,13 +1858,22 @@
     "analogy": "像玩第一人称视角游戏时屏幕里看到的双手，和你盯着第三人称监控摄像头看完全不是一回事。",
     "formalDefinition": "以穿戴式设备或移动智能体自身视角采集并理解持续动态视频流中手物交互、意图预测与长时记忆的计算机视觉领域。",
     "mechanismIntuition": "需应对剧烈头部抖动、频繁遮挡以及长时流式记忆压缩难题。",
-    "prerequisites": ["Vision-Language Model", "Spatial Reasoning"],
-    "relatedTerms": ["VL-JEPA", "Vision-Language-Action", "Visual World Model"]
+    "prerequisites": [
+      "Vision-Language Model",
+      "Spatial Reasoning"
+    ],
+    "relatedTerms": [
+      "VL-JEPA",
+      "Vision-Language-Action",
+      "Visual World Model"
+    ]
   },
   {
     "id": "gui-r1",
     "term": "GUI-R1",
-    "aliases": ["GUI RL"],
+    "aliases": [
+      "GUI RL"
+    ],
     "zhName": "GUI-R1 界面推理强化学习",
     "domain": "visual-reasoning",
     "difficulty": "frontier",
@@ -1232,13 +1882,23 @@
     "analogy": "像不再死背“先点左上角 3 厘米再点右下”，而是靠练眼力学会看懂任何新软件界面里哪个图标是“保存”。",
     "formalDefinition": "将基于规则的可验证奖励强化学习（如点击坐标框命中、动作类型匹配）应用于多模态 GUI 操作任务以激发界面视觉定位与泛化推理能力的范式。",
     "mechanismIntuition": "在跨操作系统（Android/Web/Windows/Linux）零样本迁移上常显著优于纯监督微调。",
-    "prerequisites": ["GUI Agent", "R1-V", "Verifiable Rewards"],
-    "relatedTerms": ["Computer Use", "OSWorld", "Visual Grounding"]
+    "prerequisites": [
+      "GUI Agent",
+      "R1-V",
+      "Verifiable Rewards"
+    ],
+    "relatedTerms": [
+      "Computer Use",
+      "OSWorld",
+      "Visual Grounding"
+    ]
   },
   {
     "id": "ocr-free-document-understanding",
     "term": "OCR-Free Document Understanding",
-    "aliases": ["End-to-End DocVQA"],
+    "aliases": [
+      "End-to-End DocVQA"
+    ],
     "zhName": "无 OCR 端到端文档理解",
     "domain": "visual-reasoning",
     "difficulty": "intermediate",
@@ -1247,8 +1907,16 @@
     "analogy": "像真人扫一眼发票就能同时看懂金额、红章和表格对齐关系，不需要先让人念成纯文字再听。",
     "formalDefinition": "不依赖外部 OCR 流水线中间文本，直接通过高动态分辨率视觉编码器从文档像素端到端提取文字、版面结构与语义信息的建模范式。",
     "mechanismIntuition": "高度依赖动态高分辨率切块（AnyRes/NaViT）防止微小数字和角标模糊丢失。",
-    "prerequisites": ["OCR", "Document VQA", "Dynamic Resolution"],
-    "relatedTerms": ["Chart Understanding", "Visual Reasoning", "Vision Token Compression"]
+    "prerequisites": [
+      "OCR",
+      "Document VQA",
+      "Dynamic Resolution"
+    ],
+    "relatedTerms": [
+      "Chart Understanding",
+      "Visual Reasoning",
+      "Vision Token Compression"
+    ]
   },
   {
     "id": "mmbench",
@@ -1262,8 +1930,14 @@
     "analogy": "像综合体检同时测视力、听力、反应速度，并且换着顺序测防止你靠背答案蒙混过关。",
     "formalDefinition": "采用循环选项排列（CircularEval）评估策略、覆盖 20 余项细粒度视觉感知与逻辑推理维度的双语多模态评测基准。",
     "mechanismIntuition": "同一道题只有当所有选项轮换顺序都答对才算得分，大幅压低随机猜测水分。",
-    "prerequisites": ["Vision-Language Model"],
-    "relatedTerms": ["MMStar", "MMMU", "MathVista"]
+    "prerequisites": [
+      "Vision-Language Model"
+    ],
+    "relatedTerms": [
+      "MMStar",
+      "MMMU",
+      "MathVista"
+    ]
   },
   {
     "id": "mathverse",
@@ -1277,7 +1951,843 @@
     "analogy": "像把数学卷子上“如图所示 AB=3”这句话盖住，看学生还认不认得图上标注的数字 3。",
     "formalDefinition": "将每道视觉数学题构造为信息含量梯度不同的六个版本（从纯文本冗余到纯图条件），以精准衡量模型真正依赖视觉图表推理程度的基准。",
     "mechanismIntuition": "是评估 Visual CoT、Visual Tool Calling 与 R1-V 视觉忠实度提升的常用标尺。",
-    "prerequisites": ["MathVista", "Language Prior Bias"],
-    "relatedTerms": ["Visual Faithfulness", "MMMU", "Visual Chain-of-Thought"]
+    "prerequisites": [
+      "MathVista",
+      "Language Prior Bias"
+    ],
+    "relatedTerms": [
+      "Visual Faithfulness",
+      "MMMU",
+      "Visual Chain-of-Thought"
+    ]
+  },
+  {
+    "id": "world-action-model",
+    "term": "World Action Model",
+    "aliases": [
+      "WAM"
+    ],
+    "zhName": "世界-动作联合模型",
+    "domain": "visual-reasoning",
+    "difficulty": "frontier",
+    "briefIntuition": "把“预测世界下一秒怎么变”的世界模型和“决定机械臂怎么动”的动作策略揉进同一套模型里，让机器人边在脑中预演物理后果边顺滑执行动作。",
+    "roleInAI": "2025–2026 年具身智能与物理 AI 领域将视频生成与机器人控制合二为一的前沿收敛方向。",
+    "analogy": "像你伸手接空中落下的鸡蛋，眼睛和大脑同时预判蛋的落点轨迹并同步指挥手指收拢缓冲。",
+    "formalDefinition": "联合建模环境未来视觉/状态演化动力学与智能体连续动作分布，既可充当神经物理仿真器又可直接输出控制动作的统一具身模型。",
+    "mechanismIntuition": "相比纯 VLA 只学“看图直接吐动作”，WAM 通过预测未来画面强迫模型理解碰撞、重力与遮挡等物理因果规律。",
+    "prerequisites": [
+      "Vision-Language-Action",
+      "Visual World Model",
+      "Embodied Visual Reasoning"
+    ],
+    "relatedTerms": [
+      "World-Language-Action",
+      "Physical AI",
+      "Flow Matching Policy"
+    ]
+  },
+  {
+    "id": "world-language-action",
+    "term": "World-Language-Action",
+    "aliases": [
+      "WLA",
+      "WLA Model"
+    ],
+    "zhName": "世界-语言-动作统一模型",
+    "domain": "visual-reasoning",
+    "difficulty": "frontier",
+    "briefIntuition": "在 VLA 基础上把“脑补未来画面”也接进来：看到厨房画面和指令后，同步规划文字子步骤、想象做完后的场景变化，再输出精准机械手轨迹。",
+    "roleInAI": "打通高层语义规划、物理世界推演与底层连续控制的下一代通用具身智能架构探索。",
+    "analogy": "像新手学做番茄炒蛋：嘴里默念“先打蛋再切番茄”，脑中浮现锅里熟透的样子，手上同步翻炒控制火候。",
+    "formalDefinition": "在同一多模态骨干中统一条件预测语言子任务规划、未来视觉观测状态与连续机器人控制动作的端到端具身基础模型。",
+    "mechanismIntuition": "借助互联网海量无动作标签的人类操作视频做未来预测预训练，极大缓解真机遥操作数据稀缺的瓶颈。",
+    "prerequisites": [
+      "Vision-Language-Action",
+      "World Action Model"
+    ],
+    "relatedTerms": [
+      "Physical AI",
+      "Visual World Model",
+      "Action Chunking"
+    ]
+  },
+  {
+    "id": "physical-ai",
+    "term": "Physical AI",
+    "aliases": [
+      "Embodied AI"
+    ],
+    "zhName": "物理人工智能（具身智能）",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "不再只停留在聊天框里写文字画画，而是给 AI 装上摄像头、传感器和机械身体，让它真正理解三维重力摩擦并走进现实世界干活。",
+    "roleInAI": "涵盖人形机器人、灵巧手操作、自动驾驶与工业自动化的 2025–2026 核心战略前沿赛道。",
+    "analogy": "像把只擅长纸上谈兵的学霸送进真实厨房和工厂，亲手感知杯子有多滑、开门要用多大劲。",
+    "formalDefinition": "能够在真实三维物理世界中通过多模态感知、空间与物理规律推理及闭环运动控制完成物理交互任务的智能系统总称。",
+    "mechanismIntuition": "最大难点在于物理世界数据极贵、实时毫秒级闭环延迟约束以及不可逆的安全碰撞风险。",
+    "prerequisites": [
+      "Vision-Language-Action",
+      "3D Spatial Understanding"
+    ],
+    "relatedTerms": [
+      "Sim-to-Real Transfer",
+      "World Action Model",
+      "Diffusion Policy"
+    ]
+  },
+  {
+    "id": "action-chunking",
+    "term": "Action Chunking",
+    "aliases": [
+      "Action Chunking with Transformers",
+      "ACT Policy"
+    ],
+    "zhName": "动作分块预测",
+    "domain": "visual-reasoning",
+    "difficulty": "intermediate",
+    "briefIntuition": "不让机器人每一步都战战兢兢只预测下一个瞬间的小动作（容易抖动和累计漂移），而是一口气预测未来连续 8–50 步的一整段动作“短句”来平滑执行。",
+    "roleInAI": "从 ALOHA/ACT 到 Diffusion Policy、π0 等几乎所有现代灵巧操作 VLA 模型的标配动作输出设计。",
+    "analogy": "像打字或弹钢琴不是按完一个键停下来重新想下一指，而是手部肌肉一次流畅打出整个常用词组连招。",
+    "formalDefinition": "机器人控制策略在单一决策步内同时预测未来 H 步连续动作序列（Action Chunk）并结合时间集成平滑执行以抑制误差累积的方法。",
+    "mechanismIntuition": "既把有效长程任务步数缩短 H 倍、大幅减轻模仿学习的复合误差（Compounding Error），又允许较慢的大 VLA 模型高频平滑驱动机械臂。",
+    "prerequisites": [
+      "Imitation Learning",
+      "Behavior Cloning",
+      "Vision-Language-Action"
+    ],
+    "relatedTerms": [
+      "Diffusion Policy",
+      "Flow Matching Policy",
+      "Bimanual Manipulation"
+    ]
+  },
+  {
+    "id": "diffusion-policy",
+    "term": "Diffusion Policy",
+    "aliases": [
+      "Action Diffusion",
+      "Visuomotor Diffusion Policy"
+    ],
+    "zhName": "扩散机器人控制策略",
+    "domain": "visual-reasoning",
+    "difficulty": "intermediate",
+    "briefIntuition": "把图像生成里的“去噪扩散”用来画机器人的未来动作轨迹：面对绕过障碍物既能走左边也能走右边两种同样正确的示范，它能干净选出其中一条，而不会傻傻取平均撞到障碍物正中间。",
+    "roleInAI": "彻底革新机器人模仿学习的里程碑策略头，解决了传统均方误差回归在多模态人类示范上“求平均撞墙”的顽疾。",
+    "analogy": "像看到前面有块石头，左手绕和右手绕都对；传统回归算出个平均数“直直撞上去”，而扩散策略会果断去噪生成一条利落的左绕轨迹。",
+    "formalDefinition": "将视觉观测条件下的连续动作分块预测建模为条件去噪扩散过程，以精确拟合多模态复杂动作分布的视觉-运动策略方法。",
+    "mechanismIntuition": "能自然处理高维连续动作和人类示范的多种可行解法；新一代模型正用 Flow Matching Policy 将其去噪步数压到几步以内以提升控制频率。",
+    "prerequisites": [
+      "Diffusion Model",
+      "Action Chunking",
+      "Behavior Cloning"
+    ],
+    "relatedTerms": [
+      "Flow Matching Policy",
+      "Visuomotor Policy",
+      "Physical AI"
+    ]
+  },
+  {
+    "id": "flow-matching-policy",
+    "term": "Flow Matching Policy",
+    "aliases": [
+      "Action Expert",
+      "Flow-Matching Action Head"
+    ],
+    "zhName": "流匹配连续动作策略",
+    "domain": "visual-reasoning",
+    "difficulty": "frontier",
+    "briefIntuition": "把传统多步去噪的 Diffusion Policy 升级成直线路径的 Flow Matching 动作专家模块，只需极少积分步就能高频丝滑吐出机械臂精细连续动作。",
+    "roleInAI": "π0（Pi-Zero）、GR00T 与 2025–2026 主流高性能 VLA 模型取代离散动作 token 与慢速扩散头的首选连续控制架构。",
+    "analogy": "像把慢吞吞绕弯描线的机械臂导航，升级成直来直去的极速轨迹规划器，50Hz 高频控制毫不卡顿。",
+    "formalDefinition": "在 VLM 视觉语言骨干之上外挂专门的流匹配动作专家（Action Expert），通过学习直线速度场将高斯噪声快速映射为连续动作分块的策略架构。",
+    "mechanismIntuition": "把高层语义理解留给大 VLM、把高频物理控制交给参数轻量的 Flow Matching 动作专家，兼顾通用语言泛化与灵巧高频手感。",
+    "prerequisites": [
+      "Flow Matching",
+      "Diffusion Policy",
+      "Vision-Language-Action"
+    ],
+    "relatedTerms": [
+      "Action Chunking",
+      "World Action Model",
+      "Dexterous Manipulation"
+    ]
+  },
+  {
+    "id": "sim-to-real-transfer",
+    "term": "Sim-to-Real Transfer",
+    "aliases": [
+      "Sim2Real",
+      "Sim-to-Real Gap"
+    ],
+    "zhName": "仿真到真机迁移",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "在电脑物理引擎里以千倍速低成本免费摔打训练机器人几百万次，再把练好的大脑直接装进昂贵的真实机器身体里上岗干活。",
+    "roleInAI": "四足/人形机器人运动控制（Locomotion）与灵巧手技能大规模强化学习落地绕不开的核心工程路径。",
+    "analogy": "像飞行员先在全动飞行模拟器里把各种极端暴雨侧风全练透，再真正坐进真飞机驾驶舱起飞。",
+    "formalDefinition": "将物理仿真环境中通过强化学习或合成数据训练的感知与控制策略迁移至真实物理机器人部署、并弥合建模与传感差异（Sim-to-Real Gap）的技术。",
+    "mechanismIntuition": "虚拟与现实间存在摩擦、延迟、光照与柔性形变鸿沟，核心克服手段包括 Domain Randomization、系统辨识与少量真机微调。",
+    "prerequisites": [
+      "Physical AI",
+      "Domain Adaptation"
+    ],
+    "relatedTerms": [
+      "Domain Randomization",
+      "Whole-Body Control",
+      "Visual World Model"
+    ]
+  },
+  {
+    "id": "domain-randomization",
+    "term": "Domain Randomization",
+    "aliases": [
+      "Physics Randomization",
+      "Visual Randomization"
+    ],
+    "zhName": "领域随机化",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "在仿真环境训练时故意疯狂随机乱改地面摩擦力、光照颜色、物体重量、关节延迟和镜头抖动，把机器人折腾到不管真机世界多奇葩都能视若寻常稳稳应对。",
+    "roleInAI": "Sim-to-Real 零样本真机迁移最简单粗暴却屡试不爽的核心鲁棒性训练技巧。",
+    "analogy": "像练球时特意在草地、沙地、雨天、强光、大风里全练一遍，正式比赛遇到任何标准场地都觉得轻松自在。",
+    "formalDefinition": "在仿真训练期间对视觉外观参数与物理动力学参数施加宽范围随机扰动，使真实世界落入训练分布覆盖范围内的泛化增强技术。",
+    "mechanismIntuition": "本质上是把真实环境变成“众多随机仿真世界中的一个特例”，但随机范围拉得太夸张也会让策略变得过度保守笨拙。",
+    "prerequisites": [
+      "Sim-to-Real Transfer",
+      "Data Augmentation"
+    ],
+    "relatedTerms": [
+      "Physical AI",
+      "Whole-Body Control",
+      "Out-of-Distribution"
+    ]
+  },
+  {
+    "id": "proprioception",
+    "term": "Proprioception",
+    "aliases": [
+      "Proprioceptive State",
+      "Robot Joint State"
+    ],
+    "zhName": "本体感知状态",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "不靠眼睛看也能闭眼知道自己胳膊弯了多少度、手指捏得多紧、身体往哪边歪的“内部身体直觉”，对应机器人的关节角度、角速度、力矩和姿态 IMU 读数。",
+    "roleInAI": "与摄像头视觉图像并列喂给 VLA 和机器人控制策略的必备多模态状态输入。",
+    "analogy": "像你闭着眼睛也能精准用右手食指摸到自己鼻尖，靠的不是视觉，而是肌肉和关节回传的本体位置感。",
+    "formalDefinition": "机器人由内部编码器、惯性测量单元（IMU）与关节力矩传感器测得的自身运动学与动力学状态向量。",
+    "mechanismIntuition": "视觉可能被物体遮挡，而高频本体感知永不遮挡；注意防模型在模仿学习里偷懒过度拟合本体状态而无视视觉变化。",
+    "prerequisites": [
+      "Physical AI",
+      "Vision-Language-Action"
+    ],
+    "relatedTerms": [
+      "End-Effector",
+      "Tactile Sensing",
+      "Visuomotor Policy"
+    ]
+  },
+  {
+    "id": "end-effector",
+    "term": "End-Effector",
+    "aliases": [
+      "EEF Pose",
+      "Robot Gripper"
+    ],
+    "zhName": "末端执行器",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "机械臂最前端直接跟真实世界打交道的那只“手”（比如二指夹爪、吸盘或五指灵巧手），其 6 自由度空间位姿常作为跨机型通用动作接口。",
+    "roleInAI": "解耦高层操作策略与底层不同机械臂连杆构型、实现 Cross-Embodiment 泛化的标准动作空间抽象。",
+    "analogy": "像不管你用长臂吊车还是人手拿筷子，任务核心最终都落在最前端那个“夹头”到达空间哪个点、什么时候合拢。",
+    "formalDefinition": "安装于机械臂运动链末端用于抓取、装配或感知交互的终端装置，其三维位置、姿态与开合度构成笛卡尔动作空间（EEF Space）。",
+    "mechanismIntuition": "策略预测末端执行器目标位姿后，再通过 Inverse Kinematics 解算成各个底层电机关节角度，便于一套策略迁移到不同构型机械臂。",
+    "prerequisites": [
+      "Physical AI",
+      "Proprioception"
+    ],
+    "relatedTerms": [
+      "Inverse Kinematics",
+      "Dexterous Manipulation",
+      "Cross-Embodiment Learning"
+    ]
+  },
+  {
+    "id": "inverse-kinematics",
+    "term": "Inverse Kinematics",
+    "aliases": [
+      "IK Solver"
+    ],
+    "zhName": "逆向运动学",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "已知想让机器人的“手掌”伸到桌上某个精确坐标和角度，反过来算出肩膀、大臂、手肘、手腕这 6–7 个关节电机各自应该转多少度。",
+    "roleInAI": "连接 VLA/世界模型输出的三维末端轨迹与真机底层关节电机指令的基础几何解算器。",
+    "analogy": "像你想把勺子准确送到嘴边，大脑自动反推出肩膀抬几度、手肘弯几度、手腕翻几度的组合方案。",
+    "formalDefinition": "给定机械臂末端执行器在笛卡尔空间的目标位姿，求解满足机构连杆约束与避障条件的各关节变量集合的几何/优化问题。",
+    "mechanismIntuition": "高自由度机械臂（如 7-DoF）往往存在无穷多组逆解（运动学冗余），可顺便优化避障、避奇异点或能量最省姿势。",
+    "prerequisites": [
+      "End-Effector",
+      "Proprioception"
+    ],
+    "relatedTerms": [
+      "Whole-Body Control",
+      "Teleoperation",
+      "Visual Servoing"
+    ]
+  },
+  {
+    "id": "teleoperation",
+    "term": "Teleoperation",
+    "aliases": [
+      "Robot Teleop",
+      "VR Teleoperation"
+    ],
+    "zhName": "机器人遥操作数采",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "人类戴上 VR 手柄、外骨骼或握着同构主控臂远程实时操纵真实机器人干活，顺手把第一视角画面和精准关节轨迹录成高质量模仿学习教材。",
+    "roleInAI": "ALOHA、Open-X 与当前几乎所有 VLA 通用操作大模型最核心的真机高质量示范数据来源。",
+    "analogy": "像老手戴着主从手套手把手远程带着机器徒弟叠衣服、倒咖啡，顺便全程录像存档当教科书。",
+    "formalDefinition": "由人类操作员通过主从机械臂、动作捕捉或 VR 控制器实时驱动从端机器人执行任务以采集视觉-本体-动作对齐示范数据的技术。",
+    "mechanismIntuition": "虽然质量最高，但人力与真机硬件成本极高；行业正用 UMI 手持夹爪、人类视频迁移与仿真合成数据打破遥操作数据瓶颈。",
+    "prerequisites": [
+      "Imitation Learning",
+      "Behavior Cloning",
+      "Physical AI"
+    ],
+    "relatedTerms": [
+      "Bimanual Manipulation",
+      "Action Chunking",
+      "Cross-Embodiment Learning"
+    ]
+  },
+  {
+    "id": "bimanual-manipulation",
+    "term": "Bimanual Manipulation",
+    "aliases": [
+      "Dual-Arm Manipulation"
+    ],
+    "zhName": "双臂协同灵巧操作",
+    "domain": "visual-reasoning",
+    "difficulty": "intermediate",
+    "briefIntuition": "需要两只机械手像人一样默契打配合的任务——比如左手按住拉链底座、右手拉链条，或者双手一起抖平折叠一件 T 恤。",
+    "roleInAI": "衡量具身操作模型真正走出玩具抓放、迈向真实家务与工业复杂装配能力的试金石任务类别。",
+    "analogy": "像拧矿泉水瓶盖，一只手光抓着瓶盖根本拧不开，必须另一只手稳稳握紧瓶身反向施力配合。",
+    "formalDefinition": "需要两条机械臂在共享工作空间内进行时空同步、力位耦合协调与防碰撞规划的双手操作控制任务。",
+    "mechanismIntuition": "动作维度翻倍且两臂间存在强物理耦合，极度依赖 Action Chunking、多视角腕部相机和精细双边力反馈。",
+    "prerequisites": [
+      "Action Chunking",
+      "Teleoperation"
+    ],
+    "relatedTerms": [
+      "Dexterous Manipulation",
+      "Tactile Sensing",
+      "Diffusion Policy"
+    ]
+  },
+  {
+    "id": "whole-body-control",
+    "term": "Whole-Body Control",
+    "aliases": [
+      "WBC",
+      "Humanoid Whole-Body Control"
+    ],
+    "zhName": "全身协调控制",
+    "domain": "visual-reasoning",
+    "difficulty": "frontier",
+    "briefIntuition": "不再把“双腿走路保持平衡”和“双手伸出去搬重箱子”割裂成两个互不理睬的程序，而是统一协调全身几十个关节像体操运动员一样借力发力还不摔倒。",
+    "roleInAI": "人形机器人实现边走边搬、弯腰捡物、抗推搡动态平衡等实用技能的核心底层运动控制范式。",
+    "analogy": "像你弯腰去搬地上一桶大矿泉水，不是只动胳膊，而是膝盖微蹲、腰背绷紧、重心后移全身一起配合。",
+    "formalDefinition": "在满足足底接触摩擦、重心平衡与关节力矩极限等动力学约束下，联合优化机器人移动基座/双足与双臂全身自由度的控制框架。",
+    "mechanismIntuition": "现代方案常采用“高层 VLA/任务策略出目标姿态 + 底层大规模 Sim-to-Real RL 全身控制器 50–100Hz 稳平衡”的分层架构。",
+    "prerequisites": [
+      "Physical AI",
+      "Sim-to-Real Transfer",
+      "Proprioception"
+    ],
+    "relatedTerms": [
+      "Inverse Kinematics",
+      "Model Predictive Control",
+      "Domain Randomization"
+    ]
+  },
+  {
+    "id": "tactile-sensing",
+    "term": "Tactile Sensing",
+    "aliases": [
+      "Visuotactile Sensor",
+      "Force-Torque Sensing"
+    ],
+    "zhName": "机器人触觉感知",
+    "domain": "visual-reasoning",
+    "difficulty": "intermediate",
+    "briefIntuition": "给机械手指装上电子皮肤或视触觉凝胶（如 GelSight），让机器人能摸出草莓有多软、插头有没有插紧、螺丝滑没滑丝，弥补纯摄像头被手指挡住的盲区。",
+    "roleInAI": "突破精密装配、易碎品抓取与柔性物体操作瓶颈的新兴多模态具身感知维度。",
+    "analogy": "像摸黑从裤兜里掏钥匙，眼睛完全看不见，全靠指尖触觉瞬间分辨出哪一把是家门钥匙、哪一把是车钥匙。",
+    "formalDefinition": "通过压阻/电容阵列或光学凝胶形变传感器测量接触面法向力、切向滑移与微几何纹理并融入控制策略的多模态感知技术。",
+    "mechanismIntuition": "视觉擅长远距离定位规划，触觉擅长毫米级接触后的闭环力控与防滑检测，二者融合（Visuotactile Policy）是灵巧手的关键。",
+    "prerequisites": [
+      "Physical AI",
+      "Proprioception"
+    ],
+    "relatedTerms": [
+      "Dexterous Manipulation",
+      "Closed-Loop Control",
+      "Bimanual Manipulation"
+    ]
+  },
+  {
+    "id": "cross-embodiment-learning",
+    "term": "Cross-Embodiment Learning",
+    "aliases": [
+      "Cross-Embodiment Transfer",
+      "Embodiment-Agnostic Policy"
+    ],
+    "zhName": "跨本体具身迁移学习",
+    "domain": "visual-reasoning",
+    "difficulty": "frontier",
+    "briefIntuition": "把不同品牌、不同臂展、单臂双臂甚至人类手持抓手攒下来的海量异构数据揉在一起训一个“通用机器人大脑”，换台全新构型的机器人也能迅速泛化干活。",
+    "roleInAI": "打破具身数据碎片化孤岛、实现类似 LLM 规模定律（Open-X Embodiment / π0）的核心数据与架构命题。",
+    "analogy": "像老司机开过轿车、面包车和卡车之后，换一辆从未开过的新型号 SUV 摸两下方向盘就能平稳上路。",
+    "formalDefinition": "在多种不同形态、自由度与传感器配置的机器人本体数据上联合训练统一策略，并支持零样本或少样本迁移至新本体的学习范式。",
+    "mechanismIntuition": "关键难点在于统一各本体的相机视角、坐标系与动作空间（常对齐到相对末端位姿或潜动作空间 Latent Actions）。",
+    "prerequisites": [
+      "Vision-Language-Action",
+      "End-Effector"
+    ],
+    "relatedTerms": [
+      "Physical AI",
+      "Teleoperation",
+      "Transfer Learning"
+    ]
+  },
+  {
+    "id": "dexterous-manipulation",
+    "term": "Dexterous Manipulation",
+    "aliases": [
+      "In-Hand Manipulation",
+      "Dexterous Hand"
+    ],
+    "zhName": "灵巧手精细操作",
+    "domain": "visual-reasoning",
+    "difficulty": "frontier",
+    "briefIntuition": "不再只用傻大粗的二指平行夹爪直上直下抓方块，而是像人类五指一样在掌心灵活转笔、捏薄纸、单手拧螺母或用剪刀。",
+    "roleInAI": "机器人操控领域难度最高、自由度动辄 20+ 的皇冠明珠，决定机器人能否胜任人类日常工具使用。",
+    "analogy": "像把夹娃娃机的两根铁爪升级成真正会系鞋带、剥橘子的灵巧人手。",
+    "formalDefinition": "利用多指高自由度灵巧手通过丰富的指尖接触切换与精细力控完成手内重定位与工具操作的高维控制任务。",
+    "mechanismIntuition": "极高动作维度与复杂非连续接触动力学使得传统解析规划寸步难行，目前高度依赖大规模 GPU 并行 RL（Isaac Gym/Lab）与触觉反馈。",
+    "prerequisites": [
+      "Physical AI",
+      "Tactile Sensing"
+    ],
+    "relatedTerms": [
+      "Bimanual Manipulation",
+      "Sim-to-Real Transfer",
+      "End-Effector"
+    ]
+  },
+  {
+    "id": "visuomotor-policy",
+    "term": "Visuomotor Policy",
+    "aliases": [
+      "Sensorimotor Policy"
+    ],
+    "zhName": "视觉-运动端到端策略",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "省掉传统“先识别物体坐标 → 再建 3D 地图 → 再写路径规划代码”的一长串脆弱拼接，直接让神经网络“眼睛看原始像素，手脚立刻出控制动作”。",
+    "roleInAI": "现代深度学习机器人控制（Diffusion Policy、ACT、VLA）取代经典模块化管线的核心端到端范式。",
+    "analogy": "像乒乓球高手接杀球时绝不是先用尺子算球速再列抛物线方程，而是视觉神经和挥拍肌肉直接打通反射。",
+    "formalDefinition": "直接以原始相机视觉像素流（可选配本体状态与语言指令）为输入、端到端映射输出连续机器人运动控制指令的策略网络。",
+    "mechanismIntuition": "能无缝处理布料、液体等传统 3D 位姿估计根本无法建模的柔性物体，但数据效率与可解释性需要强预训练视觉骨干支撑。",
+    "prerequisites": [
+      "Imitation Learning",
+      "Physical AI"
+    ],
+    "relatedTerms": [
+      "Diffusion Policy",
+      "Closed-Loop Control",
+      "Vision-Language-Action"
+    ]
+  },
+  {
+    "id": "closed-loop-control",
+    "term": "Closed-Loop Control",
+    "aliases": [
+      "Feedback Control",
+      "Visual Servoing"
+    ],
+    "zhName": "闭环反馈控制（视觉伺服）",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "不是闭着眼一口气按提前算好的轨迹盲跑到底（开环），而是每动一下都立刻睁眼看新画面核对偏差，杯子滑歪了立刻实时纠偏。",
+    "roleInAI": "确保机器人在动态干扰、抓取打滑或定位误差下依然稳稳完成任务的必备控制原则（基于视觉误差实时纠偏又称 Visual Servoing）。",
+    "analogy": "像穿针引线时眼睛死盯针眼和线头距离实时微调手指，而不是看一眼就闭眼凭记忆往里戳。",
+    "formalDefinition": "以实时传感器观测（视觉/力觉/本体）与目标状态之误差持续反馈修正下一刻控制输入的动态控制机制。",
+    "mechanismIntuition": "闭环频率（Hz）直接决定纠错敏捷度；现代 VLA 常靠异步执行与轻量动作头兼顾大模型推理耗时与高频闭环反馈。",
+    "prerequisites": [
+      "Visuomotor Policy",
+      "Proprioception"
+    ],
+    "relatedTerms": [
+      "Model Predictive Control",
+      "Action Chunking",
+      "Tactile Sensing"
+    ]
+  },
+  {
+    "id": "vggt",
+    "term": "VGGT",
+    "aliases": [
+      "Visual Geometry Grounded Transformer"
+    ],
+    "zhName": "视觉几何接地 Transformer",
+    "domain": "visual-reasoning",
+    "difficulty": "frontier",
+    "briefIntuition": "随便丢给它 1 张、几张甚至上百张没标相机的普通照片，一个纯前馈大 Transformer 一秒钟就能一口气把相机位姿、深度图、三维点云和像素追踪全算出来。",
+    "roleInAI": "Meta/牛津 2025 年获 CVPR 最佳论文的三维视觉基础模型里程碑，用端到端大数据前馈推理正面硬刚传统慢速 SfM/MVS 几何管线。",
+    "analogy": "像空间感逆天的建筑师扫一眼几张随手拍的客厅照片，瞬间在脑中同时画出了完整立体户型图和每张照片的站立机位。",
+    "formalDefinition": "采用帧内与全局交替注意力（Alternating-Attention）的前馈三维视觉基础模型，单次前向即可联合预测所有输入视角的相机参数、深度图、点图与三维轨迹。",
+    "mechanismIntuition": "彻底绕开了传统 COLMAP 特征提取、匹配与漫长光束法平差（Bundle Adjustment）的串行脆弱环节，成为 3D/空间 VLM 的强力几何编码器。",
+    "prerequisites": [
+      "Vision Transformer",
+      "3D Spatial Understanding",
+      "Structure from Motion"
+    ],
+    "relatedTerms": [
+      "Multi-View Stereo",
+      "Camera Extrinsics",
+      "Monocular Depth Estimation"
+    ]
+  },
+  {
+    "id": "structure-from-motion",
+    "term": "Structure from Motion",
+    "aliases": [
+      "SfM",
+      "COLMAP",
+      "Bundle Adjustment"
+    ],
+    "zhName": "运动恢复结构",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "拿一组绕着物体从不同角度拍的普通 2D 照片，通过找共同特征点并做三角测量和全局微调（光束法平差），反推出每张照片的相机位置和场景稀疏 3D 骨架。",
+    "roleInAI": "训练 NeRF、3D Gaussian Splatting 之前获取精确相机位姿的经典基石预处理管线（开源代表即 COLMAP）。",
+    "analogy": "像侦探对比多张不同站位拍的案发现场照片里的墙角和灯具相对偏移，反推出每张照片分别站在房间哪一角拍的。",
+    "formalDefinition": "从多幅无序二维图像中通过特征匹配、对极几何估计与非线性光束法平差联合恢复相机内外参数及场景稀疏三维点云的经典几何算法。",
+    "mechanismIntuition": "在白墙、玻璃、反光等弱纹理场景容易匹配失败；现代前馈几何大模型（DUSt3R/VGGT）正快速替代或增强传统 SfM。",
+    "prerequisites": [
+      "Camera Extrinsics",
+      "Epipolar Geometry"
+    ],
+    "relatedTerms": [
+      "Multi-View Stereo",
+      "VGGT",
+      "Novel View Synthesis"
+    ]
+  },
+  {
+    "id": "multi-view-stereo",
+    "term": "Multi-View Stereo",
+    "aliases": [
+      "MVS"
+    ],
+    "zhName": "多视角立体稠密重建",
+    "domain": "visual-reasoning",
+    "difficulty": "intermediate",
+    "briefIntuition": "在 SfM 已经算准每张照片的相机位置之后，像人眼双目视差一样比对多张照片里每个像素的位移，把稀疏骨架填满成密密麻麻的高精度 3D 表面点云。",
+    "roleInAI": "经典三维重建、数字孪生、测绘建模以及现代前馈 3D/深度估计网络设计代价体（Cost Volume）的核心几何原理。",
+    "analogy": "像 SfM 先定好测量仪在工地上的几个精确支架点，MVS 再用激光扫描把整栋建筑每一块砖的凹凸表面全扫出来。",
+    "formalDefinition": "已知一组标定图像及精确相机内外参，利用跨视角光度一致性与立体视差估计每个像素深度以构建稠密三维几何模型的重建技术。",
+    "mechanismIntuition": "传统 MVS 对纯色无纹理表面和高光反射敏感，而结合神经先验与学习型代价体大幅提升了弱纹理区域的补全稳健性。",
+    "prerequisites": [
+      "Structure from Motion",
+      "Depth Estimation"
+    ],
+    "relatedTerms": [
+      "VGGT",
+      "Epipolar Geometry",
+      "Point Cloud"
+    ]
+  },
+  {
+    "id": "neural-slam",
+    "term": "Neural SLAM",
+    "aliases": [
+      "Visual SLAM",
+      "SLAM"
+    ],
+    "zhName": "神经同步定位与建图",
+    "domain": "visual-reasoning",
+    "difficulty": "intermediate",
+    "briefIntuition": "机器人或 AR 眼镜走进一间完全陌生的屋子，一边实时边走边算“我现在在屋里哪个坐标”，一边顺手用 NeRF 或 3D 高斯实时把整间屋子的 3D 地图画出来。",
+    "roleInAI": "具身导航、自动驾驶、扫地机器人与空间计算头显实现自主空间认知与实时 3D 建图的核心系统。",
+    "analogy": "像探险家举着火把进陌生迷宫，边在羊皮纸上画走廊草图，边靠刚画好的路口地标随时确认自己走到哪了。",
+    "formalDefinition": "融合神经隐式场或 3D 高斯泼溅地图表征与在线相机位姿追踪，在未知环境中同步执行实时定位与高保真稠密建图的方法。",
+    "mechanismIntuition": "相比只建稀疏点云的传统视觉 SLAM，基于 3DGS 的 Neural SLAM 既能毫秒级追踪，又能顺带渲染出逼真稠密视觉与语义地图。",
+    "prerequisites": [
+      "3D Gaussian Splatting",
+      "Visual Odometry"
+    ],
+    "relatedTerms": [
+      "Structure from Motion",
+      "3D Spatial Understanding",
+      "Physical AI"
+    ]
+  },
+  {
+    "id": "visual-odometry",
+    "term": "Visual Odometry",
+    "aliases": [
+      "VO",
+      "Visual-Inertial Odometry",
+      "VIO"
+    ],
+    "zhName": "视觉里程计",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "只看摄像头连续拍下的相邻两帧画面里景物怎么移动（类似光流），就能实时推算出无人机、手机或机器人刚刚往前挪了几厘米、往左偏了几度。",
+    "roleInAI": "SLAM 的前端追踪核心，以及手机 AR、无人机和室内无 GPS 机器人实时测速定位的轻量基础模块。",
+    "analogy": "像坐在火车上不看里程表，只盯着窗外电线杆飞逝的速度和角度变化就能估出火车开了多远、转了多大弯。",
+    "formalDefinition": "通过连续分析相机图像序列间的局部帧间运动变换增量估计移动平台位姿轨迹的方法；融合陀螺仪/加速度计则称视觉惯性里程计（VIO）。",
+    "mechanismIntuition": "单纯增量累加不可避免地会随时间漂移（Drift），因此完整 SLAM 系统会在后台叠加回环检测（Loop Closure）消除累计误差。",
+    "prerequisites": [
+      "Optical Flow",
+      "Camera Extrinsics"
+    ],
+    "relatedTerms": [
+      "Neural SLAM",
+      "Epipolar Geometry",
+      "Structure from Motion"
+    ]
+  },
+  {
+    "id": "monocular-depth-estimation",
+    "term": "Monocular Depth Estimation",
+    "aliases": [
+      "Single-Image Depth",
+      "Relative Depth Estimation"
+    ],
+    "zhName": "单目深度估计",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "不用昂贵的激光雷达也不用双目双摄，只靠单张普通照片里的近大远小、遮挡透视和光影常识，就能猜出画面里每个像素离镜头有多远。",
+    "roleInAI": "空间推理 VLM、手机人像虚化、3D 场景重建与视频可控编辑（Depth ControlNet）的通用几何基座能力（如 Depth Anything 系列）。",
+    "analogy": "像人闭上一只眼睛看一张街拍照片，依然能凭常识一眼判断出前景行人更近、远处高楼更远。",
+    "formalDefinition": "从单张 RGB 图像中预测逐像素相对深度顺序或绝对米制距离图（Metric Depth）的稠密视觉回归任务。",
+    "mechanismIntuition": "单目本身存在“尺度歧义”（分不清近处玩具车和远处真车），因此通用模型常先预测尺度不变相对深度，再结合相机内参校准出真实米制深度。",
+    "prerequisites": [
+      "Depth Estimation",
+      "Metric Depth Estimation"
+    ],
+    "relatedTerms": [
+      "Depth-Aware Reasoning",
+      "AbsRel",
+      "VGGT"
+    ]
+  },
+  {
+    "id": "camera-intrinsics",
+    "term": "Camera Intrinsics",
+    "aliases": [
+      "Intrinsic Matrix",
+      "Focal Length & Principal Point"
+    ],
+    "zhName": "相机内参矩阵",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "决定这台相机自身光学属性的一张 3×3 参数小表——主要是焦距（广角还是长焦）和光心位置，负责把相机前方的三维点准确投影到 2D 像素坐标上。",
+    "roleInAI": "三维视觉重建、Metric Depth、NeRF/3DGS 与自动驾驶 BEV 视角变换不可或缺的基础几何标定参数。",
+    "analogy": "像每副眼镜镜片的度数和瞳距，只取决于镜头本身，跟摄影师站在房间哪儿毫无关系。",
+    "formalDefinition": "描述针孔相机模型内部光学与传感器几何属性（焦距 f_x/f_y、主点坐标 c_x/c_y 与畸变系数）的 3×3 投影矩阵 K。",
+    "mechanismIntuition": "换不同焦距手机拍照时内参不同，这也是为什么缺乏内参时单目深度容易出现远近尺度偏差。",
+    "prerequisites": [
+      "Depth Estimation",
+      "3D Spatial Understanding"
+    ],
+    "relatedTerms": [
+      "Camera Extrinsics",
+      "Epipolar Geometry",
+      "Camera Control in Video"
+    ]
+  },
+  {
+    "id": "camera-extrinsics",
+    "term": "Camera Extrinsics",
+    "aliases": [
+      "Camera Pose",
+      "Extrinsic Matrix"
+    ],
+    "zhName": "相机外参（位姿矩阵）",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "精准描述“相机此刻摆在三维世界哪个位置（平移 t）、镜头朝哪个方向歪了多少度（旋转 R）”的刚体变换矩阵。",
+    "roleInAI": "多视角几何、NeRF/3DGS、机器人手眼标定与视频运镜控制的统一空间坐标基准。",
+    "analogy": "像给摄影师记下的三脚架地图坐标和云台朝向读数，明确他站在哪、正对着哪拍。",
+    "formalDefinition": "由 3×3 正交旋转矩阵 R 与 3×1 平移向量 t 组成的刚体变换矩阵 [R|t]，实现世界坐标系与相机坐标系之间的坐标映射。",
+    "mechanismIntuition": "论文里常区分 world-to-camera（w2c）和 camera-to-world（c2w，互为逆矩阵），写三维渲染代码时极易因方向搞反而画面全黑。",
+    "prerequisites": [
+      "Camera Intrinsics",
+      "3D Spatial Understanding"
+    ],
+    "relatedTerms": [
+      "Structure from Motion",
+      "Visual Odometry",
+      "Multi-View Diffusion"
+    ]
+  },
+  {
+    "id": "epipolar-geometry",
+    "term": "Epipolar Geometry",
+    "aliases": [
+      "Epipolar Constraint",
+      "Fundamental Matrix"
+    ],
+    "zhName": "对极几何约束",
+    "domain": "visual-reasoning",
+    "difficulty": "intermediate",
+    "briefIntuition": "同一个三维物体在左眼照片里落在某个像素上，那它在右眼照片里绝不会随便乱跑，必然严格落在一条由两台相机相对位姿决定的直线上（极线）。",
+    "roleInAI": "立体匹配、SfM 位姿恢复与多视角扩散模型设计“极线注意力（Epipolar Attention）”加速跨视角对齐的核心几何定律。",
+    "analogy": "像把一根细激光笔从左相机穿过茶杯尖射出去，在右相机眼里这根激光线就是一条笔直导轨，茶杯尖必然就压在这条线上。",
+    "formalDefinition": "刻画同一三维空间点在两个不同相机视图下对应像素之间代数与几何约束关系的双视角射影几何理论（核心由基础矩阵 F / 本质矩阵 E 描述）。",
+    "mechanismIntuition": "把在另一张整图里做二维盲搜匹配压缩成沿着一维极线精准搜索，既大幅降计算量又滤除大量误匹配。",
+    "prerequisites": [
+      "Camera Intrinsics",
+      "Camera Extrinsics"
+    ],
+    "relatedTerms": [
+      "Structure from Motion",
+      "Multi-View Stereo",
+      "Homography"
+    ]
+  },
+  {
+    "id": "birds-eye-view",
+    "term": "Bird's-Eye View",
+    "aliases": [
+      "BEV",
+      "BEV Representation"
+    ],
+    "zhName": "鸟瞰图空间表征",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "把车顶四周 6–8 个广角摄像头拍到的歪斜透视图，统一投影拼接成一张像无人机从正上方垂直俯拍的平面上帝视角地图，谁在前谁在旁一目了然。",
+    "roleInAI": "现代视觉自动驾驶感知、多传感器（相机+激光雷达）融合与端到端规控（如 BEVFormer、UniAD）的统一空间坐标系。",
+    "analogy": "像把车里前后左右几块后视镜画面合成为导航仪里那张清晰直观的 360 度俯视泊车全景图。",
+    "formalDefinition": "将多视角透视图像特征经深度估计（LSS）或三维空间交叉注意力投影至地平面二维正交网格的统一空间表征。",
+    "mechanismIntuition": "在 BEV 平面下物体大小不再随远近剧烈缩放、天然消除透视遮挡畸变，极便于下游直接预测车辆轨迹和占据网格。",
+    "prerequisites": [
+      "Camera Extrinsics",
+      "Occupancy Network"
+    ],
+    "relatedTerms": [
+      "3D Object Detection",
+      "NDS",
+      "3D Spatial Understanding"
+    ]
+  },
+  {
+    "id": "3d-object-detection",
+    "term": "3D Object Detection",
+    "aliases": [
+      "3D Bounding Box Detection"
+    ],
+    "zhName": "三维目标检测",
+    "domain": "visual-reasoning",
+    "difficulty": "beginner",
+    "briefIntuition": "不只在 2D 照片上画个平面矩形框，而是直接输出每个物体在真实三维空间里的长宽高立体方盒、中心坐标和朝向航向角。",
+    "roleInAI": "自动驾驶避障（nuScenes NDS 榜单）、室内空间理解 VLM 与机器人抓取定位的核心三维感知任务。",
+    "analogy": "像不仅指出照片里那辆车在哪几块像素，还精准标出它在车头正前方 12.5 米处、长 4.6 米宽 1.8 米、正朝东北偏 15 度行驶。",
+    "formalDefinition": "从点云、多视角图像或 RGB-D 输入中预测目标的语义类别及七自由度/九自由度三维定向边界框（中心、尺寸、偏航角及速度）的任务。",
+    "mechanismIntuition": "单目 3D 检测最大难点是深度误差放大；多视角 BEV 融合或融合激光雷达点云可大幅提升三维框精度。",
+    "prerequisites": [
+      "Object Detection",
+      "Bird's-Eye View",
+      "Point Cloud"
+    ],
+    "relatedTerms": [
+      "NDS",
+      "PointNet",
+      "Occupancy Network"
+    ]
+  },
+  {
+    "id": "open-vocabulary-segmentation",
+    "term": "Open-Vocabulary Segmentation",
+    "aliases": [
+      "OV-Seg",
+      "Open-Set Segmentation"
+    ],
+    "zhName": "开放词汇图像分割",
+    "domain": "visual-reasoning",
+    "difficulty": "intermediate",
+    "briefIntuition": "不再局限在训练集死背过的那 80 个固定标签（猫、狗、车），用户随便输入任何生僻自由短语（比如“桌角那个裂了缝的青花瓷杯”），就能精准抠出它的像素掩码。",
+    "roleInAI": "连接 CLIP/VLM 广博语义知识与 SAM 级像素掩码精细定位的通用视觉理解能力，广泛用于机器人目标抓取与视频编辑。",
+    "analogy": "像给会认万物的博物学家配了一把精确到像素的剪刀，你说出任何冷门物件的名字他都能当场剪下来。",
+    "formalDefinition": "突破固定闭集分类词表限制、根据任意自然语言类别或描述短语生成对应像素级语义或实例掩码的分割任务。",
+    "mechanismIntuition": "常见架构将 CLIP/SigLIP 图文对齐特征与掩码提议网络（Mask2Former/SAM）解耦融合，平衡细粒度边界与开放语义泛化。",
+    "prerequisites": [
+      "Semantic Segmentation",
+      "Open-Vocabulary Detection",
+      "CLIP"
+    ],
+    "relatedTerms": [
+      "Referring Image Segmentation",
+      "Segment Anything Model",
+      "Grounding DINO"
+    ]
+  },
+  {
+    "id": "referring-image-segmentation",
+    "term": "Referring Image Segmentation",
+    "aliases": [
+      "RIS",
+      "Referring Expression Segmentation",
+      "RES"
+    ],
+    "zhName": "指代表达像素分割",
+    "domain": "visual-reasoning",
+    "difficulty": "intermediate",
+    "briefIntuition": "读懂带有空间关系和属性修饰的复杂指代句（例如“站在最左边穿红毛衣且举起右手的小孩”），不是只画个粗框，而是把那个特定目标的精确像素轮廓抠出来。",
+    "roleInAI": "检验多模态大模型细粒度空间推理、属性消歧与像素级接地（Pixel Grounding，如 LISA/GLaMM）的核心任务。",
+    "analogy": "像在全家福里按“后排戴眼镜、站在穿黄衣服阿姨左边的那位叔叔”的描述，用套索工具严丝合缝把人抠出来。",
+    "formalDefinition": "给定图像与一段唯一指代画面中特定实例的自然语言表达式，联合执行跨模态推理并输出对应精确二值像素掩码的任务。",
+    "mechanismIntuition": "比只画框的 REC（Visual Grounding）要求更高，现代做法常让多模态 LLM 输出特殊 `<SEG>` 隐向量驱动 SAM 解码器出精细掩码。",
+    "prerequisites": [
+      "Visual Grounding",
+      "Segment Anything Model"
+    ],
+    "relatedTerms": [
+      "Open-Vocabulary Segmentation",
+      "mIoU",
+      "Region-Level Understanding"
+    ]
+  },
+  {
+    "id": "visual-prompt-tuning",
+    "term": "Visual Prompt Tuning",
+    "aliases": [
+      "VPT"
+    ],
+    "zhName": "视觉提示微调",
+    "domain": "visual-reasoning",
+    "difficulty": "intermediate",
+    "briefIntuition": "冻结庞大的预训练 ViT 主干不动，只在图像块序列旁边悄悄拼上一小撮可学习的“虚拟视觉提示 token”（不到 1% 参数），就能把视觉模型低成本适配到全新下游领域。",
+    "roleInAI": "NLP 中 Prompt Tuning 在视觉 Transformer 上的完美映射，适用于多任务共享一套大视觉编码器的轻量适配场景。",
+    "analogy": "像不改动相机昂贵的镜片组，只在镜头前旋上一枚极轻的可调滤镜环就适配了微距或夜景拍摄。",
+    "formalDefinition": "保持预训练 ViT 全部权重冻结，仅在输入层（VPT-Shallow）或每层 Transformer 输入端（VPT-Deep）拼接少量可学习连续提示向量进行下游适配的参数高效微调方法。",
+    "mechanismIntuition": "相比全参微调大幅降低每任务存储成本，在小样本场景下往往比全参微调更不容易过拟合。",
+    "prerequisites": [
+      "Vision Transformer",
+      "Prompt Tuning",
+      "PEFT"
+    ],
+    "relatedTerms": [
+      "LoRA",
+      "Adapter",
+      "Visual Prompting"
+    ]
   }
 ]

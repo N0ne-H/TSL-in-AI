@@ -1,6 +1,6 @@
 # TSL-in-AI
 
-面向 **AI 初学者与论文阅读者** 的 AI 术语伴读工具，包含 **Chrome / Edge MV3 浏览器扩展** 与 **Windows 桌面版（Tauri v2）**——内置 **631 条 / 8 大领域** 离线 AI 与论文指标词库，并辅以**术语校准的划句精译**与**框选截图离线 OCR**。
+面向 **AI 初学者与论文阅读者** 的 AI 术语伴读工具，包含 **Chrome / Edge MV3 浏览器扩展** 与 **Windows 桌面版（Tauri v2）**——内置 **1029 条 / 8 大领域** 离线 AI 与论文指标词库，并辅以**术语校准的划句精译**与**框选截图离线 OCR**。
 
 - 产品与架构设计：[docs/DESIGN.md](docs/DESIGN.md)
 - 版本进度、决策备忘与待办：[docs/PROGRESS.md](docs/PROGRESS.md)
@@ -11,7 +11,7 @@
 TSL-in-AI/
 ├── docs/DESIGN.md        # 产品与架构设计文档
 ├── docs/PROGRESS.md      # 长期维护的版本进度、避坑备忘与 Roadmap
-├── packages/core/        # @tsl-in-ai/core：纯 TS 631 词库、Aho-Corasick 匹配器与流式 LLM 适配层
+├── packages/core/        # @tsl-in-ai/core：纯 TS 1029 词库、Aho-Corasick 匹配器与流式 LLM 适配层
 ├── packages/ui/          # @tsl-in-ai/ui：可复用 React + Tailwind 术语卡片、划选工具条与译文浮窗
 ├── apps/extension/       # @tsl-in-ai/extension：WXT + Chrome/Edge MV3 扩展与内置 PDF.js 阅读页
 └── apps/desktop/         # @tsl-in-ai/desktop：Tauri v2 + React 19 + Rust Windows 桌面版
@@ -53,9 +53,9 @@ pnpm build
 
 ## 当前状态与演进记录
 
-- **内置词库**：**631 条 / 8 大领域**（含论文指标与实验方法领域 `paper-metrics`，91 条词项标注 `↑ 越高越好` / `↓ 越低越好`）。
+- **内置词库**：**1029 条 / 8 大领域**（含论文指标与实验方法领域 `paper-metrics`，138 条词项标注 `↑ 越高越好` / `↓ 越低越好`）。
 - **离线即用 + BYOK / Ollama**：内置词库 0 延迟离线查询；桌面版与扩展均默认对接本地 Ollama `qwen2.5:7b`（桌面版自动绕过系统代理并走 `127.0.0.1`），也可在设置页切换 DeepSeek / 通义千问 / 智谱 / Gemini / OpenAI 等兼容接口。
-- 完整的 `v0.1.0` → `v0.2.1` 改动记录、产品原则与后续 Roadmap 请见 **[docs/PROGRESS.md](docs/PROGRESS.md)**。
+- 完整的 `v0.1.0` → `v0.2.2`（及最新工作区进展）改动记录、产品原则与后续 Roadmap 请见 **[docs/PROGRESS.md](docs/PROGRESS.md)**。
 
 ## 复用架构说明
 

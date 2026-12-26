@@ -9,16 +9,16 @@ import { TermMatcher } from '../matcher/termMatcher';
 import type { TermDomain } from '../types/glossary';
 
 describe('BUILTIN_GLOSSARY', () => {
-  it('contains 600-900 validated entries with zero errors', () => {
+  it('contains 1000-1300 validated entries with zero errors', () => {
     const errors = validateGlossary(BUILTIN_GLOSSARY);
     expect(errors).toEqual([]);
-    expect(BUILTIN_GLOSSARY.length).toBeGreaterThanOrEqual(600);
-    expect(BUILTIN_GLOSSARY.length).toBeLessThanOrEqual(900);
+    expect(BUILTIN_GLOSSARY.length).toBeGreaterThanOrEqual(1000);
+    expect(BUILTIN_GLOSSARY.length).toBeLessThanOrEqual(1300);
     expect(GLOSSARY_STATS.total).toBe(BUILTIN_GLOSSARY.length);
-    expect(BUILTIN_GLOSSARY.filter((e) => e.metricDirection).length).toBeGreaterThanOrEqual(60);
+    expect(BUILTIN_GLOSSARY.filter((e) => e.metricDirection).length).toBeGreaterThanOrEqual(120);
   });
 
-  it('keeps each domain JSON pure and gives infra-systems, visual-reasoning, and paper-metrics deep coverage', () => {
+  it('keeps each domain JSON pure and gives core, frontier, and paper-metrics domains deep coverage', () => {
     const domains: TermDomain[] = [
       'dl-foundations',
       'llm-transformer',
@@ -32,7 +32,7 @@ describe('BUILTIN_GLOSSARY', () => {
 
     for (const domain of domains) {
       const entries = GLOSSARY_BY_DOMAIN[domain];
-      expect(entries.length).toBeGreaterThanOrEqual(40);
+      expect(entries.length).toBeGreaterThanOrEqual(90);
       expect(GLOSSARY_STATS.byDomain[domain]).toBe(entries.length);
       for (const entry of entries) {
         expect(entry.domain).toBe(domain);
@@ -40,9 +40,10 @@ describe('BUILTIN_GLOSSARY', () => {
       }
     }
 
-    expect(GLOSSARY_BY_DOMAIN['infra-systems'].length).toBeGreaterThanOrEqual(60);
-    expect(GLOSSARY_BY_DOMAIN['visual-reasoning'].length).toBeGreaterThanOrEqual(80);
-    expect(GLOSSARY_BY_DOMAIN['paper-metrics'].length).toBeGreaterThanOrEqual(80);
+    expect(GLOSSARY_BY_DOMAIN['llm-transformer'].length).toBeGreaterThanOrEqual(180);
+    expect(GLOSSARY_BY_DOMAIN['infra-systems'].length).toBeGreaterThanOrEqual(110);
+    expect(GLOSSARY_BY_DOMAIN['visual-reasoning'].length).toBeGreaterThanOrEqual(110);
+    expect(GLOSSARY_BY_DOMAIN['paper-metrics'].length).toBeGreaterThanOrEqual(140);
   });
 
   it('preserves all original seed IDs and key 2025-2026 & paper-metrics concepts', () => {
@@ -97,6 +98,39 @@ describe('BUILTIN_GLOSSARY', () => {
       'sota',
       'flops',
       'p99-latency',
+      'mixture-of-block-attention',
+      'deepseek-sparse-attention',
+      'engram-conditional-memory',
+      'mamba-3',
+      'latent-reasoning',
+      'generative-reward-model',
+      'sycophancy',
+      'emergent-misalignment',
+      'cross-layer-transcoder',
+      'mooncake-architecture',
+      'nixl',
+      'sageattention',
+      'flexattention',
+      'tilelang',
+      'quarot',
+      'meanflow',
+      'teacache',
+      'mmdit',
+      'flow-grpo',
+      'world-action-model',
+      'diffusion-policy',
+      'action-chunking',
+      'vggt',
+      'simpo',
+      'lightgbm',
+      'shap',
+      'livecodebench',
+      'frontiermath',
+      'tau-bench',
+      'ruler-benchmark',
+      'video-mme',
+      'maj-at-k',
+      'calibration-curve',
     ]) {
       expect(ids.has(requiredId), `Missing expected seed id: ${requiredId}`).toBe(true);
     }

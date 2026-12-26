@@ -233,6 +233,40 @@ describe('TermMatcher', () => {
     ).toEqual([]);
   });
 
+  it('matches newly added 2025-2026 frontier, infra, embodied, ML, and benchmark terms safely', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+    expect(matcher.lookupExact('MeanFlow')?.id).toBe('meanflow');
+    expect(matcher.lookupExact('TeaCache')?.id).toBe('teacache');
+    expect(matcher.lookupExact('VGGT')?.id).toBe('vggt');
+    expect(matcher.lookupExact('TileLang')?.id).toBe('tilelang');
+    expect(matcher.lookupExact('LiveCodeBench')?.id).toBe('livecodebench');
+    expect(matcher.lookupExact('Tau-bench')?.id).toBe('tau-bench');
+    expect(matcher.lookupExact('Maj@16')?.id).toBe('maj-at-k');
+    expect(matcher.lookupExact('ECE')?.id).toBe('model-calibration');
+    expect(matcher.lookupExact('SHAP')?.id).toBe('shap');
+    expect(matcher.lookupExact('MoBA')?.id).toBe('mixture-of-block-attention');
+    expect(matcher.lookupExact('SimPO')?.id).toBe('simpo');
+
+    const matches = matcher.findMatches(
+      'We combine MoBA, TileLang, MeanFlow, TeaCache, VGGT, SimPO, and SHAP, evaluated on LiveCodeBench and Tau-bench.',
+    );
+    expect(matches.map((m) => m.entry.id)).toEqual([
+      'mixture-of-block-attention',
+      'tilelang',
+      'meanflow',
+      'teacache',
+      'vggt',
+      'simpo',
+      'shap',
+      'livecodebench',
+      'tau-bench',
+    ]);
+
+    expect(
+      matcher.findMatches('She gave her lime and dino sticker per star request in class.'),
+    ).toEqual([]);
+  });
+
   it('scans a ~50KB paper text in under 100ms via Aho-Corasick', () => {
     const matcher = new TermMatcher(BUILTIN_GLOSSARY);
     const paragraph =
