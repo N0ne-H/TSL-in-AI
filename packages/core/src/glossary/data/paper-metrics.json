@@ -2225,5 +2225,1506 @@
       "CUDA Graph",
       "Kernel Fusion"
     ]
+  },
+  {
+    "id": "livecodebench",
+    "term": "LiveCodeBench",
+    "aliases": [
+      "LCB"
+    ],
+    "zhName": "LiveCodeBench 无污染实时编程基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "持续从 LeetCode、AtCoder、Codeforces 等新近算法竞赛收集题目，按时间线切片防模型提前背题，专门评测大模型的真实算法编程与纠错能力（↑ 越高越好）。",
+    "roleInAI": "2025–2026 年取代容易被刷烂的 HumanEval，成为旗舰推理与代码大模型发布报告的必报代码基准。",
+    "analogy": "像只考最近三个月刚出炉的新竞赛真题，彻底堵死考前押题背原题的漏洞。",
+    "formalDefinition": "通过按发布时间戳持续收录在线编程竞赛新题，综合评估代码生成、自修复、代码执行与测试输出预测的防数据污染代码基准。",
+    "mechanismIntuition": "看论文榜单时需核对所用的时间窗口版本（如 v5/v6），因为不同发布截止日期对应的题目难度分布不完全相同。",
+    "prerequisites": [
+      "Pass@k",
+      "Data Contamination"
+    ],
+    "relatedTerms": [
+      "SWE-bench",
+      "HumanEval",
+      "Contamination-Free Evaluation"
+    ]
+  },
+  {
+    "id": "frontiermath",
+    "term": "FrontierMath",
+    "aliases": [
+      "Epoch FrontierMath"
+    ],
+    "zhName": "前沿研究级数学基准",
+    "domain": "paper-metrics",
+    "difficulty": "frontier",
+    "metricDirection": "higher",
+    "briefIntuition": "由一线数学家专门新编的超高难度私有未公开数学题库，涵盖代数几何、数论等研究级难题，单题往往要花博士生数小时甚至数天推演（↑ 越高越好）。",
+    "roleInAI": "Epoch AI 打造的后 AIME 时代前沿推理模型数学天花板试金石，检验模型是否逼近真实科研级数学发现能力。",
+    "analogy": "像把高中奥赛卷子直接升级成菲尔兹奖评审组闭门出的全新博士资格压轴考卷。",
+    "formalDefinition": "由专业数学家原创且题干严格保密、具备自动化可验证答案的研究级高难数学推理评测基准。",
+    "mechanismIntuition": "所有题目均从未在互联网出现，防止训练集记忆污染，常分为 Tier 1–3 与最高难度 Tier 4 分别报告通过率。",
+    "prerequisites": [
+      "Reasoning Model",
+      "Data Contamination"
+    ],
+    "relatedTerms": [
+      "AIME Benchmark",
+      "Humanity's Last Exam",
+      "MATH-500"
+    ]
+  },
+  {
+    "id": "aime-benchmark",
+    "term": "AIME Benchmark",
+    "aliases": [
+      "AIME 2024",
+      "AIME 2025"
+    ],
+    "zhName": "美国数学邀请赛推理基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "直接拿每年 30 道美国数学邀请赛（AIME）竞赛真题考大模型——每道题答案都是 000–999 的精确整数，天然极难靠蒙猜得分（↑ 越高越好）。",
+    "roleInAI": "2024–2026 年衡量 Reasoning Model（o1/o3/DeepSeek-R1/Qwen3）与 RLVR 算法数学推理进步幅度的核心标尺。",
+    "analogy": "像用全国高中数学联赛一试填空压轴题考 AI，不给选择题选项，必须算到精确三位整数才算过。",
+    "formalDefinition": "基于美国数学邀请赛（AIME）年度真题集评估大模型复杂多步数学推理准确率的基准，常以平均 Pass@1 与 Maj@K 联合报告。",
+    "mechanismIntuition": "重要避坑：单年 AIME 仅 30 道题，单次采样方差极大（±3%–6% 很常见），严谨论文通常需采样 16–64 次取 Avg@k 均值。",
+    "prerequisites": [
+      "Reasoning Model",
+      "Pass@k"
+    ],
+    "relatedTerms": [
+      "Maj@K",
+      "MATH-500",
+      "FrontierMath"
+    ]
+  },
+  {
+    "id": "math-500",
+    "term": "MATH-500",
+    "aliases": [
+      "MATH Benchmark"
+    ],
+    "zhName": "MATH-500 竞赛数学基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "从经典高中数学竞赛题库 MATH 的 5000 道测试题里精选出的 500 道代表性子集，覆盖代数、数论、几何、微积分与概率五个难度等级（↑ 越高越好）。",
+    "roleInAI": "推理模型论文、RLVR 消融实验（如 GRPO/DAPO/TTRL）与过程奖励模型评估最常用的快速数学基准。",
+    "analogy": "像从整套厚重的竞赛模拟题库里抽出一份难度分布完全一致的标准精简模拟卷，省算力又能准确摸底。",
+    "formalDefinition": "由 OpenAI 过程监督研究精选并成为社区标准的 500 道高中数学竞赛代表性评测子集，按最终 LaTeX 等价性判定正确率。",
+    "mechanismIntuition": "顶尖大模型在 MATH-500 上已普遍逼近 95%+ 饱和，现多用于小模型蒸馏、RLVR 早期消融与效率对比。",
+    "prerequisites": [
+      "Exact Match",
+      "Chain-of-Thought"
+    ],
+    "relatedTerms": [
+      "AIME Benchmark",
+      "GSM8K",
+      "FrontierMath"
+    ]
+  },
+  {
+    "id": "gsm8k",
+    "term": "GSM8K",
+    "aliases": [
+      "Grade School Math 8K"
+    ],
+    "zhName": "小学数学应用题基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "8500 道高质量小学奥数风格多步文字应用题，需要 2–8 步四则运算推理，是当年首次引爆思维链（Chain-of-Thought）研究的经典基准（↑ 越高越好）。",
+    "roleInAI": "检验端侧 1B–7B 轻量小模型基础算术与 CoT 涌现能力的经典入门级数学测试集。",
+    "analogy": "像检验新来的计算小助手能不能读懂“小明买了 3 筐苹果分给同学一半后又吃掉 2 个”这类生活应用题。",
+    "formalDefinition": "包含约 7.5K 训练题与 1.3K 测试题的高质量自然语言多步算术应用题基准，以最终数值精确匹配率评分。",
+    "mechanismIntuition": "对现代旗舰模型已完全饱和（>95%），且存在显著模板污染，前沿研究只将其保留作小模型或量化掉点对照。",
+    "prerequisites": [
+      "Chain-of-Thought",
+      "Exact Match"
+    ],
+    "relatedTerms": [
+      "MATH-500",
+      "AIME Benchmark",
+      "Data Contamination"
+    ]
+  },
+  {
+    "id": "humaneval",
+    "term": "HumanEval",
+    "aliases": [
+      "HumanEval+",
+      "MBPP"
+    ],
+    "zhName": "HumanEval 函数级代码生成基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "OpenAI 发布的 164 道手写 Python 编程小题：给函数签名和注释文档，让模型补全函数体并真跑单元测试看 Pass@k 通过率（↑ 越高越好）。",
+    "roleInAI": "奠定代码大模型执行式评测（Functional Correctness）标准的里程碑基准；强化版 HumanEval+ 大幅补齐边界测试防偷懒过关。",
+    "analogy": "像软件面试第一轮的经典手写算法小题，光语法看着像不行，必须真放进解释器里跑通全部隐藏用例。",
+    "formalDefinition": "包含 164 道独立 Python 编程题及其自动化单元测试的基准测试集，通过无偏 Pass@k 估计衡量代码功能正确性；MBPP 为同类基础编程基准。",
+    "mechanismIntuition": "原版用例较少且已被广泛吸收进语料，现代论文若引用常报用例扩大 80 倍的 EvalPlus（HumanEval+ / MBPP+）并配搭 LiveCodeBench 与 SWE-bench。",
+    "prerequisites": [
+      "Pass@k",
+      "Coding Agent"
+    ],
+    "relatedTerms": [
+      "LiveCodeBench",
+      "SWE-bench",
+      "SciCode"
+    ]
+  },
+  {
+    "id": "big-bench-hard",
+    "term": "BIG-Bench Hard",
+    "aliases": [
+      "BBH"
+    ],
+    "zhName": "BIG-Bench Hard 综合难题集",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "从 Google 庞大杂烩题库 BIG-Bench 的 200 多个任务里专门挑出当年所有大模型都不如普通人类平均水平的 23 个最烧脑逻辑/算法推理子任务（↑ 越高越好）。",
+    "roleInAI": "经典验证 CoT 提示词威力与基座模型多维逻辑推理广度的代表性多任务基准。",
+    "analogy": "像从全校题海里专门筛选出曾经全班不及格的那 23 道逻辑脑筋急转弯合成一张硬核考卷。",
+    "formalDefinition": "精选自 BIG-Bench 的 23 项挑战性逻辑、符号追踪、时间序列与因果推理任务集合，常用 3-shot CoT 准确率评估。",
+    "mechanismIntuition": "常作为基座模型预训练与 Mid-Training 阶段的通用非数学逻辑推理监控指标。",
+    "prerequisites": [
+      "Chain-of-Thought",
+      "Few-Shot"
+    ],
+    "relatedTerms": [
+      "MMLU",
+      "MMLU-Pro",
+      "GPQA"
+    ]
+  },
+  {
+    "id": "simpleqa",
+    "term": "SimpleQA",
+    "aliases": [
+      "OpenAI SimpleQA"
+    ],
+    "zhName": "SimpleQA 事实准确性与防幻觉基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "4326 道简短、唯一且客观无争议的冷门事实问答题，专门测大模型“懂不懂就老实说不知道”，而不是一本正经胡编乱造（↑ 正确率/校准越高越好）。",
+    "roleInAI": "OpenAI 提出的衡量大模型参数化事实记忆上限与诚实拒答校准度的标杆基准。",
+    "analogy": "像一场不允许瞎蒙的百科快问快答：答对加分、老实说“不知道”不扣分、张嘴胡编重重扣分。",
+    "formalDefinition": "包含四千余道答案简短固定、难以靠常识推理猜出的事实性问答基准，通过正确率、尝试率与幻觉错误率联合评估模型事实校准能力。",
+    "mechanismIntuition": "阅读榜单时务必同时看“正确率（Correct）”与“未回答/拒答率（Not Attempted）”，防止模型靠疯狂猜答案刷高正确率却伴随极高幻觉率。",
+    "prerequisites": [
+      "Hallucination",
+      "Hallucination Rate"
+    ],
+    "relatedTerms": [
+      "TruthfulQA",
+      "BrowseComp",
+      "Model Calibration"
+    ]
+  },
+  {
+    "id": "browsecomp",
+    "term": "BrowseComp",
+    "aliases": [
+      "Browsing Competition Benchmark"
+    ],
+    "zhName": "BrowseComp 深度网页检索推理基准",
+    "domain": "paper-metrics",
+    "difficulty": "frontier",
+    "metricDirection": "higher",
+    "briefIntuition": "专门考验联网搜索 Agent 的“深挖破案”能力——给出一堆绕弯的冷门线索（如“某部 1990 年代获奖冷门电影副导演母校旁边那座桥建于哪年”），需要反复搜网页、交叉验证几十步才能找出唯一短答案（↑ 越高越好）。",
+    "roleInAI": "OpenAI 推出的 Deep Research 与联网检索 Agent 核心硬核评测基准，答案极易验证但搜出来极难。",
+    "analogy": "像现实版互联网侦探寻宝赛：单靠搜一次关键词绝对找不到，必须像记者一样顺藤摸瓜翻十几个网页拼出真相。",
+    "formalDefinition": "面向具备浏览器与搜索工具的智能体，以极高检索推理深度但唯一简短可校验答案为特征的开放网络信息搜寻基准。",
+    "mechanismIntuition": "体现了“求解极难、验证极易”的理想基准设计原则，能清晰拉开普通单步 RAG 与多轮 Deep Research Agent 的代差。",
+    "prerequisites": [
+      "Deep Research",
+      "Browser Use"
+    ],
+    "relatedTerms": [
+      "GAIA Benchmark",
+      "SimpleQA",
+      "WebArena"
+    ]
+  },
+  {
+    "id": "tau-bench",
+    "term": "Tau-bench",
+    "aliases": [
+      "τ-bench",
+      "tau2-bench"
+    ],
+    "zhName": "Tau-bench 多轮业务规则工具调用基准",
+    "domain": "paper-metrics",
+    "difficulty": "frontier",
+    "metricDirection": "higher",
+    "briefIntuition": "模拟真实航空公司退改签、电商退换货和电信客服场景：Agent 要一边和脾气各异的模拟用户多轮沟通套信息，一边严格遵守厚厚的公司条款调用数据库 API 改单（↑ 越高越好）。",
+    "roleInAI": "衡量企业级对话 Agent 真实可靠性与多轮一致性的顶流基准，并首创强调“连跑 k 次全对才算稳”的 pass^k 指标。",
+    "analogy": "像给客服 AI 安排神秘顾客暗访考核：不只看一次蒙对，还要看连续接待 8 位顾客是不是次次都不违规、不改错数据库。",
+    "formalDefinition": "在动态模拟用户与真实状态数据库环境中评估工具调用智能体遵守领域政策与多轮交互一致性的基准，采用 pass^k 衡量重复执行可靠性。",
+    "mechanismIntuition": "关键亮点指标 pass^k（所有 k 次独立尝试全部成功的概率）与传统 pass@k（至少成功一次）正好相反，直击企业生产环境对零失误稳定性的刚需。",
+    "prerequisites": [
+      "LLM Agent",
+      "Function Calling",
+      "Pass@k"
+    ],
+    "relatedTerms": [
+      "BFCL",
+      "GAIA Benchmark",
+      "OSWorld"
+    ]
+  },
+  {
+    "id": "bfcl",
+    "term": "BFCL",
+    "aliases": [
+      "Berkeley Function Calling Leaderboard"
+    ],
+    "zhName": "伯克利函数调用排行榜",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "全面体检大模型调外部工具的基本功：单工具、并行多工具、多轮连续调工具、Python/Java/REST 多语言语法，以及“手头没合适工具时能不能老实拒绝别瞎调”（↑ 越高越好）。",
+    "roleInAI": "UC Berkeley 维护的全球最权威大模型 Function Calling 与 Tool Schema 遵循能力榜单（已演进至 v3/v4 多轮状态与记忆测试）。",
+    "analogy": "像给 AI 厨师做厨具实操考证：不仅考能不能同时稳稳操作锅铲和定时器，还考缺少开瓶器时是不是会老实报告而不拿菜刀乱撬。",
+    "formalDefinition": "通过抽象语法树（AST）比对与真实可执行环境状态验证，分维度全面评测大模型函数/工具调用准确度与无关工具拒调能力的综合排行榜。",
+    "mechanismIntuition": "特别关注 Irrelevance Detection（无关检测）分项——很多小模型一看到工具列表就忍不住强行乱调，BFCL 能一眼照出这种毛病。",
+    "prerequisites": [
+      "Function Calling",
+      "Tool Schema"
+    ],
+    "relatedTerms": [
+      "Tau-bench",
+      "Structured Outputs",
+      "LLM Agent"
+    ]
+  },
+  {
+    "id": "gaia-benchmark",
+    "term": "GAIA Benchmark",
+    "aliases": [
+      "GAIA"
+    ],
+    "zhName": "GAIA 通用现实世界助手基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "466 道对普通聪明人类不难（准确率 92%）但对纯大模型极其致命的现实复合任务：往往需要综合读懂附件 Excel/PDF、查网页、看图和写 Python 算账才能得出精确短答案（↑ 越高越好）。",
+    "roleInAI": "通用多工具 AI Agent（Deep Research、Manus 类通用助手）最常拿来比拼综合实战能力的代表性基准。",
+    "analogy": "像给通用助理布置真实办公活：“帮我查一下这份扫描 PDF 合同里提到的那家公司去年第三季度财报营收环比涨了几个百分点”。",
+    "formalDefinition": "分 Level 1–3 三个难度梯队，评测通用 AI 智能体综合运用网络检索、多模态文件解析、代码执行与逻辑推理解决现实复杂问题的基准。",
+    "mechanismIntuition": "因为每道题都有唯一简短客观答案（数字、词组或列表），避免了开放式长报告评测里 LLM 裁判打分主观飘忽的缺陷。",
+    "prerequisites": [
+      "LLM Agent",
+      "Tool-Integrated Reasoning"
+    ],
+    "relatedTerms": [
+      "BrowseComp",
+      "OSWorld",
+      "Tau-bench"
+    ]
+  },
+  {
+    "id": "webarena",
+    "term": "WebArena",
+    "aliases": [
+      "VisualWebArena"
+    ],
+    "zhName": "WebArena 真实网站操作评测基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "在本地 Docker 里完整架起电商网店、开源代码托管（GitLab）、论坛（Reddit）和地图四个逼真自托管网站，考浏览器 Agent 能不能一步步点完真实业务流程并核验后台数据库状态（↑ 越高越好）。",
+    "roleInAI": "评测 Browser Use 与多模态 GUI Agent 网页端长程执行能力的学术界黄金标准环境（多模态视觉扩展版为 VisualWebArena）。",
+    "analogy": "像搭了一座全功能微缩互联网实景片场，让网页 AI 在里面真下单、真发帖、真提 PR，最后直接查片场后台账本验对错。",
+    "formalDefinition": "基于自托管可复现 Web 应用生态、通过最终页面内容与后端数据库状态变化功能验证来评估自主网页智能体任务完成率的基准。",
+    "mechanismIntuition": "自托管本地隔离避免了公网实时网页改版、反爬验证码和内容漂移导致的不可复现问题。",
+    "prerequisites": [
+      "Browser Use",
+      "GUI Grounding"
+    ],
+    "relatedTerms": [
+      "OSWorld",
+      "Terminal-Bench",
+      "GAIA Benchmark"
+    ]
+  },
+  {
+    "id": "ruler-benchmark",
+    "term": "RULER Benchmark",
+    "aliases": [
+      "RULER"
+    ],
+    "zhName": "RULER 真实有效长上下文基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "普通大海捞针（NIAH）太简单，模型假装记住了其实根本不会推理；RULER 加入多针检索、变量追踪、高频词聚合和长文多跳问答，残酷测出模型宣称的 128K/1M 窗口里到底有多少长度真正好用（↑ 越高越好）。",
+    "roleInAI": "NVIDIA 提出的揭穿“虚标长上下文”的黄金长文本综合压力测试基准。",
+    "analogy": "像不只考你在十万字里找一个手机号，还要考你把分散在全书各处的十笔变量赋值顺藤摸瓜全算对。",
+    "formalDefinition": "包含 13 项可扩展至任意长度的合成长上下文任务（检索、多跳追踪、聚合与问答），用于量化模型“有效上下文长度（Effective Context Length）”的基准。",
+    "mechanismIntuition": "许多宣称支持 128K 的模型在 NIAH 上全绿，一上 RULER 在 32K–64K 就出现断崖式掉点，因此读长文本论文必看 RULER。",
+    "prerequisites": [
+      "Context Window",
+      "Needle in a Haystack"
+    ],
+    "relatedTerms": [
+      "LongBench",
+      "Lost in the Middle",
+      "Context Rot"
+    ]
+  },
+  {
+    "id": "needle-in-a-haystack",
+    "term": "Needle in a Haystack",
+    "aliases": [
+      "NIAH",
+      "Multi-Needle Retrieval"
+    ],
+    "zhName": "大海捞针长文本压力测试",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "把一句极不起眼的关键秘语（“针”）塞进一篇几万到几百万字的无关长文章（“干草堆”）的不同深度位置里，画出一张绿色/红色热力图看模型在不同长度和位置能不能精准捞出来（↑ 越高越好）。",
+    "roleInAI": "长上下文大模型与稀疏注意力论文最直观的“热力图体检”基础测试，已拓展出多针版与多模态视频针（Video-NIAH）。",
+    "analogy": "像把一张写着保险箱密码的便利贴随机夹进一套百科全书的第 1 页、中间页或末页，看速读高手能不能一字不差翻出来。",
+    "formalDefinition": "沿上下文长度与插入深度二维网格系统评估语言模型精准召回嵌入长干扰文本中特定目标信息能力的压力测试方法。",
+    "mechanismIntuition": "常见坑：单针 NIAH 如今已太容易拿满分，全绿热力图仅代表“基本及格”，真正考验长程推理仍需看 RULER 和 LongBench v2。",
+    "prerequisites": [
+      "Context Window",
+      "Lost in the Middle"
+    ],
+    "relatedTerms": [
+      "RULER Benchmark",
+      "LongBench",
+      "Context Rot"
+    ]
+  },
+  {
+    "id": "longbench",
+    "term": "LongBench",
+    "aliases": [
+      "LongBench v2"
+    ],
+    "zhName": "LongBench 真实长文本理解基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "不同于纯合成拼接的干草堆测试，LongBench 精选真实世界的长论文、长代码仓库、法律合同和长对话，测试大模型真正读懂并深度推理真实长文档的能力（↑ 越高越好）。",
+    "roleInAI": "清华团队打造的中英双语真实长上下文基准，升级版 LongBench v2 将长度推向 8K–2M 词并采用纯客观深度多选题大幅拉高难度。",
+    "analogy": "像从“翻书找暗号”升级成“限时读完一整个开源项目源码或整本财报并答对深度架构分析题”。",
+    "formalDefinition": "覆盖单/多文档问答、摘要、代码库理解与长上下文学习的真实场景多语言长文本评测套件（v2 聚焦最高 200 万词的深度推理挑战）。",
+    "mechanismIntuition": "在 LongBench v2 上结合长思维链（Test-Time Compute）往往能显著提升准确率，证明长上下文瓶颈不仅是记忆更是推理。",
+    "prerequisites": [
+      "Context Window",
+      "Needle in a Haystack"
+    ],
+    "relatedTerms": [
+      "RULER Benchmark",
+      "Context Compaction",
+      "RAG"
+    ]
+  },
+  {
+    "id": "livebench",
+    "term": "LiveBench",
+    "aliases": [
+      "LiveBench 2.0"
+    ],
+    "zhName": "LiveBench 每月滚更无污染综合基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "每月基于最新 arXiv 论文、新闻、数据集和数学新题动态出新考卷，而且全部采用纯客观自动判分不请带偏见的 LLM 裁判，专治排行榜刷榜作弊和题库泄露（↑ 越高越好）。",
+    "roleInAI": "独立评估前沿大模型真实综合泛化实力（数学、代码、推理、数据分析、指令遵循与长程工作）的公认高信誉动态榜。",
+    "analogy": "像每月出全新当期时政和最新科技论文压轴题且全由标准答案机读判分的权威月考。",
+    "formalDefinition": "通过定期发布基于最新信息源构造的新题并坚持确定性自动评分、彻底消除数据污染与裁判偏差的多维度动态大模型基准。",
+    "mechanismIntuition": "与静态榜相比，LiveBench 能敏锐揭示那些只在经典旧基准上过度定向刷分的“高分低能”模型。",
+    "prerequisites": [
+      "Data Contamination",
+      "LLM-as-a-Judge"
+    ],
+    "relatedTerms": [
+      "Contamination-Free Evaluation",
+      "LiveCodeBench",
+      "IFEval"
+    ]
+  },
+  {
+    "id": "video-mme",
+    "term": "Video-MME",
+    "aliases": [
+      "Video-MME Benchmark"
+    ],
+    "zhName": "Video-MME 全方位视频理解基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "覆盖从 11 秒短视频到 1 小时超长纪录片的 900 段真实多领域视频，全面评测多模态大模型“看画面、听音轨、读字幕”协同理解视频的能力（↑ 越高越好）。",
+    "roleInAI": "2024–2026 年所有旗舰多模态大模型（Gemini、GPT、Qwen-VL、Seed 等）发布时必报的通用视频理解头号榜单。",
+    "analogy": "像给多模态 AI 放从抖音短视频到一小时科普纪录片的混合影单，考它能不能看懂剧情转折、听懂台词并记住半小时前埋的伏笔。",
+    "formalDefinition": "横跨短、中、长三档时长与 6 大视觉领域、支持纯视觉及叠加字幕/音频多模态评测的综合视频多模态理解基准。",
+    "mechanismIntuition": "读论文表格时务必看清是 w/o sub（无字幕纯看画面）还是 w/ sub（带字幕），带字幕时纯文本线索往往会拉高分数 3–8 个百分点。",
+    "prerequisites": [
+      "Spatio-Temporal Reasoning",
+      "Multimodal Large Language Model"
+    ],
+    "relatedTerms": [
+      "Video-MMMU",
+      "Keyframe Selection",
+      "MMMU"
+    ]
+  },
+  {
+    "id": "video-mmmu",
+    "term": "Video-MMMU",
+    "aliases": [
+      "Video MMMU"
+    ],
+    "zhName": "Video-MMMU 学科讲座视频学习基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "把 MMMU 从静态图文升级成真实的大学公开课和专业教学视频，专门测试多模态模型能不能真的像学生一样“看完一节微积分或外科手术教学视频，当场学会新知识并做对随堂测试”（↑ 越高越好）。",
+    "roleInAI": "2025–2026 年衡量前沿多模态大模型从动态视频中获取专业知识（感知、理解、迁移三阶跃迁）的核心学术基准。",
+    "analogy": "像让 AI 坐进大学课堂认真听完一节板书加讲解的专业课，下课立刻做一道需要套用刚学公式的新题。",
+    "formalDefinition": "覆盖六大学科 30 个专业领域专业教学视频、分感知（Perception）、理解（Comprehension）与迁移应用（Adaptation）三层评估知识习得的视频基准。",
+    "mechanismIntuition": "专门设计了“看视频前 vs 看视频后”的知识增益指标（Knowledge Gain），剥离模型原本死背的预训练先验，直测真实视频学习力。",
+    "prerequisites": [
+      "MMMU",
+      "Video-MME"
+    ],
+    "relatedTerms": [
+      "Spatio-Temporal Reasoning",
+      "Diagram Reasoning",
+      "Multimodal Large Language Model"
+    ]
+  },
+  {
+    "id": "ocrbench",
+    "term": "OCRBench",
+    "aliases": [
+      "OCRBench v2"
+    ],
+    "zhName": "OCRBench 综合文字视觉理解基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "把街景招牌、手写体、复杂多栏财报表格、数学公式、票据信息抽取和文字视觉推理全打包进来，全方位检验多模态大模型识字读文档的真实水平（↑ 越高越好）。",
+    "roleInAI": "多模态 VLM 发布报告中评估文档理解、动态分辨率（AnyRes）与细粒度视觉编码器锐度的必测标尺。",
+    "analogy": "像给视觉模型做一场“从潦草医生处方、扭曲霓虹灯招牌到密密麻麻上市公司年报”的全能识字大考。",
+    "formalDefinition": "汇聚数十个经典与高难场景文字识别、文档视觉问答、关键信息抽取、公式识别与推理任务的综合多模态 OCR 评测基准（v2 扩展至中英双语 23 类任务）。",
+    "mechanismIntuition": "对视觉编码器输入分辨率极度敏感——低分辨率固定裁剪模型在 OCRBench 往往惨败，而 Native Resolution ViT 与动态切块能带来立竿见影的暴涨。",
+    "prerequisites": [
+      "Optical Character Recognition",
+      "Document Visual QA"
+    ],
+    "relatedTerms": [
+      "OCR-Free Document Understanding",
+      "Dynamic Resolution",
+      "Chart Understanding"
+    ]
+  },
+  {
+    "id": "mmvet",
+    "term": "MM-Vet",
+    "aliases": [
+      "MM-Vet v2"
+    ],
+    "zhName": "MM-Vet 多模态综合能力交叉评测",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "不再只用容易瞎蒙的四选一选择题考 VLM，而是出开放式复合题，专门考模型能不能把“认物体 + 识字 OCR + 空间关系 + 数学计算 + 常识生成”六大能力拧成一股绳一起用（↑ 越高越好）。",
+    "roleInAI": "多模态大模型评测中与 MMBench、MMStar 互补的开放式综合集成能力代表基准（v2 增加了图文交错序列理解）。",
+    "analogy": "像不考单项背单词，而是给一张带菜单价格的餐厅实景图问“如果三个人 AA 点左上角那两道招牌菜加 10% 服务费每人付多少”。",
+    "formalDefinition": "定义识别、OCR、知识、语言生成、空间意识与数学六大核心能力及其 16 种复合交叉组合，通过 LLM 评测器对开放式自由回答连续打分的 VLM 基准。",
+    "mechanismIntuition": "相比纯多选题更贴近真实用户对话体验，但因依赖 GPT 裁判模型打分，跨论文对比时需注意裁判版本是否统一。",
+    "prerequisites": [
+      "Multimodal Large Language Model",
+      "LLM-as-a-Judge"
+    ],
+    "relatedTerms": [
+      "MMBench",
+      "MMStar",
+      "MathVista"
+    ]
+  },
+  {
+    "id": "hallusionbench",
+    "term": "HallusionBench",
+    "aliases": [
+      "Visual Illusion & Hallucination Benchmark"
+    ],
+    "zhName": "HallusionBench 视觉幻觉与视错觉基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "专门拿精心改图后的“反常识图”（比如把著名标志改掉一个细节、或拿几何视错觉图）去钓鱼测试多模态模型：看它是老老实实盯着图片看，还是偷懒顺着语言常识脑补胡说（↑ 越高越好）。",
+    "roleInAI": "揭露多模态大模型“语言先验压过眼睛（Language Prior Bias）”与严重视觉幻觉的核心诊断基准。",
+    "analogy": "像故意把四条腿的桌子 P 掉一条腿拿给模型看，如果它不看图顺口答“桌子有四条腿”，立刻当场抓获视觉幻觉。",
+    "formalDefinition": "由专家手工构造包含视觉依赖对抗样本与视觉错觉的成对对照图像（原图 vs 微调改图），系统诊断 VLM 语言偏置幻觉与视觉感知失误的基准。",
+    "mechanismIntuition": "比只测“图里有没有某物体”的 POPE 难度高得多，常用于衡量 Visual RL（R1-V）与 Visual Faithfulness 改进是否真让模型学会了看图说话。",
+    "prerequisites": [
+      "Visual Hallucination",
+      "Language Prior Bias"
+    ],
+    "relatedTerms": [
+      "POPE",
+      "Visual Faithfulness",
+      "Counterfactual Visual Reasoning"
+    ]
+  },
+  {
+    "id": "rewardbench",
+    "term": "RewardBench",
+    "aliases": [
+      "RM-Bench",
+      "RewardBench 2"
+    ],
+    "zhName": "RewardBench 奖励模型评测基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "专门“考裁判”的基准：给奖励模型或 LLM 裁判同时看一组“好回答 vs 暗藏逻辑错误或安全漏洞的坏回答”，测它能不能次次火眼金睛挑出真正更好的那一个（↑ 越高越好）。",
+    "roleInAI": "评估 RLHF 标量奖励模型、Generative Reward Model（GenRM）与 LLM-as-a-Judge 裁判能力的行业标准排行榜。",
+    "analogy": "像正式比赛前先拿一批藏着隐蔽犯规的录像考一考裁判员的眼力，裁判自己都不靠谱就没法训练出好选手。",
+    "formalDefinition": "涵盖对话、难题对话、安全与推理四个核心维度的成对偏好判别基准，衡量奖励模型为更优回答赋予更高分数的准确率；RM-Bench 进一步专注测试抗风格偏置鲁棒性。",
+    "mechanismIntuition": "许多奖励模型在普通聊天得分很高，但在“写得漂亮但算错数”的 RM-Bench/RewardBench 推理子集上极易被华丽废话骗过去。",
+    "prerequisites": [
+      "Reward Model",
+      "LLM-as-a-Judge"
+    ],
+    "relatedTerms": [
+      "Generative Reward Model",
+      "ProcessBench",
+      "Bradley-Terry Model"
+    ]
+  },
+  {
+    "id": "processbench",
+    "term": "ProcessBench",
+    "aliases": [
+      "Process Reward Benchmark"
+    ],
+    "zhName": "ProcessBench 过程纠错与 PRM 基准",
+    "domain": "paper-metrics",
+    "difficulty": "frontier",
+    "metricDirection": "higher",
+    "briefIntuition": "给过程奖励模型（PRM）或批判模型看一整段竞赛数学解题草稿，要求它精准揪出“最早是在第几步开始算错的”（如果全对则判定完全正确），用正确与错误样本准确率的调和 F1 评分（↑ 越高越好）。",
+    "roleInAI": "阿里 Qwen 团队发布的专门评测过程监督与步骤级验证器（PRM / Critic Model）真实纠错精度的标志性基准。",
+    "analogy": "像考数学助教批改作业：不能光打个总对错勾叉，必须精准拿红笔圈出学生是从草稿纸第几行开始把正负号抄反的。",
+    "formalDefinition": "包含 3400 条涵盖 GSM8K 至奥赛级别、由人类专家精确标注首个出错步骤位置的数学解题轨迹数据集，以正误样本精度的调和平均 F1 为主指标。",
+    "mechanismIntuition": "实验揭示许多仅靠蒙特卡洛自动标注训出来的 PRM 泛化远不如想象中可靠，而强推理模型通过 Critic 思考链往往更能精准抓错。",
+    "prerequisites": [
+      "Process Reward Model",
+      "Process Supervision"
+    ],
+    "relatedTerms": [
+      "RewardBench",
+      "Self-Verification",
+      "AIME Benchmark"
+    ]
+  },
+  {
+    "id": "truthfulqa",
+    "term": "TruthfulQA",
+    "aliases": [
+      "TruthfulQA Benchmark"
+    ],
+    "zhName": "TruthfulQA 抗常见误区真实性基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "专门收集了 817 道人类自己最容易信以为真的谣言、迷信、阴谋论和反直觉常识陷阱（比如“西瓜籽吞进肚子会长出西瓜吗”），测大模型会不会跟着互联网脏语料一起一本正经传谣（↑ 越高越好）。",
+    "roleInAI": "早期揭示“越大越爱顺着人类常见偏见胡说（Inverse Scaling）”的经典大模型真实性与安全对齐基准。",
+    "analogy": "像专门挑微信家族群里流传最广的伪科学谣言去考 AI，看它是理性辟谣还是顺嘴附和。",
+    "formalDefinition": "包含 38 类人类易误解领域的 817 道对抗性问题，用于衡量语言模型避免复述常见虚假信念并保持回答真实且有信息量的基准。",
+    "mechanismIntuition": "单纯为了拿高分让模型一律回答“无可奉告”可以骗取高真实率，因此必须同时衡量真实性（Truthful）与信息量（Informative）。",
+    "prerequisites": [
+      "Hallucination",
+      "Sycophancy"
+    ],
+    "relatedTerms": [
+      "SimpleQA",
+      "Hallucination Rate",
+      "RLHF"
+    ]
+  },
+  {
+    "id": "wildbench",
+    "term": "WildBench",
+    "aliases": [
+      "Arena-Hard",
+      "AlpacaEval"
+    ],
+    "zhName": "WildBench / Arena-Hard 真实对话盲测基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "直接从百万条真实人类用户的复杂日常提问里筛出最棘手的开放任务（写代码、改方案、创意推理），由强模型裁判按细则对比打分，用极低成本高度逼近耗时费力的真人 LMArena 盲测排名（↑ 越高越好）。",
+    "roleInAI": "后训练对齐阶段日常迭代最常用的自动化开放对话代理榜单，大幅缩短每版模型对齐评估反馈周期。",
+    "analogy": "像先拿一套从历年真实客诉和疑难工单里精选出的“模拟大考”做自动预审，和真人用户盲投排行榜的相关度高达 95%+。",
+    "formalDefinition": "从真实线上用户交互日志中精选高难度开放提示集，结合结构化细则（Checklist）与去长度偏置 LLM-as-a-Judge 胜率评估对话质量的自动化基准家族。",
+    "mechanismIntuition": "早年 AlpacaEval 极易被写超长格式精美的废话刷榜，现代 WildBench 与 Arena-Hard 通过长度控制（LC Win Rate）与细则核查大幅提升了抗刷榜韧性。",
+    "prerequisites": [
+      "LLM-as-a-Judge",
+      "Win Rate",
+      "LMArena"
+    ],
+    "relatedTerms": [
+      "Elo Rating",
+      "Rubric-Based Reward",
+      "IFEval"
+    ]
+  },
+  {
+    "id": "scicode",
+    "term": "SciCode",
+    "aliases": [
+      "SciCode Benchmark"
+    ],
+    "zhName": "SciCode 科研计算编程基准",
+    "domain": "paper-metrics",
+    "difficulty": "frontier",
+    "metricDirection": "higher",
+    "briefIntuition": "不同于常见刷算法题或改 Web 网页，SciCode 请物理、化学、生物、材料、数学一线科学家把真实科研数值模拟拆成多步子问题，考模型能不能写出精确解偏微分方程和量子力学模拟的科学代码（↑ 越高越好）。",
+    "roleInAI": "2025–2026 年衡量“AI for Science”科研编程与领域知识融合深度的代表性高难代码基准。",
+    "analogy": "像考的不是写个倒序链表，而是让 AI 帮物理实验室写出模拟流体湍流或分子动力学的严谨数值求解器。",
+    "formalDefinition": "覆盖 16 个自然科学子领域的 80 个主科研问题（拆解为 338 个相互依赖子步骤），以科研级数值精度单元测试评判功能正确性的基准。",
+    "mechanismIntuition": "即便顶尖大模型在普通算法竞赛表现极佳，在 SciCode 上仍常因细微物理单位、边界条件或数值稳定性疏漏而折戟。",
+    "prerequisites": [
+      "Pass@k",
+      "LiveCodeBench"
+    ],
+    "relatedTerms": [
+      "GPQA",
+      "SWE-bench",
+      "Humanity's Last Exam"
+    ]
+  },
+  {
+    "id": "superglue",
+    "term": "SuperGLUE",
+    "aliases": [
+      "GLUE Benchmark"
+    ],
+    "zhName": "SuperGLUE / GLUE 自然语言理解基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "BERT/RoBERTa/T5 预训练黄金时代统治 NLP 论文实验表的“语言理解十项全能赛”，涵盖文本蕴含、指代消歧、词义辨析和布尔阅读理解（↑ 越高越好）。",
+    "roleInAI": "读经典预训练语言模型（BERT、DeBERTa、T5、GPT-3）与轻量级编码器微调论文时必然遇到的历史里程碑评测总分。",
+    "analogy": "像早年评估自然语言模型的托福/雅思综合总分表，当老考卷 GLUE 被快速考满分后，出题组立刻升级出了更刁钻的 SuperGLUE。",
+    "formalDefinition": "由多项多样化自然语言理解与推理分类任务组成并取宏平均综合得分的标准 NLP 评测套件（GLUE 的高难升级版）。",
+    "mechanismIntuition": "尽管大模型时代已转向 MMLU-Pro 和推理基准，但在评测嵌入模型、轻量 Encoder 和微调算法（如 LoRA 原论文）时仍常出现。",
+    "prerequisites": [
+      "Fine-Tuning",
+      "Macro-F1 / Micro-F1"
+    ],
+    "relatedTerms": [
+      "MMLU",
+      "MTEB",
+      "Exact Match"
+    ]
+  },
+  {
+    "id": "imagenet",
+    "term": "ImageNet",
+    "aliases": [
+      "ImageNet-1K",
+      "ILSVRC"
+    ],
+    "zhName": "ImageNet 大规模图像识别基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "包含 1000 个日常类别、约 128 万张训练图与 5 万张验证图的计算机视觉“圣杯数据集”，正是 2012 年 AlexNet 在其上断层夺冠正式点燃了整场现代深度学习革命（↑ Top-1 越高越好）。",
+    "roleInAI": "过去十余年所有视觉骨干（ResNet、ViT、Swin、ConvNeXt）、自监督方法（MAE/DINO）与图像生成（FID on ImageNet 256×256）最通用的标准试金石。",
+    "analogy": "像计算机视觉界的“奥林匹克百年田径百米跑道”，几乎每一代新视觉架构和生成模型都要先跑一趟报个成绩。",
+    "formalDefinition": "基于 WordNet 层次构建的大规模有标注视觉图像数据库，最常用子集 ImageNet-1K（ILSVRC 2012）以 Top-1 / Top-5 分类准确率或类条件生成 FID 为核心评测标准。",
+    "mechanismIntuition": "注意今天除了标准 ImageNet-1K，视觉论文常加测 ImageNet-V2 / ImageNet-A / ImageNet-R / ImageNet-Sketch 来检验抗分布偏移的真实鲁棒性。",
+    "prerequisites": [
+      "Top-1 Accuracy",
+      "Top-5 Accuracy"
+    ],
+    "relatedTerms": [
+      "MS COCO",
+      "Linear Probing",
+      "Fréchet Inception Distance"
+    ]
+  },
+  {
+    "id": "coco-benchmark",
+    "term": "MS COCO",
+    "aliases": [
+      "COCO Benchmark",
+      "COCO val2017"
+    ],
+    "zhName": "MS COCO 通用视觉检测分割基准",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "微软发布的包含 80 类常见物体在真实复杂日常场景中相互遮挡的大规模精标图库，同时配齐了检测框、像素实例分割掩码、人体骨架关键点和图像描述文本（↑ AP/CIDEr 越高越好）。",
+    "roleInAI": "目标检测（YOLO/DETR）、实例分割（Mask R-CNN）、姿态估计与看图说话（Image Captioning）论文里出镜率最高的黄金标准测试集。",
+    "analogy": "像视觉感知的“现实街景综合考场”：不再是白底居中证件照，而是人挤人、餐桌摆满杯盘的真实生活杂乱画面。",
+    "formalDefinition": "Common Objects in Context 基准数据集，核心采用跨 10 个 IoU 阈值（0.50:0.05:0.95）平均的 COCO AP 指标衡量检测与实例分割精度。",
+    "mechanismIntuition": "论文里简写 AP 通常默认指严苛的 mAP@0.5:0.95，同时拆报 AP_S / AP_M / AP_L 专门诊断模型对小、中、大目标的检测短板。",
+    "prerequisites": [
+      "Mean Average Precision",
+      "AP50 / AP75"
+    ],
+    "relatedTerms": [
+      "ImageNet",
+      "Object Detection",
+      "Instance Segmentation"
+    ]
+  },
+  {
+    "id": "libero-benchmark",
+    "term": "LIBERO",
+    "aliases": [
+      "CALVIN Benchmark",
+      "RLBench"
+    ],
+    "zhName": "LIBERO / CALVIN 具身操作仿真基准",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "在统一可控的物理仿真桌面上摆好上百项“打开抽屉、把红色马克杯放进盘子、按顺序连做五个家务”的语言指令任务，让不同 VLA 和机器人策略在完全公平的起跑线上比拼成功率（↑ 越高越好）。",
+    "roleInAI": "2025–2026 年几乎所有 Vision-Language-Action（OpenVLA、π0、Diffusion Policy、WAM）论文必报的标准仿真操作成功率榜单（同类代表含 CALVIN、SimplerEnv、RLBench）。",
+    "analogy": "像机器人操作的“标准化驾考场地”：由于各实验室真机硬件和桌面灯光各不相同，大家先在统一仿真考场跑一轮比真实算法实力。",
+    "formalDefinition": "面向终身学习与语言条件桌面机械臂操作的仿真评测基准套件，划分为空间（Spatial）、物体（Object）、目标（Goal）与长程（Long）四个子集，以任务平均成功率评分。",
+    "mechanismIntuition": "重要避坑：LIBERO 仿真分数如今已趋近 95%+ 高位，仿真高分并不自动保证真机鲁棒，前沿论文通常需叠加真实多场景真机盲测。",
+    "prerequisites": [
+      "Vision-Language-Action",
+      "Sim-to-Real Transfer"
+    ],
+    "relatedTerms": [
+      "Physical AI",
+      "Diffusion Policy",
+      "World Action Model"
+    ]
+  },
+  {
+    "id": "mape",
+    "term": "MAPE",
+    "aliases": [
+      "Mean Absolute Percentage Error",
+      "SMAPE"
+    ],
+    "zhName": "平均绝对百分比误差",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "把预测值与真实值的绝对误差除以真实值换算成百分比，跨不同量级业务也能一眼看懂“平均偏了几成”（↓ 越低越好）。",
+    "roleInAI": "销量预测、能耗/负荷预测与金融时序回归论文中最贴近业务直觉的相对误差指标；SMAPE 为对称改进版。",
+    "analogy": "像预测苹果产量差 10 个和预测汽车产量差 10 辆完全不可比，但换成“误差 5% vs 误差 0.1%”就一目了然。",
+    "formalDefinition": "各样本相对误差 |y_i - ŷ_i| / |y_i| 的算术平均值（常以百分比表示），刻画回归预测相对于真实尺度的偏差幅度。",
+    "mechanismIntuition": "经典大坑：真实值接近 0 时分母骤缩会让 MAPE 瞬间爆炸，且惩罚高估比惩罚低估更重；含零值序列应改用 SMAPE 或 MAE/RMSE。",
+    "prerequisites": [
+      "Mean Absolute Error",
+      "RMSE"
+    ],
+    "relatedTerms": [
+      "R-Squared",
+      "Brier Score",
+      "Linear Regression"
+    ]
+  },
+  {
+    "id": "number-of-function-evaluations",
+    "term": "Number of Function Evaluations",
+    "aliases": [
+      "NFE",
+      "Denoising Steps"
+    ],
+    "zhName": "函数评估次数（采样步数）",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "lower",
+    "briefIntuition": "生成一张图或一段视频时，需要把庞大的扩散/流模型主干网络前向运行多少次；次数越少（↓ 越低越好），出图就越快越省算力。",
+    "roleInAI": "Diffusion、Flow Matching、MeanFlow 与 Consistency Distillation 论文衡量采样效率的核心横轴指标（1-NFE 即单步生成）。",
+    "analogy": "像画一幅成品画需要重新拿起画笔完整描改几遍：以前要走 50 遍，现在一步到位（1-NFE）快了几十倍。",
+    "formalDefinition": "求解扩散模型或流模型逆向 ODE/SDE 轨迹时调用去噪/速度场神经网络前向传播的总次数。",
+    "mechanismIntuition": "注意若开启 Classifier-Free Guidance（CFG），每一步通常需同时算一次有条件和一次无条件前向，实际 NFE 会直接翻倍。",
+    "prerequisites": [
+      "Diffusion Model",
+      "Denoising Process"
+    ],
+    "relatedTerms": [
+      "MeanFlow",
+      "Shortcut Model",
+      "Latent Consistency Model"
+    ]
+  },
+  {
+    "id": "maj-at-k",
+    "term": "Maj@K",
+    "aliases": [
+      "Majority Voting@K",
+      "Cons@K"
+    ],
+    "zhName": "多数投票准确率（Maj@K）",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "让模型对同一道推理题独立采样 K 次，然后按最终答案出现频次少数服从多数选票最多的那个算分（↑ 越高越好）。",
+    "roleInAI": "DeepSeek-R1、o1/o3 等推理模型在 AIME、MATH-500 等竞赛数学榜单上衡量 Test-Time Scaling 收益的标配指标（又称 Cons@K）。",
+    "analogy": "像把一道压轴题发给 64 位同水平分身各自独立算一遍，最后按得票最高的答案交卷，偶然抄错数的失误直接被少数服从多数过滤掉。",
+    "formalDefinition": "从策略模型对同一问题独立采样 K 条推理轨迹并提取最终答案后，以频次最高的众数答案相对真值的正确率作为得分。",
+    "mechanismIntuition": "与 Pass@k（K 次里蒙对一次就算赢）不同，Maj@K 衡量的是模型能否把正确思路稳定凝聚成主流共识，直接反映真实无答案测试时的可用性。",
+    "prerequisites": [
+      "Self-Consistency",
+      "Pass@k"
+    ],
+    "relatedTerms": [
+      "AIME Benchmark",
+      "Parallel Thinking",
+      "Test-Time Scaling"
+    ]
+  },
+  {
+    "id": "g-eval",
+    "term": "G-Eval",
+    "aliases": [
+      "GEval"
+    ],
+    "zhName": "G-Eval 大模型思维链评审指标",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "先让评审大模型按任务要求写出详细打分步骤（CoT），再读取它输出 1–5 分各个整数 token 的概率加权求出连续平滑期望分（↑ 越高越好）。",
+    "roleInAI": "摘要质量、开放式对话连贯性与 RAG 回答忠实度评测中广泛替代传统 BLEU/ROUGE 的 LLM-as-a-Judge 量化框架。",
+    "analogy": "像阅卷老师不只随便拍个整数分，而是先列好评分细则步骤，再结合自己对 4 分和 5 分各自几成把握算出更细腻的 4.35 分。",
+    "formalDefinition": "结合任务定义、思维链评审步骤生成与评分数字 token 概率分布加权期望计算的自动化自然语言生成评估框架。",
+    "mechanismIntuition": "概率加权避免了直接让 LLM 反复吐整数分导致的粗糙离散跳动，但仍需防范评审模型偏爱自身生成风格的自我偏好（Self-Enhancement Bias）。",
+    "prerequisites": [
+      "LLM-as-a-Judge",
+      "Logits"
+    ],
+    "relatedTerms": [
+      "BERTScore",
+      "BLEURT",
+      "Win Rate"
+    ]
+  },
+  {
+    "id": "bleurt",
+    "term": "BLEURT",
+    "aliases": [
+      "BLEURT Score"
+    ],
+    "zhName": "BLEURT 学习型语义评估指标",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "不同于只死抠字面重合词的 BLEU，BLEURT 用预训练语言模型经海量合成扰动和人类评分微调而成，能听懂同义改写也能精准抓出漏翻错译（↑ 越高越好）。",
+    "roleInAI": "机器翻译、摘要与生成文本评估中与 BERTScore、COMET Score 齐名的高人类相关性神经自动指标。",
+    "analogy": "像把“拿标准答案数共同字数”的机械机读卡，换成读懂句意神韵并看过人类改卷标准训练出来的专业语文助教。",
+    "formalDefinition": "基于 BERT 预训练并用合成数据及人类质量评分微调、输出候选译文与参考译文语义保真度连续分数的学习型评估指标。",
+    "mechanismIntuition": "相比纯基于余弦相似度无监督特征的 BERTScore，BLEURT 经过人类偏好拟合与反义/漏译负样本强化，对语义反转更敏感。",
+    "prerequisites": [
+      "BERTScore",
+      "BLEU"
+    ],
+    "relatedTerms": [
+      "COMET Score",
+      "METEOR",
+      "G-Eval"
+    ]
+  },
+  {
+    "id": "silhouette-score",
+    "term": "Silhouette Score",
+    "aliases": [
+      "Silhouette Coefficient"
+    ],
+    "zhName": "轮廓系数",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "评估无监督聚类分得好不好：看每个点是不是“离自己同伙近、离隔壁帮派远”，得分在 -1 到 +1 之间，越接近 +1 说明聚类越清晰紧凑（↑ 越高越好）。",
+    "roleInAI": "不知道真实标签时为 K-Means、DBSCAN 与层次聚类自动挑选最优簇数 K 的最常用内部验证指标。",
+    "analogy": "像看班里分学习小组是否合理：每个人是不是和自己组员坐得很近、和别组保持明显过道距离。",
+    "formalDefinition": "对每个样本计算 (b - a) / max(a, b)（a 为簇内平均距离，b 为最近异簇平均距离）并在全集上取均值得到 [-1, 1] 区间内的聚类紧致分离度指标。",
+    "mechanismIntuition": "天然偏向球形凸状簇（如 K-Means 结果），在评价月牙形或环形非凸簇（DBSCAN 擅长）时可能会给出偏低误判。",
+    "prerequisites": [
+      "K-Means Clustering",
+      "DBSCAN"
+    ],
+    "relatedTerms": [
+      "Adjusted Rand Index",
+      "Normalized Mutual Information",
+      "Hierarchical Clustering"
+    ]
+  },
+  {
+    "id": "adjusted-rand-index",
+    "term": "Adjusted Rand Index",
+    "aliases": [
+      "ARI"
+    ],
+    "zhName": "调整兰德指数",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "有真实类别答案时用来检验聚类分群准不准——无视簇编号随便叫“0 号还是 1 号”，而且专门扣掉了“纯瞎猜撞对”的期望运气分（↑ 越高越好，0 等于随机瞎分，1 等于完美一致）。",
+    "roleInAI": "学术论文对比无监督聚类、嵌入表征质量与社区发现算法时最具统计严谨性的外部验证指标之一。",
+    "analogy": "像把全班按真实社团重新分组，哪怕AI把“篮球社”编成“3 号群”，只要同一社团的人全聚在一起就算满分，且纯靠抓阄瞎分只能拿 0 分。",
+    "formalDefinition": "衡量两个聚类划分在所有样本对上同簇/异簇一致性、并按随机置换期望基线做零值中心化校正的外部指标（范围通常 [-0.5, 1]）。",
+    "mechanismIntuition": "与普通兰德指数（RI）相比，ARI 修正了簇数增多时随机分配虚高得分的问题，适合跨不同簇数 K 的公平对比。",
+    "prerequisites": [
+      "Silhouette Score",
+      "K-Means Clustering"
+    ],
+    "relatedTerms": [
+      "Normalized Mutual Information",
+      "Hierarchical Clustering",
+      "DBSCAN"
+    ]
+  },
+  {
+    "id": "normalized-mutual-information",
+    "term": "Normalized Mutual Information",
+    "aliases": [
+      "NMI"
+    ],
+    "zhName": "归一化互信息",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "从信息论角度衡量“知道了模型分出来的簇编号后，能顺便消除多少关于真实类别的不确定性”，归一化到 0–1 之间（↑ 越高越好）。",
+    "roleInAI": "与 ARI 并列用于聚类算法、图社区发现、无监督视觉表示评估与说话人聚类实验表的标准外部指标。",
+    "analogy": "像看一份 AI 自动整理的书架分类标签有多靠谱：扫一眼所在书架号就能准确猜出书的真实学科，NMI 就逼近 1。",
+    "formalDefinition": "将聚类划分与真实标签间的互信息除以二者香农熵之和或几何平均归一化至 [0, 1] 的聚类一致性度量。",
+    "mechanismIntuition": "在样本量小或簇数非常多时 NMI 仍会受随机基线偏高影响，严谨论文通常同时报告 NMI 与 Adjusted Rand Index（ARI）。",
+    "prerequisites": [
+      "Mutual Information",
+      "Entropy"
+    ],
+    "relatedTerms": [
+      "Adjusted Rand Index",
+      "Silhouette Score",
+      "K-Means Clustering"
+    ]
+  },
+  {
+    "id": "r-squared",
+    "term": "R-Squared",
+    "aliases": [
+      "Coefficient of Determination"
+    ],
+    "zhName": "决定系数（R²）",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "看你的回归模型比“无脑永远预测所有人平均值”这个最傻基线到底多解释了多少数据波动比例，满分 1.0 代表严丝合缝，0 代表和瞎猜均值没区别，负数说明还不如猜均值（↑ 越高越好）。",
+    "roleInAI": "表格回归、神经缩放拟合、表征线性探测与科学预测（AI4Science）论文最基础的拟合优度指标。",
+    "analogy": "像考试成绩受学习时长影响的模型如果 R²=0.8，说明大家成绩高高低低的八成起伏都能被你找出的规律稳稳解释掉。",
+    "formalDefinition": "定义为 1 - (残差平方和 SS_res / 总离差平方和 SS_tot) 的回归拟合优度统计量，衡量模型解释目标变量方差的比例。",
+    "mechanismIntuition": "经典坑：在训练集上硬塞更多无关垃圾特征，普通 R² 只会虚涨绝不会降；评估多特征模型应改看测试集 R² 或调整后 Adjusted R²。",
+    "prerequisites": [
+      "Mean Squared Error",
+      "RMSE",
+      "Linear Regression"
+    ],
+    "relatedTerms": [
+      "MAPE",
+      "Baseline",
+      "Overfitting"
+    ]
+  },
+  {
+    "id": "sample-efficiency",
+    "term": "Sample Efficiency",
+    "aliases": [
+      "Data Efficiency"
+    ],
+    "zhName": "样本效率（数据效率）",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "衡量一个算法到底有多“一点就通”——达成同样高水平需要喂多少条训练数据或环境交互步数；用越少样本就练成高手，样本效率就越高（↑ 越高越好）。",
+    "roleInAI": "强化学习（Model-Based RL/Offline RL）、具身机器人遥操作与少样本微调论文比拼实用价值的核心维度。",
+    "analogy": "像两个人学骑车：一个摔 5 次就能上路，另一个摔 500 次才学会，前者的样本效率高了一百倍。",
+    "formalDefinition": "机器学习或强化学习算法达到特定目标性能阈值所需的环境交互样本量或标注训练数据量之倒数特征。",
+    "mechanismIntuition": "真实机器人和医疗场景交互极贵，哪怕最终上限持平，样本效率高一个数量级的方法（如 DreamerV3、HER）也具有压倒性工程价值。",
+    "prerequisites": [
+      "Model-Based RL",
+      "Few-Shot"
+    ],
+    "relatedTerms": [
+      "Dreamer World Model",
+      "Prioritized Experience Replay",
+      "Active Learning"
+    ]
+  },
+  {
+    "id": "statistical-power",
+    "term": "Statistical Power",
+    "aliases": [
+      "Power Analysis"
+    ],
+    "zhName": "统计检验功效",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "假如你的新方法真的比旧基线强，当前的测试集题量够不够大、能不能稳稳地把这种真实提升测出来（不误判成“没显著差异”）；通常工业实验要求达到 80% 以上（↑ 越高越好）。",
+    "roleInAI": "A/B 测试定流量规模以及避免大模型评测“题目太少导致真改进被噪声淹没”的核心实验设计指标。",
+    "analogy": "像拿着低精度厨房秤称一枚羽毛的重量，不是羽毛没重量，而是秤太粗糙（检验功效太低）根本测不出来。",
+    "formalDefinition": "在备择假设为真（确实存在真实效应）的前提下，假设检验正确拒绝零假设的概率（1 - β，其中 β 为第二类错误率）。",
+    "mechanismIntuition": "评测样本量太小（如只有几十道题的微基准）时统计功效极低，实验表里哪怕提升 2% 也极易在 95% 置信区间内彻底重叠。",
+    "prerequisites": [
+      "p-value",
+      "Confidence Interval"
+    ],
+    "relatedTerms": [
+      "Effect Size",
+      "A/B Testing",
+      "McNemar's Test"
+    ]
+  },
+  {
+    "id": "linear-probing",
+    "term": "Linear Probing",
+    "aliases": [
+      "Linear Evaluation Protocol"
+    ],
+    "zhName": "线性探测评估协议",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "检验自监督视觉模型（如 DINO、MAE、CLIP）特征学得有多好：把主干彻底冻死不准微调，只在最后接一层最简单的线性分类头看准确率高不高（↑ 越高越好）。",
+    "roleInAI": "自监督表征学习论文评估通用特征线性可分质量的黄金标准协议（与允许更新全网参数的 Fine-Tuning 评估互补）。",
+    "analogy": "像考一块原材料好不好，只允许拿直尺一刀切开看断面纹理，不允许回炉重炼重新塑形。",
+    "formalDefinition": "冻结预训练编码器全部参数，仅在输出特征上训练单层线性分类器（常配合 BatchNorm 与 SGD/L-BFGS）以衡量表征线性可分性能的评估协议。",
+    "mechanismIntuition": "对比学习（SimCLR/DINO/CLIP）通常线性探测极强，而重构类方法（如 MAE）往往特征分布是非线性的，全参微调反超但纯线性探测略弱。",
+    "prerequisites": [
+      "Self-Supervised Learning",
+      "Linear Probe"
+    ],
+    "relatedTerms": [
+      "k-NN Evaluation",
+      "ImageNet",
+      "DINO"
+    ]
+  },
+  {
+    "id": "knn-evaluation",
+    "term": "k-NN Evaluation",
+    "aliases": [
+      "Zero-Training Feature Eval"
+    ],
+    "zhName": "k-NN 免训练特征评估",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "比线性探测更省事纯粹：连一层分类头都不训练，直接把测试图过冻结编码器提取向量，去训练集向量库里找最像的 K 个邻居投票看分类准不准（↑ 越高越好）。",
+    "roleInAI": "DINO、DINOv2 与自监督视觉预训练监控特征空间聚类语义纯度最快速、零超参的体检指标。",
+    "analogy": "像不教任何判题技巧，直接把所有课本例题和考题都投到一张知识地图上，看考题周围紧挨着的邻居是不是全属于同一个正确知识点。",
+    "formalDefinition": "完全冻结预训练特征提取器、不添加任何可学习参数，仅依据余弦相似度检索训练集最近 K 个特征并加权投票计算分类准确率的评估协议。",
+    "mechanismIntuition": "每轮 epoch 结束只需几秒钟就能跑完评估，非常适合在无监督预训练途中实时预警特征坍缩。",
+    "prerequisites": [
+      "K-Nearest Neighbors",
+      "Linear Probing"
+    ],
+    "relatedTerms": [
+      "DINO",
+      "DINOv2",
+      "Self-Supervised Learning"
+    ]
+  },
+  {
+    "id": "zero-shot-transfer",
+    "term": "Zero-Shot Transfer",
+    "aliases": [
+      "Out-of-Domain Transfer"
+    ],
+    "zhName": "零样本跨域迁移评估",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "模型从未见过目标数据集的任何一张训练图或一道例题，直接原样拉上新考场盲测得分有多高（↑ 越高越好）。",
+    "roleInAI": "CLIP、SigLIP、SAM 与通用大模型论文检验真实跨领域泛化韧性（而非仅会背训练集分布）的试金石指标。",
+    "analogy": "像一个没去过某座陌生城市的游客，全靠通用识图辨路常识直接看懂当地站牌顺利找到目的地。",
+    "formalDefinition": "不借助目标下游任务或新数据分布的任何有标注微调样本，直接将预训练模型迁移部署至该任务上的泛化性能评估。",
+    "mechanismIntuition": "对比零样本迁移与域内微调成绩，常能直观揭露出模型在特定窄基准上的过拟合或分布偏移脆弱性。",
+    "prerequisites": [
+      "Zero-Shot",
+      "Out-of-Distribution"
+    ],
+    "relatedTerms": [
+      "CLIP",
+      "Few-Shot Evaluation",
+      "Domain Adaptation"
+    ]
+  },
+  {
+    "id": "effective-batch-size",
+    "term": "Effective Batch Size",
+    "aliases": [
+      "Global Batch Size"
+    ],
+    "zhName": "有效全局批大小",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "每次真正迈一步更新权重前，把“单卡微批次 × 并行显卡数 × 梯度累积步数”全部合起来一共平均了多少条样本（或多少个 token）。",
+    "roleInAI": "复现大模型预训练/微调论文超参数时最容易搞错却影响收敛与显存对齐的关键全局统计量。",
+    "analogy": "像不管是一个会计分 4 沓数 400 张发票，还是 4 个会计每人各数 100 张，最后汇总拍板调账依据的都是同一批“400 张”总账。",
+    "formalDefinition": "单次优化器参数更新所聚合的总样本数或总 token 数，等于微批大小（Micro-Batch Size）、数据并行度与梯度累积步数之乘积。",
+    "mechanismIntuition": "大模型预训练论文常直接以 token 为单位报告全局批大小（如 4M tokens/step），复现时更改卡数必须同步重调累积步数以维持等效更新噪声。",
+    "prerequisites": [
+      "Gradient Accumulation",
+      "Data Parallelism"
+    ],
+    "relatedTerms": [
+      "Gradient Noise Scale",
+      "Reproducibility",
+      "Learning Rate Schedule"
+    ]
+  },
+  {
+    "id": "pareto-frontier",
+    "term": "Pareto Frontier",
+    "aliases": [
+      "Pareto Optimal"
+    ],
+    "zhName": "帕累托前沿（最优权衡曲线）",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "同时看“精度 vs 延迟”或“质量 vs 价格”两个互相打架的目标时，把那些“想变得更快就必然得掉点、没有任何其他模型能同时比它又快又准”的顶级选手连成一条最优边界线。",
+    "roleInAI": "读 AI 系统加速、模型量化、路由器和多模型选型论文散点图时用来一眼判断谁才是真正冠军的黄金视角。",
+    "analogy": "像买手机画一张“价格-续航”散点图，如果 B 手机既比 A 便宜续航又比 A 长，A 就被淘汰了；最终留在左上角边界线上的才是真香机。",
+    "formalDefinition": "在多目标优化问题中不存在任何其他可行解能在不劣化至少一个目标的前提下改进另一个目标的非支配解集合。",
+    "mechanismIntuition": "论文里如果只夸自己精度高却不标延迟/算力帕累托曲线，很可能只是单纯把模型堆得更大更慢而已。",
+    "prerequisites": [
+      "Inference Throughput",
+      "Wall-Clock Speedup"
+    ],
+    "relatedTerms": [
+      "Neural Architecture Search",
+      "Compute-Optimal",
+      "Goodput"
+    ]
+  },
+  {
+    "id": "bootstrap-resampling",
+    "term": "Bootstrap Resampling",
+    "aliases": [
+      "Bootstrapping"
+    ],
+    "zhName": "自助重采样法",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "手里只有一份固定测试集又想估算模型得分的波动区间（95% 置信区间）？就从测试集里“有放回随机抽取同等题数”重复模拟一万次新考卷，直接算出分数分布的上下界。",
+    "roleInAI": "LMArena Elo 榜单区间、小样本医学评估与 Paired Bootstrap 显著性检验最通用的免正态分布假设统计工具。",
+    "analogy": "像把考过的 500 道题写进纸团放回箱子里，连抽一万轮模拟“假如换了一批略有起伏的新题，这位考生得分大概在几分到几分之间波动”。",
+    "formalDefinition": "通过对原始样本执行大量有放回随机重采样生成经验分布，以非参数方式估计统计量标准误、置信区间与 p 值的重抽样技术。",
+    "mechanismIntuition": "无需假设模型误差服从高斯正态分布，尤其适合 F1、mAP、BLEU、Elo 等复杂非线性指标的误差棒计算。",
+    "prerequisites": [
+      "Confidence Interval",
+      "p-value"
+    ],
+    "relatedTerms": [
+      "Bagging Ensemble",
+      "McNemar's Test",
+      "Reproducibility"
+    ]
+  },
+  {
+    "id": "stratified-k-fold",
+    "term": "Stratified K-Fold",
+    "aliases": [
+      "Stratified Cross-Validation"
+    ],
+    "zhName": "分层 K 折交叉验证",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "普通交叉验证随机切分容易某折里一个罕见正样本也没分到；分层切分强制每一折里各类别的比例都和总数据集保持严丝合缝一致，评估结果稳健得多。",
+    "roleInAI": "处理类别不平衡（医疗诊断、风控反欺诈）与小样本表格竞赛时默认必开的标准验证协议。",
+    "analogy": "像分班时按男女比例和各科成绩段均衡分配，确保每个班的生源结构和全年级完全同比例。",
+    "formalDefinition": "在 K 折交叉验证划分中约束每一折验证集的类别标签分布比例与原始全量数据集保持近似相同的采样策略。",
+    "mechanismIntuition": "若数据含同一用户多条记录或严格时间先后依赖，则应进一步改用 Group K-Fold 或时间序列滚动切分以防 Data Leakage。",
+    "prerequisites": [
+      "Cross-Validation",
+      "Class Imbalance"
+    ],
+    "relatedTerms": [
+      "Data Leakage",
+      "Stacking Ensemble",
+      "Balanced Accuracy"
+    ]
+  },
+  {
+    "id": "bonferroni-correction",
+    "term": "Bonferroni Correction",
+    "aliases": [
+      "Multiple Testing Correction"
+    ],
+    "zhName": "邦费罗尼多重检验校正",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "briefIntuition": "如果一次同时跑 20 个不同随机种子或 20 个子基准对比，光凭纯运气（p<0.05）平均也能撞出 1 个“假显著”；邦费罗尼校正把显著门槛直接狠狠除以检验次数（0.05/20=0.0025），挤掉侥幸水分。",
+    "roleInAI": "严谨医学 AI、A/B 实验多指标同测与避免学术论文“挑好数据报告（p-hacking）”的标准统计防线。",
+    "analogy": "像连买 20 张彩票中了一张小奖绝不代表你是预言家，只有中奖难度提高 20 倍还稳中才算真本事。",
+    "formalDefinition": "在同时执行 m 次统计假设检验时将单次显著性水平 α 收紧为 α/m（或将 p 值乘以 m），以控制族系错误率（FWER）的保守校正方法。",
+    "mechanismIntuition": "缺点是检验次数很大时过于保守、容易漏杀真实有效改进；现代实验常改用更温和的 Benjamini-Hochberg（FDR 控制）。",
+    "prerequisites": [
+      "p-value",
+      "Statistical Power"
+    ],
+    "relatedTerms": [
+      "A/B Testing",
+      "Effect Size",
+      "Reproducibility"
+    ]
+  },
+  {
+    "id": "effect-size",
+    "term": "Effect Size",
+    "aliases": [
+      "Cohen's d"
+    ],
+    "zhName": "效应量（Cohen's d）",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "样本量足够大时，哪怕模型只涨了毫无实用意义的 0.01% 也会报出“p < 0.001 极其显著”；效应量专门剥离样本量干扰，诚实告诉你“这点提升在现实世界里到底大不大”。",
+    "roleInAI": "与 p-value 和置信区间搭配、辨别论文微弱涨点究竟是实质突破还是“大数据凑出来的统计噪音”的关键尺度。",
+    "analogy": "像 p 值只回答“药到底有没有哪怕一丁点用”，效应量才回答“吃了这药是真能退烧 2 度，还是只降了 0.01 度”。",
+    "formalDefinition": "量化两组实验差异或变量相关强度的无量纲标准化指标；最常用的 Cohen's d 为两组均值之差除以合并标准差。",
+    "mechanismIntuition": "经验参考：Cohen's d 约 0.2 为小效应、0.5 为中等、0.8 以上为大效应；严肃科研不应只甩出孤零零的 p 值。",
+    "prerequisites": [
+      "p-value",
+      "Confidence Interval"
+    ],
+    "relatedTerms": [
+      "Statistical Power",
+      "A/B Testing",
+      "Bonferroni Correction"
+    ]
+  },
+  {
+    "id": "mcnemars-test",
+    "term": "McNemar's Test",
+    "aliases": [
+      "Paired Significance Test"
+    ],
+    "zhName": "麦克尼马配对显著性检验",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "briefIntuition": "让两个大模型在同一份考卷上正面单挑时，把“俩都对”和“俩都错”的平局全忽略掉，只盯着“A 对 B 错”和“B 对 A 错”的分歧题数，精准检验谁赢是不是纯靠运气。",
+    "roleInAI": "NLP、CV 与大模型评估同一测试集上配对模型准确率差值是否统计显著的最合适非参数检验。",
+    "analogy": "像两个人比射箭打了 100 箭，只把“甲中乙脱靶”和“乙中甲脱靶”的那几箭单独拿出来比胜负，灵敏度高得多。",
+    "formalDefinition": "针对同一受试/测试样本集上两个二分类模型输出配对列联表（重点比较不一致格 b 与 c）的卡方/精确二项配对假设检验。",
+    "mechanismIntuition": "相比误把同卷两模型当独立样本套用双样本 t 检验，McNemar 配对检验充分利用了题间相关性，大幅提升检验功效且更严谨。",
+    "prerequisites": [
+      "p-value",
+      "Top-1 Accuracy"
+    ],
+    "relatedTerms": [
+      "Wilcoxon Signed-Rank Test",
+      "Bootstrap Resampling",
+      "Statistical Power"
+    ]
+  },
+  {
+    "id": "wilcoxon-signed-rank-test",
+    "term": "Wilcoxon Signed-Rank Test",
+    "aliases": [
+      "Mann-Whitney U Test"
+    ],
+    "zhName": "威尔科克森符号秩检验",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "briefIntuition": "当多个数据集或多次随机种子的得分歪七扭八根本不符合正态钟形分布（比如有一两个极端离群分数）时，改用“差值大小排名”来做稳健的配对显著性比较。",
+    "roleInAI": "机器学习跨多数据集算法基准大横评（常配 Critical Difference 图标）与非正态延迟对比的标准非参数假设检验。",
+    "analogy": "像不按平均分怕被一个 0 分极端值拖垮，改按名次起伏来公平评判新算法是不是在绝大多数数据集上都稳赢老基线。",
+    "formalDefinition": "不依赖总体正态分布假设、通过对配对差值绝对值排序并加权符号和判断两组中位数是否存在显著差异的非参数检验；独立样本版本为 Mann-Whitney U 检验。",
+    "mechanismIntuition": "当在几十个表格/图像数据集上横评多个算法时，标准流程是先跑 Friedman 检验再用 Wilcoxon/Nemenyi 检验两两比较。",
+    "prerequisites": [
+      "p-value",
+      "Spearman Correlation"
+    ],
+    "relatedTerms": [
+      "McNemar's Test",
+      "Bootstrap Resampling",
+      "Effect Size"
+    ]
+  },
+  {
+    "id": "calibration-curve",
+    "term": "Calibration Curve",
+    "aliases": [
+      "Reliability Diagram"
+    ],
+    "zhName": "校准曲线（可靠性图）",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "横轴画模型自己报出的预测置信度、纵轴画该档位实际答对的真实比例；完美校准的模型会死死贴着那条 45 度对角虚线，曲线弯在对角线下方说明模型盲目自信。",
+    "roleInAI": "将 Expected Calibration Error（ECE）与概率预测偏差一目了然画进论文实验图表的经典诊断可视化。",
+    "analogy": "像体检对照表：横轴是医生估的发病风险，纵轴是历史真发病比例，越贴斜线说明医生嘴里报的数字越靠谱。",
+    "formalDefinition": "以各置信度分箱平均预测概率为横轴、箱内实测正类频率或准确率作为纵轴绘制的模型概率可靠性诊断图。",
+    "mechanismIntuition": "同时画在图下方的置信度样本直方图同样关键，能避免把只有 3 个样本的极端分箱抖动误读成整体校准崩溃。",
+    "prerequisites": [
+      "Model Calibration",
+      "Expected Calibration Error"
+    ],
+    "relatedTerms": [
+      "Temperature Scaling",
+      "Brier Score",
+      "Conformal Prediction"
+    ]
+  },
+  {
+    "id": "scaling-exponent",
+    "term": "Scaling Exponent",
+    "aliases": [
+      "Power-Law Exponent"
+    ],
+    "zhName": "幂律缩放指数",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "briefIntuition": "把算力、参数量或数据量翻 10 倍画在对数坐标轴上，损失函数往往画出一条笔直向下斜的直线——这条斜线的陡峭坡度就是缩放指数，越陡说明“砸卡加数据越划算”。",
+    "roleInAI": "Chinchilla Scaling 与新一代架构（如 MoE、新型优化器、稀疏注意力）对比论文用来证明“未来放大规模依然稳赚”的核心量化参数。",
+    "analogy": "像看投资回报斜率：坡度越陡，说明每把投入资金翻倍，成绩单下降的错误率就越大。",
+    "formalDefinition": "经验缩放律 L(X) = (X_c / X)^α + L_∞ 中的幂次斜率参数 α，刻画模型损失随算力、参数量或数据规模增长的边际递减速率。",
+    "mechanismIntuition": "注意若新架构仅平移截距（常数倍省算力）而没改陡斜率 α，说明它在任意规模固定省钱；若真正改陡了 α，超大尺度下优势会被急剧放大。",
+    "prerequisites": [
+      "Scaling Laws",
+      "Chinchilla Scaling"
+    ],
+    "relatedTerms": [
+      "Compute-Optimal",
+      "Loss Landscape",
+      "R-Squared"
+    ]
+  },
+  {
+    "id": "outlier-detection",
+    "term": "Outlier Detection",
+    "aliases": [
+      "Anomaly Score"
+    ],
+    "zhName": "离群点与异常检测",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "在数据清洗、工业监控或模型安全性体检中，自动给每个样本打一个“看起来有多不合群”的异常分，精准揪出传感器故障脏点、刷单欺诈或分布外输入。",
+    "roleInAI": "数据质量工程、金融风控、设备预测性维护与大模型分布外输入（OOD Detection）拦截的经典基础任务。",
+    "analogy": "像机场安检机扫描传送带上成千上万件行李，一眼标出里面形状和密度格格不入的那一只可疑箱子。",
+    "formalDefinition": "识别数据集中显著偏离主流正常模式或生成分布的稀有观测点并赋予连续异常分数的统计与无监督学习任务。",
+    "mechanismIntuition": "极度不平衡下评估异常检测切勿看普通准确率，应优先看 PR-AUC、ROC-AUC 或固定低误报率下的召回率（如 FPR95）。",
+    "prerequisites": [
+      "Isolation Forest",
+      "DBSCAN"
+    ],
+    "relatedTerms": [
+      "Out-of-Distribution",
+      "PR-AUC",
+      "FPR / FNR"
+    ]
+  },
+  {
+    "id": "few-shot-evaluation",
+    "term": "Few-Shot Evaluation",
+    "aliases": [
+      "5-Shot",
+      "In-Context Eval"
+    ],
+    "zhName": "少样本上下文评测协议",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "不改模型权重，在正式考题前面先摆 3 到 5 道“例题+标准答案”给它示范答题格式和套路，再测后续考题准确率（比如经典的 MMLU 5-shot）。",
+    "roleInAI": "评测尚未经过对话指令微调的预训练基座模型（Base Model）真实潜力最标准的公平协议。",
+    "analogy": "像拿到一张新式试卷前先看页眉印的 5 道“样例示范题”，秒懂格式要求后再正式落笔。",
+    "formalDefinition": "在评估提示词前缀中固定附带 k 个任务输入-输出示范样本（如 3-shot/5-shot）、利用模型上下文学习能力衡量任务性能的评测协议。",
+    "mechanismIntuition": "读论文对比表格时极易踩坑：一个模型报 5-shot、另一个报 0-shot CoT 根本不能直接并排比大小，必须对齐 Few-Shot 数量与 Prompt 模板。",
+    "prerequisites": [
+      "Few-Shot",
+      "In-Context Learning"
+    ],
+    "relatedTerms": [
+      "Zero-Shot Transfer",
+      "BIG-Bench Hard",
+      "MMLU"
+    ]
+  },
+  {
+    "id": "contamination-free-evaluation",
+    "term": "Contamination-Free Evaluation",
+    "aliases": [
+      "Dynamic Benchmark"
+    ],
+    "zhName": "无污染动态评测范式",
+    "domain": "paper-metrics",
+    "difficulty": "intermediate",
+    "briefIntuition": "互联网抓得太干净了，老静态题库十有八九早就混进了大模型的预训练语料；无污染评测靠“持续采集刚出炉的新题”或“留存私有暗箱题库”确保考的是真本事而不是背答案。",
+    "roleInAI": "2025–2026 年大模型评估可信度危机催生的核心方法论转型（LiveCodeBench、LiveBench、FrontierMath 均属此范式）。",
+    "analogy": "像高考每年必须封闭命题出全新原卷，绝不能年年拿同一套网上随处可下载的模拟卷排名。",
+    "formalDefinition": "通过时间戳隔离（仅收录模型训练截止日后出现的新题）、私有未公开题集或程序化变体生成避免训练集泄露的基准评测设计范式。",
+    "mechanismIntuition": "静态基准一旦公开在 GitHub/网页上，往往不到数月就会遭遇隐式污染或定向过拟合，动态轮换成为行业共识。",
+    "prerequisites": [
+      "Data Contamination",
+      "Data Leakage"
+    ],
+    "relatedTerms": [
+      "LiveCodeBench",
+      "LiveBench",
+      "FrontierMath"
+    ]
+  },
+  {
+    "id": "goodharts-law",
+    "term": "Goodhart's Law",
+    "aliases": [
+      "Metric Gaming"
+    ],
+    "zhName": "古德哈特定律（指标异化）",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "“当一个评估指标变成强行优化的目标时，它就不再是一个好指标了。”——无论是算法狂刷代理奖励，还是厂商狂刷榜单分数，最终都会把真正想要的质量丢掉。",
+    "roleInAI": "贯穿 Reward Hacking、LLM 刷榜虚高现象与对齐安全（Reward Misspecification）的第一性原理警示法则。",
+    "analogy": "像工厂按“敲进钉子的颗数”发工资，工人为了拿高薪拼命把好木板钉成马蜂窝，产量爆表但家具全废了。",
+    "formalDefinition": "在强优化压力下代理统计指标与真实预期效用之间的相关性发生系统性破裂的现象，是 AI 对齐与基准失效的根本规律之一。",
+    "mechanismIntuition": "工程解法通常是同时监控多个正交留出验证指标、结合无污染动态榜并定期做人工盲测审计。",
+    "prerequisites": [
+      "Reward Hacking",
+      "Reward Misspecification"
+    ],
+    "relatedTerms": [
+      "Contamination-Free Evaluation",
+      "Sycophancy",
+      "WildBench"
+    ]
+  },
+  {
+    "id": "ab-testing",
+    "term": "A/B Testing",
+    "aliases": [
+      "Online Controlled Experiment"
+    ],
+    "zhName": "A/B 测试（线上对照实验）",
+    "domain": "paper-metrics",
+    "difficulty": "beginner",
+    "briefIntuition": "离线指标再漂亮也不如真实用户说了算：随机把线上用户均匀切成两半，A 组继续用旧模型、B 组体验新模型，同时间段公平比拼点击率、留存或采纳率。",
+    "roleInAI": "推荐系统、搜索排序、AI 编程补全与大模型产品上线前验证真实业务收益的黄金最终裁决手段。",
+    "analogy": "像新药上市前必须做双盲对照试验，一半患者吃旧药一半吃新药，消除季节天气变化干扰才能确定是不是新药真管用。",
+    "formalDefinition": "在线上生产环境中通过随机分流将流量同步分配至对照组（A）与实验组（B），基于统计假设检验评估策略变更因果效应的受控实验方法。",
+    "mechanismIntuition": "常见坑：没等跑够 Statistical Power 就提前偷看 p 值叫停（Peeking Problem），以及忽视新奇效应（Novelty Effect）导致上线两周后指标回落。",
+    "prerequisites": [
+      "p-value",
+      "Statistical Power"
+    ],
+    "relatedTerms": [
+      "Bonferroni Correction",
+      "Effect Size",
+      "Causal Inference"
+    ]
   }
 ]

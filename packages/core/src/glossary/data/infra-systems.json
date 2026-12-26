@@ -2,7 +2,9 @@
   {
     "id": "vllm",
     "term": "vLLM",
-    "aliases": ["vLLM Engine"],
+    "aliases": [
+      "vLLM Engine"
+    ],
     "zhName": "vLLM 推理引擎",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -12,13 +14,22 @@
     "analogy": "像把大巴车固定座位改成按需拼车的灵活用车系统，不浪费半点空余显存。",
     "formalDefinition": "源自 UC Berkeley Sky Lab 的高吞吐大模型推理引擎，核心采用 PagedAttention 分页管理 KV Cache 并结合连续批处理。",
     "mechanismIntuition": "支持 PagedAttention、Continuous Batching、Prefix Caching、Disaggregated Prefill 与多卡并行部署。",
-    "prerequisites": ["PagedAttention", "KV Cache"],
-    "relatedTerms": ["SGLang", "Continuous Batching", "TensorRT-LLM"]
+    "prerequisites": [
+      "PagedAttention",
+      "KV Cache"
+    ],
+    "relatedTerms": [
+      "SGLang",
+      "Continuous Batching",
+      "TensorRT-LLM"
+    ]
   },
   {
     "id": "sglang",
     "term": "SGLang",
-    "aliases": ["SGLang Runtime"],
+    "aliases": [
+      "SGLang Runtime"
+    ],
     "zhName": "SGLang 推理框架",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -27,13 +38,22 @@
     "analogy": "像批改试卷时先背熟公共阅读理解文章，再逐个回答不同小题，不用每题重读全文。",
     "formalDefinition": "面向复杂 LLM 程序与高并发服务的结构化生成语言及运行时，核心采用 RadixAttention 前缀树复用 KV Cache。",
     "mechanismIntuition": "通过 Radix Tree（基数树）跨请求缓存与复用公共前缀 KV 块，并配合 XGrammar 加速约束解码。",
-    "prerequisites": ["KV Cache", "Prefix Caching"],
-    "relatedTerms": ["vLLM", "RadixAttention", "Constrained Decoding"]
+    "prerequisites": [
+      "KV Cache",
+      "Prefix Caching"
+    ],
+    "relatedTerms": [
+      "vLLM",
+      "RadixAttention",
+      "Constrained Decoding"
+    ]
   },
   {
     "id": "tensorrt-llm",
     "term": "TensorRT-LLM",
-    "aliases": ["TRT-LLM"],
+    "aliases": [
+      "TRT-LLM"
+    ],
     "zhName": "TensorRT-LLM 推理库",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -42,13 +62,22 @@
     "analogy": "像赛车工程师为某一条赛道量身定制并调校到极限的 F1 引擎。",
     "formalDefinition": "NVIDIA 基于 TensorRT 推出的开源大模型推理优化库，提供融合算子、FP8/FP4 量化、多卡张量并行与执行引擎构建。",
     "mechanismIntuition": "利用算子融合、CUDA Graph 与定制内核减少调度开销与显存带宽瓶颈。",
-    "prerequisites": ["CUDA", "Quantization"],
-    "relatedTerms": ["vLLM", "SGLang", "Triton Inference Server"]
+    "prerequisites": [
+      "CUDA",
+      "Quantization"
+    ],
+    "relatedTerms": [
+      "vLLM",
+      "SGLang",
+      "Triton Inference Server"
+    ]
   },
   {
     "id": "llama-cpp",
     "term": "llama.cpp",
-    "aliases": ["llama cpp"],
+    "aliases": [
+      "llama cpp"
+    ],
     "zhName": "llama.cpp 推理库",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -57,13 +86,21 @@
     "analogy": "像轻巧省油的瑞士军刀工具箱，不挑重型机房就能在家里把模型开起来。",
     "formalDefinition": "零重依赖的 C/C++ 大模型本地推理实现，支持 CPU/Metal/CUDA/Vulkan 混合卸载与多种低比特量化格式。",
     "mechanismIntuition": "依托 GGUF 单文件量化权重格式，按层分配计算到 GPU 显存与主机内存。",
-    "prerequisites": ["Quantization"],
-    "relatedTerms": ["Ollama", "GGUF", "LM Studio"]
+    "prerequisites": [
+      "Quantization"
+    ],
+    "relatedTerms": [
+      "Ollama",
+      "GGUF",
+      "LM Studio"
+    ]
   },
   {
     "id": "ollama",
     "term": "Ollama",
-    "aliases": ["Ollama Server"],
+    "aliases": [
+      "Ollama Server"
+    ],
     "zhName": "Ollama 本地模型运行时",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -72,13 +109,22 @@
     "analogy": "像一键装机软件商店，点一下就能把模型下载好并在本机开出对话端口。",
     "formalDefinition": "基于 llama.cpp 等底层后端封装的跨平台本地 LLM 管理与服务运行时，提供模型仓库与 HTTP/OpenAI 兼容 API。",
     "mechanismIntuition": "自动完成模型分片下载、GGUF 权重加载、显存/CPU 切分及闲置卸载。",
-    "prerequisites": ["llama.cpp", "GGUF"],
-    "relatedTerms": ["LM Studio", "vLLM", "Large Language Model"]
+    "prerequisites": [
+      "llama.cpp",
+      "GGUF"
+    ],
+    "relatedTerms": [
+      "LM Studio",
+      "vLLM",
+      "Large Language Model"
+    ]
   },
   {
     "id": "lm-studio",
     "term": "LM Studio",
-    "aliases": ["LMStudio"],
+    "aliases": [
+      "LMStudio"
+    ],
     "zhName": "LM Studio 桌面端",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -87,13 +133,21 @@
     "analogy": "像给本地引擎配了一块直观的仪表盘和中控大屏。",
     "formalDefinition": "支持 GGUF 与 MLX 后端的桌面级本地大模型应用，内置模型检索、硬件显存估算与本地 API 服务。",
     "mechanismIntuition": "在 Windows/Linux 上调用 llama.cpp，在 Apple Silicon 上可切换 MLX 加速。",
-    "prerequisites": ["llama.cpp", "GGUF"],
-    "relatedTerms": ["Ollama", "MLX"]
+    "prerequisites": [
+      "llama.cpp",
+      "GGUF"
+    ],
+    "relatedTerms": [
+      "Ollama",
+      "MLX"
+    ]
   },
   {
     "id": "text-generation-inference",
     "term": "Text Generation Inference",
-    "aliases": ["TGI"],
+    "aliases": [
+      "TGI"
+    ],
     "zhName": "Hugging Face TGI 推理服务",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -103,13 +157,23 @@
     "analogy": "像云端托管的标准咖啡机，插电放豆就能稳稳出杯。",
     "formalDefinition": "由 Hugging Face 开发的 Rust/Python 大模型服务栈，集成张量并行、连续批处理、FlashAttention 与量化支持。",
     "mechanismIntuition": "使用 Rust 做高并发请求调度与路由，Python/CUDA 后端负责模型前向推理。",
-    "prerequisites": ["Continuous Batching", "FlashAttention"],
-    "relatedTerms": ["vLLM", "Hugging Face", "SGLang"]
+    "prerequisites": [
+      "Continuous Batching",
+      "FlashAttention"
+    ],
+    "relatedTerms": [
+      "vLLM",
+      "Hugging Face",
+      "SGLang"
+    ]
   },
   {
     "id": "mlx",
     "term": "MLX",
-    "aliases": ["Apple MLX", "mlx-lm"],
+    "aliases": [
+      "Apple MLX",
+      "mlx-lm"
+    ],
     "zhName": "MLX 框架",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -119,13 +183,22 @@
     "analogy": "像让 CPU 和 GPU 共用一张大书桌，不需要把文件从抽屉来回复印搬运。",
     "formalDefinition": "Apple 发布的阵列计算框架，针对统一内存架构设计并采用惰性求值与动态计算图。",
     "mechanismIntuition": "统一内存让几十 GB 权重同时被 GPU 与 CPU 访问，避免传统 PCIe 拷贝开销。",
-    "prerequisites": ["Quantization"],
-    "relatedTerms": ["LM Studio", "llama.cpp", "PyTorch"]
+    "prerequisites": [
+      "Quantization"
+    ],
+    "relatedTerms": [
+      "LM Studio",
+      "llama.cpp",
+      "PyTorch"
+    ]
   },
   {
     "id": "onnx-runtime",
     "term": "ONNX Runtime",
-    "aliases": ["ONNX", "ORT"],
+    "aliases": [
+      "ONNX",
+      "ORT"
+    ],
     "zhName": "ONNX 跨平台推理运行时",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -134,13 +207,21 @@
     "analogy": "像把各种语言写的图纸统一转成 PDF，换哪台电脑都能原样打开运行。",
     "formalDefinition": "基于开放神经网络交换格式（ONNX）的高性能推理运行时，支持图优化、算子融合与多硬件执行后端。",
     "mechanismIntuition": "通过 Execution Provider 插件将子图分发至 CUDA、TensorRT、CoreML 或 WebGPU。",
-    "prerequisites": ["Kernel Fusion"],
-    "relatedTerms": ["TensorRT-LLM", "Triton Inference Server", "PyTorch"]
+    "prerequisites": [
+      "Kernel Fusion"
+    ],
+    "relatedTerms": [
+      "TensorRT-LLM",
+      "Triton Inference Server",
+      "PyTorch"
+    ]
   },
   {
     "id": "triton-inference-server",
     "term": "Triton Inference Server",
-    "aliases": ["NVIDIA Triton"],
+    "aliases": [
+      "NVIDIA Triton"
+    ],
     "zhName": "Triton 推理服务器",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -149,13 +230,22 @@
     "analogy": "像机场塔台，统一指挥不同型号的飞机共享跑道并协调起降。",
     "formalDefinition": "NVIDIA 开源的通用模型服务框架，支持 TensorRT-LLM、vLLM、ONNX、PyTorch 等多后端并发与流水线编排。",
     "mechanismIntuition": "提供 HTTP/gRPC 接口、动态批处理与 Ensemble 流水线，把前处理、推理与后处理串联部署。",
-    "prerequisites": ["TensorRT-LLM", "ONNX Runtime"],
-    "relatedTerms": ["vLLM", "Continuous Batching"]
+    "prerequisites": [
+      "TensorRT-LLM",
+      "ONNX Runtime"
+    ],
+    "relatedTerms": [
+      "vLLM",
+      "Continuous Batching"
+    ]
   },
   {
     "id": "continuous-batching",
     "term": "Continuous Batching",
-    "aliases": ["Iteration-Level Scheduling", "In-Flight Batching"],
+    "aliases": [
+      "Iteration-Level Scheduling",
+      "In-Flight Batching"
+    ],
     "zhName": "连续批处理",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -164,13 +254,22 @@
     "analogy": "像回转寿司吧台，空出一个位子就立刻补一位新顾客，不用等整排人同时离席。",
     "formalDefinition": "在每次解码迭代（token step）而非整条请求完成后动态插入新请求、移出已完成请求的批调度策略。",
     "mechanismIntuition": "消除传统静态批处理中因长短输出不一导致的 GPU 空转浪费。",
-    "prerequisites": ["Decode Phase", "KV Cache"],
-    "relatedTerms": ["PagedAttention", "Chunked Prefill", "vLLM"]
+    "prerequisites": [
+      "Decode Phase",
+      "KV Cache"
+    ],
+    "relatedTerms": [
+      "PagedAttention",
+      "Chunked Prefill",
+      "vLLM"
+    ]
   },
   {
     "id": "radix-attention",
     "term": "RadixAttention",
-    "aliases": ["Radix Tree KV Cache"],
+    "aliases": [
+      "Radix Tree KV Cache"
+    ],
     "zhName": "基数树前缀注意力缓存",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -179,13 +278,23 @@
     "analogy": "像图书馆的目录树，查过的前缀章节直接贴上书签，后来的人翻到那页不用重算。",
     "formalDefinition": "利用 Radix Tree（压缩前缀树）自动维护与跨请求复用 KV Cache 的内存管理与 LRU 驱逐机制。",
     "mechanismIntuition": "当新 prompt 与树中节点匹配时直接复用对应 KV 块，仅对未缓存后缀执行 Prefill。",
-    "prerequisites": ["KV Cache", "Prefix Caching"],
-    "relatedTerms": ["SGLang", "PagedAttention", "Time to First Token"]
+    "prerequisites": [
+      "KV Cache",
+      "Prefix Caching"
+    ],
+    "relatedTerms": [
+      "SGLang",
+      "PagedAttention",
+      "Time to First Token"
+    ]
   },
   {
     "id": "prefix-caching",
     "term": "Prefix Caching",
-    "aliases": ["Automatic Prefix Caching", "Prompt Caching"],
+    "aliases": [
+      "Automatic Prefix Caching",
+      "Prompt Caching"
+    ],
     "zhName": "前缀缓存",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -194,13 +303,22 @@
     "analogy": "像开连续会议时不用每次重念十页背景资料，直接接着上回结论继续聊。",
     "formalDefinition": "将相同输入前缀对应的 KV Cache 持久化在显存或主机缓存中，供后续匹配请求直接复用的技术。",
     "mechanismIntuition": "工程上需把固定不变的 System Prompt、工具定义和文档放在输入最前面以提高命中率。",
-    "prerequisites": ["KV Cache", "Prefill Phase"],
-    "relatedTerms": ["RadixAttention", "Time to First Token", "vLLM"]
+    "prerequisites": [
+      "KV Cache",
+      "Prefill Phase"
+    ],
+    "relatedTerms": [
+      "RadixAttention",
+      "Time to First Token",
+      "vLLM"
+    ]
   },
   {
     "id": "chunked-prefill",
     "term": "Chunked Prefill",
-    "aliases": ["Chunked Prefilling"],
+    "aliases": [
+      "Chunked Prefilling"
+    ],
     "zhName": "分块预填充",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -209,13 +327,24 @@
     "analogy": "像超市收银遇到购物车堆满的顾客，先让拿一瓶水的人插空结账，大家体验都更顺畅。",
     "formalDefinition": "将长请求的 Prefill 阶段拆分为固定 token 预算的多个分块，与正在运行的 Decode 请求同批混合执行的技术。",
     "mechanismIntuition": "把计算密集的 Prefill 和访存密集的 Decode 混批执行，提高 Tensor Core 利用率并抑制卡顿。",
-    "prerequisites": ["Prefill Phase", "Decode Phase"],
-    "relatedTerms": ["Continuous Batching", "Disaggregated Prefill", "Inter-Token Latency"]
+    "prerequisites": [
+      "Prefill Phase",
+      "Decode Phase"
+    ],
+    "relatedTerms": [
+      "Continuous Batching",
+      "Disaggregated Prefill",
+      "Inter-Token Latency"
+    ]
   },
   {
     "id": "disaggregated-prefill",
     "term": "Disaggregated Prefill",
-    "aliases": ["PD Disaggregation", "Prefill-Decode Disaggregation", "Disaggregated Serving"],
+    "aliases": [
+      "PD Disaggregation",
+      "Prefill-Decode Disaggregation",
+      "Disaggregated Serving"
+    ],
     "zhName": "PD 分离推理",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -224,13 +353,25 @@
     "analogy": "像医院分诊：初诊看厚病历室和复诊开药窗口分开排队，两边都不互相堵车。",
     "formalDefinition": "将计算密集的 Prefill 阶段与访存密集的 Decode 阶段部署到独立实例池，通过高速网络传输 KV Cache 的分布式推理架构。",
     "mechanismIntuition": "Prefill 节点传完首块 KV Cache 后由 Decode 节点专职自回归吐字，大幅压低尾延迟。",
-    "prerequisites": ["Prefill Phase", "Decode Phase", "KV Cache"],
-    "relatedTerms": ["Time to First Token", "Inter-Token Latency", "vLLM"]
+    "prerequisites": [
+      "Prefill Phase",
+      "Decode Phase",
+      "KV Cache"
+    ],
+    "relatedTerms": [
+      "Time to First Token",
+      "Inter-Token Latency",
+      "vLLM"
+    ]
   },
   {
     "id": "inter-token-latency",
     "term": "Inter-Token Latency",
-    "aliases": ["ITL", "Time Per Output Token", "TPOT"],
+    "aliases": [
+      "ITL",
+      "Time Per Output Token",
+      "TPOT"
+    ],
     "zhName": "字间延迟 / 单字生成耗时",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -240,13 +381,22 @@
     "analogy": "像打字机的敲击节奏，哪怕开头响应快，如果每打一个字都卡一秒看着也难受。",
     "formalDefinition": "自回归解码过程中相邻两个输出 token 生成的时间间隔（ITL）或除首字外的平均每 token 生成耗时（TPOT）。",
     "mechanismIntuition": "Decode 阶段主要受显存带宽限制，因此 ITL 高度依赖量化、GQA/MLA 与显存带宽。",
-    "prerequisites": ["Decode Phase", "Time to First Token"],
-    "relatedTerms": ["Goodput", "Disaggregated Prefill", "KV Cache"]
+    "prerequisites": [
+      "Decode Phase",
+      "Time to First Token"
+    ],
+    "relatedTerms": [
+      "Goodput",
+      "Disaggregated Prefill",
+      "KV Cache"
+    ]
   },
   {
     "id": "goodput",
     "term": "Goodput",
-    "aliases": ["SLO-Aware Throughput"],
+    "aliases": [
+      "SLO-Aware Throughput"
+    ],
     "zhName": "有效吞吐量",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -256,13 +406,23 @@
     "analogy": "像外卖平台只统计“准时热乎送到”的订单数，送冷了的再多也不算有效单。",
     "formalDefinition": "在同时满足 TTFT 与 TPOT/ITL 等服务质量目标（SLO）前提下，推理系统单位时间内完成的有效请求或 token 吞吐量。",
     "mechanismIntuition": "单纯拉高 batch size 会推高 throughput 但恶化 ITL，导致 goodput 反而下降。",
-    "prerequisites": ["Time to First Token", "Inter-Token Latency"],
-    "relatedTerms": ["Disaggregated Prefill", "Continuous Batching"]
+    "prerequisites": [
+      "Time to First Token",
+      "Inter-Token Latency"
+    ],
+    "relatedTerms": [
+      "Disaggregated Prefill",
+      "Continuous Batching"
+    ]
   },
   {
     "id": "constrained-decoding",
     "term": "Constrained Decoding",
-    "aliases": ["Guided Generation", "Structured Outputs", "Grammar-Guided Decoding"],
+    "aliases": [
+      "Guided Generation",
+      "Structured Outputs",
+      "Grammar-Guided Decoding"
+    ],
     "zhName": "约束解码 / 结构化输出",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -271,13 +431,22 @@
     "analogy": "像填在线表单时下拉框只能选合法格式，想填错都没办法提交。",
     "formalDefinition": "在解码采样前依据正则表达式、JSON Schema 或上下文无关文法动态屏蔽非法 token logits 的确定性生成技术。",
     "mechanismIntuition": "基于有限状态机（FSM）或下推自动机维护合法 token 掩码，从源头消除格式错误。",
-    "prerequisites": ["Logits", "Autoregressive Decoding"],
-    "relatedTerms": ["XGrammar", "Function Calling", "SGLang"]
+    "prerequisites": [
+      "Logits",
+      "Autoregressive Decoding"
+    ],
+    "relatedTerms": [
+      "XGrammar",
+      "Function Calling",
+      "SGLang"
+    ]
   },
   {
     "id": "xgrammar",
     "term": "XGrammar",
-    "aliases": ["XGrammar Engine"],
+    "aliases": [
+      "XGrammar Engine"
+    ],
     "zhName": "XGrammar 结构化生成引擎",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -286,13 +455,24 @@
     "analogy": "像提前把安检规则背熟的高速闸机，扫一眼就能放行完全不排队。",
     "formalDefinition": "通过将文法编译为预计算上下文无关 token 掩码与轻量运行时栈实现极低开销约束解码的结构化生成引擎。",
     "mechanismIntuition": "将词表分为可离线判定与依赖运行时栈两部分，CPU 掩码计算可与 GPU 推理重叠。",
-    "prerequisites": ["Constrained Decoding", "Logits"],
-    "relatedTerms": ["vLLM", "SGLang", "TensorRT-LLM"]
+    "prerequisites": [
+      "Constrained Decoding",
+      "Logits"
+    ],
+    "relatedTerms": [
+      "vLLM",
+      "SGLang",
+      "TensorRT-LLM"
+    ]
   },
   {
     "id": "eagle-speculative-decoding",
     "term": "EAGLE Speculative Decoding",
-    "aliases": ["EAGLE-2", "EAGLE-3", "EAGLE Decoding"],
+    "aliases": [
+      "EAGLE-2",
+      "EAGLE-3",
+      "EAGLE Decoding"
+    ],
     "zhName": "EAGLE 投机解码",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -301,13 +481,22 @@
     "analogy": "像高级助理看懂老板眉眼直接起草一整段回复，老板扫一眼签字就行。",
     "formalDefinition": "基于目标模型深层隐藏特征（而非仅 token 序列）进行树状动态草稿预测并在目标模型中并行验证的无损加速解码算法。",
     "mechanismIntuition": "EAGLE-3 进一步融合多层隐藏特征并采用训练时自回归测试对齐，显著提升草稿接受率。",
-    "prerequisites": ["Speculative Decoding", "KV Cache"],
-    "relatedTerms": ["Medusa Decoding", "vLLM", "Multi-Token Prediction"]
+    "prerequisites": [
+      "Speculative Decoding",
+      "KV Cache"
+    ],
+    "relatedTerms": [
+      "Medusa Decoding",
+      "vLLM",
+      "Multi-Token Prediction"
+    ]
   },
   {
     "id": "medusa-decoding",
     "term": "Medusa Decoding",
-    "aliases": ["Medusa Heads"],
+    "aliases": [
+      "Medusa Heads"
+    ],
     "zhName": "Medusa 多头投机解码",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -316,13 +505,21 @@
     "analogy": "像多长出几颗头同时往后多看几步棋，再用树状注意力一起核验走哪条。",
     "formalDefinition": "在冻结的大模型顶层隐藏状态上附加多个并行预测头并使用树状注意力一次验证多条候选续写的推理加速方法。",
     "mechanismIntuition": "只微调新增的轻量 Medusa 头，保持原始主干输出分布不变。",
-    "prerequisites": ["Speculative Decoding"],
-    "relatedTerms": ["EAGLE Speculative Decoding", "Multi-Token Prediction"]
+    "prerequisites": [
+      "Speculative Decoding"
+    ],
+    "relatedTerms": [
+      "EAGLE Speculative Decoding",
+      "Multi-Token Prediction"
+    ]
   },
   {
     "id": "kv-cache-quantization",
     "term": "KV Cache Quantization",
-    "aliases": ["FP8 KV Cache", "INT4 KV Cache"],
+    "aliases": [
+      "FP8 KV Cache",
+      "INT4 KV Cache"
+    ],
     "zhName": "KV 缓存量化",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -331,13 +528,23 @@
     "analogy": "像把高清照片无损肉眼压缩成 WebP，相册容量立刻翻倍。",
     "formalDefinition": "将自回归推理中缓存的 Key 与 Value 张量从 FP16/BF16 量化为 FP8/INT8/INT4 以削减显存占用与访存带宽的技术。",
     "mechanismIntuition": "Key 与 Value 分布差异明显，常需分通道或分组缩放量化来维持长文精度。",
-    "prerequisites": ["KV Cache", "Quantization"],
-    "relatedTerms": ["Multi-Head Latent Attention", "vLLM", "FlashDecoding"]
+    "prerequisites": [
+      "KV Cache",
+      "Quantization"
+    ],
+    "relatedTerms": [
+      "Multi-Head Latent Attention",
+      "vLLM",
+      "FlashDecoding"
+    ]
   },
   {
     "id": "kv-cache-offloading",
     "term": "KV Cache Offloading",
-    "aliases": ["KV Offload", "LMCache"],
+    "aliases": [
+      "KV Offload",
+      "LMCache"
+    ],
     "zhName": "KV 缓存卸载",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -346,13 +553,22 @@
     "analogy": "像把暂不翻阅的书先放回书房书架，桌上只留当前正在写的笔记本。",
     "formalDefinition": "将冷门或超长请求的 KV Cache 按层级异步迁移至 CPU DRAM、远端内存池或 NVMe SSD 并在命中时回填的存储管理技术。",
     "mechanismIntuition": "当重新读取已存 KV 块的传输耗时低于重算 Prefill 时即可获得净加速。",
-    "prerequisites": ["KV Cache", "Prefix Caching"],
-    "relatedTerms": ["Disaggregated Prefill", "HBM", "vLLM"]
+    "prerequisites": [
+      "KV Cache",
+      "Prefix Caching"
+    ],
+    "relatedTerms": [
+      "Disaggregated Prefill",
+      "HBM",
+      "vLLM"
+    ]
   },
   {
     "id": "flash-decoding",
     "term": "FlashDecoding",
-    "aliases": ["Flash-Decoding"],
+    "aliases": [
+      "Flash-Decoding"
+    ],
     "zhName": "FlashDecoding 解码加速",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -361,13 +577,22 @@
     "analogy": "像查厚字典时把书拆给十个人同时分章节翻，最后汇总谁找到了答案。",
     "formalDefinition": "FlashAttention 面向 Decode 阶段的并行化扩展，沿序列长度维度切分 KV Cache 并最后归并 softmax 结果。",
     "mechanismIntuition": "解决解码时 Query 长度仅为 1 导致传统分块无法铺满多流式多处理器（SM）的问题。",
-    "prerequisites": ["FlashAttention", "Decode Phase"],
-    "relatedTerms": ["FlashInfer", "FlashMLA", "KV Cache"]
+    "prerequisites": [
+      "FlashAttention",
+      "Decode Phase"
+    ],
+    "relatedTerms": [
+      "FlashInfer",
+      "FlashMLA",
+      "KV Cache"
+    ]
   },
   {
     "id": "flash-infer",
     "term": "FlashInfer",
-    "aliases": ["FlashInfer Kernel"],
+    "aliases": [
+      "FlashInfer Kernel"
+    ],
     "zhName": "FlashInfer 注意力内核库",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -376,13 +601,22 @@
     "analogy": "像专为赛车修路定制的高性能减震组件，不管遇到哪段颠簸都能稳稳跑满速。",
     "formalDefinition": "面向 LLM Serving 场景设计的开源 CUDA 注意力内核库，统一支持块稀疏、分页 KV、级联前缀共享与 FP8 计算。",
     "mechanismIntuition": "利用块表/CSR 格式高效表达共享前缀与变长批处理，减少冗余显存读取。",
-    "prerequisites": ["PagedAttention", "FlashAttention"],
-    "relatedTerms": ["SGLang", "vLLM", "FlashDecoding"]
+    "prerequisites": [
+      "PagedAttention",
+      "FlashAttention"
+    ],
+    "relatedTerms": [
+      "SGLang",
+      "vLLM",
+      "FlashDecoding"
+    ]
   },
   {
     "id": "flash-mla",
     "term": "FlashMLA",
-    "aliases": ["Flash MLA"],
+    "aliases": [
+      "Flash MLA"
+    ],
     "zhName": "FlashMLA 注意力内核",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -391,13 +625,22 @@
     "analogy": "像给折叠收纳行李箱配了专属电动滑轨，取东西又快又省空间。",
     "formalDefinition": "DeepSeek 开源的针对 Multi-Head Latent Attention 可变长解码优化的高效 CUDA 内核库。",
     "mechanismIntuition": "通过分页 KV 调度与 Hopper 异步指令充分压榨 HBM 显存带宽。",
-    "prerequisites": ["Multi-Head Latent Attention", "KV Cache"],
-    "relatedTerms": ["DeepEP", "DeepGEMM", "FlashInfer"]
+    "prerequisites": [
+      "Multi-Head Latent Attention",
+      "KV Cache"
+    ],
+    "relatedTerms": [
+      "DeepEP",
+      "DeepGEMM",
+      "FlashInfer"
+    ]
   },
   {
     "id": "deep-ep",
     "term": "DeepEP",
-    "aliases": ["DeepSeek EP"],
+    "aliases": [
+      "DeepSeek EP"
+    ],
     "zhName": "DeepEP 专家并行通信库",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -406,13 +649,23 @@
     "analogy": "像连接各科室的真空高速气动管道，病历瞬间飞到对应专家手里。",
     "formalDefinition": "DeepSeek 开源的高吞吐低延迟 MoE 专家并行 All-to-All 通信库，支持节点内 NVLink 与节点间 RDMA 及 FP8 传输。",
     "mechanismIntuition": "针对训练/Prefill 高吞吐与 Decode 极低延迟分别提供定制通信内核。",
-    "prerequisites": ["Mixture of Experts", "Expert Parallelism", "All-to-All"],
-    "relatedTerms": ["NVLink", "RDMA", "FlashMLA"]
+    "prerequisites": [
+      "Mixture of Experts",
+      "Expert Parallelism",
+      "All-to-All"
+    ],
+    "relatedTerms": [
+      "NVLink",
+      "RDMA",
+      "FlashMLA"
+    ]
   },
   {
     "id": "deep-gemm",
     "term": "DeepGEMM",
-    "aliases": ["DeepSeek GEMM"],
+    "aliases": [
+      "DeepSeek GEMM"
+    ],
     "zhName": "DeepGEMM 矩阵乘库",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -421,13 +674,22 @@
     "analogy": "像只为短跑比赛设计的极轻钉鞋，去掉多余重量把每一步发力用到极致。",
     "formalDefinition": "面向 Hopper 等 GPU 的细粒度缩放 FP8 通用矩阵乘法（GEMM）开源库，采用轻量 JIT 编译。",
     "mechanismIntuition": "支持稠密与 MoE 分组 GEMM，利用细粒度块级缩放缓解 FP8 数值溢出。",
-    "prerequisites": ["FP8 Training", "CUDA"],
-    "relatedTerms": ["DeepEP", "FlashMLA", "Kernel Fusion"]
+    "prerequisites": [
+      "FP8 Training",
+      "CUDA"
+    ],
+    "relatedTerms": [
+      "DeepEP",
+      "FlashMLA",
+      "Kernel Fusion"
+    ]
   },
   {
     "id": "dualpipe",
     "term": "DualPipe",
-    "aliases": ["DualPipe Scheduling"],
+    "aliases": [
+      "DualPipe Scheduling"
+    ],
     "zhName": "DualPipe 双向流水线并行",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -436,13 +698,23 @@
     "analogy": "像双向同时开动的工厂传送带，工人刚把零件发走，另一头的新活刚好递到手上。",
     "formalDefinition": "一种双向流水线并行调度算法，通过将前向/反向计算阶段与跨节点 All-to-All 通信深度重叠来压减流水线气泡。",
     "mechanismIntuition": "相比 1F1B 调度大幅减少气泡比例，但需双倍权重副本或配合精细显存管理。",
-    "prerequisites": ["Pipeline Parallelism", "All-to-All"],
-    "relatedTerms": ["DeepEP", "3D Parallelism", "Model FLOPs Utilization"]
+    "prerequisites": [
+      "Pipeline Parallelism",
+      "All-to-All"
+    ],
+    "relatedTerms": [
+      "DeepEP",
+      "3D Parallelism",
+      "Model FLOPs Utilization"
+    ]
   },
   {
     "id": "pytorch",
     "term": "PyTorch",
-    "aliases": ["Torch", "PyTorch 2"],
+    "aliases": [
+      "Torch",
+      "PyTorch 2"
+    ],
     "zhName": "PyTorch 深度学习框架",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -451,13 +723,21 @@
     "analogy": "像既能手写草稿又能一键打包成工厂流水线的万能开发台。",
     "formalDefinition": "以动态计算图、自动微分（Autograd）、GPU 张量运算及 torch.compile 编译优化为核心的开源深度学习框架。",
     "mechanismIntuition": "通过 ATen/CUDA 后端调度 GPU 算子，PyTorch 2 引入 TorchDynamo 与 Inductor 实现图编译加速。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["JAX", "CUDA", "FSDP"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "JAX",
+      "CUDA",
+      "FSDP"
+    ]
   },
   {
     "id": "jax",
     "term": "JAX",
-    "aliases": ["Google JAX"],
+    "aliases": [
+      "Google JAX"
+    ],
     "zhName": "JAX 数值计算框架",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -467,13 +747,21 @@
     "analogy": "像把数学公式直接编译成多台超级跑车协同运转的精密发动机。",
     "formalDefinition": "结合函数式可组合变换（grad、jit、vmap、pmap）与 XLA 编译器的高性能数值与机器学习框架。",
     "mechanismIntuition": "纯函数式设计方便 XLA 做全局算子融合与自动张量分片（GSPMD）。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["PyTorch", "Kernel Fusion", "Data Parallelism"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "PyTorch",
+      "Kernel Fusion",
+      "Data Parallelism"
+    ]
   },
   {
     "id": "cuda",
     "term": "CUDA",
-    "aliases": ["NVIDIA CUDA"],
+    "aliases": [
+      "NVIDIA CUDA"
+    ],
     "zhName": "CUDA 并行计算平台",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -484,12 +772,19 @@
     "formalDefinition": "NVIDIA 推出的通用 GPU 并行计算架构与编程模型，提供线程网格管理、共享内存控制及 cuBLAS/cuDNN 等底层库。",
     "mechanismIntuition": "通过 Kernel 函数将大规模矩阵运算分配到数以万计的并行线程上执行。",
     "prerequisites": [],
-    "relatedTerms": ["OpenAI Triton", "CUDA Graph", "Kernel Fusion"]
+    "relatedTerms": [
+      "OpenAI Triton",
+      "CUDA Graph",
+      "Kernel Fusion"
+    ]
   },
   {
     "id": "openai-triton",
     "term": "OpenAI Triton",
-    "aliases": ["Triton Kernel", "Triton Compiler"],
+    "aliases": [
+      "Triton Kernel",
+      "Triton Compiler"
+    ],
     "zhName": "Triton GPU 编程语言",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -498,13 +793,22 @@
     "analogy": "像给赛车调校做了高级可视化工具，不用敲汇编也能写出飞快内核。",
     "formalDefinition": "面向块级并行编程的 Python DSL 与 LLVM 编译器，自动处理 GPU 线程协同、共享内存管理与访存合并。",
     "mechanismIntuition": "将算子抽象为数据块（tile）操作，编译生成高效 PTX/机器码。",
-    "prerequisites": ["CUDA", "Kernel Fusion"],
-    "relatedTerms": ["PyTorch", "FlashAttention", "DeepGEMM"]
+    "prerequisites": [
+      "CUDA",
+      "Kernel Fusion"
+    ],
+    "relatedTerms": [
+      "PyTorch",
+      "FlashAttention",
+      "DeepGEMM"
+    ]
   },
   {
     "id": "cuda-graph",
     "term": "CUDA Graph",
-    "aliases": ["CUDA Graphs"],
+    "aliases": [
+      "CUDA Graphs"
+    ],
     "zhName": "CUDA 计算图捕获",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -513,13 +817,23 @@
     "analogy": "像提前录好的游戏一键连招，免去每招都由大脑重新思考按键的延迟。",
     "formalDefinition": "将一系列 CUDA Kernel 启动与依赖关系捕获为静态执行图，以便后续以极低 CPU 开销整体重放的机制。",
     "mechanismIntuition": "通常需按固定 batch size 档位预先捕获（如 1, 2, 4, 8…），因此动态形状需 padding。",
-    "prerequisites": ["CUDA", "Decode Phase"],
-    "relatedTerms": ["vLLM", "TensorRT-LLM", "Kernel Fusion"]
+    "prerequisites": [
+      "CUDA",
+      "Decode Phase"
+    ],
+    "relatedTerms": [
+      "vLLM",
+      "TensorRT-LLM",
+      "Kernel Fusion"
+    ]
   },
   {
     "id": "kernel-fusion",
     "term": "Kernel Fusion",
-    "aliases": ["Operator Fusion", "Fused Kernel"],
+    "aliases": [
+      "Operator Fusion",
+      "Fused Kernel"
+    ],
     "zhName": "算子融合",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -528,13 +842,23 @@
     "analogy": "像洗完菜顺手就在灶台切好下锅，不用每完成一步就放回冰箱再取出来。",
     "formalDefinition": "将多个连续的细粒度计算算子合并为单一 GPU Kernel 执行，使中间结果驻留片上 SRAM 或寄存器以减少 HBM 访存。",
     "mechanismIntuition": "在访存受限（memory-bound）场景下，算子融合带来的提速远高于单纯算力优化。",
-    "prerequisites": ["HBM", "SRAM"],
-    "relatedTerms": ["FlashAttention", "OpenAI Triton", "Arithmetic Intensity"]
+    "prerequisites": [
+      "HBM",
+      "SRAM"
+    ],
+    "relatedTerms": [
+      "FlashAttention",
+      "OpenAI Triton",
+      "Arithmetic Intensity"
+    ]
   },
   {
     "id": "flash-attention-3",
     "term": "FlashAttention-3",
-    "aliases": ["FA3", "FlashAttention 3"],
+    "aliases": [
+      "FA3",
+      "FlashAttention 3"
+    ],
     "zhName": "FlashAttention-3 注意力算子",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -543,13 +867,22 @@
     "analogy": "像把厨房升级成一边传送带送菜一边大火爆炒、双线绝不互相干等的智能后厨。",
     "formalDefinition": "利用 Hopper GPU 异步 TMA/WGMMA 指令重叠数据搬运与矩阵计算、并原生支持低精度 FP8 的新一代精确注意力算法。",
     "mechanismIntuition": "相比 FlashAttention-2 将 FP16 算力利用率推高至 ~75%，FP8 吞吐可达 1.2 PFLOPS 级别。",
-    "prerequisites": ["FlashAttention", "Kernel Fusion"],
-    "relatedTerms": ["vLLM", "SGLang", "FP8 Training"]
+    "prerequisites": [
+      "FlashAttention",
+      "Kernel Fusion"
+    ],
+    "relatedTerms": [
+      "vLLM",
+      "SGLang",
+      "FP8 Training"
+    ]
   },
   {
     "id": "deepspeed",
     "term": "DeepSpeed",
-    "aliases": ["DeepSpeed Library"],
+    "aliases": [
+      "DeepSpeed Library"
+    ],
     "zhName": "DeepSpeed 分布式训练框架",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -558,13 +891,23 @@
     "analogy": "像把巨型货箱拆成小包裹分给多人抬，还允许临时寄放部分包裹到内存仓。",
     "formalDefinition": "Microsoft 推出的深度学习分布式优化库，核心包括 ZeRO 显存分区、CPU/NVMe Offload、流水线并行与稀疏注意力等。",
     "mechanismIntuition": "通过配置 ZeRO-1/2/3 与 Offload 灵活权衡显存节省与通信开销。",
-    "prerequisites": ["Data Parallelism"],
-    "relatedTerms": ["ZeRO", "FSDP", "Megatron-LM"]
+    "prerequisites": [
+      "Data Parallelism"
+    ],
+    "relatedTerms": [
+      "ZeRO",
+      "FSDP",
+      "Megatron-LM"
+    ]
   },
   {
     "id": "zero",
     "term": "ZeRO",
-    "aliases": ["Zero Redundancy Optimizer", "ZeRO-3", "ZeRO-Offload"],
+    "aliases": [
+      "Zero Redundancy Optimizer",
+      "ZeRO-3",
+      "ZeRO-Offload"
+    ],
     "zhName": "ZeRO 零冗余优化器",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -573,13 +916,23 @@
     "analogy": "像宿舍合买一套百科全书每人保管几卷，需要查哪卷时喊室友递一下就行。",
     "formalDefinition": "按阶段分别将优化器状态（Stage 1）、梯度（Stage 2）和模型参数（Stage 3）切分到各数据并行进程以消除显存冗余的机制。",
     "mechanismIntuition": "ZeRO-3 在前向/反向层间通过 All-Gather 临时聚合权重，用后立即释放。",
-    "prerequisites": ["Data Parallelism", "AdamW"],
-    "relatedTerms": ["DeepSpeed", "FSDP", "All-Reduce"]
+    "prerequisites": [
+      "Data Parallelism",
+      "AdamW"
+    ],
+    "relatedTerms": [
+      "DeepSpeed",
+      "FSDP",
+      "All-Reduce"
+    ]
   },
   {
     "id": "fsdp",
     "term": "FSDP",
-    "aliases": ["Fully Sharded Data Parallel", "FSDP2"],
+    "aliases": [
+      "Fully Sharded Data Parallel",
+      "FSDP2"
+    ],
     "zhName": "FSDP 全分片数据并行",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -588,13 +941,23 @@
     "analogy": "像拼图游戏大家一人保管几块，拼到那一层时临时凑过来用完再各自收好。",
     "formalDefinition": "PyTorch 内置的全分片数据并行模块，跨进程切分参数、梯度与优化器状态并结合通信计算重叠。",
     "mechanismIntuition": "FSDP2 引入基于 DTensor 的逐参数分片设计，显著简化与混合精度和编译器的集成。",
-    "prerequisites": ["PyTorch", "ZeRO"],
-    "relatedTerms": ["DeepSpeed", "Tensor Parallelism", "Context Parallelism"]
+    "prerequisites": [
+      "PyTorch",
+      "ZeRO"
+    ],
+    "relatedTerms": [
+      "DeepSpeed",
+      "Tensor Parallelism",
+      "Context Parallelism"
+    ]
   },
   {
     "id": "megatron-lm",
     "term": "Megatron-LM",
-    "aliases": ["Megatron", "Megatron-Core"],
+    "aliases": [
+      "Megatron",
+      "Megatron-Core"
+    ],
     "zhName": "Megatron-LM 训练框架",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -603,13 +966,23 @@
     "analogy": "像统筹上万名工人按精密工序建造航空母舰的中央调度工程系统。",
     "formalDefinition": "NVIDIA 开源的大规模 Transformer 训练框架，原生提供 3D/ND 并行、序列并行、FP8 及融合算子。",
     "mechanismIntuition": "把层内矩阵切分（TP）放在高带宽 NVLink 节点内，把层间/数据切分放在跨机网络。",
-    "prerequisites": ["Tensor Parallelism", "Pipeline Parallelism"],
-    "relatedTerms": ["3D Parallelism", "FSDP", "DeepSpeed"]
+    "prerequisites": [
+      "Tensor Parallelism",
+      "Pipeline Parallelism"
+    ],
+    "relatedTerms": [
+      "3D Parallelism",
+      "FSDP",
+      "DeepSpeed"
+    ]
   },
   {
     "id": "data-parallelism",
     "term": "Data Parallelism",
-    "aliases": ["DDP", "Distributed Data Parallel"],
+    "aliases": [
+      "DDP",
+      "Distributed Data Parallel"
+    ],
     "zhName": "数据并行",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -618,13 +991,21 @@
     "analogy": "像十个学生背同一本教材做不同习题，每晚核对笔记把错题经验汇总。",
     "formalDefinition": "在多个计算设备上复制模型参数并划分训练数据批次，通过 All-Reduce 同步平均梯度的并行训练范式。",
     "mechanismIntuition": "当单卡装不下模型本身时需结合 ZeRO/FSDP、张量并行或流水线并行。",
-    "prerequisites": ["Gradient Descent"],
-    "relatedTerms": ["All-Reduce", "ZeRO", "FSDP"]
+    "prerequisites": [
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "All-Reduce",
+      "ZeRO",
+      "FSDP"
+    ]
   },
   {
     "id": "tensor-parallelism",
     "term": "Tensor Parallelism",
-    "aliases": ["TP"],
+    "aliases": [
+      "TP"
+    ],
     "zhName": "张量并行",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -634,13 +1015,22 @@
     "analogy": "像四个人围着一张超大表格，每人负责算两列，算完立刻核对合并。",
     "formalDefinition": "将单层权重矩阵及矩阵乘法运算（如 MLP 与 QKV 投影）沿行列维度切分到多卡并同步激活结果的层内并行策略。",
     "mechanismIntuition": "通信非常频繁，通常仅推荐在有 NVLink 高速互联的同一台服务器节点内开启。",
-    "prerequisites": ["NVLink", "All-Reduce"],
-    "relatedTerms": ["Pipeline Parallelism", "Context Parallelism", "Megatron-LM"]
+    "prerequisites": [
+      "NVLink",
+      "All-Reduce"
+    ],
+    "relatedTerms": [
+      "Pipeline Parallelism",
+      "Context Parallelism",
+      "Megatron-LM"
+    ]
   },
   {
     "id": "pipeline-parallelism",
     "term": "Pipeline Parallelism",
-    "aliases": ["PP"],
+    "aliases": [
+      "PP"
+    ],
     "zhName": "流水线并行",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -650,13 +1040,22 @@
     "analogy": "像汽车厂分冲压、焊接、喷漆、总装四个车间接力生产。",
     "formalDefinition": "沿模型网络深度将连续若干层划分到不同设备，并通过 micro-batch 流水调度减少设备空闲气泡的层间并行策略。",
     "mechanismIntuition": "通信量远低于张量并行（只传层间激活值），适合跨机低速网络场景。",
-    "prerequisites": ["Data Parallelism"],
-    "relatedTerms": ["Tensor Parallelism", "DualPipe", "3D Parallelism"]
+    "prerequisites": [
+      "Data Parallelism"
+    ],
+    "relatedTerms": [
+      "Tensor Parallelism",
+      "DualPipe",
+      "3D Parallelism"
+    ]
   },
   {
     "id": "context-parallelism",
     "term": "Context Parallelism",
-    "aliases": ["CP", "Sequence Parallelism"],
+    "aliases": [
+      "CP",
+      "Sequence Parallelism"
+    ],
     "zhName": "上下文并行 / 序列并行",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -666,13 +1065,22 @@
     "analogy": "像把一本千页小说撕成四本，四人各自读一段同时定期传纸条对上下文。",
     "formalDefinition": "将输入序列沿长度维度切分到多个设备并行计算激活与注意力，常借助 Ring Attention 或 Ulysses 交换 KV/QKV。",
     "mechanismIntuition": "主要缓解长序列带来的激活值显存爆炸与单卡计算瓶颈。",
-    "prerequisites": ["Context Window", "Self-Attention"],
-    "relatedTerms": ["Ring Attention", "DeepSpeed Ulysses", "3D Parallelism"]
+    "prerequisites": [
+      "Context Window",
+      "Self-Attention"
+    ],
+    "relatedTerms": [
+      "Ring Attention",
+      "DeepSpeed Ulysses",
+      "3D Parallelism"
+    ]
   },
   {
     "id": "expert-parallelism",
     "term": "Expert Parallelism",
-    "aliases": ["EP"],
+    "aliases": [
+      "EP"
+    ],
     "zhName": "专家并行",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -682,13 +1090,22 @@
     "analogy": "像大型医院不同科室分在不同楼栋，前台按病情分诊把患者送去对应科室。",
     "formalDefinition": "将 Mixture-of-Experts 层中不同专家子网络分配到不同设备，并通过 All-to-All 通信完成 token 分发与回收的并行机制。",
     "mechanismIntuition": "严重依赖高效 All-to-All 通信库（如 DeepEP）与负载均衡机制防止热点拥堵。",
-    "prerequisites": ["Mixture of Experts", "Router Network"],
-    "relatedTerms": ["DeepEP", "All-to-All", "Load Balancing Loss"]
+    "prerequisites": [
+      "Mixture of Experts",
+      "Router Network"
+    ],
+    "relatedTerms": [
+      "DeepEP",
+      "All-to-All",
+      "Load Balancing Loss"
+    ]
   },
   {
     "id": "ring-attention",
     "term": "Ring Attention",
-    "aliases": ["Ring Self-Attention"],
+    "aliases": [
+      "Ring Self-Attention"
+    ],
     "zhName": "环形注意力",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -697,13 +1114,22 @@
     "analogy": "像围成圆桌传递参考书，你边读手头这本边把上一本递给右边的人，全程不空等。",
     "formalDefinition": "将序列块分布于环形拓扑设备上，通过异步重叠点对点 KV 块传输与分块注意力计算实现无损超长序列上下文并行。",
     "mechanismIntuition": "每张卡仅保留自身 Q 块与两块滚动 KV 缓冲，显存占用随设备数线性下降。",
-    "prerequisites": ["Context Parallelism", "FlashAttention"],
-    "relatedTerms": ["DeepSpeed Ulysses", "Context Window"]
+    "prerequisites": [
+      "Context Parallelism",
+      "FlashAttention"
+    ],
+    "relatedTerms": [
+      "DeepSpeed Ulysses",
+      "Context Window"
+    ]
   },
   {
     "id": "deepspeed-ulysses",
     "term": "DeepSpeed Ulysses",
-    "aliases": ["Ulysses Sequence Parallelism", "Ulysses SP"],
+    "aliases": [
+      "Ulysses Sequence Parallelism",
+      "Ulysses SP"
+    ],
     "zhName": "Ulysses 序列并行",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -712,13 +1138,23 @@
     "analogy": "像四人先各审四分之一稿件，核对阶段瞬间换成分工每人通读一个专题维度。",
     "formalDefinition": "通过 All-to-All 通信在序列维度切分与注意力头维度切分之间动态转置，使各设备独立执行本地 FlashAttention 的并行方法。",
     "mechanismIntuition": "相比 Ring Attention 通信轮次更少，但要求注意力头数能被并行度整除。",
-    "prerequisites": ["Context Parallelism", "Multi-Head Attention"],
-    "relatedTerms": ["Ring Attention", "All-to-All", "DeepSpeed"]
+    "prerequisites": [
+      "Context Parallelism",
+      "Multi-Head Attention"
+    ],
+    "relatedTerms": [
+      "Ring Attention",
+      "All-to-All",
+      "DeepSpeed"
+    ]
   },
   {
     "id": "3d-parallelism",
     "term": "3D Parallelism",
-    "aliases": ["Hybrid Parallelism", "PTD-P"],
+    "aliases": [
+      "Hybrid Parallelism",
+      "PTD-P"
+    ],
     "zhName": "三维混合并行",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -727,13 +1163,24 @@
     "analogy": "像跨国工程项目同时按地区分工、按楼层接力、按工种拆解。",
     "formalDefinition": "联合组合数据并行（DP）、张量并行（TP）与流水线并行（PP）以最大化集群显存扩展性与算力利用率的训练范式。",
     "mechanismIntuition": "常见布局：机内 NVLink 跑 TP，跨机跑 PP 与 DP，超长上下文和 MoE 叠加 CP 与 EP。",
-    "prerequisites": ["Data Parallelism", "Tensor Parallelism", "Pipeline Parallelism"],
-    "relatedTerms": ["Megatron-LM", "Expert Parallelism", "Context Parallelism"]
+    "prerequisites": [
+      "Data Parallelism",
+      "Tensor Parallelism",
+      "Pipeline Parallelism"
+    ],
+    "relatedTerms": [
+      "Megatron-LM",
+      "Expert Parallelism",
+      "Context Parallelism"
+    ]
   },
   {
     "id": "sequence-packing",
     "term": "Sequence Packing",
-    "aliases": ["Sample Packing", "FlashAttention Varlen"],
+    "aliases": [
+      "Sample Packing",
+      "FlashAttention Varlen"
+    ],
     "zhName": "序列打包训练",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -742,13 +1189,21 @@
     "analogy": "像快递装箱时把几件小商品拼满一个纸箱再发车，不再为一件小东西发半空货车。",
     "formalDefinition": "将多条长度不一的训练样本拼接至同一序列长度并配合块对角因果注意力掩码隔离跨样本注意力的无损吞吐优化。",
     "mechanismIntuition": "需同时重置每段样本的 RoPE 位置编号并避免跨样本注意力泄漏。",
-    "prerequisites": ["Causal Mask", "FlashAttention"],
-    "relatedTerms": ["Supervised Fine-Tuning", "Model FLOPs Utilization"]
+    "prerequisites": [
+      "Causal Mask",
+      "FlashAttention"
+    ],
+    "relatedTerms": [
+      "Supervised Fine-Tuning",
+      "Model FLOPs Utilization"
+    ]
   },
   {
     "id": "all-reduce",
     "term": "All-Reduce",
-    "aliases": ["AllReduce"],
+    "aliases": [
+      "AllReduce"
+    ],
     "zhName": "全归约集合通信",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -757,13 +1212,21 @@
     "analogy": "像小组每人交一份打分表，算完总平均分再给每人各印一份。",
     "formalDefinition": "一种分布式集合通信操作，对所有参与进程的张量执行规约（如求和/平均）并将结果广播回每个进程。",
     "mechanismIntuition": "常用 Ring All-Reduce 或树形算法，数据量与卡数解耦、带宽利用率极高。",
-    "prerequisites": ["Data Parallelism"],
-    "relatedTerms": ["All-to-All", "NCCL", "Tensor Parallelism"]
+    "prerequisites": [
+      "Data Parallelism"
+    ],
+    "relatedTerms": [
+      "All-to-All",
+      "NCCL",
+      "Tensor Parallelism"
+    ]
   },
   {
     "id": "all-to-all",
     "term": "All-to-All",
-    "aliases": ["AllToAll"],
+    "aliases": [
+      "AllToAll"
+    ],
     "zhName": "全交换集合通信",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -772,13 +1235,21 @@
     "analogy": "像邮局分拣大厅，每辆邮车同时向其他所有邮局发出各自专属的信袋。",
     "formalDefinition": "每个参与进程将本地数据切分为 N 份并分别发送给 N 个目标进程（同时从各进程接收一份）的集合通信原语。",
     "mechanismIntuition": "容易因专家负载不均或跨机拥塞成为长尾瓶颈，常配合 DeepEP 优化。",
-    "prerequisites": ["Expert Parallelism"],
-    "relatedTerms": ["All-Reduce", "DeepEP", "RDMA"]
+    "prerequisites": [
+      "Expert Parallelism"
+    ],
+    "relatedTerms": [
+      "All-Reduce",
+      "DeepEP",
+      "RDMA"
+    ]
   },
   {
     "id": "nccl",
     "term": "NCCL",
-    "aliases": ["NVIDIA Collective Communications Library"],
+    "aliases": [
+      "NVIDIA Collective Communications Library"
+    ],
     "zhName": "NCCL 集合通信库",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -788,13 +1259,22 @@
     "analogy": "像给多条城市高速立交桥自动规划最优车道的导航调度中心。",
     "formalDefinition": "NVIDIA 提供的针对多 GPU 与多节点拓扑优化的高性能集合通信原语库（支持 All-Reduce、All-Gather、All-to-All 等）。",
     "mechanismIntuition": "自动探测 NVLink、PCIe 与 InfiniBand/RoCE 拓扑以选择最快通信环或树。",
-    "prerequisites": ["CUDA", "All-Reduce"],
-    "relatedTerms": ["NVLink", "RDMA", "FSDP"]
+    "prerequisites": [
+      "CUDA",
+      "All-Reduce"
+    ],
+    "relatedTerms": [
+      "NVLink",
+      "RDMA",
+      "FSDP"
+    ]
   },
   {
     "id": "nvlink",
     "term": "NVLink",
-    "aliases": ["NVSwitch"],
+    "aliases": [
+      "NVSwitch"
+    ],
     "zhName": "NVLink 高速互联",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -803,13 +1283,22 @@
     "analogy": "像两栋大楼间直接架起超宽空中玻璃廊桥，比绕路坐电梯出大门快得多。",
     "formalDefinition": "NVIDIA 专有的点对点高速 GPU 互联总线协议，配合 NVSwitch 可在机内构建高带宽全互联拓扑。",
     "mechanismIntuition": "H100 双向 NVLink 带宽达 900 GB/s，GB200 NVL72 更是扩展到跨机柜 72 卡域。",
-    "prerequisites": ["CUDA"],
-    "relatedTerms": ["RDMA", "Tensor Parallelism", "NCCL"]
+    "prerequisites": [
+      "CUDA"
+    ],
+    "relatedTerms": [
+      "RDMA",
+      "Tensor Parallelism",
+      "NCCL"
+    ]
   },
   {
     "id": "rdma",
     "term": "RDMA",
-    "aliases": ["InfiniBand", "RoCE"],
+    "aliases": [
+      "InfiniBand",
+      "RoCE"
+    ],
     "zhName": "RDMA 远程直接内存访问",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -819,13 +1308,22 @@
     "analogy": "像两个仓库之间开了直通快递传送窗，免去保安登记盖章直接递货。",
     "formalDefinition": "允许网络接口卡在无需双方操作系统内核参与下直接读写远端内存的超低延迟高吞吐网络技术，典型实现有 InfiniBand 与 RoCEv2。",
     "mechanismIntuition": "GPUDirect RDMA 进一步打通 NIC 到 GPU HBM 的直传路径。",
-    "prerequisites": ["NCCL"],
-    "relatedTerms": ["NVLink", "DeepEP", "Disaggregated Prefill"]
+    "prerequisites": [
+      "NCCL"
+    ],
+    "relatedTerms": [
+      "NVLink",
+      "DeepEP",
+      "Disaggregated Prefill"
+    ]
   },
   {
     "id": "arithmetic-intensity",
     "term": "Arithmetic Intensity",
-    "aliases": ["Roofline Model", "Compute-Bound vs Memory-Bound"],
+    "aliases": [
+      "Roofline Model",
+      "Compute-Bound vs Memory-Bound"
+    ],
     "zhName": "算术强度 / 屋顶线模型",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -834,13 +1332,22 @@
     "analogy": "像跑一趟超市只买一粒盐效率极低（访存瓶颈），买满一车菜回家炒十桌菜才划算（计算瓶颈）。",
     "formalDefinition": "算法执行总浮点运算次数（FLOPs）与总内存访问字节数之比，Roofline 模型据此划分计算受限区与访存受限区。",
     "mechanismIntuition": "算术强度低于硬件峰值算力/带宽比（Ridge Point）时，提速只能靠减少访存或提高带宽。",
-    "prerequisites": ["HBM", "SRAM"],
-    "relatedTerms": ["Kernel Fusion", "Prefill Phase", "Decode Phase"]
+    "prerequisites": [
+      "HBM",
+      "SRAM"
+    ],
+    "relatedTerms": [
+      "Kernel Fusion",
+      "Prefill Phase",
+      "Decode Phase"
+    ]
   },
   {
     "id": "model-flops-utilization",
     "term": "Model FLOPs Utilization",
-    "aliases": ["MFU"],
+    "aliases": [
+      "MFU"
+    ],
     "zhName": "模型算力利用率",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -851,13 +1358,22 @@
     "analogy": "像号称百公里 6L 油的跑车，实际开起来能把多少汽油变成前进动力而不是浪费在散热上。",
     "formalDefinition": "实际有效模型前向/反向浮点计算吞吐（不含重计算与通信浪费）与硬件标称峰值 FLOPs 之比。",
     "mechanismIntuition": "大型密集模型优秀 MFU 通常在 40%–60% 左右，受通信、重计算和显存带宽损耗影响。",
-    "prerequisites": ["Arithmetic Intensity"],
-    "relatedTerms": ["DualPipe", "Megatron-LM", "Gradient Checkpointing"]
+    "prerequisites": [
+      "Arithmetic Intensity"
+    ],
+    "relatedTerms": [
+      "DualPipe",
+      "Megatron-LM",
+      "Gradient Checkpointing"
+    ]
   },
   {
     "id": "hbm",
     "term": "HBM",
-    "aliases": ["High Bandwidth Memory", "HBM3e"],
+    "aliases": [
+      "High Bandwidth Memory",
+      "HBM3e"
+    ],
     "zhName": "高带宽显存",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -868,12 +1384,19 @@
     "formalDefinition": "采用 3D 堆叠 DRAM 与硅通孔（TSV）封装在 GPU 旁的高带宽低功耗内存系统（如 HBM3 / HBM3e / HBM4）。",
     "mechanismIntuition": "相比片上 SRAM 容量大几个数量级（几十到上百 GB），但带宽仍慢得多。",
     "prerequisites": [],
-    "relatedTerms": ["SRAM", "Arithmetic Intensity", "KV Cache"]
+    "relatedTerms": [
+      "SRAM",
+      "Arithmetic Intensity",
+      "KV Cache"
+    ]
   },
   {
     "id": "sram",
     "term": "SRAM",
-    "aliases": ["On-Chip SRAM", "Shared Memory"],
+    "aliases": [
+      "On-Chip SRAM",
+      "Shared Memory"
+    ],
     "zhName": "片上高速静态内存",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -883,13 +1406,21 @@
     "analogy": "像厨师手边的砧板，地方小只能放几块菜，但切起来零走路时间。",
     "formalDefinition": "集成在 GPU 芯片内部的超低延迟高带宽静态随机存取存储器（单卡通常数十 MB 级）。",
     "mechanismIntuition": "FlashAttention 就是把 Q/K/V 分块搬到 SRAM 里一次算完再写回 HBM。",
-    "prerequisites": ["HBM"],
-    "relatedTerms": ["FlashAttention", "Kernel Fusion", "Arithmetic Intensity"]
+    "prerequisites": [
+      "HBM"
+    ],
+    "relatedTerms": [
+      "FlashAttention",
+      "Kernel Fusion",
+      "Arithmetic Intensity"
+    ]
   },
   {
     "id": "gguf",
     "term": "GGUF",
-    "aliases": ["GGUF Format"],
+    "aliases": [
+      "GGUF Format"
+    ],
     "zhName": "GGUF 量化模型格式",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -899,13 +1430,21 @@
     "analogy": "像绿色免安装单文件版游戏包，双击即玩不缺配置。",
     "formalDefinition": "由 GGML 社区推出的二进制单文件模型容器格式，内置元数据、分词器及 Q4_K_M/Q8_0 等混合量化权重。",
     "mechanismIntuition": "支持内存映射（mmap）秒开加载，允许不同敏感层采用不同量化位数。",
-    "prerequisites": ["Quantization"],
-    "relatedTerms": ["llama.cpp", "Ollama", "Safetensors"]
+    "prerequisites": [
+      "Quantization"
+    ],
+    "relatedTerms": [
+      "llama.cpp",
+      "Ollama",
+      "Safetensors"
+    ]
   },
   {
     "id": "safetensors",
     "term": "Safetensors",
-    "aliases": ["safetensors format"],
+    "aliases": [
+      "safetensors format"
+    ],
     "zhName": "Safetensors 安全权重格式",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -915,12 +1454,19 @@
     "formalDefinition": "Hugging Face 设计的只存纯张量数据与 JSON 头部的权重存储格式，杜绝反序列化任意代码执行并支持 mmap 零拷贝加载。",
     "mechanismIntuition": "相比 PyTorch .bin/.pt 文件不仅更安全，而且按需分片读取与多卡加载更快。",
     "prerequisites": [],
-    "relatedTerms": ["Hugging Face", "GGUF", "PyTorch"]
+    "relatedTerms": [
+      "Hugging Face",
+      "GGUF",
+      "PyTorch"
+    ]
   },
   {
     "id": "fp4",
     "term": "FP4",
-    "aliases": ["MXFP4", "NVFP4"],
+    "aliases": [
+      "MXFP4",
+      "NVFP4"
+    ],
     "zhName": "FP4 / 微缩放 4 比特浮点",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -930,13 +1476,22 @@
     "analogy": "像画画时每小块区域选一套最合适的迷你 16 色盘，整幅画依然生动且省一半颜料。",
     "formalDefinition": "微缩放 4 位浮点格式（MXFP4/NVFP4），通过小块共享指数缩放因子（block scaling）显著扩展低比特动态范围。",
     "mechanismIntuition": "相较 FP8 再省约 50% 显存与带宽，并配合硬件 Tensor Core 原生加速。",
-    "prerequisites": ["Quantization"],
-    "relatedTerms": ["FP8 Training", "AWQ", "TensorRT-LLM"]
+    "prerequisites": [
+      "Quantization"
+    ],
+    "relatedTerms": [
+      "FP8 Training",
+      "AWQ",
+      "TensorRT-LLM"
+    ]
   },
   {
     "id": "fp8-training",
     "term": "FP8 Training",
-    "aliases": ["MXFP8", "FP8 Mixed Precision"],
+    "aliases": [
+      "MXFP8",
+      "FP8 Mixed Precision"
+    ],
     "zhName": "FP8 低精度训练",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -945,13 +1500,21 @@
     "analogy": "像大厨炒大锅菜不用精确到毫克电子秤，用标准量化勺照样做出星级味道且速度翻倍。",
     "formalDefinition": "在矩阵乘法等计算密集环节使用 E4M3/E5M2（或微缩放 MXFP8）8 位浮点、在敏感归约与主权重保持高精度（FP32/BF16）的混合精度训练。",
     "mechanismIntuition": "依赖细粒度块缩放（tile-wise/block-wise scaling）防止异常值（outlier）引发下溢或发散。",
-    "prerequisites": ["Mixed Precision Training"],
-    "relatedTerms": ["FP4", "DeepGEMM", "Model FLOPs Utilization"]
+    "prerequisites": [
+      "Mixed Precision Training"
+    ],
+    "relatedTerms": [
+      "FP4",
+      "DeepGEMM",
+      "Model FLOPs Utilization"
+    ]
   },
   {
     "id": "smoothquant",
     "term": "SmoothQuant",
-    "aliases": ["Smooth Quant"],
+    "aliases": [
+      "Smooth Quant"
+    ],
     "zhName": "SmoothQuant 平滑量化",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -960,13 +1523,21 @@
     "analogy": "像跷跷板一边太重另一边太轻不好打包，把重量按比例均摊一下就平稳了。",
     "formalDefinition": "通过逐通道等价缩放因子将激活值中难以量化的异常峰值迁移至权重端，从而实现高精度 W8A8 量化的 PTQ 算法。",
     "mechanismIntuition": "数学上满足 (X·diag(s)^-1)·(diag(s)·W) = XW，不增加推理计算量。",
-    "prerequisites": ["Quantization"],
-    "relatedTerms": ["AWQ", "GPTQ"]
+    "prerequisites": [
+      "Quantization"
+    ],
+    "relatedTerms": [
+      "AWQ",
+      "GPTQ"
+    ]
   },
   {
     "id": "exl2",
     "term": "EXL2",
-    "aliases": ["ExLlamaV2", "ExLlama"],
+    "aliases": [
+      "ExLlamaV2",
+      "ExLlama"
+    ],
     "zhName": "EXL2 混合比特量化",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -976,13 +1547,23 @@
     "analogy": "像装修预算按房间重要性分配，客厅铺好地板、储物间简装，总价刚好卡死预算。",
     "formalDefinition": "ExLlamaV2 引入的自适应混合比特 GPTQ 变体格式，支持按目标平均比特率（如 4.25bpw）分配每层量化位宽。",
     "mechanismIntuition": "仅面向 GPU 极速推理优化，比同显存占比的通用格式往往拥有更高的解码 tok/s。",
-    "prerequisites": ["GPTQ", "Quantization"],
-    "relatedTerms": ["GGUF", "AWQ", "llama.cpp"]
+    "prerequisites": [
+      "GPTQ",
+      "Quantization"
+    ],
+    "relatedTerms": [
+      "GGUF",
+      "AWQ",
+      "llama.cpp"
+    ]
   },
   {
     "id": "hugging-face",
     "term": "Hugging Face",
-    "aliases": ["Transformers Library", "HF Hub"],
+    "aliases": [
+      "Transformers Library",
+      "HF Hub"
+    ],
     "zhName": "Hugging Face 开源生态",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -992,12 +1573,18 @@
     "formalDefinition": "提供开源模型与数据集托管中心（Hub）及统一 Python 模型接口库生态的协作平台。",
     "mechanismIntuition": "通过 AutoModel/AutoTokenizer 等统一抽象屏蔽不同架构加载差异。",
     "prerequisites": [],
-    "relatedTerms": ["Safetensors", "PyTorch", "Text Generation Inference"]
+    "relatedTerms": [
+      "Safetensors",
+      "PyTorch",
+      "Text Generation Inference"
+    ]
   },
   {
     "id": "unsloth",
     "term": "Unsloth",
-    "aliases": ["Unsloth Studio"],
+    "aliases": [
+      "Unsloth Studio"
+    ],
     "zhName": "Unsloth 高效微调库",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -1006,13 +1593,23 @@
     "analogy": "像给老款家用车做了全套轻量化改装，不换发动机就能提速省油。",
     "formalDefinition": "通过 Triton 手写融合反向传播内核与零额外内存损耗重计算优化 LLM/VLM 微调速度与显存占用的开源框架。",
     "mechanismIntuition": "在不做近似损失的前提下加速交叉熵、RoPE、RMSNorm 与 LoRA 矩阵反向计算。",
-    "prerequisites": ["LoRA", "QLoRA", "OpenAI Triton"],
-    "relatedTerms": ["LLaMA-Factory", "GRPO", "Supervised Fine-Tuning"]
+    "prerequisites": [
+      "LoRA",
+      "QLoRA",
+      "OpenAI Triton"
+    ],
+    "relatedTerms": [
+      "LLaMA-Factory",
+      "GRPO",
+      "Supervised Fine-Tuning"
+    ]
   },
   {
     "id": "llama-factory",
     "term": "LLaMA-Factory",
-    "aliases": ["LlamaFactory"],
+    "aliases": [
+      "LlamaFactory"
+    ],
     "zhName": "LLaMA-Factory 微调工具箱",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -1021,13 +1618,22 @@
     "analogy": "像把复杂厨房流水线做成全自动料理机，放数据选配方就能开煮。",
     "formalDefinition": "统一封装上百种开源模型及多种微调/对齐方法（SFT、LoRA、DPO、ORPO、KTO 等）的低代码训练框架。",
     "mechanismIntuition": "底层集成 Hugging Face PEFT、DeepSpeed、Unsloth 与 vLLM 推理评估。",
-    "prerequisites": ["Supervised Fine-Tuning", "LoRA"],
-    "relatedTerms": ["Unsloth", "Direct Preference Optimization", "DeepSpeed"]
+    "prerequisites": [
+      "Supervised Fine-Tuning",
+      "LoRA"
+    ],
+    "relatedTerms": [
+      "Unsloth",
+      "Direct Preference Optimization",
+      "DeepSpeed"
+    ]
   },
   {
     "id": "verl",
     "term": "veRL",
-    "aliases": ["Volcano Engine RL"],
+    "aliases": [
+      "Volcano Engine RL"
+    ],
     "zhName": "veRL 强化学习训练框架",
     "domain": "infra-systems",
     "difficulty": "frontier",
@@ -1037,13 +1643,23 @@
     "analogy": "像同一批厨师早上用快锅批量备菜、下午立刻切换大灶炒正餐，设备一秒不闲置。",
     "formalDefinition": "字节跳动开源的 HybridFlow 架构分布式 LLM RL 训练框架，支持灵活编排训练后端与推理采样后端。",
     "mechanismIntuition": "利用权重重同步让 FSDP/Megatron 与 vLLM/SGLang 共享同一 GPU 池完成高吞吐 rollout 与梯度更新。",
-    "prerequisites": ["GRPO", "FSDP", "vLLM"],
-    "relatedTerms": ["OpenRLHF", "SGLang", "Verifiable Rewards"]
+    "prerequisites": [
+      "GRPO",
+      "FSDP",
+      "vLLM"
+    ],
+    "relatedTerms": [
+      "OpenRLHF",
+      "SGLang",
+      "Verifiable Rewards"
+    ]
   },
   {
     "id": "openrlhf",
     "term": "OpenRLHF",
-    "aliases": ["Open RLHF"],
+    "aliases": [
+      "Open RLHF"
+    ],
     "zhName": "OpenRLHF 对齐训练框架",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -1052,13 +1668,24 @@
     "analogy": "像分工明确的考试中心：有人专门出题监考、有人专职阅卷、有人集中讲评。",
     "formalDefinition": "基于 Ray、DeepSpeed 与 vLLM 构建的高性能分布式 RLHF/RLVR 训练框架，支持异步/混合引擎调度。",
     "mechanismIntuition": "解耦多模型放置并借助 vLLM 加速长思维链 rollout 生成瓶颈。",
-    "prerequisites": ["RLHF", "vLLM", "Ray Framework"],
-    "relatedTerms": ["veRL", "PPO", "GRPO"]
+    "prerequisites": [
+      "RLHF",
+      "vLLM",
+      "Ray Framework"
+    ],
+    "relatedTerms": [
+      "veRL",
+      "PPO",
+      "GRPO"
+    ]
   },
   {
     "id": "ray-framework",
     "term": "Ray Framework",
-    "aliases": ["Ray Serve", "Ray Cluster"],
+    "aliases": [
+      "Ray Serve",
+      "Ray Cluster"
+    ],
     "zhName": "Ray 分布式计算框架",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -1068,12 +1695,19 @@
     "formalDefinition": "开源统一分布式计算框架，提供 Actor/Task 抽象、分布式对象存储以及面向模型部署的 Ray Serve。",
     "mechanismIntuition": "屏蔽多机进程通信、故障重试与 GPU 资源调度复杂度。",
     "prerequisites": [],
-    "relatedTerms": ["vLLM", "OpenRLHF", "veRL"]
+    "relatedTerms": [
+      "vLLM",
+      "OpenRLHF",
+      "veRL"
+    ]
   },
   {
     "id": "vector-database",
     "term": "Vector Database",
-    "aliases": ["Vector DB", "Vector Store"],
+    "aliases": [
+      "Vector DB",
+      "Vector Store"
+    ],
     "zhName": "向量数据库",
     "domain": "infra-systems",
     "difficulty": "beginner",
@@ -1082,13 +1716,21 @@
     "analogy": "像按“书的味道和主题”而不是按拼音字母摆放书架的魔法图书馆。",
     "formalDefinition": "针对高维向量嵌入设计、内置近似最近邻（ANN）索引与元数据过滤的专用数据库系统。",
     "mechanismIntuition": "通过 HNSW、IVF 或 PQ 索引将毫秒级百万/亿级向量相似度查询变为现实。",
-    "prerequisites": ["Embedding", "Cosine Similarity"],
-    "relatedTerms": ["HNSW", "RAG"]
+    "prerequisites": [
+      "Embedding",
+      "Cosine Similarity"
+    ],
+    "relatedTerms": [
+      "HNSW",
+      "RAG"
+    ]
   },
   {
     "id": "hnsw",
     "term": "HNSW",
-    "aliases": ["Hierarchical Navigable Small World"],
+    "aliases": [
+      "Hierarchical Navigable Small World"
+    ],
     "zhName": "HNSW 分层图索引",
     "domain": "infra-systems",
     "difficulty": "intermediate",
@@ -1098,7 +1740,1270 @@
     "analogy": "像查全国地图先坐高铁到目标城市，再换地铁和步行走到具体门牌号。",
     "formalDefinition": "一种基于多层跳表思想构建的近邻图近似最近邻（ANN）检索算法，兼顾极高召回率与对数级查询延迟。",
     "mechanismIntuition": "内存占用相对较高，查询时用 efSearch 参数权衡速度与召回率。",
-    "prerequisites": ["Vector Database", "Embedding"],
-    "relatedTerms": ["RAG", "Cosine Similarity"]
+    "prerequisites": [
+      "Vector Database",
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "RAG",
+      "Cosine Similarity"
+    ]
+  },
+  {
+    "id": "mooncake-architecture",
+    "term": "Mooncake Architecture",
+    "aliases": [
+      "Mooncake",
+      "KVCache-Centric Serving"
+    ],
+    "zhName": "Mooncake 推理架构",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "把整个集群闲置的 CPU 内存、SSD 和网卡全拧成一个全局分布式 KV Cache 池，再把预填充与解码彻底拆开调度。",
+    "roleInAI": "月之暗面（Kimi）获 USENIX FAST 最佳论文的长上下文推理架构，确立了以 KV Cache 为中心的现代集群服务范式。",
+    "analogy": "像把分散在各家门店的空冷库连成全城共享生鲜冷链，中央厨房（Prefill）切好半成品存进去，各分店（Decode）随时秒取开炒。",
+    "formalDefinition": "将 Prefill 与 Decode 节点池解耦，并利用集群异构 CPU DRAM、SSD 与 RDMA 网络构建全局分布式 KV Cache 池的调度推理架构。",
+    "mechanismIntuition": "用廉价的存储与 RDMA 带宽换取昂贵的 GPU 重复算力，在满足 TTFT/TBT 服务目标下把长文本并发吞吐翻倍。",
+    "prerequisites": [
+      "Disaggregated Prefill",
+      "Prefix Caching",
+      "RDMA"
+    ],
+    "relatedTerms": [
+      "LMCache",
+      "NIXL",
+      "Service Level Objective"
+    ]
+  },
+  {
+    "id": "nixl",
+    "term": "NIXL",
+    "aliases": [
+      "NVIDIA Inference Xfer Library"
+    ],
+    "zhName": "NIXL 推理高速传输库",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "caseSensitive": true,
+    "briefIntuition": "NVIDIA 打造的推理专用点对点搬运通道，把 Prefill 算好的 KV Cache 绕过繁琐中转直接高速甩给 Decode 显卡或外部内存。",
+    "roleInAI": "NVIDIA Dynamo、vLLM 与 SGLang 实现大规模 PD 分离（Disaggregated Serving）的核心底层传输库。",
+    "analogy": "像在预处理车间和成品车间之间拉一条直达高速滑道，省去装箱、过安检、再拆箱的来回折腾。",
+    "formalDefinition": "面向分布式 AI 推理场景的异步点对点数据传输库，统一抽象 NVLink、RDMA、TCP 与存储后端以实现低延迟 KV Cache 迁移。",
+    "mechanismIntuition": "针对 PD 分离中频繁、非阻塞、小粒度的 KV 块传输优化，与传统面向训练同步集合通信的 NCCL 形成互补。",
+    "prerequisites": [
+      "Disaggregated Prefill",
+      "RDMA",
+      "NVLink"
+    ],
+    "relatedTerms": [
+      "NVIDIA Dynamo",
+      "Mooncake Architecture",
+      "LMCache"
+    ]
+  },
+  {
+    "id": "nvidia-dynamo",
+    "term": "NVIDIA Dynamo",
+    "aliases": [
+      "Dynamo Serving Framework"
+    ],
+    "zhName": "NVIDIA Dynamo 分布式推理框架",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "把成百上千张 GPU 统一编排成一台“AI 工厂操作系统”，自动做 KV 感知路由、PD 分离与弹性扩缩容。",
+    "roleInAI": "NVIDIA 面向超大规模推理模型（Reasoning Models）集群推出的开源数据中心级服务编排框架。",
+    "analogy": "像大型机场的智能塔台，实时盯着每条跑道负载和飞机余油，把不同长度的推理请求精准导流到最合适的算力节点。",
+    "formalDefinition": "集成 KV-Aware 路由器、Prefill/Decode 弹性分离调度、NIXL 传输与多引擎后端（vLLM/SGLang/TensorRT-LLM）的分布式推理编排系统。",
+    "mechanismIntuition": "KV-Aware Routing 会优先把带有相似前缀的请求路由到已缓存对应 KV 的节点，极大提高集群级缓存命中率。",
+    "prerequisites": [
+      "Disaggregated Prefill",
+      "vLLM",
+      "TensorRT-LLM"
+    ],
+    "relatedTerms": [
+      "NIXL",
+      "Mooncake Architecture",
+      "Goodput"
+    ]
+  },
+  {
+    "id": "vllm-v1",
+    "term": "vLLM V1",
+    "aliases": [
+      "vLLM V1 Engine"
+    ],
+    "zhName": "vLLM V1 新一代推理引擎",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "vLLM 推倒重写后的新一代架构，把调度、分词和 GPU 执行彻底解耦成多进程流水线，几乎消除了 CPU 调度拖慢显卡的空等。",
+    "roleInAI": "开源大模型部署的事实标准引擎升级版，在默认开启前缀缓存、分块预填充与多模态调度上带来大幅提速。",
+    "analogy": "像把原来厨师既要点单、收银又要炒菜的小馆，改造成前台点单、后厨专心颠勺的流水线餐厅。",
+    "formalDefinition": "采用独立隔离调度进程、零开销前缀缓存、统一分块预填充调度器与增强多模态缓存机制的重构版 vLLM 核心架构。",
+    "mechanismIntuition": "CPU 端异步准备下一批请求元数据时 GPU 不停歇地算当前步，大幅提升中小模型与高并发场景的吞吐。",
+    "prerequisites": [
+      "vLLM",
+      "Continuous Batching",
+      "Chunked Prefill"
+    ],
+    "relatedTerms": [
+      "Prefix Caching",
+      "PagedAttention",
+      "SGLang"
+    ]
+  },
+  {
+    "id": "sageattention",
+    "term": "SageAttention",
+    "aliases": [
+      "SageAttention2",
+      "SageAttention3"
+    ],
+    "zhName": "SageAttention 低比特量化注意力",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "把注意力计算里的 Q、K、V 实时平滑量化成 INT8 甚至 FP4 再送进 Tensor Core 猛算，即插即用把视频生成和长文本预填充提速数倍。",
+    "roleInAI": "2025–2026 年在视频扩散模型（DiT）与长上下文 LLM 预填充中极为流行的免训练加速注意力内核。",
+    "analogy": "像把厚重的高精度工程图纸先按比例压成轻便蓝图交给高速复印机批量处理，出图快两倍且肉眼几乎看不出差别。",
+    "formalDefinition": "通过通道平滑（Smoothing）抑制离群值并对注意力 QK^T 与 PV 矩阵乘执行 INT8/FP8/FP4 混合低比特量化计算的即插即用 GPU 注意力内核。",
+    "mechanismIntuition": "与 FlashAttention 保持 FP16/BF16 计算不同，SageAttention 进一步榨干了低比特 Tensor Core 算力，在视频 DiT 上收益尤为惊人。",
+    "prerequisites": [
+      "FlashAttention",
+      "Quantization",
+      "Tensor Core"
+    ],
+    "relatedTerms": [
+      "FP4",
+      "FlashAttention-3",
+      "TeaCache"
+    ]
+  },
+  {
+    "id": "flexattention",
+    "term": "FlexAttention",
+    "aliases": [
+      "PyTorch FlexAttention"
+    ],
+    "zhName": "PyTorch 灵活编译注意力",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "不用苦哈哈手写几千行 CUDA 汇编，只要用几行 Python 写出你的自定义注意力掩码规则，PyTorch 自动把它编译成媲美 FlashAttention 的高速内核。",
+    "roleInAI": "彻底打通新奇注意力研究（滑动窗口、文档打包、树状注意力、前缀双向）与生产级 GPU 速度之间鸿沟的 PyTorch 核心原语。",
+    "analogy": "像你只需要在菜谱纸上勾选“不要香菜、加倍辣”，智能炒菜机就能瞬间生成专属高速烹饪程序。",
+    "formalDefinition": "PyTorch 提供的可编程注意力 API，允许用户通过 Python score_mod 与 block_mask 函数定义任意注意力变体并由 TorchInductor 自动融合编译为块稀疏 FlashAttention 内核。",
+    "mechanismIntuition": "借助块稀疏跳过机制，全被掩蔽的注意力块根本不会触发计算与访存，实现灵活度与极致性能兼得。",
+    "prerequisites": [
+      "FlashAttention",
+      "PyTorch",
+      "Kernel Fusion"
+    ],
+    "relatedTerms": [
+      "TorchInductor",
+      "Sequence Packing",
+      "Tree Attention"
+    ]
+  },
+  {
+    "id": "flashattention-2",
+    "term": "FlashAttention-2",
+    "aliases": [
+      "FA2"
+    ],
+    "zhName": "FlashAttention-2 高效注意力",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "在初代 FlashAttention 省显存的基础上重新划分 GPU 线程分工、减少非矩阵乘操作，让算力利用率几乎翻倍。",
+    "roleInAI": "过去数年几乎所有开源大模型在 Ampere/Hopper GPU 上训练与推理的默认黄金注意力内核。",
+    "analogy": "像把装修队从“全员围着一间房互相抢工具”改成“按房间并行分工且把搬砖动作压到最少”。",
+    "formalDefinition": "通过按序列长度维度并行化、优化 Warp 间 QKV 切分以减少共享内存通信并削减非 GEMM 浮点运算的第二代 IO 感知精确注意力算法。",
+    "mechanismIntuition": "在 A100 上把注意力算力利用率推升至理论峰值约 50%–73%，为后续面向 Hopper 的 FlashAttention-3 奠定基础。",
+    "prerequisites": [
+      "FlashAttention",
+      "GPU Warp",
+      "SRAM"
+    ],
+    "relatedTerms": [
+      "FlashAttention-3",
+      "FlashAttention-4",
+      "Tensor Core"
+    ]
+  },
+  {
+    "id": "flashattention-4",
+    "term": "FlashAttention-4",
+    "aliases": [
+      "FA4"
+    ],
+    "zhName": "FlashAttention-4（Blackwell 架构注意力）",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "专为 NVIDIA Blackwell GPU 重新设计的第四代极速注意力内核，针对非对称算力与超大张量内存深度重构流水线。",
+    "roleInAI": "在 B200/GB200 等新一代 Blackwell 集群上压榨极致长上下文训练与预填充性能的前沿算子。",
+    "analogy": "像给换装全新涡轮发动机的超跑重调变速箱齿比，专门化解换代后新出现的局部拥堵瓶颈。",
+    "formalDefinition": "面向 Blackwell 架构第五代 Tensor Core、TMEM（张量内存）及更高矩阵/指数函数算力比，采用多项式近似指数与全异步流水线优化的注意力算法。",
+    "mechanismIntuition": "在 Blackwell 上矩阵乘变快得太多，传统 Softmax 里的指数单元反而成了瓶颈，FA4 通过软件模拟与指令重排成功掩盖这一延迟。",
+    "prerequisites": [
+      "FlashAttention-3",
+      "Tensor Core",
+      "CUDA"
+    ],
+    "relatedTerms": [
+      "FlashAttention-2",
+      "FP4",
+      "CUTLASS"
+    ]
+  },
+  {
+    "id": "tilelang",
+    "term": "TileLang",
+    "aliases": [
+      "Tile Language"
+    ],
+    "zhName": "TileLang 块级算子编程语言",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "用类似 Python 的分块（Tile）思维来写高性能 GPU 算子，既比手写 CUDA/CUTLASS 省力得多，又比普通 Triton 更方便做精细底层调度。",
+    "roleInAI": "2025–2026 年在 DeepSeek MLA、FlashAttention 与低比特量化内核开发中迅速走红的新一代 AI 算子 DSL。",
+    "analogy": "像搭乐高时既不必自己拿塑料粒注塑（CUDA），也能比一键拼装包（高层框架）更自由地精调每一块积木的咬合方式。",
+    "formalDefinition": "基于 TVM 编译器栈、以数据分块（Tile）与显式内存层次搬运为核心抽象的领域特定 GPU 算子编程语言。",
+    "mechanismIntuition": "把计算逻辑、内存布局和流水线调度清晰分离，几百行代码即可在 Hopper/Blackwell 上逼近手写汇编级性能。",
+    "prerequisites": [
+      "OpenAI Triton",
+      "CUDA",
+      "SRAM"
+    ],
+    "relatedTerms": [
+      "ThunderKittens",
+      "CUTLASS",
+      "FlashMLA"
+    ]
+  },
+  {
+    "id": "thunderkittens",
+    "term": "ThunderKittens",
+    "aliases": [
+      "TK Kernels"
+    ],
+    "zhName": "ThunderKittens 嵌入式 CUDA 算子库",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "斯坦福团队做的轻量化 C++ CUDA 模板库，把 GPU 编程默认按 16×16 小矩阵块封装好，写极速内核代码量直接瘦身九成。",
+    "roleInAI": "帮助研究者快速为新架构（如线性注意力、SSM、新型稀疏注意力）写出媲美官方手调性能的 GPU 内核。",
+    "analogy": "像把复杂的木工榫卯做成标准 16×16 精密预制模块，拼装极速家具既稳当又快。",
+    "formalDefinition": "以硬件原生 16×16 寄存器/共享内存 Tile 为一等公民、嵌入 C++/CUDA 以简化 Tensor Core 与异步 TMA 编程的轻量内核框架。",
+    "mechanismIntuition": "顺应现代 GPU 硬件围绕 Tensor Core 块运算演进的本质，避开了传统标量线程级 CUDA 编程的繁琐细节。",
+    "prerequisites": [
+      "CUDA",
+      "Tensor Core",
+      "SRAM"
+    ],
+    "relatedTerms": [
+      "TileLang",
+      "CUTLASS",
+      "OpenAI Triton"
+    ]
+  },
+  {
+    "id": "cutlass",
+    "term": "CUTLASS",
+    "aliases": [
+      "CUDA Templates for Linear Algebra Subroutines"
+    ],
+    "zhName": "NVIDIA CUTLASS 模板库",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "NVIDIA 官方开源的 C++ 高性能矩阵乘积木箱，几乎所有顶级手写注意力与量化内核的底层都在用它榨干 Tensor Core。",
+    "roleInAI": "FlashAttention-3、vLLM 量化算子与 TensorRT-LLM 背后的核心底层线性代数模板基础设施。",
+    "analogy": "像专业赛车引擎的开源精密零件库，让你把自定义后处理直接焊进矩阵乘法流水线里少跑一趟显存。",
+    "formalDefinition": "NVIDIA 开源的高性能 CUDA C++ 模板抽象集合，用于构建可高度定制与融合的 GEMM（通用矩阵乘）及卷积算子。",
+    "mechanismIntuition": "相比闭源黑盒 cuBLAS，CUTLASS 允许把反量化、激活函数或 Softmax 直接融合进 Epilogue 阶段，省掉中间写回 HBM。",
+    "prerequisites": [
+      "CUDA",
+      "Tensor Core",
+      "Kernel Fusion"
+    ],
+    "relatedTerms": [
+      "cuBLAS",
+      "ThunderKittens",
+      "TileLang"
+    ]
+  },
+  {
+    "id": "cublas",
+    "term": "cuBLAS",
+    "aliases": [
+      "cuBLASLt"
+    ],
+    "zhName": "NVIDIA cuBLAS 矩阵计算库",
+    "domain": "infra-systems",
+    "difficulty": "beginner",
+    "briefIntuition": "NVIDIA 官方打磨到极致的闭源矩阵乘法加速引擎，PyTorch 里每一次线性层矩阵相乘底层大多都在调用它。",
+    "roleInAI": "深度学习框架在 NVIDIA GPU 上执行稠密线性层、FP8/BF16 GEMM 运算的默认速度基线。",
+    "analogy": "像汽车原厂调校好的官方发动机，开箱即用几乎就是硬件能跑出的理论天花板。",
+    "formalDefinition": "NVIDIA 提供的 GPU 加速基础线性代数子程序（BLAS）库，其轻量扩展 cuBLASLt 支持灵活的混合精度与融合尾操作。",
+    "mechanismIntuition": "在常规大矩阵乘法中极难被手写内核击败，但在非标准形状或复杂融合算子场景下常需 CUTLASS/Triton 补位。",
+    "prerequisites": [
+      "CUDA",
+      "Tensor Core"
+    ],
+    "relatedTerms": [
+      "CUTLASS",
+      "cuDNN",
+      "Arithmetic Intensity"
+    ]
+  },
+  {
+    "id": "cudnn",
+    "term": "cuDNN",
+    "aliases": [
+      "CUDA Deep Neural Network Library"
+    ],
+    "zhName": "NVIDIA cuDNN 深度神经网络库",
+    "domain": "infra-systems",
+    "difficulty": "beginner",
+    "briefIntuition": "NVIDIA 官方提供的深度学习专用加速包，把卷积、归一化、融合注意力等高频算子都按每代显卡深度手调好了。",
+    "roleInAI": "PyTorch、JAX 与 TensorFlow 在 NVIDIA GPU 上跑视觉卷积与 Transformer 注意力的底层核心加速依赖。",
+    "analogy": "像厨房里厂商原配的高速料理机套装，切丝、打泥、搅拌全有专属最顺手的刀头。",
+    "formalDefinition": "针对深度神经网络原语（卷积、池化、归一化、激活与融合多头注意力）提供高度优化 GPU 实现的底层加速库。",
+    "mechanismIntuition": "新版 cuDNN 引入图执行引擎（Frontend Graph API），可自动融合注意力与前后算子，媲美手写 FlashAttention。",
+    "prerequisites": [
+      "CUDA",
+      "Convolutional Neural Network"
+    ],
+    "relatedTerms": [
+      "cuBLAS",
+      "CUTLASS",
+      "FlashAttention-3"
+    ]
+  },
+  {
+    "id": "torchinductor",
+    "term": "TorchInductor",
+    "aliases": [
+      "torch.compile"
+    ],
+    "zhName": "PyTorch 图编译优化器",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "在 PyTorch 代码外加一行 `torch.compile`，它就能自动把零碎的 Python 算子追踪成计算图并编译融合成高速 Triton/C++ 内核。",
+    "roleInAI": "让研究人员既保留 PyTorch 灵活写代码的爽感，又几乎零门槛获得 1.5–2 倍训练与推理提速的默认武器。",
+    "analogy": "像你照常随手写完菜谱草稿，后台管家自动帮你合并重复步骤、一次备齐下锅，出菜快了一大截。",
+    "formalDefinition": "PyTorch 2.x 的默认编译器后端，结合 TorchDynamo 图捕获与 OpenAI Triton 代码生成自动执行算子融合与 CUDA Graph 优化。",
+    "mechanismIntuition": "显著削减 Python 解释器调度开销与中间张量反复读写 HBM 的带宽浪费，但遇到动态控制流图断裂（Graph Break）时需注意排查。",
+    "prerequisites": [
+      "PyTorch",
+      "OpenAI Triton",
+      "Kernel Fusion"
+    ],
+    "relatedTerms": [
+      "FlexAttention",
+      "CUDA Graph",
+      "Computation Graph"
+    ]
+  },
+  {
+    "id": "pallas",
+    "term": "Pallas",
+    "aliases": [
+      "JAX Pallas"
+    ],
+    "zhName": "JAX Pallas 自定义内核接口",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "Google 给 JAX 配的块级内核编写工具，让你用 Python 风格直接给 Google TPU 和 NVIDIA GPU 写极致底层的融合算子。",
+    "roleInAI": "在 TPU 集群上实现 FlashAttention、Ring Attention 与 MoE 融合内核的标准底层编程接口。",
+    "analogy": "像 JAX 生态里的 Triton，专门帮你把算法想法直接翻译成 TPU 脉动阵列听得懂的高速指令。",
+    "formalDefinition": "嵌入 JAX 的块级自定义内核扩展，支持通过 Mosaic（TPU）与 Triton（GPU）后端直接控制片上内存搬运与并行网格调度。",
+    "mechanismIntuition": "让 TPU 研究者不必面对晦涩的底层汇编就能写出硬件最优的自定义注意力与通信计算重叠内核。",
+    "prerequisites": [
+      "JAX",
+      "OpenAI Triton",
+      "Kernel Fusion"
+    ],
+    "relatedTerms": [
+      "TileLang",
+      "FlashAttention",
+      "SRAM"
+    ]
+  },
+  {
+    "id": "s-lora",
+    "term": "S-LoRA",
+    "aliases": [
+      "Multi-LoRA Serving",
+      "Punica"
+    ],
+    "zhName": "多 LoRA 高并发共享服务",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "一台服务器只加载一份庞大底座权重，却能同时把成百上千个不同客户的轻量 LoRA 适配器分页塞进同一个批次里一起推理。",
+    "roleInAI": "SaaS 与多租户定制化大模型部署中把显存成本压低数十倍的核心推理架构（以 S-LoRA 和 Punica 为代表）。",
+    "analogy": "像一家共享打印中心只买一台顶级母机，但不同客户拿各自的轻量模具（LoRA）往里一插就能混排批量出货。",
+    "formalDefinition": "将统一内存池分页管理与定制异构批次矩阵乘内核（如 SGMV/MBGMM）结合，以在单基座上并发服务数千个 LoRA 适配器的推理系统。",
+    "mechanismIntuition": "把共享基座线性层与各请求专属低秩分支拆分计算，通过自定义融合内核消除不同 LoRA 秩不齐导致的填充浪费。",
+    "prerequisites": [
+      "LoRA",
+      "PagedAttention",
+      "Continuous Batching"
+    ],
+    "relatedTerms": [
+      "vLLM",
+      "Adapter",
+      "Inference Throughput"
+    ]
+  },
+  {
+    "id": "kv-cache-eviction",
+    "term": "KV Cache Eviction",
+    "aliases": [
+      "KV Cache Compression",
+      "Token Eviction"
+    ],
+    "zhName": "KV 缓存淘汰压缩",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "长对话显存快爆时，自动把注意力分数一直很低、几乎没人理的历史 token 缓存扔掉，只把最关键的“常客”留在显存里。",
+    "roleInAI": "在固定显存预算下支撑超长上下文和超大并发批次的重要推理压缩流派。",
+    "analogy": "像书桌放不下时，把半天没翻过的旧草稿扫进垃圾桶，只留高频查用的关键参考页和刚写好的近几页。",
+    "formalDefinition": "根据注意力权重重要性动态丢弃或合并低贡献历史键值槽位、从而将 KV 缓存占用约束在固定预算内的压缩技术。",
+    "mechanismIntuition": "典型缺陷是丢掉的信息不可逆，如果后续问题突然问到被扔掉的细节就会答错，因此衍生出不真扔只按需加载的 Quest 等路线。",
+    "prerequisites": [
+      "KV Cache",
+      "Attention Sink"
+    ],
+    "relatedTerms": [
+      "H2O Attention",
+      "SnapKV",
+      "PyramidKV",
+      "Quest Attention"
+    ]
+  },
+  {
+    "id": "h2o-attention",
+    "term": "H2O Attention",
+    "aliases": [
+      "Heavy-Hitter Oracle",
+      "H2O KV Cache"
+    ],
+    "zhName": "重击手 KV 缓存淘汰",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "观察到注意力分数高度集中在少数“重击手”token 上，于是只保留“累计最受关注的一小批历史 token + 最近滑动窗口”，就能省掉八成 KV 显存。",
+    "roleInAI": "开创动态重要性驱动 KV 缓存淘汰方向的里程碑算法。",
+    "analogy": "像班主任记考勤重点只盯住最常发言的几个核心代表和刚坐进前排的新同学，大幅减轻记忆负担。",
+    "formalDefinition": "将 KV 缓存维护建模为动态次模问题，同时保留历史累积注意力得分最高的 Heavy Hitter token 与最近局部窗口 token 的淘汰策略。",
+    "mechanismIntuition": "验证了自然语言注意力分布的幂律稀疏性，但在与 FlashAttention 兼容计算累计注意力分数时需要额外工程改造。",
+    "prerequisites": [
+      "KV Cache Eviction",
+      "Sliding Window Attention"
+    ],
+    "relatedTerms": [
+      "SnapKV",
+      "PyramidKV",
+      "Attention Sink"
+    ]
+  },
+  {
+    "id": "snapkv",
+    "term": "SnapKV",
+    "aliases": [
+      "Observation-Window KV Compression"
+    ],
+    "zhName": "SnapKV 预填充缓存压缩",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "在长输入读完的瞬间，仅靠最末尾一小段提问窗口的注意力“快照”，就能一眼挑出整篇长文里哪些 KV 值得留给解码阶段。",
+    "roleInAI": "极低开销、零微调即可把长文档推理 KV Cache 压减数倍的高效压缩方案。",
+    "analogy": "像读完长题干看到最后一句提问后，立刻拿荧光笔划出前文最相关的几段，剩下的背景说明可以直接合上。",
+    "formalDefinition": "利用提示词末尾局部观察窗口内各注意力头的聚合投票分数，对长上下文预填充 KV Cache 执行一次性聚类与精选保留的压缩算法。",
+    "mechanismIntuition": "因为每个注意力头在生成期关注的历史位置高度稳定，用末尾窗口做一次“快照”即可避开逐步维护注意力的昂贵代价。",
+    "prerequisites": [
+      "KV Cache Eviction",
+      "Prefill Phase"
+    ],
+    "relatedTerms": [
+      "H2O Attention",
+      "PyramidKV",
+      "Quest Attention"
+    ]
+  },
+  {
+    "id": "pyramidkv",
+    "term": "PyramidKV",
+    "aliases": [
+      "Pyramid KV Cache"
+    ],
+    "zhName": "金字塔层级 KV 缓存",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "不再给每一层平均分配一样多的 KV 缓存预算，而是底层给多、顶层给少，像金字塔一样贴合大模型逐层汇聚信息的规律。",
+    "roleInAI": "极低预算下显著优于均匀淘汰策略的跨层 KV 缓存分配方案。",
+    "analogy": "像情报机构基层收集员要广撒网留很多原始线索，汇总到最高层决策者手里时只需几份高度浓缩的简报。",
+    "formalDefinition": "依据 Transformer 浅层注意力分散、深层注意力高度聚拢的漏斗特征，按由下至上递减的金字塔形状分配各层 KV 缓存预算的压缩策略。",
+    "mechanismIntuition": "在总显存预算不变的情况下，把高层浪费的槽位腾给急需宽视野的底层，显著保住长文本召回率。",
+    "prerequisites": [
+      "KV Cache Eviction",
+      "SnapKV"
+    ],
+    "relatedTerms": [
+      "H2O Attention",
+      "KV Sharing",
+      "Attention Sink"
+    ]
+  },
+  {
+    "id": "quest-attention",
+    "term": "Quest Attention",
+    "aliases": [
+      "Query-Aware KV Sparsity"
+    ],
+    "zhName": "查询感知稀疏 KV 检索",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "不永久丢弃任何历史 KV，而是给每一页缓存记下极值摘要，解码时根据当前 Query 临时只把真正相关的几页读进芯片算注意力。",
+    "roleInAI": "兼顾“零信息永久丢失”与“大幅节省解码显存带宽”的代表性页级稀疏注意力方案。",
+    "analogy": "像把所有书都好好留在书架上不扔，但每排书架贴了关键词范围标签，找资料时只抱相关那两排到桌上。",
+    "formalDefinition": "以页为单位维护键向量的逐维最小/最大值边界元数据，在解码期依据当前 Query 动态估算页重要性并仅加载 Top-k 关键 KV 页的算法。",
+    "mechanismIntuition": "因为解码瓶颈在于从 HBM 读取 KV 的带宽而非算力，Quest 在保留完整历史的前提下实现了数倍解码提速。",
+    "prerequisites": [
+      "KV Cache",
+      "PagedAttention",
+      "Memory-Bandwidth Bound"
+    ],
+    "relatedTerms": [
+      "KV Cache Eviction",
+      "Native Sparse Attention",
+      "SnapKV"
+    ]
+  },
+  {
+    "id": "draft-model",
+    "term": "Draft Model",
+    "aliases": [
+      "Speculative Draft Model"
+    ],
+    "zhName": "草稿小模型",
+    "domain": "infra-systems",
+    "difficulty": "beginner",
+    "briefIntuition": "推测解码里跑在前面的轻量“快枪手”，一口气猜出接下来好几个词，再打包交给大主模型一次并行批改验收。",
+    "roleInAI": "决定 Speculative Decoding 加速比上限的关键组件，小模型猜得越像大模型、跑得越快，整体提速越猛。",
+    "analogy": "像资深编辑配了一位手速极快的速记助理，助理先飞快拟出一段草稿，编辑一眼扫完对的直接盖章通过。",
+    "formalDefinition": "在推测解码框架中负责以极低延迟自回归提出候选 token 序列、供目标大模型单次前向并行校验的小型辅助语言模型。",
+    "mechanismIntuition": "除了独立同家族小模型，现代方案（如 EAGLE/MTP）倾向直接复接大模型的轻量化草稿头以消除词表对齐和显存部署麻烦。",
+    "prerequisites": [
+      "Speculative Decoding",
+      "Autoregressive Decoding"
+    ],
+    "relatedTerms": [
+      "Token Acceptance Rate",
+      "Tree Attention",
+      "EAGLE Speculative Decoding"
+    ]
+  },
+  {
+    "id": "tree-attention",
+    "term": "Tree Attention",
+    "aliases": [
+      "Speculative Tree Verification"
+    ],
+    "zhName": "树状并行验证注意力",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "推测解码不再只猜一条独木桥草稿，而是把多条分叉候选路径拼成一棵树，用定制掩码让大模型一次前向把整棵树全验完。",
+    "roleInAI": "Medusa、EAGLE 与 SpecInfer 等现代推测解码系统大幅拉高平均接受长度的核心并行技巧。",
+    "analogy": "像下棋猜对手反应时同时把“进马”“出车”“拱卒”三条分支画在一张图上，请大师一次看图全部批阅完。",
+    "formalDefinition": "通过构造反映树形祖先关系的稀疏注意力掩码，使目标大模型在单次前向传播中并行验证多分支候选 token 树的机制。",
+    "mechanismIntuition": "在 GPU 解码阶段处于访存瓶颈时，顺手多验几十个树节点几乎不增加延迟，却能显著提升单步期望产出的正确 token 数。",
+    "prerequisites": [
+      "Speculative Decoding",
+      "Causal Mask",
+      "Draft Model"
+    ],
+    "relatedTerms": [
+      "Medusa Decoding",
+      "EAGLE Speculative Decoding",
+      "Token Acceptance Rate"
+    ]
+  },
+  {
+    "id": "token-acceptance-rate",
+    "term": "Token Acceptance Rate",
+    "aliases": [
+      "Speculative Acceptance Length",
+      "Acceptance Rate"
+    ],
+    "zhName": "推测解码接受率",
+    "domain": "infra-systems",
+    "difficulty": "beginner",
+    "metricDirection": "higher",
+    "briefIntuition": "草稿模型猜出来的词里，有多少比例被大模型原封不动点头放行了；接受率越高（↑ 越高越好），推理加速越明显。",
+    "roleInAI": "衡量 Speculative Decoding、EAGLE、Medusa 和 Multi-Token Prediction 实际收益的核心诊断指标。",
+    "analogy": "像助理写的草稿里，老板直接签字通过的字数占比；通过率越高，返工越少、整体交稿越快。",
+    "formalDefinition": "推测解码中候选草稿 token 通过目标模型拒绝采样校验的比例，常与单步平均接受长度 τ 联合报告。",
+    "mechanismIntuition": "代码补全与翻译任务因局部确定性强，接受率往往高达 70%–90%；高度发散的创意写作接受率则明显偏低。",
+    "prerequisites": [
+      "Speculative Decoding",
+      "Draft Model"
+    ],
+    "relatedTerms": [
+      "Tree Attention",
+      "Multi-Token Prediction",
+      "Wall-Clock Speedup"
+    ]
+  },
+  {
+    "id": "service-level-objective",
+    "term": "Service Level Objective",
+    "aliases": [
+      "SLO",
+      "Latency SLO"
+    ],
+    "zhName": "服务质量目标",
+    "domain": "infra-systems",
+    "difficulty": "beginner",
+    "briefIntuition": "推理系统必须守住的硬性体验底线，例如“99% 的请求首字必须在 500 毫秒内出来、每字间隔不超过 50 毫秒”。",
+    "roleInAI": "评价推理框架和 PD 分离调度优劣的真实业务标尺——脱离 SLO 谈极限离线吞吐没有线上意义。",
+    "analogy": "像外卖平台承诺“30 分钟内必达”，厨师不能为了省油憋满 50 单才一起炒导致顾客全超时。",
+    "formalDefinition": "在线服务对关键性能指标（如 P99 TTFT、TPOT 或可用率）设定的定量达标阈值。",
+    "mechanismIntuition": "Goodput 正是“严格满足 TTFT 与 TPOT 双重 SLO 前提下的有效吞吐量”，是推理系统论文最看重的指标。",
+    "prerequisites": [
+      "Goodput",
+      "Time to First Token",
+      "P99 Latency"
+    ],
+    "relatedTerms": [
+      "Time Per Output Token",
+      "Mooncake Architecture",
+      "Continuous Batching"
+    ]
+  },
+  {
+    "id": "post-training-quantization",
+    "term": "Post-Training Quantization",
+    "aliases": [
+      "PTQ"
+    ],
+    "zhName": "训练后量化",
+    "domain": "infra-systems",
+    "difficulty": "beginner",
+    "briefIntuition": "模型完全训练好之后，不重新回炉重训，只拿一小批校准数据把 FP16 权重直接压缩成 INT8/INT4/FP4 就能快速部署。",
+    "roleInAI": "AWQ、GPTQ、SmoothQuant、QuaRot 等主流低成本大模型压缩部署方案所属的总范式。",
+    "analogy": "像照片拍好修完后再无损/轻损压成 WebP 上网，省去了重新搭棚重拍的巨额成本。",
+    "formalDefinition": "在模型预训练或微调完成后，仅借助少量校准集统计激活/权重分布以确定缩放因子并转换至低比特数值格式的压缩方法。",
+    "mechanismIntuition": "在 8-bit 几乎无损、4-bit 需精细处理离群值；一旦压到 2–3 bit 以下，PTQ 精度会陡降，此时需要 QAT 介入。",
+    "prerequisites": [
+      "Quantization",
+      "AWQ",
+      "GPTQ"
+    ],
+    "relatedTerms": [
+      "Quantization-Aware Training",
+      "SmoothQuant",
+      "QuaRot"
+    ]
+  },
+  {
+    "id": "quantization-aware-training",
+    "term": "Quantization-Aware Training",
+    "aliases": [
+      "QAT"
+    ],
+    "zhName": "量化感知训练",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "在训练或继续微调时就故意往前向过程里塞入“模拟量化截断误差”，让模型提前适应低比特环境、自己把精度调回来。",
+    "roleInAI": "将大模型压到 FP4、INT4 乃至 1.58-bit 时守住推理与代码能力的终极量化手段。",
+    "analogy": "像运动员提前绑上沙袋练冲刺，正式比赛真背负重量时步伐一点不乱。",
+    "formalDefinition": "在前向传播中插入伪量化（Fake Quantization）节点模拟舍入与截断误差、并利用直通估计器（STE）回传梯度优化权重的训练方法。",
+    "mechanismIntuition": "代价远高于 PTQ，但现代做法常仅在预训练末期（退火阶段）开启少量步数 QAT 即可拿回几乎全部低比特掉点。",
+    "prerequisites": [
+      "Quantization",
+      "Post-Training Quantization"
+    ],
+    "relatedTerms": [
+      "BitNet",
+      "FP4",
+      "FP8 Training"
+    ]
+  },
+  {
+    "id": "quarot",
+    "term": "QuaRot",
+    "aliases": [
+      "Hadamard Rotation Quantization"
+    ],
+    "zhName": "QuaRot 正交旋转量化",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "给大模型权重和激活一起乘上一组不改变最终结果的 Hadamard 旋转矩阵，把刺眼的极端离群大值均匀“揉平”，从而实现端到端 4-bit 量化。",
+    "roleInAI": "2024–2026 年解决 LLM 激活与 KV Cache 离群值难题的标志性免训练旋转量化方法。",
+    "analogy": "像装行李箱时把几根硬撑箱盖的伞骨斜着摆匀，整箱空间利用率瞬间翻倍而且东西丝毫无损。",
+    "formalDefinition": "利用计算不变性对权重矩阵与在线激活施加随机 Hadamard 正交旋转以消除通道离群值、实现 W4A4KV4 全 4 比特量化的框架。",
+    "mechanismIntuition": "Hadamard 变换可在线以 O(d log d) 极快完成，且大部分旋转可直接离线融合进相邻权重矩阵，零额外推理开销。",
+    "prerequisites": [
+      "Quantization",
+      "Post-Training Quantization",
+      "SmoothQuant"
+    ],
+    "relatedTerms": [
+      "SpinQuant",
+      "KV Cache Quantization",
+      "FP4"
+    ]
+  },
+  {
+    "id": "spinquant",
+    "term": "SpinQuant",
+    "aliases": [
+      "Learned Rotation Quantization"
+    ],
+    "zhName": "SpinQuant 可学习旋转量化",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "比随机旋转更进一步，专门用一小段校准数据优化出最适合当前模型的正交旋转矩阵，把 4-bit 量化误差压到极致。",
+    "roleInAI": "Meta 提出的端侧与云端极致 W4A4 / FP4 量化基线，大幅缩小低比特模型与全精度模型的精度鸿沟。",
+    "analogy": "像不只是随手斜摆行李，而是用 3D 装箱算法算出最严丝合缝的旋转角度再装箱。",
+    "formalDefinition": "在 Stiefel 流形上通过 Cayley SGD 优化正交旋转矩阵以最小化低比特权重、激活与 KV Cache 联合量化损失的方法。",
+    "mechanismIntuition": "仅优化旋转矩阵而不改动模型原始语义能力，离线融合后推理速度与 QuaRot 持平但低比特精度显著更高。",
+    "prerequisites": [
+      "QuaRot",
+      "Quantization",
+      "Post-Training Quantization"
+    ],
+    "relatedTerms": [
+      "SmoothQuant",
+      "FP4",
+      "KV Cache Quantization"
+    ]
+  },
+  {
+    "id": "hqq",
+    "term": "HQQ",
+    "aliases": [
+      "Half-Quadratic Quantization"
+    ],
+    "zhName": "半二次快速量化",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "完全不需要准备校准数据集，直接把权重压缩当成带离群值鲁棒惩罚的数学优化问题，几分钟就能把 70B 大模型压成 4-bit 或 2-bit。",
+    "roleInAI": "开源社区快速量化大语言模型与扩散模型（无需漫长校准过程）的轻量利器。",
+    "analogy": "像不用先拿几百张试印样张反复调色，直接靠解析公式几秒钟算出最抗噪的压缩参数。",
+    "formalDefinition": "通过引入稀疏 Lp 范数正则与半二次分裂闭式迭代优化零点与缩放因子的无数据（Data-Free）训练后量化算法。",
+    "mechanismIntuition": "避开了 GPTQ/AWQ 因校准集领域偏差导致的过拟合问题，量化速度比传统校准方法快一个数量级。",
+    "prerequisites": [
+      "Post-Training Quantization",
+      "Quantization"
+    ],
+    "relatedTerms": [
+      "AWQ",
+      "GPTQ",
+      "BitsAndBytes"
+    ]
+  },
+  {
+    "id": "bitsandbytes",
+    "term": "BitsAndBytes",
+    "aliases": [
+      "NF4 Quantization",
+      "LLM.int8"
+    ],
+    "zhName": "BitsAndBytes 量化与 8-bit 优化器库",
+    "domain": "infra-systems",
+    "difficulty": "beginner",
+    "briefIntuition": "开源微调界的“省显存神器”，提供 8-bit 矩阵乘、4-bit 正态浮点（NF4）以及分页 8-bit 优化器，让单张消费级显卡也能跑 QLoRA。",
+    "roleInAI": "Hugging Face Transformers 与 Unsloth 生态中最普及的开箱即用低显存加载与 QLoRA 微调依赖库。",
+    "analogy": "像把大件家具全换成抽真空压缩袋，让原本装不下 70B 家具的小出租屋也能轻松摆开。",
+    "formalDefinition": "提供 LLM.int8() 混合精度分解、NF4（4-bit NormalFloat）双重量化及 8-bit 分页 AdamW 优化器的轻量 GPU 量化库。",
+    "mechanismIntuition": "NF4 按正态分布分位数划分 16 个量化桶，使权重信息熵利用率达到信息论最优，但反量化计算开销高于 AWQ/EXL2。",
+    "prerequisites": [
+      "QLoRA",
+      "Quantization",
+      "AdamW"
+    ],
+    "relatedTerms": [
+      "Hugging Face",
+      "Unsloth",
+      "Post-Training Quantization"
+    ]
+  },
+  {
+    "id": "fp8-e4m3-e5m2",
+    "term": "FP8 E4M3 / E5M2",
+    "aliases": [
+      "E4M3",
+      "E5M2"
+    ],
+    "zhName": "FP8 两种浮点位宽格式",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "同样是 8 比特浮点，E4M3 尾数多、精度细，专门给前向权重和激活；E5M2 指数多、范围广，专门接住波动剧烈的反向梯度。",
+    "roleInAI": "NVIDIA Hopper/Blackwell 架构上实现大规模 FP8 训练与推理的底层数值标准。",
+    "analogy": "像两把同长度尺子：E4M3 刻度精细到毫米适合量精密零件，E5M2 量程超长适合测跨度极大的山谷高低差。",
+    "formalDefinition": "8 比特浮点数的两种主流位分配规范：E4M3（1 符号位+4 指数位+3 尾数位，高精度）与 E5M2（1+5+2，宽动态范围）。",
+    "mechanismIntuition": "前向用 E4M3 保证数值细腻度，反向梯度跨度极大容易下溢，因此用动态范围逼近 FP16 的 E5M2 兜底。",
+    "prerequisites": [
+      "FP8 Training",
+      "Mixed Precision Training"
+    ],
+    "relatedTerms": [
+      "Microscaling Format",
+      "FP4",
+      "Tensor Core"
+    ]
+  },
+  {
+    "id": "microscaling-format",
+    "term": "Microscaling Format",
+    "aliases": [
+      "OCP MX",
+      "MXFP6",
+      "MXINT8"
+    ],
+    "zhName": "微缩放低比特浮点标准",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "不再让一整张巨大矩阵共用一个缩放系数，而是每 32 个相邻数字就配一个专属共享指数，让 4-bit/6-bit/8-bit 也能稳稳扛住局部大值。",
+    "roleInAI": "由 AMD、Arm、Intel、Meta、Microsoft、NVIDIA 与 Qualcomm 联合制定的下一代 AI 硬件原生低比特标准。",
+    "analogy": "像给一队身高悬殊的人拍照，不强行用同一个焦距拍全队，而是按每 32 人一小组单独调最优缩放比例。",
+    "formalDefinition": "开放计算项目（OCP）定义的细粒度块浮点格式规范，为每组固定大小（通常 32 元素）的低比特元素附加一个 8 比特共享缩放指数。",
+    "mechanismIntuition": "大幅缓解了极低比特量化里的动态范围冲突，已被 NVIDIA Blackwell 等新一代芯片硬件原生支持。",
+    "prerequisites": [
+      "FP4",
+      "FP8 E4M3 / E5M2",
+      "Quantization"
+    ],
+    "relatedTerms": [
+      "FP8 Training",
+      "DeepGEMM",
+      "Tensor Core"
+    ]
+  },
+  {
+    "id": "compute-bound",
+    "term": "Compute-Bound",
+    "aliases": [
+      "Compute-Limited"
+    ],
+    "zhName": "计算受限",
+    "domain": "infra-systems",
+    "difficulty": "beginner",
+    "briefIntuition": "数据已经早早搬进芯片了，GPU 算力核心正 100% 满载狂算，这时候想更快只能换算力更强芯片、降精度或减少计算量。",
+    "roleInAI": "大批量训练与长上下文 Prefill 阶段的典型硬件运行状态，是算力利用率最划算的“甜蜜区”。",
+    "analogy": "像食材堆满案板，大厨已经双手翻飞炒到极限，再多雇传菜员也变快不了，只能加灶头或简化工序。",
+    "formalDefinition": "算子算术强度高于硬件 Roofline 拐点，整体执行时间主要由计算单元峰值吞吐而非内存带宽决定的性能状态。",
+    "mechanismIntuition": "在计算受限区间，开启 FP8/FP4 Tensor Core 或稀疏剪枝能直接带来线性端到端提速。",
+    "prerequisites": [
+      "Roofline Model",
+      "Arithmetic Intensity"
+    ],
+    "relatedTerms": [
+      "Memory-Bandwidth Bound",
+      "Prefill Phase",
+      "Tensor Core"
+    ]
+  },
+  {
+    "id": "memory-bandwidth-bound",
+    "term": "Memory-Bandwidth Bound",
+    "aliases": [
+      "Memory-Bound",
+      "Bandwidth-Bound"
+    ],
+    "zhName": "显存带宽受限",
+    "domain": "infra-systems",
+    "difficulty": "beginner",
+    "briefIntuition": "GPU 算力核心大部分时间都在发呆等数据，时间全花在把庞大的模型权重和 KV Cache 从显存搬进芯片的路上。",
+    "roleInAI": "解释为什么单用户 LLM 解码速度主要看显卡显存带宽（HBM TB/s）而不是峰值 TFLOPS 的核心物理规律。",
+    "analogy": "像顶级大厨三秒就能炒完一盘菜，却要苦等一分钟才有人从仓库搬来一棵白菜，大厨 95% 时间在干瞪眼。",
+    "formalDefinition": "算子算术强度低于硬件 Roofline 拐点，执行耗时由 HBM 访存带宽而非计算吞吐主导的性能状态。",
+    "mechanismIntuition": "解法主要有四条：增大 Batch Size（Continuous Batching）、压缩搬运字节数（权重量化/KV 量化）、算子融合（省中间读写）以及推测解码。",
+    "prerequisites": [
+      "Roofline Model",
+      "HBM",
+      "Decode Phase"
+    ],
+    "relatedTerms": [
+      "Compute-Bound",
+      "Kernel Fusion",
+      "Speculative Decoding"
+    ]
+  },
+  {
+    "id": "tensor-core",
+    "term": "Tensor Core",
+    "aliases": [
+      "Matrix Engine",
+      "Tensor Cores"
+    ],
+    "zhName": "张量核心",
+    "domain": "infra-systems",
+    "difficulty": "beginner",
+    "briefIntuition": "现代 GPU 芯片上专门为“小矩阵乘加”硬造的超级加速引擎，一个时钟周期就能一口气吞掉整块矩阵乘积，比普通通用核心快一个数量级。",
+    "roleInAI": "支撑 Transformer 训练与低比特（BF16/FP8/FP4）推理爆发式算力增长的物理基石。",
+    "analogy": "像算盘上的普通算珠一次只能拨一个数，而张量核心是一台按下回车整张乘法表瞬间出结果的专用冲压机。",
+    "formalDefinition": "GPU 流多处理器内专用于混合精度小矩阵乘累加（D = A×B + C）指令的硬件加速单元。",
+    "mechanismIntuition": "Tensor Core 对矩阵维度对齐（如 8/16 的倍数）和数据布局极其挑剔，未对齐的张量会悄悄退化回慢速 CUDA Core。",
+    "prerequisites": [
+      "CUDA",
+      "Mixed Precision Training"
+    ],
+    "relatedTerms": [
+      "CUTLASS",
+      "cuBLAS",
+      "FP8 E4M3 / E5M2"
+    ]
+  },
+  {
+    "id": "gpu-warp",
+    "term": "GPU Warp",
+    "aliases": [
+      "CUDA Warp",
+      "Warp Specialization"
+    ],
+    "zhName": "GPU 线程束",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "NVIDIA GPU 调度的最小步调一致小队——32 个线程必须排成方阵同时执行同一条指令，谁搞分支掉队大家就得轮流等。",
+    "roleInAI": "理解 GPU 并行编程、FlashAttention-3 的“生产-消费线程束分工（Warp Specialization）”的必知底层概念。",
+    "analogy": "像 32 人同划一条龙舟，所有人齐声喊号同步落桨速度最快；要是左舷想直行右舷想转弯，船速瞬间大跌。",
+    "formalDefinition": "NVIDIA GPU 流多处理器以 SIMT（单指令多线程）模式同步调度和执行的一组 32 个线程单元。",
+    "mechanismIntuition": "Hopper/Blackwell 高性能内核广泛采用 Warp Specialization：派专门的 Producer Warp 只管异步搬数据，Consumer Warp 专心喂 Tensor Core。",
+    "prerequisites": [
+      "CUDA",
+      "SRAM"
+    ],
+    "relatedTerms": [
+      "FlashAttention-3",
+      "GPU Occupancy",
+      "Register File"
+    ]
+  },
+  {
+    "id": "register-file",
+    "term": "Register File",
+    "aliases": [
+      "GPU Registers",
+      "Register Spilling"
+    ],
+    "zhName": "片上寄存器堆",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "离 GPU 计算核心最近、速度最快但空间最金贵的私人小口袋，每个线程手里攥着的临时变量都放在这里。",
+    "roleInAI": "写高效 CUDA/Triton 算子时决定并行度与是否触发灾难性“寄存器溢出（Register Spilling）”的关键瓶颈。",
+    "analogy": "像木匠腰间工具袋，顺手一摸就能拿出来用；但如果工具塞太多兜里装不下，就得反复跑回远处的工具箱取，效率暴跌。",
+    "formalDefinition": "位于 GPU 流多处理器内部、为活跃线程提供单周期超低延迟私有存储的高速静态存储阵列。",
+    "mechanismIntuition": "单个线程占用寄存器过多会压低同一 SM 上可驻留的线程束数量（Occupancy），甚至溢出到本地显存造成严重减速。",
+    "prerequisites": [
+      "CUDA",
+      "SRAM",
+      "GPU Warp"
+    ],
+    "relatedTerms": [
+      "GPU Occupancy",
+      "Coalesced Memory Access",
+      "Bank Conflict"
+    ]
+  },
+  {
+    "id": "gpu-occupancy",
+    "term": "GPU Occupancy",
+    "aliases": [
+      "SM Occupancy"
+    ],
+    "zhName": "GPU 线程占用率",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "metricDirection": "higher",
+    "briefIntuition": "芯片每个计算核心上实际同时挂着的活跃线程束，占硬件理论最大容量的百分比；充足的占用率有助于藏住访存等待时间。",
+    "roleInAI": "性能分析器（Nsight Compute）诊断算子为什么跑不满 GPU 的常见核心指标。",
+    "analogy": "像象棋大师同时下车轮战：如果盘数够多，A 桌对手思考时大师立刻去走 B 桌，完全不浪费时间。",
+    "formalDefinition": "GPU 单个流多处理器（SM）上当前并发驻留的活跃 Warp 数与硬件最大支持 Warp 数之比。",
+    "mechanismIntuition": "常见误区：并不是 Occupancy 盲目拉到 100% 就最快，有时适当多用寄存器/共享内存以减少 HBM 访存反而跑得更快。",
+    "prerequisites": [
+      "GPU Warp",
+      "Register File",
+      "SRAM"
+    ],
+    "relatedTerms": [
+      "Model FLOPs Utilization",
+      "Roofline Model",
+      "CUDA"
+    ]
+  },
+  {
+    "id": "coalesced-memory-access",
+    "term": "Coalesced Memory Access",
+    "aliases": [
+      "Memory Coalescing"
+    ],
+    "zhName": "合并访存",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "一个线程束里 32 个线程如果去读显存里紧挨着的连续地址，硬件就会把它们合并成一趟大卡车一次拉回，否则要分 32 趟小车白白浪费带宽。",
+    "roleInAI": "编写 CUDA/Triton 自定义算子（如 RoPE、Softmax、量化反量化）时最基本却最致命的带宽优化原则。",
+    "analogy": "像同宿舍 32 个人在同一家超市买了相邻货架的东西，派一辆货车一趟拉齐，比各自叫 32 趟跑腿省时十倍。",
+    "formalDefinition": "同一 Warp 内相邻线程访问全局显存中连续对齐地址时，由内存控制器合并为最少次数宽事务传输的硬件访问模式。",
+    "mechanismIntuition": "张量在内存中是行优先还是列优先（Contiguous）直接决定能否触发合并访存，转置后常需调整访存轴。",
+    "prerequisites": [
+      "GPU Warp",
+      "HBM",
+      "CUDA"
+    ],
+    "relatedTerms": [
+      "Bank Conflict",
+      "Memory-Bandwidth Bound",
+      "OpenAI Triton"
+    ]
+  },
+  {
+    "id": "bank-conflict",
+    "term": "Bank Conflict",
+    "aliases": [
+      "Shared Memory Bank Conflict"
+    ],
+    "zhName": "共享内存存储体冲突",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "片上共享内存（SRAM）被划成 32 个并行收银口（Bank）；如果多个线程同时挤向同一个收银口取不同地址的数据，就只能排队串行变慢。",
+    "roleInAI": "手调 FlashAttention 与矩阵转置内核时通过 Swizzling（交错排布）必须消除的片上带宽瓶颈。",
+    "analogy": "像超市开了 32 个收银台，结果 32 个顾客偏偏全挤在 1 号台排队结账，另外 31 个收银员闲得发慌。",
+    "formalDefinition": "同一 Warp 内多个线程同时访问 GPU 共享内存中映射到同一存储体（Bank）的不同地址，导致硬件被迫串行化内存事务的现象。",
+    "mechanismIntuition": "工程上常用 Padding 填充或异或 Swizzle 索引映射把原本撞车的列访问均匀打散到 32 个 Bank 中。",
+    "prerequisites": [
+      "SRAM",
+      "GPU Warp",
+      "CUDA"
+    ],
+    "relatedTerms": [
+      "Coalesced Memory Access",
+      "CUTLASS",
+      "FlashAttention-2"
+    ]
+  },
+  {
+    "id": "reduce-scatter",
+    "term": "Reduce-Scatter",
+    "aliases": [
+      "ReduceScatter"
+    ],
+    "zhName": "规约分散通信",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "多张显卡先把各自手里完整的梯度加总，再把汇总结果平均切块分摊，每张卡只留自己负责的那一小段。",
+    "roleInAI": "ZeRO、FSDP 与张量序列并行（Sequence Parallelism）中替代完整 All-Reduce、精准省显存的核心集合通信原语。",
+    "analogy": "像 8 个分店把全部 8 类商品的销量先汇总算总账，然后每人只领走自己分管那 1 类商品的总报表归档。",
+    "formalDefinition": "在多卡之间按元素执行规约运算（如求和）并将结果按分片均匀分发到各个进程（每个进程获得 1/N 结果）的集合通信操作。",
+    "mechanismIntuition": "标准的 Ring All-Reduce 本质上就是先做一次 Reduce-Scatter，再做一次 All-Gather；ZeRO/FSDP 巧妙把两步拆开插进前向和反向中。",
+    "prerequisites": [
+      "All-Reduce",
+      "FSDP",
+      "ZeRO"
+    ],
+    "relatedTerms": [
+      "All-Gather",
+      "Ring All-Reduce",
+      "NCCL"
+    ]
+  },
+  {
+    "id": "all-gather",
+    "term": "All-Gather",
+    "aliases": [
+      "AllGather"
+    ],
+    "zhName": "全收集通信",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "每张显卡原本只存了一小块参数分片，开算前大家互相广播拼齐，瞬间让每张卡手里都凑出这一层的完整权重。",
+    "roleInAI": "ZeRO-3、FSDP 前向/反向计算前按需拼装参数，以及张量并行还原完整激活的核心集合通信原语。",
+    "analogy": "像 8 个人每人只背了一段演讲稿，上台前互相传抄一遍，让每个人手里都有完整版讲稿。",
+    "formalDefinition": "收集各参与进程的局部分片并拼接成完整张量、使每个进程均获得全部完整数据的集合通信操作。",
+    "mechanismIntuition": "在 FSDP 中通常通过预取（Prefetch）把下一层的 All-Gather 通信藏在当前层的计算时间后面，实现通信计算重叠。",
+    "prerequisites": [
+      "FSDP",
+      "ZeRO",
+      "NCCL"
+    ],
+    "relatedTerms": [
+      "Reduce-Scatter",
+      "All-Reduce",
+      "Ring All-Reduce"
+    ]
+  },
+  {
+    "id": "ring-all-reduce",
+    "term": "Ring All-Reduce",
+    "aliases": [
+      "Bandwidth-Optimal All-Reduce"
+    ],
+    "zhName": "环形全规约算法",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "把所有 GPU 首尾连成一个圆环，大家把梯度切块像接力棒一样沿着圆环传递汇总，卡数再多每张卡的通信总量也几乎不涨。",
+    "roleInAI": "让分布式数据并行从几张卡扩展到数千张卡而不被中心参数服务器打爆的经典通信算法。",
+    "analogy": "像围坐圆桌的 100 个人同时把各自那一份账本往右手边传，绕两圈后每个人都拿到了全桌总账，完全不堵车。",
+    "formalDefinition": "将 N 个节点组织为逻辑环，分阶段执行散射规约与全收集以达到带宽最优（每节点收发约 2(N-1)/N 倍数据量）的 All-Reduce 算法。",
+    "mechanismIntuition": "带宽利用率随节点数趋近恒定，但步数与 N 成正比，因此在超大规模集群中小消息常改用 Tree All-Reduce 降低延迟。",
+    "prerequisites": [
+      "All-Reduce",
+      "Data Parallelism",
+      "NCCL"
+    ],
+    "relatedTerms": [
+      "Reduce-Scatter",
+      "All-Gather",
+      "Ring Attention"
+    ]
+  },
+  {
+    "id": "zero-bubble-pipeline-parallelism",
+    "term": "Zero-Bubble Pipeline Parallelism",
+    "aliases": [
+      "Zero-Bubble PP",
+      "ZB-H1"
+    ],
+    "zhName": "零气泡流水线并行",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "把反向传播精细拆成“算激活梯度（B）”和“算权重梯度（W）”两段，把不着急的 W 塞进流水线原本干等的空隙里，彻底消灭 GPU 闲置气泡。",
+    "roleInAI": "大幅提升千亿级大模型多机多卡流水线并行算力利用率（MFU）的经典调度突破，也启发了 DeepSeek DualPipe。",
+    "analogy": "像厨师等烤箱预热的几分钟空档顺手把待会儿要用的配菜切好，把流水线上原本发呆的时间全填满。",
+    "formalDefinition": "将反向传播解耦为输入梯度计算与参数梯度计算两个独立任务，通过精细重排调度填补流水线空闲气泡（Bubble）的并行算法。",
+    "mechanismIntuition": "因为权重梯度 W 并不阻塞上游流水线阶段的反向传播，可灵活延后调度，在理论上把流水线气泡压到接近零。",
+    "prerequisites": [
+      "Pipeline Parallelism",
+      "Backpropagation",
+      "Model FLOPs Utilization"
+    ],
+    "relatedTerms": [
+      "1F1B Schedule",
+      "DualPipe",
+      "3D Parallelism"
+    ]
+  },
+  {
+    "id": "1f1b-schedule",
+    "term": "1F1B Schedule",
+    "aliases": [
+      "One Forward One Backward",
+      "Interleaved 1F1B"
+    ],
+    "zhName": "1F1B 交替流水线调度",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "不等整批所有微批次都跑完前向才开始反向，而是稳态下每跑完 1 个前向立刻接 1 个反向，把积压的激活显存早早释放掉。",
+    "roleInAI": "Megatron-LM 与 DeepSpeed 流水线并行中既控显存又压气泡的标准经典调度策略。",
+    "analogy": "像洗碗时不等 20 个盘子全洗完才一起擦干堆满水槽，而是洗一个就擦干收一个，台面永远整洁够用。",
+    "formalDefinition": "在流水线并行稳态阶段交替执行一个微批次前向传播（1F）与一个微批次反向传播（1B）以约束峰值激活内存的调度策略。",
+    "mechanismIntuition": "进阶版 Interleaved 1F1B 给每张卡分配多个非连续虚拟阶段，进一步把流水线气泡缩小为原来的 1/v。",
+    "prerequisites": [
+      "Pipeline Parallelism",
+      "Megatron-LM"
+    ],
+    "relatedTerms": [
+      "Zero-Bubble Pipeline Parallelism",
+      "DualPipe",
+      "Gradient Accumulation"
+    ]
+  },
+  {
+    "id": "activation-offloading",
+    "term": "Activation Offloading",
+    "aliases": [
+      "CPU Offloading",
+      "Optimizer State Offloading"
+    ],
+    "zhName": "激活与状态卸载至内存",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "显存塞不下超长上下文或超大模型的中间激活与优化器状态时，趁 GPU 计算间隙偷偷挪到便宜的大容量 CPU 内存里，反向传播快用到前再提前搬回来。",
+    "roleInAI": "在有限显存集群上训练超长序列（如百万上下文）或低成本微调大模型的实用扩容手段。",
+    "analogy": "像小工作台摆不下整批半成品，做完一件先暂存到旁边的超大货架，等下一道工序要组装前提前一秒取回来。",
+    "formalDefinition": "通过异步 PCIe/NVLink DMA 传输将前向中间激活、优化器状态或参数临时卸载至主机 CPU 内存并在反向计算前预取回 GPU 显存的技术。",
+    "mechanismIntuition": "与重计算（Gradient Checkpointing）相比用传输带宽换算力；只要传输时间能藏在计算时间里就能几乎零掉速。",
+    "prerequisites": [
+      "Gradient Checkpointing",
+      "ZeRO",
+      "HBM"
+    ],
+    "relatedTerms": [
+      "Selective Activation Recomputation",
+      "KV Cache Offloading",
+      "FSDP"
+    ]
+  },
+  {
+    "id": "selective-activation-recomputation",
+    "term": "Selective Activation Recomputation",
+    "aliases": [
+      "Selective Checkpointing"
+    ],
+    "zhName": "选择性激活重计算",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "全量重计算太费算力，不如精明一点：只把最占显存又极便宜重算的 Softmax、Dropout 等中间激活扔掉重算，把昂贵的矩阵乘结果好好留着。",
+    "roleInAI": "Megatron-LM 等大规模预训练框架标配的显存-算力最优折中策略，以极小算力代价砍掉大半激活显存。",
+    "analogy": "像搬家时把占体积却几块钱就能重买的大纸箱全扔了，只把小巧贵重的精密仪器原样带走。",
+    "formalDefinition": "仅对显存占用大但重算 FLOPs 低的注意力内部算子放弃保存中间激活并在反向传播时重新计算、同时保留高算力线性层激活的梯度检查点优化。",
+    "mechanismIntuition": "相比全层重计算约 33% 的额外耗时，选择性重计算往往只需不到 5% 额外算力就能省下 70% 左右的激活显存。",
+    "prerequisites": [
+      "Gradient Checkpointing",
+      "Megatron-LM"
+    ],
+    "relatedTerms": [
+      "Activation Offloading",
+      "Peak Memory",
+      "Model FLOPs Utilization"
+    ]
+  },
+  {
+    "id": "hybrid-sharded-data-parallel",
+    "term": "Hybrid Sharded Data Parallel",
+    "aliases": [
+      "HSDP"
+    ],
+    "zhName": "混合分片数据并行",
+    "domain": "infra-systems",
+    "difficulty": "intermediate",
+    "briefIntuition": "节点内部 8 张卡走超快 NVLink 做参数全分片省显存，节点之间慢速网卡只做传统数据并行同步梯度，扬长避短不把慢网打爆。",
+    "roleInAI": "PyTorch FSDP 在多机大规模训练集群上的标准生产拓扑，兼顾省显存与高扩展效率。",
+    "analogy": "像每个 8 人本地小组内实时共享工具箱，不同城市的组之间只在每天收工时汇总一次成果，省去跨城频繁寄快递。",
+    "formalDefinition": "在机内高速互联域执行 FSDP 全参数分片、在机间跨节点维度执行数据并行权重复制与梯度同步的两级混合并行策略。",
+    "mechanismIntuition": "大幅减少跨机 All-Gather 通信频次，特别适合机间带宽明显弱于机内 NVLink 的常见云端 GPU 集群。",
+    "prerequisites": [
+      "FSDP",
+      "Data Parallelism",
+      "NVLink"
+    ],
+    "relatedTerms": [
+      "3D Parallelism",
+      "All-Gather",
+      "Reduce-Scatter"
+    ]
+  },
+  {
+    "id": "asynchronous-rl-training",
+    "term": "Asynchronous RL Training",
+    "aliases": [
+      "Async RL",
+      "Disaggregated RL Rollout"
+    ],
+    "zhName": "异步强化学习训练架构",
+    "domain": "infra-systems",
+    "difficulty": "frontier",
+    "briefIntuition": "不再让所有显卡苦等那一条最慢的 32K 长思维链生成完才开始更新模型，而是把“推理采样集群”和“梯度训练集群”解耦流水线异步跑。",
+    "roleInAI": "2025–2026 年大规模 Reasoning/Agentic RL（如 veRL、AReaL、OpenRLHF）突破长尾 Rollout 拖慢训练瓶颈的核心系统架构。",
+    "analogy": "像新闻采编把前线记者发稿和后方编辑排版分开异步进行，不等最偏远那位记者回来再动工，整条生产线永不停转。",
+    "formalDefinition": "将策略推理采样（Rollout）与策略参数更新（Training）解耦在独立或异步流水资源上执行，并通过重要性采样修正轻微策略陈旧度（Off-Policy Staleness）的大规模 RL 系统架构。",
+    "mechanismIntuition": "长思考与多轮 Agent 工具调用的轨迹长度方差极大，同步 RL 往往 70% GPU 时间都在等长尾样本；异步架构可把吞吐提升数倍。",
+    "prerequisites": [
+      "veRL",
+      "OpenRLHF",
+      "Agentic RL"
+    ],
+    "relatedTerms": [
+      "Disaggregated Prefill",
+      "CISPO",
+      "Off-Policy RL"
+    ]
   }
 ]

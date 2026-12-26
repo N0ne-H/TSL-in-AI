@@ -2,7 +2,9 @@
   {
     "id": "vision-transformer",
     "term": "Vision Transformer",
-    "aliases": ["ViT"],
+    "aliases": [
+      "ViT"
+    ],
     "zhName": "视觉 Transformer",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -11,13 +13,23 @@
     "analogy": "像把一幅拼图拆成整齐的小方格排成一排，让模型用读句子的方式理解整幅画面。",
     "formalDefinition": "将图像划分为固定非重叠图块，经线性投影并叠加位置编码后输入标准 Transformer 编码器提取全局表征的架构。",
     "mechanismIntuition": "相比卷积网络天生只看局部邻域，ViT 在浅层即可建立全局长距离关联。",
-    "prerequisites": ["Self-Attention", "Embedding"],
-    "relatedTerms": ["Dynamic Resolution", "Native Resolution ViT", "DINOv2"]
+    "prerequisites": [
+      "Self-Attention",
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "Dynamic Resolution",
+      "Native Resolution ViT",
+      "DINOv2"
+    ]
   },
   {
     "id": "cnn",
     "term": "Convolutional Neural Network",
-    "aliases": ["CNN", "ConvNet"],
+    "aliases": [
+      "CNN",
+      "ConvNet"
+    ],
     "zhName": "卷积神经网络",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -26,12 +38,18 @@
     "analogy": "像拿印着不同形状轮廓的小透明模具贴在照片上一格格比对哪里匹配。",
     "formalDefinition": "利用局部连接、权重共享卷积核与池化降采样逐层抽取空间层次特征的神经网络架构。",
     "mechanismIntuition": "具备强平移等变性与局部归纳偏置，小数据上比 ViT 更好训。",
-    "relatedTerms": ["Convolution", "ResNet", "Vision Transformer"]
+    "relatedTerms": [
+      "Convolution",
+      "ResNet",
+      "Vision Transformer"
+    ]
   },
   {
     "id": "convolution",
     "term": "Convolution",
-    "aliases": ["2D Convolution"],
+    "aliases": [
+      "2D Convolution"
+    ],
     "zhName": "卷积运算",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -40,12 +58,18 @@
     "analogy": "像拿一把固定大小的手电筒扫过整幅画，亮得最耀眼的地方就是它专门寻找的那种纹路。",
     "formalDefinition": "利用小型可学习权重核在输入特征图上滑动执行局部内积以生成特征图的线性平移等变算子。",
     "mechanismIntuition": "输出尺寸受卷积核大小、步长（Stride）和填充（Padding）共同决定。",
-    "relatedTerms": ["Convolutional Neural Network", "Stride", "Padding"]
+    "relatedTerms": [
+      "Convolutional Neural Network",
+      "Stride",
+      "Padding"
+    ]
   },
   {
     "id": "receptive-field",
     "term": "Receptive Field",
-    "aliases": ["Effective Receptive Field"],
+    "aliases": [
+      "Effective Receptive Field"
+    ],
     "zhName": "感受野",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -54,13 +78,21 @@
     "analogy": "像看壁画：站得很近只看到一片瓷砖（小感受野），退后十米才能看全整幅山水（大感受野）。",
     "formalDefinition": "输出特征图上某一像素点激活值所依赖的输入图像空间区域范围。",
     "mechanismIntuition": "有效感受野通常呈中心高斯分布，显著小于理论感受野；ViT 自注意力第一层即全局感受野。",
-    "prerequisites": ["Convolution"],
-    "relatedTerms": ["Feature Pyramid Network", "Vision Transformer"]
+    "prerequisites": [
+      "Convolution"
+    ],
+    "relatedTerms": [
+      "Feature Pyramid Network",
+      "Vision Transformer"
+    ]
   },
   {
     "id": "pooling-layer",
     "term": "Pooling Layer",
-    "aliases": ["Max Pooling", "Average Pooling"],
+    "aliases": [
+      "Max Pooling",
+      "Average Pooling"
+    ],
     "zhName": "池化层",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -69,12 +101,17 @@
     "analogy": "像把高清马赛克每四个像素取最醒目的颜色合并成一格。",
     "formalDefinition": "在局部空间窗口内执行聚合（最大/平均）降采样的无参数空间压缩层。",
     "mechanismIntuition": "过度池化会丢失精细空间定位信息。",
-    "relatedTerms": ["Feature Map", "Patch Merging"]
+    "relatedTerms": [
+      "Feature Map",
+      "Patch Merging"
+    ]
   },
   {
     "id": "resnet",
     "term": "ResNet",
-    "aliases": ["Residual Network"],
+    "aliases": [
+      "Residual Network"
+    ],
     "zhName": "残差网络",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -83,13 +120,21 @@
     "analogy": "像盖百层摩天大楼装了直达电梯，楼顶指令一秒直达底层不用爬楼梯。",
     "formalDefinition": "通过恒等跳跃连接构建残差块 y = x + F(x) 以缓解深层网络退化与梯度消失的 CNN 架构。",
     "mechanismIntuition": "ResNet-50 至今仍是视觉检测、多模态实验与消融对照的常青树基线。",
-    "prerequisites": ["Residual Connection", "Convolutional Neural Network"],
-    "relatedTerms": ["Batch Normalization", "Bottleneck Layer"]
+    "prerequisites": [
+      "Residual Connection",
+      "Convolutional Neural Network"
+    ],
+    "relatedTerms": [
+      "Batch Normalization",
+      "Bottleneck Layer"
+    ]
   },
   {
     "id": "u-net",
     "term": "U-Net",
-    "aliases": ["UNet"],
+    "aliases": [
+      "UNet"
+    ],
     "zhName": "U 型编码解码网络",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -98,12 +143,18 @@
     "analogy": "像画师先退远看清整体比例（下采样），再走近对照原本底稿（跳跃连接）逐像素描细线（上采样）。",
     "formalDefinition": "由对称收缩路径（编码器）、扩张路径（解码器）及跨尺度特征拼接跳跃连接组成的 U 形架构。",
     "mechanismIntuition": "完美兼顾高层语义与像素级边界精准定位。",
-    "relatedTerms": ["Semantic Segmentation", "Diffusion Model", "Feature Pyramid Network"]
+    "relatedTerms": [
+      "Semantic Segmentation",
+      "Diffusion Model",
+      "Feature Pyramid Network"
+    ]
   },
   {
     "id": "feature-pyramid-network",
     "term": "Feature Pyramid Network",
-    "aliases": ["FPN"],
+    "aliases": [
+      "FPN"
+    ],
     "zhName": "特征金字塔网络",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -112,13 +163,21 @@
     "analogy": "像把全景图、街区图和街道细节图叠成多层透明片一起查。",
     "formalDefinition": "通过自顶向下路径与横向连接融合多尺度骨干特征图以均衡各尺寸检测能力的网络设计。",
     "mechanismIntuition": "浅层高分辨率抓小目标，深层强语义抓大目标。",
-    "prerequisites": ["Convolutional Neural Network", "Feature Map"],
-    "relatedTerms": ["Object Detection", "Receptive Field"]
+    "prerequisites": [
+      "Convolutional Neural Network",
+      "Feature Map"
+    ],
+    "relatedTerms": [
+      "Object Detection",
+      "Receptive Field"
+    ]
   },
   {
     "id": "detr",
     "term": "DETR",
-    "aliases": ["Detection Transformer"],
+    "aliases": [
+      "Detection Transformer"
+    ],
     "zhName": "端到端检测 Transformer",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -127,13 +186,22 @@
     "analogy": "像派 100 个巡逻员进广场，每人领一个不重复的物体汇报位置，完事直接交表。",
     "formalDefinition": "利用 Transformer 编解码器与可学习对象查询、结合匈牙利二分图匹配损失执行集合预测的检测器。",
     "mechanismIntuition": "彻底无需 NMS 后处理，启发了后续大量开放词汇检测和 Q-Former 查询思想。",
-    "prerequisites": ["Transformer", "Object Detection"],
-    "relatedTerms": ["Non-Maximum Suppression", "Open-Vocabulary Detection", "Q-Former"]
+    "prerequisites": [
+      "Transformer",
+      "Object Detection"
+    ],
+    "relatedTerms": [
+      "Non-Maximum Suppression",
+      "Open-Vocabulary Detection",
+      "Q-Former"
+    ]
   },
   {
     "id": "segment-anything-model",
     "term": "Segment Anything Model",
-    "aliases": ["SAM"],
+    "aliases": [
+      "SAM"
+    ],
     "zhName": "分割一切基础模型",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -142,12 +210,18 @@
     "analogy": "像一把开了外挂的智能 Photoshop 魔棒，一戳就能沿毛边精准抠图。",
     "formalDefinition": "支持点、框、掩码与文本提示的零样本可提示通用图像/视频分割基础模型。",
     "mechanismIntuition": "轻量掩码解码器与重量级图像编码器解耦，使交互点选响应极其流畅。",
-    "relatedTerms": ["Set-of-Mark", "Instance Segmentation", "Visual Prompting"]
+    "relatedTerms": [
+      "Set-of-Mark",
+      "Instance Segmentation",
+      "Visual Prompting"
+    ]
   },
   {
     "id": "object-detection",
     "term": "Object Detection",
-    "aliases": ["Bounding Box Detection"],
+    "aliases": [
+      "Bounding Box Detection"
+    ],
     "zhName": "目标检测",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -156,12 +230,18 @@
     "analogy": "像老师检查图画，让你一边写出“猫、球、椅子”，一边分别拿方框圈出来。",
     "formalDefinition": "在图像中同时定位并分类所有预定义（或开放词汇）目标实例边界框的计算机视觉任务。",
     "mechanismIntuition": "经典评价指标为 mAP，后处理常用 NMS。",
-    "relatedTerms": ["Intersection over Union", "Mean Average Precision", "DETR"]
+    "relatedTerms": [
+      "Intersection over Union",
+      "Mean Average Precision",
+      "DETR"
+    ]
   },
   {
     "id": "semantic-segmentation",
     "term": "Semantic Segmentation",
-    "aliases": ["Pixel-Level Segmentation"],
+    "aliases": [
+      "Pixel-Level Segmentation"
+    ],
     "zhName": "语义分割",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -170,12 +250,18 @@
     "analogy": "像拿几种荧光笔把涂色本里所有“房子”全涂黄、所有“草坪”全涂绿。",
     "formalDefinition": "对图像中每个像素独立分配语义类别标签的密集预测任务。",
     "mechanismIntuition": "不区分同类不同个体；要区分个体请看实例分割。",
-    "relatedTerms": ["Instance Segmentation", "Panoptic Segmentation", "U-Net"]
+    "relatedTerms": [
+      "Instance Segmentation",
+      "Panoptic Segmentation",
+      "U-Net"
+    ]
   },
   {
     "id": "instance-segmentation",
     "term": "Instance Segmentation",
-    "aliases": ["Mask Segmentation"],
+    "aliases": [
+      "Mask Segmentation"
+    ],
     "zhName": "实例分割",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -184,12 +270,18 @@
     "analogy": "像剪贴画把合照里的每个人都沿衣服边缘分别剪成独立贴纸并编号。",
     "formalDefinition": "在像素级掩码精度的同时区分同一语义类别下不同独立物体个体的任务。",
     "mechanismIntuition": "SAM 是该领域最著名的通用可提示基础工具。",
-    "relatedTerms": ["Semantic Segmentation", "Panoptic Segmentation", "Segment Anything Model"]
+    "relatedTerms": [
+      "Semantic Segmentation",
+      "Panoptic Segmentation",
+      "Segment Anything Model"
+    ]
   },
   {
     "id": "panoptic-segmentation",
     "term": "Panoptic Segmentation",
-    "aliases": ["Unified Segmentation"],
+    "aliases": [
+      "Unified Segmentation"
+    ],
     "zhName": "全景分割",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -198,13 +290,21 @@
     "analogy": "像同时标清整张航拍图里的每条河每片林（不可数），以及每栋楼每辆车（可数）。",
     "formalDefinition": "为图像每个像素同时赋予语义类别与独立实例 ID（覆盖可数 things 与不可数 stuff）的统一分割任务。",
     "mechanismIntuition": "常采用 Mask2Former 等统一掩码查询 Transformer 解决。",
-    "prerequisites": ["Semantic Segmentation", "Instance Segmentation"],
-    "relatedTerms": ["Scene Graph"]
+    "prerequisites": [
+      "Semantic Segmentation",
+      "Instance Segmentation"
+    ],
+    "relatedTerms": [
+      "Scene Graph"
+    ]
   },
   {
     "id": "intersection-over-union",
     "term": "Intersection over Union",
-    "aliases": ["IoU", "Jaccard Index"],
+    "aliases": [
+      "IoU",
+      "Jaccard Index"
+    ],
     "zhName": "交并比",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -214,12 +314,18 @@
     "analogy": "像把两个半透明圆圈叠在一起，看交叠亮区占了整体阴影多大比例。",
     "formalDefinition": "衡量两个区域重合程度的指标：IoU(A,B) = |A ∩ B| / |A ∪ B|。",
     "mechanismIntuition": "检测常以 IoU ≥ 0.5 或 0.5:0.95 作为命中门槛。",
-    "relatedTerms": ["IoU Reward", "Mean Average Precision", "Non-Maximum Suppression"]
+    "relatedTerms": [
+      "IoU Reward",
+      "Mean Average Precision",
+      "Non-Maximum Suppression"
+    ]
   },
   {
     "id": "non-maximum-suppression",
     "term": "Non-Maximum Suppression",
-    "aliases": ["NMS"],
+    "aliases": [
+      "NMS"
+    ],
     "zhName": "非极大值抑制",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -228,13 +334,21 @@
     "analogy": "像同一件事收到五份几乎雷同的报告，只保留最权威那一份归档。",
     "formalDefinition": "按置信度排序候选框并迭代抑制与当前最高分框 IoU 超过阈值的重叠框的后处理算法。",
     "mechanismIntuition": "在极度拥挤场景容易误删紧挨着的真实目标；DETR 通过集合匹配省去了 NMS。",
-    "prerequisites": ["Intersection over Union", "Object Detection"],
-    "relatedTerms": ["DETR", "Mean Average Precision"]
+    "prerequisites": [
+      "Intersection over Union",
+      "Object Detection"
+    ],
+    "relatedTerms": [
+      "DETR",
+      "Mean Average Precision"
+    ]
   },
   {
     "id": "mean-average-precision",
     "term": "Mean Average Precision",
-    "aliases": ["mAP"],
+    "aliases": [
+      "mAP"
+    ],
     "zhName": "平均精度均值",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -244,13 +358,21 @@
     "analogy": "像综合语文数学英全部科目的命中率曲线下面积，取个整体平均成绩。",
     "formalDefinition": "在各类别及各 IoU 阈值下计算精确率-召回率曲线下面积（AP）后取均值的评价指标。",
     "mechanismIntuition": "COCO mAP 常用 0.50 到 0.95 步长 0.05 的平均阈值，严苛衡量定位精细度。",
-    "prerequisites": ["Precision", "Recall", "Intersection over Union"],
-    "relatedTerms": ["Object Detection"]
+    "prerequisites": [
+      "Precision",
+      "Recall",
+      "Intersection over Union"
+    ],
+    "relatedTerms": [
+      "Object Detection"
+    ]
   },
   {
     "id": "ocr",
     "term": "Optical Character Recognition",
-    "aliases": ["OCR"],
+    "aliases": [
+      "OCR"
+    ],
     "zhName": "光学字符识别",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -259,12 +381,18 @@
     "analogy": "像用手机扫一扫拍下纸质合同瞬间变成 Word 里的可复制文字。",
     "formalDefinition": "从图像像素中检测并识别文字行与字符内容及其空间坐标的技术。",
     "mechanismIntuition": "现代高分辨率 VLM 正逐步将 OCR 融合进端到端多模态推理中。",
-    "relatedTerms": ["Document Visual QA", "Dynamic Resolution", "Chart Understanding"]
+    "relatedTerms": [
+      "Document Visual QA",
+      "Dynamic Resolution",
+      "Chart Understanding"
+    ]
   },
   {
     "id": "optical-flow",
     "term": "Optical Flow",
-    "aliases": ["Motion Flow"],
+    "aliases": [
+      "Motion Flow"
+    ],
     "zhName": "光流",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -273,12 +401,17 @@
     "analogy": "像长时间曝光看车流，每颗车灯拖出一条指明运动方向与快慢的光线尾巴。",
     "formalDefinition": "描述连续视频帧之间图像亮度模式表观二维像素位移速度场的向量表示。",
     "mechanismIntuition": "只反映表观运动（光照突变有时也会干扰真实运动判断）。",
-    "relatedTerms": ["Spatio-Temporal Reasoning", "Depth Estimation"]
+    "relatedTerms": [
+      "Spatio-Temporal Reasoning",
+      "Depth Estimation"
+    ]
   },
   {
     "id": "depth-estimation",
     "term": "Depth Estimation",
-    "aliases": ["Monocular Depth"],
+    "aliases": [
+      "Monocular Depth"
+    ],
     "zhName": "深度估计",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -287,12 +420,19 @@
     "analogy": "像人闭上一只眼睛依然能靠透视大小、遮挡和模糊度大概估出哪辆车离得近。",
     "formalDefinition": "从单张（单目）或多张（双目/立体）图像预测每像素距相机光心距离图的几何视觉任务。",
     "mechanismIntuition": "单目深度本质存在绝对尺度模糊，前沿模型常通过大规模相对深度预训练泛化。",
-    "relatedTerms": ["Depth-Aware Reasoning", "Spatial Reasoning", "3D Spatial Understanding"]
+    "relatedTerms": [
+      "Depth-Aware Reasoning",
+      "Spatial Reasoning",
+      "3D Spatial Understanding"
+    ]
   },
   {
     "id": "pose-estimation",
     "term": "Pose Estimation",
-    "aliases": ["Keypoint Estimation", "6D Pose"],
+    "aliases": [
+      "Keypoint Estimation",
+      "6D Pose"
+    ],
     "zhName": "姿态估计",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -301,12 +441,17 @@
     "analogy": "像给舞蹈演员贴上反光点捕捉出流畅的数字骨架动作。",
     "formalDefinition": "定位人体/动物二维或三维解剖关键点或估算刚体六自由度位姿（旋转+平移）的任务。",
     "mechanismIntuition": "与视觉推理结合可精细分析人物朝向与目光关注点。",
-    "relatedTerms": ["ControlNet", "Visual Affordance"]
+    "relatedTerms": [
+      "ControlNet",
+      "Visual Affordance"
+    ]
   },
   {
     "id": "nerf",
     "term": "Neural Radiance Fields",
-    "aliases": ["NeRF"],
+    "aliases": [
+      "NeRF"
+    ],
     "zhName": "神经辐射场",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -315,12 +460,17 @@
     "analogy": "不用存几千万个三角面片模型，而是训练一位神奇画家记住“站这儿朝那边看是什么颜色”。",
     "formalDefinition": "用 MLP 隐式拟合三维空间坐标与视角方向到体密度与颜色的映射，并经体渲染合成图像的表示方法。",
     "mechanismIntuition": "画质极佳但渲染相对较慢，实时场景中常被 3D 高斯泼溅取代。",
-    "relatedTerms": ["3D Gaussian Splatting", "3D Spatial Understanding"]
+    "relatedTerms": [
+      "3D Gaussian Splatting",
+      "3D Spatial Understanding"
+    ]
   },
   {
     "id": "3d-gaussian-splatting",
     "term": "3D Gaussian Splatting",
-    "aliases": ["3DGS"],
+    "aliases": [
+      "3DGS"
+    ],
     "zhName": "3D 高斯泼溅",
     "domain": "cv-classic-ml",
     "difficulty": "frontier",
@@ -329,12 +479,18 @@
     "analogy": "像用无数颗颜色、大小、角度各不相同的彩色棉花糖悬浮拼出一整座雕塑。",
     "formalDefinition": "以各向异性三维高斯椭球集合显式表达场景几何与外观，并通过可微光栅化实时泼溅渲染的方法。",
     "mechanismIntuition": "比 NeRF 渲染快数十至数百倍且更易编辑与接入物理仿真。",
-    "relatedTerms": ["Neural Radiance Fields", "3D Spatial Understanding"]
+    "relatedTerms": [
+      "Neural Radiance Fields",
+      "3D Spatial Understanding"
+    ]
   },
   {
     "id": "saliency-map",
     "term": "Saliency Map",
-    "aliases": ["Attribution Map", "Grad-CAM"],
+    "aliases": [
+      "Attribution Map",
+      "Grad-CAM"
+    ],
     "zhName": "显著性热力图",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -343,12 +499,17 @@
     "analogy": "像眼动追踪热力图，看一眼就知道读者盯着海报上的哪句话看最久。",
     "formalDefinition": "衡量输入像素或区域对模型特定类别预测贡献强度的二维可视化归因热图。",
     "mechanismIntuition": "常基于梯度（如 Grad-CAM）或注意力权重生成，有助于诊断视觉偏置。",
-    "relatedTerms": ["Visual Faithfulness", "Feature Map"]
+    "relatedTerms": [
+      "Visual Faithfulness",
+      "Feature Map"
+    ]
   },
   {
     "id": "feature-map",
     "term": "Feature Map",
-    "aliases": ["Activation Map"],
+    "aliases": [
+      "Activation Map"
+    ],
     "zhName": "特征图",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -357,13 +518,21 @@
     "analogy": "一张地图拆成多张图层：一张专标红绿灯位置，一张专标横线边缘，一张专标圆轮子。",
     "formalDefinition": "输入经某一层卷积核变换并激活后输出的多通道空间二维张量（H×W×C）。",
     "mechanismIntuition": "随着网络加深，空间尺寸逐渐缩小而通道数增多，语义越来越抽象。",
-    "prerequisites": ["Convolution"],
-    "relatedTerms": ["Pooling Layer", "Feature Pyramid Network", "Saliency Map"]
+    "prerequisites": [
+      "Convolution"
+    ],
+    "relatedTerms": [
+      "Pooling Layer",
+      "Feature Pyramid Network",
+      "Saliency Map"
+    ]
   },
   {
     "id": "stride",
     "term": "Stride",
-    "aliases": ["Convolution Stride"],
+    "aliases": [
+      "Convolution Stride"
+    ],
     "zhName": "步长",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -372,13 +541,20 @@
     "analogy": "像量布时一格一格挪尺子（stride=1），还是每两格跳着量一次（stride=2）。",
     "formalDefinition": "卷积或池化核在输入特征图空间维度上相邻两次计算之间滑动的像素间隔数。",
     "mechanismIntuition": "ViT 切块本质上就是 kernel_size = stride = patch_size 的卷积投影。",
-    "prerequisites": ["Convolution"],
-    "relatedTerms": ["Padding", "Feature Map"]
+    "prerequisites": [
+      "Convolution"
+    ],
+    "relatedTerms": [
+      "Padding",
+      "Feature Map"
+    ]
   },
   {
     "id": "padding",
     "term": "Padding",
-    "aliases": ["Zero Padding"],
+    "aliases": [
+      "Zero Padding"
+    ],
     "zhName": "填充",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -387,12 +563,18 @@
     "analogy": "像给相片加一圈白边再放进压膜机，保住画面最边上那一行字不被切掉。",
     "formalDefinition": "在图像边界外围或变长序列末尾补充固定值（通常为 0）以维持张量形状规整的操作。",
     "mechanismIntuition": "在 LLM 批处理中需配合掩码忽略 padding token，免得污染注意力权重。",
-    "relatedTerms": ["Stride", "Convolution", "Native Resolution ViT"]
+    "relatedTerms": [
+      "Stride",
+      "Convolution",
+      "Native Resolution ViT"
+    ]
   },
   {
     "id": "overfitting",
     "term": "Overfitting",
-    "aliases": ["Overfit"],
+    "aliases": [
+      "Overfit"
+    ],
     "zhName": "过拟合",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -401,12 +583,19 @@
     "analogy": "像为了画一条折线连过 10 个带抖动的数据点，硬扭成一条疯癫的蛇形曲线。",
     "formalDefinition": "模型容量过高或训练过度而拟合了训练数据中的随机噪声，导致训练误差极低但测试误差升高的现象。",
     "mechanismIntuition": "典型症状是训练 loss 继续降，验证 loss 却掉头往上爬。",
-    "relatedTerms": ["Underfitting", "Regularization", "Bias-Variance Tradeoff", "Generalization"]
+    "relatedTerms": [
+      "Underfitting",
+      "Regularization",
+      "Bias-Variance Tradeoff",
+      "Generalization"
+    ]
   },
   {
     "id": "underfitting",
     "term": "Underfitting",
-    "aliases": ["Underfit"],
+    "aliases": [
+      "Underfit"
+    ],
     "zhName": "欠拟合",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -415,12 +604,17 @@
     "analogy": "像拿一把死直的木尺硬去描弯曲的圆环，怎么摆都对不上。",
     "formalDefinition": "模型表达能力不足或优化不充分，导致训练集与测试集误差同时偏高的高偏差状态。",
     "mechanismIntuition": "解决思路：增大模型容量、延长训练或减轻过强正则化。",
-    "relatedTerms": ["Overfitting", "Bias-Variance Tradeoff"]
+    "relatedTerms": [
+      "Overfitting",
+      "Bias-Variance Tradeoff"
+    ]
   },
   {
     "id": "bias-variance-tradeoff",
     "term": "Bias-Variance Tradeoff",
-    "aliases": ["Bias-Variance Decomposition"],
+    "aliases": [
+      "Bias-Variance Decomposition"
+    ],
     "zhName": "偏差-方差权衡",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -429,12 +623,18 @@
     "analogy": "射箭天天歪左上角叫高偏差；东一箭西一箭乱飞叫高方差；又准又稳扎靶心叫低偏差低方差。",
     "formalDefinition": "将期望泛化误差分解为模型系统性偏离真值的偏差平方、对训练样本扰动敏感的方差及不可约噪声之和。",
     "mechanismIntuition": "现代超参数大模型在双下降现象下打破了部分经典直觉。",
-    "relatedTerms": ["Overfitting", "Underfitting", "Regularization"]
+    "relatedTerms": [
+      "Overfitting",
+      "Underfitting",
+      "Regularization"
+    ]
   },
   {
     "id": "cross-validation",
     "term": "Cross-Validation",
-    "aliases": ["K-Fold Cross-Validation"],
+    "aliases": [
+      "K-Fold Cross-Validation"
+    ],
     "zhName": "交叉验证",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -443,12 +643,17 @@
     "analogy": "像五道考题轮换当模拟卷测五次，总比单押一份题靠谱得多。",
     "formalDefinition": "将数据集互斥划分为 K 个子折，循环用 K-1 折训练、1 折验证并汇总指标的评估方法。",
     "mechanismIntuition": "大模型预训练算力昂贵通常只用单次留出验证集，不跑 K 折。",
-    "relatedTerms": ["Overfitting", "Generalization"]
+    "relatedTerms": [
+      "Overfitting",
+      "Generalization"
+    ]
   },
   {
     "id": "precision",
     "term": "Precision",
-    "aliases": ["Positive Predictive Value"],
+    "aliases": [
+      "Positive Predictive Value"
+    ],
     "zhName": "精确率 / 查准率",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -458,12 +663,19 @@
     "analogy": "像抓嫌疑人，宁愿少抓几个绝不冤枉好人，这就是追求高精确率。",
     "formalDefinition": "真阳性占所有被预测为阳性样本的比例：Precision = TP / (TP + FP)。",
     "mechanismIntuition": "单独看精确率容易偏颇（只挑最稳的 1 个报就能拿 100%），必须配召回率一起看。",
-    "relatedTerms": ["Recall", "F1 Score", "Confusion Matrix"]
+    "relatedTerms": [
+      "Recall",
+      "F1 Score",
+      "Confusion Matrix"
+    ]
   },
   {
     "id": "recall",
     "term": "Recall",
-    "aliases": ["Sensitivity", "True Positive Rate"],
+    "aliases": [
+      "Sensitivity",
+      "True Positive Rate"
+    ],
     "zhName": "召回率 / 查全率",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -473,12 +685,18 @@
     "analogy": "像安检排查违禁品，宁愿多开包检查几个人也绝不能放走一个危险品。",
     "formalDefinition": "真阳性占所有实际阳性样本的比例：Recall = TP / (TP + FN)。",
     "mechanismIntuition": "在 RAG 中如果第一步召回率低，后面的大模型再聪明也答不对。",
-    "relatedTerms": ["Precision", "F1 Score", "RAG"]
+    "relatedTerms": [
+      "Precision",
+      "F1 Score",
+      "RAG"
+    ]
   },
   {
     "id": "f1-score",
     "term": "F1 Score",
-    "aliases": ["F1 Measure"],
+    "aliases": [
+      "F1 Measure"
+    ],
     "zhName": "F1 分数",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -488,13 +706,21 @@
     "analogy": "像木桶效应，只有查得又准（Precision）又全（Recall），F1 分数才会高。",
     "formalDefinition": "精确率与召回率的调和平均数：F1 = 2 · (Precision · Recall) / (Precision + Recall)。",
     "mechanismIntuition": "比简单算术平均更严厉惩罚极端失衡（比如查全 100% 查准 1%）。",
-    "prerequisites": ["Precision", "Recall"],
-    "relatedTerms": ["ROC-AUC", "POPE"]
+    "prerequisites": [
+      "Precision",
+      "Recall"
+    ],
+    "relatedTerms": [
+      "ROC-AUC",
+      "POPE"
+    ]
   },
   {
     "id": "roc-auc",
     "term": "ROC-AUC",
-    "aliases": ["AUROC"],
+    "aliases": [
+      "AUROC"
+    ],
     "zhName": "ROC 曲线下面积",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -504,13 +730,21 @@
     "analogy": "0.5 等于抛硬币瞎蒙，1.0 代表满分把所有好坏样品排得井井有条零交叉。",
     "formalDefinition": "以假阳性率（FPR）为横轴、真阳性率（TPR）为纵轴绘制曲线下的积分面积。",
     "mechanismIntuition": "极度不平衡数据下可搭配 PR-AUC 一起评估以免过于乐观。",
-    "prerequisites": ["Recall", "Confusion Matrix"],
-    "relatedTerms": ["F1 Score", "Precision"]
+    "prerequisites": [
+      "Recall",
+      "Confusion Matrix"
+    ],
+    "relatedTerms": [
+      "F1 Score",
+      "Precision"
+    ]
   },
   {
     "id": "confusion-matrix",
     "term": "Confusion Matrix",
-    "aliases": ["Error Matrix"],
+    "aliases": [
+      "Error Matrix"
+    ],
     "zhName": "混淆矩阵",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -519,12 +753,18 @@
     "analogy": "像错题统计表，一看对角线外哪里数字最大就知道“原来它总把狐狸认成柴犬”。",
     "formalDefinition": "行代表真实类别、列代表预测类别的二维计数矩阵，汇总 TP、FP、TN 与 FN。",
     "mechanismIntuition": "对角线上的数字越大，模型分类越准。",
-    "relatedTerms": ["Precision", "Recall", "F1 Score"]
+    "relatedTerms": [
+      "Precision",
+      "Recall",
+      "F1 Score"
+    ]
   },
   {
     "id": "svm",
     "term": "Support Vector Machine",
-    "aliases": ["SVM"],
+    "aliases": [
+      "SVM"
+    ],
     "zhName": "支持向量机",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -533,12 +773,17 @@
     "analogy": "像在两排停车位之间画中线，故意挑离两边车门都最远、最不易刮蹭的那条路。",
     "formalDefinition": "通过最大化分类间隔（并可选核技巧映射至高维空间）求解最优分离超平面的判别式分类器。",
     "mechanismIntuition": "最终决策边界仅由少数支持向量决定。",
-    "relatedTerms": ["Logistic Regression", "Decision Tree"]
+    "relatedTerms": [
+      "Logistic Regression",
+      "Decision Tree"
+    ]
   },
   {
     "id": "decision-tree",
     "term": "Decision Tree",
-    "aliases": ["CART"],
+    "aliases": [
+      "CART"
+    ],
     "zhName": "决策树",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -547,13 +792,20 @@
     "analogy": "像玩“20 个问题猜人物”游戏，每问一句就把范围砍掉一半。",
     "formalDefinition": "通过递归选取信息增益或基尼系数最优特征分裂样本空间形成树形规则的预测模型。",
     "mechanismIntuition": "单棵深树极易过拟合，常需剪枝或集成。",
-    "prerequisites": ["Entropy"],
-    "relatedTerms": ["Random Forest", "Gradient Boosting"]
+    "prerequisites": [
+      "Entropy"
+    ],
+    "relatedTerms": [
+      "Random Forest",
+      "Gradient Boosting"
+    ]
   },
   {
     "id": "random-forest",
     "term": "Random Forest",
-    "aliases": ["RF Classifier"],
+    "aliases": [
+      "RF Classifier"
+    ],
     "zhName": "随机森林",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -562,13 +814,20 @@
     "analogy": "像问一百位经验略有差异的医生分别看诊，少数服从多数最稳妥。",
     "formalDefinition": "结合样本自助重采样（Bagging）与分裂特征随机子集构建多棵去相关决策树并聚合预测的集成方法。",
     "mechanismIntuition": "主要通过降低方差来抑制单棵决策树的过拟合。",
-    "prerequisites": ["Decision Tree"],
-    "relatedTerms": ["Gradient Boosting", "Bias-Variance Tradeoff"]
+    "prerequisites": [
+      "Decision Tree"
+    ],
+    "relatedTerms": [
+      "Gradient Boosting",
+      "Bias-Variance Tradeoff"
+    ]
   },
   {
     "id": "gradient-boosting",
     "term": "Gradient Boosting",
-    "aliases": ["GBDT"],
+    "aliases": [
+      "GBDT"
+    ],
     "zhName": "梯度提升树",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -577,13 +836,21 @@
     "analogy": "像接力画画，每个人不从头画，只负责修正上一位没画准的那块小瑕疵。",
     "formalDefinition": "通过函数空间梯度下降按顺序串行添加弱学习器以逐轮拟合损失负梯度的 Boosting 集成方法。",
     "mechanismIntuition": "与随机森林并行降方差不同，Boosting 重点压低偏差。",
-    "prerequisites": ["Decision Tree", "Gradient Descent"],
-    "relatedTerms": ["XGBoost", "Random Forest"]
+    "prerequisites": [
+      "Decision Tree",
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "XGBoost",
+      "Random Forest"
+    ]
   },
   {
     "id": "xgboost",
     "term": "XGBoost",
-    "aliases": ["Extreme Gradient Boosting"],
+    "aliases": [
+      "Extreme Gradient Boosting"
+    ],
     "zhName": "极端梯度提升框架",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -592,13 +859,20 @@
     "analogy": "像把普通手动接力赛车改装成配了涡轮增压和电子稳定系统的专业赛车。",
     "formalDefinition": "融合二阶梯度展开、树复杂度正则项与缓存感知并行分裂算法的高效 GBDT 实现。",
     "mechanismIntuition": "与 LightGBM/CatBoost 并称表格数据三巨头。",
-    "prerequisites": ["Gradient Boosting"],
-    "relatedTerms": ["Regularization", "Random Forest"]
+    "prerequisites": [
+      "Gradient Boosting"
+    ],
+    "relatedTerms": [
+      "Regularization",
+      "Random Forest"
+    ]
   },
   {
     "id": "logistic-regression",
     "term": "Logistic Regression",
-    "aliases": ["LogReg"],
+    "aliases": [
+      "LogReg"
+    ],
     "zhName": "逻辑回归",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -607,12 +881,18 @@
     "analogy": "像把体检指标打分累加后套一条 S 形曲线换算成“患病风险百分比”。",
     "formalDefinition": "对线性组合得分施加 Sigmoid 链接函数并用交叉熵损失优化二分类概率的广义线性模型。",
     "mechanismIntuition": "决策边界是线性的，适合搭配高质量表征做线性探测（Linear Probe）。",
-    "relatedTerms": ["Linear Regression", "Cross-Entropy Loss", "Support Vector Machine"]
+    "relatedTerms": [
+      "Linear Regression",
+      "Cross-Entropy Loss",
+      "Support Vector Machine"
+    ]
   },
   {
     "id": "linear-regression",
     "term": "Linear Regression",
-    "aliases": ["OLS"],
+    "aliases": [
+      "OLS"
+    ],
     "zhName": "线性回归",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -621,12 +901,17 @@
     "analogy": "像用透明直尺在一堆数据点中间比划出一条总离得最近的斜线。",
     "formalDefinition": "假设目标变量是输入特征的线性加权和并通常以最小二乘（MSE）拟合参数的回归模型。",
     "mechanismIntuition": "数据量适中时可直接用闭式正规方程求解，无需迭代梯度下降。",
-    "relatedTerms": ["Mean Squared Error", "Logistic Regression"]
+    "relatedTerms": [
+      "Mean Squared Error",
+      "Logistic Regression"
+    ]
   },
   {
     "id": "k-means",
     "term": "K-Means Clustering",
-    "aliases": ["K-Means"],
+    "aliases": [
+      "K-Means"
+    ],
     "zhName": "K 均值聚类",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -635,12 +920,17 @@
     "analogy": "像在校园草坪选 3 个集合点，大家各自去最近的点站好后，点再往人群正中心微挪。",
     "formalDefinition": "通过交替执行最近簇分配与簇质心重计算最小化簇内平方距离和的迭代聚类算法。",
     "mechanismIntuition": "需提前指定 K 值，且对初始中心和离群点较敏感。",
-    "relatedTerms": ["VQ-VAE", "Principal Component Analysis"]
+    "relatedTerms": [
+      "VQ-VAE",
+      "Principal Component Analysis"
+    ]
   },
   {
     "id": "pca",
     "term": "Principal Component Analysis",
-    "aliases": ["PCA"],
+    "aliases": [
+      "PCA"
+    ],
     "zhName": "主成分分析",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -649,12 +939,18 @@
     "analogy": "像拍一只茶壶的影子：从正侧面拍能看出壶嘴壶把（主成分），从正底面拍只剩一个圆。",
     "formalDefinition": "通过协方差矩阵特征分解或奇异值分解寻找彼此正交且方差最大的低维线性投影子空间的方法。",
     "mechanismIntuition": "仅能捕捉线性相关性，非线性结构可视需要改用 t-SNE 或 UMAP。",
-    "relatedTerms": ["t-SNE", "UMAP", "Embedding"]
+    "relatedTerms": [
+      "t-SNE",
+      "UMAP",
+      "Embedding"
+    ]
   },
   {
     "id": "t-sne",
     "term": "t-SNE",
-    "aliases": ["t-Distributed Stochastic Neighbor Embedding"],
+    "aliases": [
+      "t-Distributed Stochastic Neighbor Embedding"
+    ],
     "zhName": "t-SNE 非线性降维可视化",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -663,13 +959,21 @@
     "analogy": "像画地铁线路图，不严守真实公里数比例，但必须确保邻站和换乘关系清楚好认。",
     "formalDefinition": "通过最小化高维高斯邻域分布与低维学生 t 分布间 KL 散度以保留局部邻近结构的非线性降维方法。",
     "mechanismIntuition": "图上不同簇之间的绝对距离和簇大小通常不能过度解读。",
-    "prerequisites": ["KL Divergence", "Principal Component Analysis"],
-    "relatedTerms": ["UMAP", "Embedding"]
+    "prerequisites": [
+      "KL Divergence",
+      "Principal Component Analysis"
+    ],
+    "relatedTerms": [
+      "UMAP",
+      "Embedding"
+    ]
   },
   {
     "id": "umap",
     "term": "UMAP",
-    "aliases": ["Uniform Manifold Approximation and Projection"],
+    "aliases": [
+      "Uniform Manifold Approximation and Projection"
+    ],
     "zhName": "UMAP 流形降维投影",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -678,13 +982,20 @@
     "analogy": "像把地球表面压成平面地图时，既尽量保住每个城市周边形状又保住各大洲相对方位。",
     "formalDefinition": "基于黎曼几何与模糊拓扑图优化高维/低维邻域相似度交叉熵的非线性流形降维算法。",
     "mechanismIntuition": "相比 t-SNE 运行速度显著更快且支持新样本 transform 投影。",
-    "prerequisites": ["Manifold Hypothesis"],
-    "relatedTerms": ["t-SNE", "Principal Component Analysis"]
+    "prerequisites": [
+      "Manifold Hypothesis"
+    ],
+    "relatedTerms": [
+      "t-SNE",
+      "Principal Component Analysis"
+    ]
   },
   {
     "id": "bayesian-inference",
     "term": "Bayesian Inference",
-    "aliases": ["Bayes Rule"],
+    "aliases": [
+      "Bayes Rule"
+    ],
     "zhName": "贝叶斯推断",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -693,12 +1004,17 @@
     "analogy": "听窗外打雷概率不高（先验），突然闻到土腥味还乌云密布（新证据），马上上调“要下雨”判断（后验）。",
     "formalDefinition": "依据贝叶斯定理 P(θ|D) = P(D|θ)P(θ)/P(D) 结合先验分布与观测似然持续更新参数后验分布的推断框架。",
     "mechanismIntuition": "当数据稀缺时，先验知识能起到极其自然的正则化作用。",
-    "relatedTerms": ["Maximum Likelihood Estimation", "Variational Autoencoder"]
+    "relatedTerms": [
+      "Maximum Likelihood Estimation",
+      "Variational Autoencoder"
+    ]
   },
   {
     "id": "mle",
     "term": "Maximum Likelihood Estimation",
-    "aliases": ["MLE"],
+    "aliases": [
+      "MLE"
+    ],
     "zhName": "最大似然估计",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -707,12 +1023,18 @@
     "analogy": "如果抛十次硬币出了九次正面，你最合理的猜测参数是“这硬币本来就偏向正面 0.9”。",
     "formalDefinition": "通过最大化观测数据对数似然函数 Σ log P(x_i | θ) 以求解参数点估计的统计方法。",
     "mechanismIntuition": "最小化交叉熵等价于最大化似然函数。",
-    "relatedTerms": ["Bayesian Inference", "Cross-Entropy Loss", "Next-Token Prediction"]
+    "relatedTerms": [
+      "Bayesian Inference",
+      "Cross-Entropy Loss",
+      "Next-Token Prediction"
+    ]
   },
   {
     "id": "bleu",
     "term": "BLEU",
-    "aliases": ["BLEU Score"],
+    "aliases": [
+      "BLEU Score"
+    ],
     "zhName": "BLEU 双语评估替换指标",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -722,12 +1044,17 @@
     "analogy": "像批改英语翻译时数学生写中了标准答案里多少个固定短语。",
     "formalDefinition": "基于候选文本与参考文本 1–4 gram 精确率几何平均并乘以过短惩罚因子的文本相似性指标。",
     "mechanismIntuition": "只认字面重合不懂同义改写，因此现代开放生成任务多结合语义指标或 LLM 裁判。",
-    "relatedTerms": ["ROUGE", "CLIP Score"]
+    "relatedTerms": [
+      "ROUGE",
+      "CLIP Score"
+    ]
   },
   {
     "id": "rouge",
     "term": "ROUGE",
-    "aliases": ["ROUGE-L"],
+    "aliases": [
+      "ROUGE-L"
+    ],
     "zhName": "ROUGE 摘要评估指标",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -737,12 +1064,17 @@
     "analogy": "像改摘要题拿着采分点清单打勾，看学生有没有把关键信息全覆盖住。",
     "formalDefinition": "面向生成摘要与参考摘要重叠 n-gram 或最长公共子序列（ROUGE-L）的召回率导向评价指标族。",
     "mechanismIntuition": "同样受限于表面词面匹配，无法识别高明意译与事实幻觉。",
-    "relatedTerms": ["BLEU", "Recall"]
+    "relatedTerms": [
+      "BLEU",
+      "Recall"
+    ]
   },
   {
     "id": "sam-2",
     "term": "SAM 2",
-    "aliases": ["Segment Anything 2"],
+    "aliases": [
+      "Segment Anything 2"
+    ],
     "zhName": "SAM 2 视频万物分割",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -751,13 +1083,21 @@
     "analogy": "像眼神极好的跟拍剪辑师，只在开头指给他看主角，哪怕穿过人群遮挡也能一直套着绿幕抠像框。",
     "formalDefinition": "引入流式记忆注意力机制与记忆库的统一可提示图像/视频分割基础模型，支持实时交互式跨帧掩码追踪。",
     "mechanismIntuition": "已广泛应用于数据自动标注、医学影像序列分割及视觉编辑抠像流水线。",
-    "prerequisites": ["Segment Anything Model", "Image Segmentation"],
-    "relatedTerms": ["Visual Grounding", "Set-of-Mark"]
+    "prerequisites": [
+      "Segment Anything Model",
+      "Image Segmentation"
+    ],
+    "relatedTerms": [
+      "Visual Grounding",
+      "Set-of-Mark"
+    ]
   },
   {
     "id": "zero-shot-object-detection",
     "term": "Zero-Shot Object Detection",
-    "aliases": ["Grounding DINO"],
+    "aliases": [
+      "Grounding DINO"
+    ],
     "zhName": "零样本目标检测",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -766,13 +1106,22 @@
     "analogy": "像刚入职的保安不用看档案照，光听你描述“穿着黄马甲推小车的访客”就能一眼在监控里找出来。",
     "formalDefinition": "无需针对目标类别进行有监督检测框训练，仅靠自由文本提示即可在任意图像中定位对应边界框的开放词汇检测范式。",
     "mechanismIntuition": "经典组合 Grounding DINO + SAM（Grounded-SAM）可实现打字即抠图的自动化管线。",
-    "prerequisites": ["Open-Vocabulary Detection", "Object Detection"],
-    "relatedTerms": ["Segment Anything Model", "Visual Grounding", "CLIP"]
+    "prerequisites": [
+      "Open-Vocabulary Detection",
+      "Object Detection"
+    ],
+    "relatedTerms": [
+      "Segment Anything Model",
+      "Visual Grounding",
+      "CLIP"
+    ]
   },
   {
     "id": "metric-depth-estimation",
     "term": "Metric Depth Estimation",
-    "aliases": ["Depth Anything"],
+    "aliases": [
+      "Depth Anything"
+    ],
     "zhName": "度量深度估计",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -781,13 +1130,22 @@
     "analogy": "像经验丰富的摄影师光扫一眼照片就知道主体距离镜头大概几步远，不用掏激光测距仪。",
     "formalDefinition": "从单张或多张 RGB 图像预测具有真实物理尺度（米）的逐像素深度图的视觉感知任务。",
     "mechanismIntuition": "难点在于克服不同镜头焦距造成的尺度歧义，现代基座模型常联合相机内参预测缓解误差。",
-    "prerequisites": ["Convolutional Neural Network", "Spatial Reasoning"],
-    "relatedTerms": ["3D-Aware VLM", "Point Cloud", "Occupancy Network"]
+    "prerequisites": [
+      "Convolutional Neural Network",
+      "Spatial Reasoning"
+    ],
+    "relatedTerms": [
+      "3D-Aware VLM",
+      "Point Cloud",
+      "Occupancy Network"
+    ]
   },
   {
     "id": "point-cloud",
     "term": "Point Cloud",
-    "aliases": ["3D Point Cloud"],
+    "aliases": [
+      "3D Point Cloud"
+    ],
     "zhName": "点云",
     "domain": "cv-classic-ml",
     "difficulty": "beginner",
@@ -796,13 +1154,22 @@
     "analogy": "像在暗屋里朝雕塑洒满无数发光荧光粉，虽然没有连续表面，但所有光点的位置清楚勾勒出立体轮廓。",
     "formalDefinition": "由三维空间坐标集合（可附加反射率、颜色或法向量属性）表示物体或场景表面几何的无序数据结构。",
     "mechanismIntuition": "因为点集本身无序且稀疏分布，常需 PointNet、体素化或稀疏卷积等置换不变网络处理。",
-    "prerequisites": ["Object Detection"],
-    "relatedTerms": ["Occupancy Network", "Metric Depth Estimation", "3D-Aware VLM"]
+    "prerequisites": [
+      "Object Detection"
+    ],
+    "relatedTerms": [
+      "Occupancy Network",
+      "Metric Depth Estimation",
+      "3D-Aware VLM"
+    ]
   },
   {
     "id": "occupancy-network",
     "term": "Occupancy Network",
-    "aliases": ["3D Occupancy", "OccNet"],
+    "aliases": [
+      "3D Occupancy",
+      "OccNet"
+    ],
     "zhName": "三维占据网络",
     "domain": "cv-classic-ml",
     "difficulty": "frontier",
@@ -811,13 +1178,23 @@
     "analogy": "像把真实街道搭成细密的乐高积木世界，哪怕出现没见过的异形落石，只要那几格积木标成“被占住”照样绕得开。",
     "formalDefinition": "将三维物理空间离散化为体素网格并从多视角相机/传感器联合预测每个体素占据概率与语义类别的端到端感知网络。",
     "mechanismIntuition": "天然统一了规则物体与不规则长尾障碍物的几何表达，方便下游规划避障。",
-    "prerequisites": ["Point Cloud", "Image Segmentation"],
-    "relatedTerms": ["3D-Aware VLM", "Metric Depth Estimation", "Visual World Model"]
+    "prerequisites": [
+      "Point Cloud",
+      "Image Segmentation"
+    ],
+    "relatedTerms": [
+      "3D-Aware VLM",
+      "Metric Depth Estimation",
+      "Visual World Model"
+    ]
   },
   {
     "id": "model-calibration",
     "term": "Model Calibration",
-    "aliases": ["Expected Calibration Error", "ECE"],
+    "aliases": [
+      "Expected Calibration Error",
+      "ECE"
+    ],
     "zhName": "模型置信度校准",
     "domain": "cv-classic-ml",
     "difficulty": "intermediate",
@@ -826,8 +1203,15 @@
     "analogy": "像靠谱的天气预报员：她说“降雨概率 80%”的十天里，真的差不多有八天下雨。",
     "formalDefinition": "衡量并修正模型预测置信度与真实经验正确率一致性的统计方法，常用预期校准误差（ECE）与温度缩放（Temperature Scaling）评估和校准。",
     "mechanismIntuition": "现代深层网络与经过 RLHF 的模型常表现为过度自信，温度缩放是最轻量的后处理校准手段。",
-    "prerequisites": ["Softmax", "Probability Calibration"],
-    "relatedTerms": ["Conformal Prediction", "Hallucination", "Temperature"]
+    "prerequisites": [
+      "Softmax",
+      "Probability Calibration"
+    ],
+    "relatedTerms": [
+      "Conformal Prediction",
+      "Hallucination",
+      "Temperature"
+    ]
   },
   {
     "id": "conformal-prediction",
@@ -841,7 +1225,1199 @@
     "analogy": "像气象台没十足把握精准报出几点下雨，于是给你保证“下午 2 点到 4 点之间有 95% 概率会下”。",
     "formalDefinition": "在数据可交换性假设下利用校准集非符合性分数，为任意黑盒模型输出具严格有限样本覆盖保证（如 ≥1−α）的预测集合或区间的统计框架。",
     "mechanismIntuition": "题目越难或分布越陌生，预测集合自动放宽提醒人工介入核查。",
-    "prerequisites": ["Model Calibration"],
-    "relatedTerms": ["Out-of-Distribution", "Hallucination"]
+    "prerequisites": [
+      "Model Calibration"
+    ],
+    "relatedTerms": [
+      "Out-of-Distribution",
+      "Hallucination"
+    ]
+  },
+  {
+    "id": "lightgbm",
+    "term": "LightGBM",
+    "aliases": [
+      "Light Gradient Boosting Machine"
+    ],
+    "zhName": "LightGBM 轻量梯度提升树",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "微软出品的超快表格数据杀手锏：把连续数值先分箱成直方图、并每次只挑增益最大的那片叶子向下深挖（Leaf-wise），比传统 XGBoost 快好几倍且更省内存。",
+    "roleInAI": "Kaggle 表格竞赛、推荐排序、风控与金融预测中与 XGBoost、CatBoost 并称“表格三巨头”的工业界主力。",
+    "analogy": "像砍柴不逐层把整棵树修平，而是专挑最粗最有油水的那根主枝一砍到底，省力又高效。",
+    "formalDefinition": "采用直方图分桶近似、单边梯度采样（GOSS）、互斥特征捆绑（EFB）与按叶生长（Leaf-wise）策略的高效梯度提升决策树框架。",
+    "mechanismIntuition": "在极小数据集上按叶生长容易过深过拟合，工程调参时务必控制 `num_leaves` 与 `min_child_samples`。",
+    "prerequisites": [
+      "Gradient Boosting",
+      "XGBoost",
+      "Decision Tree"
+    ],
+    "relatedTerms": [
+      "CatBoost",
+      "SHAP",
+      "Feature Engineering"
+    ]
+  },
+  {
+    "id": "catboost",
+    "term": "CatBoost",
+    "aliases": [
+      "Categorical Boosting"
+    ],
+    "zhName": "CatBoost 类别特征提升树",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "天生最懂“城市、职业、商品品牌”这类离散类别列的梯度提升树，用有序目标编码防止数据穿越泄露，而且整棵树同层共享同一分裂规则（对称树），抗过拟合极强。",
+    "roleInAI": "面对高基数类别表格数据时往往开箱即赢、无需繁琐 One-Hot/目标编码手工预处理的工业级树模型。",
+    "analogy": "像自带“类别翻译官”和“左右对称平衡木”的表格模型，不用你费劲拆成几百列 0/1 编码就能直接稳稳拿高分。",
+    "formalDefinition": "结合有序目标统计（Ordered Target Statistics）与对称遗忘树（Oblivious Trees）结构的梯度提升决策树算法。",
+    "mechanismIntuition": "因为对称树每一层只用一个分裂条件，推理时可展开成极快的位运算查表，线上低延迟排序表现极佳。",
+    "prerequisites": [
+      "Gradient Boosting",
+      "Decision Tree"
+    ],
+    "relatedTerms": [
+      "LightGBM",
+      "XGBoost",
+      "Target Encoding"
+    ]
+  },
+  {
+    "id": "adaboost",
+    "term": "AdaBoost",
+    "aliases": [
+      "Adaptive Boosting"
+    ],
+    "zhName": "自适应提升集成算法",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "串联训练一批极简单的弱分类器（哪怕只是一层决策树桩）：每轮训完就立刻把刚才猜错的样本权重调高，逼着下一轮的新分类器重点盯防这些硬骨头，最后加权投票。",
+    "roleInAI": "开创 Boosting 集成学习理论先河、并曾凭借 Viola-Jones 人脸检测称霸早期计算机视觉的经典里程碑算法。",
+    "analogy": "像接力考试复习，第一轮漏掉的错题用红笔加粗标三颗星，下一位队友专门主攻加星错题，全队合体变身学霸。",
+    "formalDefinition": "通过按指数损失动态递增错分样本权重并按分类器误差率加权线性组合弱学习器的经典 Boosting 算法。",
+    "mechanismIntuition": "由于采用指数损失，AdaBoost 对标注错误的脏离群点格外敏感，容易把大量权重浪费在标错的噪声样本上。",
+    "prerequisites": [
+      "Gradient Boosting",
+      "Decision Tree"
+    ],
+    "relatedTerms": [
+      "Bagging Ensemble",
+      "Stacking Ensemble",
+      "Random Forest"
+    ]
+  },
+  {
+    "id": "bagging-ensemble",
+    "term": "Bagging Ensemble",
+    "aliases": [
+      "Bootstrap Aggregating",
+      "Bagging"
+    ],
+    "zhName": "装袋并行集成学习",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "从原训练集里有放回地随机抽出好几套略有差异的子样本，并行独立训出一堆模型，预测时分类靠投票、回归取平均，稳稳把单模型的抖动方差大幅压平。",
+    "roleInAI": "Random Forest 背后的核心集成原理，是经典机器学习降低模型方差（Variance）最直接通用的法宝。",
+    "analogy": "像请 10 位独立医生分别抽查略有差异的化验样本再集体投票会诊，大大降低某一位医生临时看走眼的偶然偏差。",
+    "formalDefinition": "通过对训练集进行多次自助重采样（Bootstrap）独立训练多个同构基学习器并对其输出求平均或多数投票以降低预测方差的集成方法。",
+    "mechanismIntuition": "Bagging 主攻降方差（适合高方差深决策树），Boosting 主攻降偏差（适合高偏差浅树桩），二者正好在 Bias-Variance 权衡中互补。",
+    "prerequisites": [
+      "Random Forest",
+      "Bias-Variance Tradeoff",
+      "Bootstrap Resampling"
+    ],
+    "relatedTerms": [
+      "Stacking Ensemble",
+      "AdaBoost",
+      "Gradient Boosting"
+    ]
+  },
+  {
+    "id": "stacking-ensemble",
+    "term": "Stacking Ensemble",
+    "aliases": [
+      "Stacked Generalization",
+      "Meta-Learner Ensemble"
+    ],
+    "zhName": "堆叠多层集成学习",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "不再只是给不同模型的预测结果简单求平均，而是让 LightGBM、神经网络、逻辑回归等风格迥异的一级模型先各自打分，再训练一个“二级总裁判（Meta-Learner）”学会怎么最优融合它们的意见。",
+    "roleInAI": "数据科学竞赛与工业界多模态/多架构融合冲刺最后 1% 精度的终极集成手段。",
+    "analogy": "像让内科、外科和影像科三位不同专长的专家先各自给出诊断概率，再由总院院长结合各自平时擅长领域综合拍板。",
+    "formalDefinition": "使用交叉验证生成的折外预测（Out-of-Fold Predictions）作为新特征训练二级元学习器、以最优非线性/线性组合多种异构基模型的集成框架。",
+    "mechanismIntuition": "必须严格使用 Out-of-Fold 预测来训练二级元模型，如果直接拿一级模型在训练集上的预测喂给二级模型，会立刻发生严重过拟合数据泄露。",
+    "prerequisites": [
+      "Cross-Validation",
+      "Bagging Ensemble"
+    ],
+    "relatedTerms": [
+      "Stratified K-Fold",
+      "Data Leakage",
+      "LightGBM"
+    ]
+  },
+  {
+    "id": "naive-bayes",
+    "term": "Naive Bayes",
+    "aliases": [
+      "Naive Bayes Classifier"
+    ],
+    "zhName": "朴素贝叶斯分类器",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "假设一封邮件里的每个词彼此独立互不影响，直接用贝叶斯公式把每个词出现在垃圾邮件里的历史概率一路乘起来，几毫秒就能算出整封邮件是垃圾的概率。",
+    "roleInAI": "垃圾邮件过滤、超快基线文本分类与极小样本实时统计推理的经典入门概率分类模型。",
+    "analogy": "像看到一封信同时包含“中奖”“点击链接”“免费”三个词，虽然词之间其实有关联，但简单把它们各自的可疑倍率一乘就足够精准抓出骗子。",
+    "formalDefinition": "基于贝叶斯定理并在给定类别条件下假设各特征相互条件独立（朴素假设）的生成式概率分类器。",
+    "mechanismIntuition": "尽管“特征独立”在现实里几乎从不成立，但分类只需排序谁概率最大而无需绝对概率精准，因此它依然极快、极省内存且出奇好用；常配拉普拉斯平滑防零概率。",
+    "prerequisites": [
+      "Bayesian Inference",
+      "Logistic Regression"
+    ],
+    "relatedTerms": [
+      "Maximum Likelihood Estimation",
+      "Baseline",
+      "Conditional Random Field"
+    ]
+  },
+  {
+    "id": "k-nearest-neighbors",
+    "term": "K-Nearest Neighbors",
+    "aliases": [
+      "KNN",
+      "k-NN"
+    ],
+    "zhName": "K 近邻算法",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "完全不用费劲训练参数，来了一个新样本后直接去历史库里找跟它长得最像的 K 个“最近邻居”，看邻居们大多属于哪一类就直接跟着投票归类。",
+    "roleInAI": "经典懒惰学习（Lazy Learning）入门算法，也在现代向量检索（HNSW/RAG）和自监督视觉特征无参评估（k-NN Evaluation）中无处不在。",
+    "analogy": "像判断一个新搬来的陌生人大概是什么行业，先看看他平时最常一起喝咖啡的那 5 位好友大多干哪一行。",
+    "formalDefinition": "不显式拟合参数模型、在推理阶段基于距离度量（欧氏/余弦）检索训练集中距离最近的 K 个样本并以多数投票或加权平均输出预测的非参数算法。",
+    "mechanismIntuition": "极度依赖特征尺度归一化（未缩放会被大数值列主导）且受维度灾难影响，高维海量向量场景需配合 HNSW 等近似最近邻索引加速。",
+    "prerequisites": [
+      "Cosine Similarity",
+      "HNSW"
+    ],
+    "relatedTerms": [
+      "Curse of Dimensionality",
+      "Feature Standardization",
+      "Vector Database"
+    ]
+  },
+  {
+    "id": "dbscan",
+    "term": "DBSCAN",
+    "aliases": [
+      "Density-Based Spatial Clustering"
+    ],
+    "zhName": "基于密度的空间聚类算法",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "不像 K-Means 必须提前猜出有几簇且只能画圆圈，DBSCAN 沿着“点挨得密不密”自动把弯月形、环形等任意奇葩形状的团块连成簇，顺手把孤零零的散点标记成离群噪声。",
+    "roleInAI": "地理空间轨迹聚合、激光雷达点云障碍物分割、嵌入空间异常清洗与无需预设簇数的经典无监督聚类利器。",
+    "analogy": "像晚上坐飞机俯瞰城市灯光，灯光连成一片的自动划为一个城区，不管城区是条状还是环状，荒野里孤零零一盏路灯自动标成离群点。",
+    "formalDefinition": "依据邻域半径 ε 与最小点数 MinPts 定义核心点、边界点与噪声点，通过密度可达性连通任意形状簇的无监督聚类算法。",
+    "mechanismIntuition": "面对不同簇密度差异极大或超高维数据时 ε 很难一刀切，工程上常升级为自适应多尺度的 HDBSCAN。",
+    "prerequisites": [
+      "K-Means Clustering",
+      "Outlier Detection"
+    ],
+    "relatedTerms": [
+      "Hierarchical Clustering",
+      "Isolation Forest",
+      "Silhouette Score"
+    ]
+  },
+  {
+    "id": "hierarchical-clustering",
+    "term": "Hierarchical Clustering",
+    "aliases": [
+      "Agglomerative Clustering",
+      "Dendrogram"
+    ],
+    "zhName": "层次聚类",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "一开始每个样本自成一派，每次把最相近的两个小团合二为一，一层层合并成一棵完整的“亲缘家谱树（树状图）”，想分几类就在树上对应高度横切一刀。",
+    "roleInAI": "生物基因进化树、文档主题多层分类目录构建与小中规模探索性数据分析的直观聚类工具。",
+    "analogy": "像先把同班同学聚成小组，再把小组聚成年级、把年级聚成全校，画成组织架构图后想看哪一级粒度随时切分。",
+    "formalDefinition": "通过自底向上凝聚（Agglomerative）或自顶向下分裂递归构建嵌套簇层次树结构（Dendrogram）的聚类方法。",
+    "mechanismIntuition": "标准凝聚聚类时间和空间复杂度约 O(N²)–O(N³)，适合中小样本深度探索，不适合直接硬跑百万级数据。",
+    "prerequisites": [
+      "K-Means Clustering"
+    ],
+    "relatedTerms": [
+      "DBSCAN",
+      "Silhouette Score",
+      "Adjusted Rand Index"
+    ]
+  },
+  {
+    "id": "gaussian-mixture-model",
+    "term": "Gaussian Mixture Model",
+    "aliases": [
+      "GMM"
+    ],
+    "zhName": "高斯混合模型",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "把复杂多峰的数据分布想象成由好几个不同中心、不同胖瘦椭圆的高斯钟形山包叠加而成的；给每个点算出属于各个山包的“软概率”，而不是像 K-Means 一刀切硬归类。",
+    "roleInAI": "软聚类、概率密度估计、早期语音声学建模（GMM-HMM）与异常检测的基础概率生成模型。",
+    "analogy": "像操场上混站着小学生、高中生和篮球运动员三群人，光看身高无法绝对断定 170cm 属于哪群，但能算出他有 70% 概率是高中生、30% 是运动员。",
+    "formalDefinition": "将观测数据概率密度表示为 K 个多元高斯分布加权线性组合的参数生成模型，通常通过期望最大化（EM）算法求解极大似然参数。",
+    "mechanismIntuition": "K-Means 本质上是各向同性等方差且方差趋零的硬划分 GMM 特例；GMM 允许每个簇拥有独立的椭圆协方差形状。",
+    "prerequisites": [
+      "K-Means Clustering",
+      "Maximum Likelihood Estimation"
+    ],
+    "relatedTerms": [
+      "Expectation-Maximization",
+      "Bayesian Inference",
+      "Hidden Markov Model"
+    ]
+  },
+  {
+    "id": "expectation-maximization",
+    "term": "Expectation-Maximization",
+    "aliases": [
+      "EM Algorithm"
+    ],
+    "zhName": "期望最大化算法",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "遇到“不知道每个样本属于哪类（隐变量），又不知道每类参数是什么”的鸡生蛋难题时，轮流走两步：E 步先按当前参数猜隐变量概率，M 步按刚猜的概率反推更准的新参数，步步抬高似然直到稳住。",
+    "roleInAI": "训练 GMM、HMM、缺失数据插补以及理解变分推理（ELBO）与强化学习 RFT/自举迭代的通用统计优化框架。",
+    "analogy": "像两把混在一起的未标号硬币反复抛：先猜每轮抛的是哪枚硬币（E 步），再按猜的分组重算每枚硬币正反面偏心率（M 步），几轮下来水落石出。",
+    "formalDefinition": "针对含隐变量概率模型的迭代极大似然估计算法，交替执行 E 步（计算隐变量后验及对数似然期望下界）与 M 步（最大化该下界更新参数）。",
+    "mechanismIntuition": "数学上保证每步迭代对数似然单调不降，但仅保证收敛到局部最优，因此实际常需 K-Means++ 多次随机初始化。",
+    "prerequisites": [
+      "Maximum Likelihood Estimation",
+      "Gaussian Mixture Model"
+    ],
+    "relatedTerms": [
+      "Evidence Lower Bound",
+      "Hidden Markov Model",
+      "Rejection Sampling Fine-Tuning"
+    ]
+  },
+  {
+    "id": "hidden-markov-model",
+    "term": "Hidden Markov Model",
+    "aliases": [
+      "HMM"
+    ],
+    "zhName": "隐马尔可夫模型",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "外面只能看到一串表面观测现象（比如室友今天带没带伞），背后藏着一条看不见的真实状态链（外面晴天还是雨天）按固定转移概率悄悄演变。",
+    "roleInAI": "深度学习前统治语音识别、词性标注、生物基因序列比对与金融市场状态切换建模的经典时序图模型。",
+    "analogy": "像被关在没窗户的房间里，只靠观察外卖员进来时衣服干不干、拿没拿雨衣，就能反推出外面这几天晴雨交替的最可能天气序列。",
+    "formalDefinition": "由不可观测的离散一阶马尔可夫隐状态转移链与给定隐状态下的观测发射概率共同定义的生成式序列概率图模型。",
+    "mechanismIntuition": "配有三大经典动态规划算法：前向-后向算法算概率、维特比（Viterbi）算法解码最可能隐路径、Baum-Welch（EM 特例）学参数。",
+    "prerequisites": [
+      "Markov Decision Process",
+      "Expectation-Maximization"
+    ],
+    "relatedTerms": [
+      "Conditional Random Field",
+      "Gaussian Mixture Model",
+      "Recurrent Neural Network"
+    ]
+  },
+  {
+    "id": "conditional-random-field",
+    "term": "Conditional Random Field",
+    "aliases": [
+      "CRF"
+    ],
+    "zhName": "条件随机场",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "给句子每个词打实体标签（如人名/地名）或给图片像素分割时，不只孤立猜每个位置，而是联合考虑相邻标签之间的合法搭配规则（比如“地名结束”不能直接接在“人名中间”后面）做全局最优打分。",
+    "roleInAI": "经典命名实体识别（BiLSTM-CRF）与早期图像语义分割边缘精细化后处理的标志性判别式结构化预测模型。",
+    "analogy": "像玩填字游戏不孤立地猜每个格子，而是连着上下左右相邻格子的词组搭配规则一起找全局最通顺的填法。",
+    "formalDefinition": "给定观测序列 X 时直接建模输出标签序列 Y 联合条件概率 P(Y|X) 的无向概率图模型，融合发射特征势与相邻标签转移势函数。",
+    "mechanismIntuition": "相比 HMM 放宽了观测独立的强假设，又能消除局部分类器逐点解码的标签偏置（Label Bias）与非法序列跳跃。",
+    "prerequisites": [
+      "Hidden Markov Model",
+      "Logistic Regression"
+    ],
+    "relatedTerms": [
+      "Semantic Segmentation",
+      "LSTM",
+      "Naive Bayes"
+    ]
+  },
+  {
+    "id": "ridge-regression",
+    "term": "Ridge Regression",
+    "aliases": [
+      "L2 Linear Regression"
+    ],
+    "zhName": "岭回归",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "给普通线性回归加上 L2 权重平方惩罚，当输入特征之间高度重复共线（比如同时放了“身高厘米”和“身高英寸”）时，它能稳稳把权重平摊缩小，绝不算出天文数字般的爆炸系数。",
+    "roleInAI": "高维共线性表格预测、线性探针（Linear Probe）以及闭式快速特征评估中最稳健的经典线性基线。",
+    "analogy": "像给摇晃的桌子四角都加装阻尼弹簧，哪怕几条桌腿高度差不多相互别劲，桌面依然稳稳平齐不翻车。",
+    "formalDefinition": "在最小二乘线性回归目标中加入参数 L2 范数惩罚项 λ||w||_2²，具备唯一闭式解 w = (X^T X + λI)^{-1} X^T y 的正则化回归模型。",
+    "mechanismIntuition": "往奇异矩阵 X^T X 的对角线上加一条“岭”（λI）使其永远严格可逆，这也是“岭回归”名字的由来。",
+    "prerequisites": [
+      "Linear Regression",
+      "L2 Regularization"
+    ],
+    "relatedTerms": [
+      "Lasso Regression",
+      "Elastic Net",
+      "Linear Probe"
+    ]
+  },
+  {
+    "id": "lasso-regression",
+    "term": "Lasso Regression",
+    "aliases": [
+      "L1 Linear Regression"
+    ],
+    "zhName": "套索回归（Lasso）",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "给线性回归加上 L1 绝对值惩罚，训练完后会自动把大批没用的冗余特征系数狠狠压缩成精确的 0，顺手帮你完成可解释的稀疏特征选择。",
+    "roleInAI": "生物医学高维基因筛选、金融因子稀疏挖掘与可解释线性建模的经典正则化工具。",
+    "analogy": "像整理衣柜时规定总衣架数封顶，逼着你干脆把一年穿不到一次的闲置衣服直接清零送走，只留最核心的几件。",
+    "formalDefinition": "在最小二乘回归目标中加入参数 L1 范数惩罚 λ||w||_1 以同时执行参数收缩与自动稀疏变量选择的线性模型。",
+    "mechanismIntuition": "面对高度相关的特征组时，Lasso 往往随机只保留其中一个而把其余踢零；若希望相关特征成组保留，需改用 Elastic Net。",
+    "prerequisites": [
+      "Linear Regression",
+      "L1 Regularization"
+    ],
+    "relatedTerms": [
+      "Ridge Regression",
+      "Elastic Net",
+      "Feature Selection"
+    ]
+  },
+  {
+    "id": "elastic-net",
+    "term": "Elastic Net",
+    "aliases": [
+      "L1-L2 Combined Regularization"
+    ],
+    "zhName": "弹性网络正则回归",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "把 Ridge（L2）和 Lasso（L1）合体打包：既保留 Lasso 踢掉无用垃圾特征的稀疏能力，又保留 Ridge 把高度相关好特征成组稳稳留下的群组效应。",
+    "roleInAI": "特征维度远超样本数（p >> n，如基因表达谱、量化因子）且存在强多重共线性时的首选线性正则模型。",
+    "analogy": "像兼具“精准断舍离”和“团队共进退”的选人机制，淘汰浑水摸鱼的人，但把配合默契的核心搭档一起留下来。",
+    "formalDefinition": "在线性模型目标函数中同时引入 L1 范数与平方 L2 范数凸组合惩罚项的复合正则化方法。",
+    "mechanismIntuition": "通过超参 l1_ratio 在纯 Ridge（0）与纯 Lasso（1）之间平滑调节，几乎在所有高维表格任务上都比单独用 Lasso 更稳定。",
+    "prerequisites": [
+      "Ridge Regression",
+      "Lasso Regression"
+    ],
+    "relatedTerms": [
+      "L1 Regularization",
+      "L2 Regularization",
+      "Feature Selection"
+    ]
+  },
+  {
+    "id": "kernel-trick",
+    "term": "Kernel Trick",
+    "aliases": [
+      "RBF Kernel",
+      "Mercer Kernel"
+    ],
+    "zhName": "核技巧（高维隐式映射）",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "平面上一团裹成同心圆的点用直线根本切不开，但如果把它们升到三维甚至无限维空间就一刀切开了；核技巧让你只需在低维算一个简单的核函数（如 RBF 高斯核），就能等价算出无限维里的内积，连高维坐标都不用真造出来。",
+    "roleInAI": "让 SVM、核 PCA、高斯过程以及神经正切核（NTK）能够以低维代价撬动非线性无限维表达能力的经典数学魔术。",
+    "analogy": "像不费劲真去建一座百层摩天大楼来量两间房的距离，直接套用一张平面换算公式一秒就能算出它们在百层高空里的精确夹角。",
+    "formalDefinition": "利用正定核函数 K(x, x') = ⟨φ(x), φ(x')⟩ 直接在原输入空间计算隐式高维再生核希尔伯特空间内积、避免显式构造特征映射 φ 的计算技巧。",
+    "mechanismIntuition": "经典核方法需要存 N×N 核矩阵，因此在百万级大数据上扩展性不如深度神经网络，但在中小样本上泛化极强。",
+    "prerequisites": [
+      "Support Vector Machine",
+      "Cosine Similarity"
+    ],
+    "relatedTerms": [
+      "Gaussian Process",
+      "Neural Tangent Kernel",
+      "Maximum Mean Discrepancy"
+    ]
+  },
+  {
+    "id": "gaussian-process",
+    "term": "Gaussian Process",
+    "aliases": [
+      "GP",
+      "Gaussian Process Regression"
+    ],
+    "zhName": "高斯过程",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "不死板假设数据符合某条特定曲线公式，而是直接对“所有可能的函数形状”定义概率分布：在有观测点的地方紧紧贴合数据，在没测过的空白区自动张开宽阔的置信阴影诚实告诉你“这里我没把握”。",
+    "roleInAI": "贝叶斯超参数优化（Bayesian Optimization）、科学实验主动探索与小样本高可信不确定性回归的黄金非参数概率模型。",
+    "analogy": "像在地图几个已知海拔点之间拉起一根弹性橡皮膜：钉住钉子的地方高度分毫不差，离钉子越远的无人区膜上下晃动幅度（不确定性）越诚实地变宽。",
+    "formalDefinition": "任意有限个输入点处的函数值均服从联合多元高斯分布的随机过程，由均值函数与核协方差函数唯一确定，支持闭式贝叶斯后验均值与方差推断。",
+    "mechanismIntuition": "精确求逆协方差矩阵需要 O(N³) 时间，适合几十到数千样本的昂贵黑盒评估问题；大规模数据需改用稀疏诱导点近似。",
+    "prerequisites": [
+      "Bayesian Inference",
+      "Kernel Trick"
+    ],
+    "relatedTerms": [
+      "Bayesian Optimization",
+      "Model Calibration",
+      "Confidence Interval"
+    ]
+  },
+  {
+    "id": "isolation-forest",
+    "term": "Isolation Forest",
+    "aliases": [
+      "iForest",
+      "Anomaly Detection"
+    ],
+    "zhName": "孤立森林异常检测",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "不费劲先给正常数据画复杂边界，而是随机胡乱拿刀把特征空间一刀刀切开——正常数据抱团扎堆，要切很多刀才能单独分出来；格格不入的异常离群点往往随便一两刀就被孤零零切出来了。",
+    "roleInAI": "金融反欺诈、服务器监控告警、工业质检与训练集脏样本自动清洗（Anomaly Detection）最实用高效的无监督算法。",
+    "analogy": "像在一群挤在广场中央的游客里随机拉警戒线，广场边角那个孤零零的异常人物随便拉一两道线就被单独隔开了。",
+    "formalDefinition": "构建多棵随机选择特征与切分阈值的二叉树（iTree），以样本在森林中的平均隔离路径长度越短代表异常分数越高的无监督离群点检测算法。",
+    "mechanismIntuition": "线性时间复杂度、无需计算昂贵的两两样本距离，且不需要预先准备带标签的异常样本就能直接上线。",
+    "prerequisites": [
+      "Decision Tree",
+      "Random Forest"
+    ],
+    "relatedTerms": [
+      "DBSCAN",
+      "Data Leakage",
+      "Out-of-Distribution"
+    ]
+  },
+  {
+    "id": "feature-engineering",
+    "term": "Feature Engineering",
+    "aliases": [
+      "Feature Extraction",
+      "Feature Crossing"
+    ],
+    "zhName": "特征工程",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "把杂乱的原始业务字段（时间戳、交易额、经纬度）结合领域直觉加工成模型一眼能看懂的强信号（如“过去 7 天夜间刷卡频次比”），在表格机器学习里往往比换更花哨的模型提分还猛。",
+    "roleInAI": "结构化表格数据、推荐广告点击率预估与金融风控建模决定上限的核心基本功。",
+    "analogy": "像顶级大厨上灶前把生猛食材精细去骨、改刀、腌制入味，再普通的大锅炒出来也能香飘十里。",
+    "formalDefinition": "结合领域知识对原始数据进行变换、聚合、交叉、分箱或编码以构造更具判别力输入特征集的过程。",
+    "mechanismIntuition": "深度神经网络擅长在图像/文本上端到端自动学特征，但在异构表格数据上，高质量手工特征配合 GBDT（LightGBM/CatBoost）依然极难被击败。",
+    "prerequisites": [
+      "Decision Tree",
+      "XGBoost"
+    ],
+    "relatedTerms": [
+      "Feature Selection",
+      "Target Encoding",
+      "One-Hot Encoding"
+    ]
+  },
+  {
+    "id": "feature-selection",
+    "term": "Feature Selection",
+    "aliases": [
+      "Variable Selection",
+      "Recursive Feature Elimination"
+    ],
+    "zhName": "特征选择",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "从几百上千列输入特征里精准挑出真正管用的核心子集，果断扔掉纯噪声和重复凑数的冗余列，既防过拟合又让模型训练推理瘦身提速。",
+    "roleInAI": "缓解维度灾难、提升表格模型线上可解释性与降低特征存储维护成本的必备环节。",
+    "analogy": "像登山前把背包里压肩却用不上的杂物清出去，只背最关键的干粮、绳索和急救包轻装冲顶。",
+    "formalDefinition": "通过过滤法（相关性/互信息）、包裹法（如递归特征消除 RFE）或嵌入法（Lasso/树重要性）从原始特征空间筛选最优特征子集的过程。",
+    "mechanismIntuition": "避坑要点：特征选择必须严格放在交叉验证的每一折训练集内部执行，先在全量数据上挑特征再切分验证集会造成严重数据泄露。",
+    "prerequisites": [
+      "Feature Engineering",
+      "Curse of Dimensionality"
+    ],
+    "relatedTerms": [
+      "Lasso Regression",
+      "SHAP",
+      "Data Leakage"
+    ]
+  },
+  {
+    "id": "one-hot-encoding",
+    "term": "One-Hot Encoding",
+    "aliases": [
+      "Dummy Encoding"
+    ],
+    "zhName": "独热编码",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "把“红、绿、蓝”这种没有大小顺序之分的类别文字，变成 `[1,0,0]`、`[0,1,0]`、`[0,0,1]` 这样只有对应那一格亮 1、其余全为 0 的开关向量，避免模型误以为“蓝色(3) 比 红色(1) 大三倍”。",
+    "roleInAI": "离散类别特征喂给线性模型、神经网络以及分类标签（Cross-Entropy）最基础的标准数值表示。",
+    "analogy": "像给每个候选颜色单独装一盏专属指示灯，选中哪种颜色就只点亮它自己那盏灯，彼此绝对平等没有高低。",
+    "formalDefinition": "将包含 K 个离散取值的类别变量映射为长度 K 的稀疏二值向量、其中仅对应类别索引为 1 且其余维度为 0 的编码方式。",
+    "mechanismIntuition": "当类别数高达几万（如用户 ID、商品 ID）时独热向量会极度稀疏爆维度，此时应改用可学习的稠密 Embedding 或 Target Encoding。",
+    "prerequisites": [
+      "Embedding",
+      "Linear Regression"
+    ],
+    "relatedTerms": [
+      "Target Encoding",
+      "Feature Engineering",
+      "Label Smoothing"
+    ]
+  },
+  {
+    "id": "target-encoding",
+    "term": "Target Encoding",
+    "aliases": [
+      "Mean Encoding",
+      "Likelihood Encoding"
+    ],
+    "zhName": "目标统计编码",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "面对几千个不同邮编或商铺 ID，直接把每个类别替换成它“在训练集里历史上对应的目标平均值”（比如该商铺历史成交转化率），一列就能把高基数离散信息浓缩成强信号。",
+    "roleInAI": "处理高基数类别表格特征（推荐、风控、点击率预测）时远比爆炸式 One-Hot 高效的实战核心编码技巧。",
+    "analogy": "像给每位陌生球员不编毫无意义的球衣号，而是直接贴上他过去赛季的真实平均场均得分标签。",
+    "formalDefinition": "用每个类别取值在训练集中对应目标变量的平滑条件期望值替代原始类别标识的有监督编码方法。",
+    "mechanismIntuition": "最大大坑是目标泄露（Target Leakage）与小样本过拟合——必须配合折外计算（Out-of-Fold）或 CatBoost 的有序统计，并对低频类别做向全局均值收缩的平滑。",
+    "prerequisites": [
+      "Feature Engineering",
+      "One-Hot Encoding"
+    ],
+    "relatedTerms": [
+      "CatBoost",
+      "Data Leakage",
+      "Cross-Validation"
+    ]
+  },
+  {
+    "id": "feature-standardization",
+    "term": "Feature Standardization",
+    "aliases": [
+      "Z-Score Normalization",
+      "Min-Max Normalization"
+    ],
+    "zhName": "特征标准化与归一化",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "“年薪 500000 元”和“工作年限 3 年”量级差了十万倍，直接算距离或梯度下降会被大数字完全霸屏；标准化（Z-Score 变均值 0 方差 1）或 Min-Max（压到 0–1）把所有特征拉回同一把尺子。",
+    "roleInAI": "KNN、SVM、PCA、逻辑回归与神经网络输入预处理中加速梯度收敛、防止量纲碾压的基本步骤（树模型本身对单调缩放不敏感）。",
+    "analogy": "像综合评比全能运动员不能把“跳高 2 米”和“长跑 10000 米”的数字直接相加，必须先统一换算成标准分。",
+    "formalDefinition": "通过减去均值除以标准差（Z-Score 标准化）或线性压放至 [0,1] 区间（Min-Max 归一化）消除不同特征物理量纲与尺度差异的预处理操作。",
+    "mechanismIntuition": "工程铁律：均值/标准差或最大最小值只能严格在训练集上 `fit`，再用同一组参数去 `transform` 验证集和测试集，防止信息泄露。",
+    "prerequisites": [
+      "Gradient Descent",
+      "Principal Component Analysis"
+    ],
+    "relatedTerms": [
+      "K-Nearest Neighbors",
+      "Batch Normalization",
+      "Data Leakage"
+    ]
+  },
+  {
+    "id": "curse-of-dimensionality",
+    "term": "Curse of Dimensionality",
+    "aliases": [
+      "High-Dimensional Sparsity"
+    ],
+    "zhName": "维度灾难",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "一旦特征维度飙升到几百几千维，空间体积呈指数级暴涨，原本看似很多的数据点撒进去瞬间稀疏得像浩瀚宇宙里的孤星，所有点两两之间的欧氏距离几乎变得一样远，传统近邻搜索和网格划分全面失灵。",
+    "roleInAI": "解释为什么需要特征选择、PCA/UMAP 降维、强正则化以及深度学习“流形假设（Manifold Hypothesis）”的根本数学现象。",
+    "analogy": "像把 10 颗豆子摆在 1 米细绳上很紧凑，撒在 100×100 米大操场上已经很稀疏，若撒进 100 维超空间里几乎永远碰不到邻居。",
+    "formalDefinition": "随着特征维度 d 增长，覆盖空间所需样本量呈指数级膨胀、且随机点对间距离集中趋同导致基于局部邻域的经典统计估计失效的现象。",
+    "mechanismIntuition": "高维下几乎所有体积都集中在超球壳边缘，深度学习之所以能逃脱维度灾难，是因为现实图像与语言数据实际上栖息在低维平滑流形上。",
+    "prerequisites": [
+      "Manifold Hypothesis",
+      "K-Nearest Neighbors"
+    ],
+    "relatedTerms": [
+      "Principal Component Analysis",
+      "Feature Selection",
+      "UMAP"
+    ]
+  },
+  {
+    "id": "smote",
+    "term": "SMOTE",
+    "aliases": [
+      "Synthetic Minority Over-sampling Technique"
+    ],
+    "zhName": "少数类合成过采样技术",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "遇到欺诈交易只占 0.1% 的极度不平衡表格数据时，不靠傻傻复制粘贴已有少数类样本（极易过拟合），而是在相邻两个真实少数类点之间的连线上随机插值“生出”全新的合成样本。",
+    "roleInAI": "经典表格分类应对严重类别不平衡（医疗罕见病、反欺诈、设备故障预警）的知名重采样数据平衡工具。",
+    "analogy": "像班里只有 3 位女同学，不把她们的照片复印一百遍凑数，而是结合她们各自特征合理合成出介于彼此之间的新画像扩充样本。",
+    "formalDefinition": "在特征空间中寻找每个少数类样本的 K 个同类最近邻，并沿其与随机邻居的连线执行线性随机插值以生成新少数类样本的过采样算法。",
+    "mechanismIntuition": "切记只能在交叉验证的训练集内部做 SMOTE，绝不能污染验证集；在现代树模型中，有时直接调类别权重（class_weight）配合 PR-AUC 校准阈值比 SMOTE 更稳且不扭曲概率。",
+    "prerequisites": [
+      "Class Imbalance",
+      "K-Nearest Neighbors"
+    ],
+    "relatedTerms": [
+      "Focal Loss",
+      "PR-AUC",
+      "Balanced Accuracy"
+    ]
+  },
+  {
+    "id": "bayesian-optimization",
+    "term": "Bayesian Optimization",
+    "aliases": [
+      "BayesOpt",
+      "TPE"
+    ],
+    "zhName": "贝叶斯超参数优化",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "每试一组学习率或网络超参都要烧显卡跑好几小时，穷举网格搜索根本烧不起；贝叶斯优化每跑完一组就用代理概率模型（高斯过程/TPE）更新“哪块参数区最有潜力又没探过”，聪明挑选下一组最值钱的试验点。",
+    "roleInAI": "Optuna、Ax 等自动化调参（HPO）与材料/化学配方实验设计中把调参尝试次数压减一个数量级的标准黑盒优化引擎。",
+    "analogy": "像石油勘探队不把沙漠按格子每十米全钻一遍，而是每打一口井就更新地下油层分布图，下一口井精准扎在“最可能出大油田”或“最未知的盲区”。",
+    "formalDefinition": "针对昂贵黑盒目标函数，交替构建贝叶斯概率代理模型（如高斯过程或树结构 Parzen 估计器 TPE）并最大化采集函数（如期望改进 EI）以序贯挑选下一次评估点的全局优化方法。",
+    "mechanismIntuition": "采集函数（Acquisition Function）在“开发当前已知高分点附近”与“探索高不确定性盲区”之间自动权衡，类似单步 Bandit 强化学习。",
+    "prerequisites": [
+      "Gaussian Process",
+      "Exploration vs Exploitation"
+    ],
+    "relatedTerms": [
+      "Neural Architecture Search",
+      "Cross-Validation",
+      "Sample Efficiency"
+    ]
+  },
+  {
+    "id": "neural-architecture-search",
+    "term": "Neural Architecture Search",
+    "aliases": [
+      "NAS",
+      "DARTS"
+    ],
+    "zhName": "神经架构搜索",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "不再全靠算法研究员熬夜手画网络每层用 3×3 还是 5×5 卷积、多宽多深，而是让搜索算法在满足手机延迟/显存上限的约束下，自动演化搜索出性价比最高的网络结构。",
+    "roleInAI": "催生 EfficientNet、MobileNetV3 以及众多端侧硬件感知极速视觉/语音模型的自动化架构设计技术。",
+    "analogy": "像不靠设计师手画风洞车身，直接让演化仿真程序自动试出风阻最低、油耗最省的最优流线型车壳。",
+    "formalDefinition": "在预定义神经网络算子与连接搜索空间内，利用强化学习、进化算法或可微超网松弛（如 DARTS/One-Shot NAS）自动发现最优模型拓扑结构的方法。",
+    "mechanismIntuition": "早期 NAS 动辄耗费数千 GPU 天，现代硬件感知超网（Once-for-All / Weight-Sharing NAS）训练一次超网即可按任意芯片算力秒切最优子网。",
+    "prerequisites": [
+      "Bayesian Optimization",
+      "EfficientNet"
+    ],
+    "relatedTerms": [
+      "MobileNet",
+      "Pareto Frontier",
+      "Model Pruning"
+    ]
+  },
+  {
+    "id": "temperature-scaling",
+    "term": "Temperature Scaling",
+    "aliases": [
+      "Platt Scaling",
+      "Post-Hoc Calibration"
+    ],
+    "zhName": "温度缩放概率校准",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "现代深层神经网络常常“盲目自信”——明明只有 70% 把握却动不动报出 99.9% 的概率；只需在验证集上拟合一个标量温度 T 把 Logits 除以 T 再过 Softmax，就能零掉点把虚高置信度校准得严丝合缝。",
+    "roleInAI": "医疗诊断、自动驾驶风险估计与大模型拒答机制中最简单却惊人有效的后处理概率校准标准方法（二分类经典对应方法为 Platt Scaling）。",
+    "analogy": "像一把读数总是偏高 2 度的体温计，不用换传感器，出厂前在刻度盘上统一校准一个缩放比例就能报出准确体温。",
+    "formalDefinition": "冻结分类模型权重不变，仅在留出验证集上通过最小化负对数似然优化单一标量温度参数 T > 0 以缩放 Softmax 输入 z/T 的后处理置信度校准方法。",
+    "mechanismIntuition": "除以正标量 T 严格保持 Logits 大小顺序不变，因此保证 Top-1 分类准确率一分不掉，同时大幅压低 Expected Calibration Error（ECE）。",
+    "prerequisites": [
+      "Model Calibration",
+      "Logits",
+      "Softmax"
+    ],
+    "relatedTerms": [
+      "Expected Calibration Error",
+      "Brier Score",
+      "Conformal Prediction"
+    ]
+  },
+  {
+    "id": "shap",
+    "term": "SHAP",
+    "aliases": [
+      "SHapley Additive exPlanations"
+    ],
+    "zhName": "SHAP 博弈论特征归因",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "借用诺贝尔经济学奖的合作博弈论 Shapley 值，把模型最终给出的单个预测分数公平拆解到每一个输入特征头上，清楚交代“年龄让风险加了 12 分、稳定收入让风险减了 8 分”。",
+    "roleInAI": "金融风控合规审计、医疗辅助诊断与表格机器学习（配合 TreeSHAP 毫秒级精确计算）最权威的全局与局部可解释性行业标准。",
+    "analogy": "像球队赢了一场球拿了 100 万奖金，按每位队员加入任意替补阵容组合后平均能多贡献几分来算绝对公平的功劳分成。",
+    "formalDefinition": "基于合作博弈论唯一满足局部准确性、缺失性与一致性公理的 Shapley 值，将任意模型预测分解为基准期望与各输入特征边际贡献加和的归因框架。",
+    "mechanismIntuition": "TreeSHAP 针对树集成模型（XGBoost/LightGBM/CatBoost）把指数级组合计算优化到多项式时间，既快又精确。",
+    "prerequisites": [
+      "XGBoost",
+      "LightGBM",
+      "Feature Engineering"
+    ],
+    "relatedTerms": [
+      "LIME",
+      "Grad-CAM",
+      "Feature Selection"
+    ]
+  },
+  {
+    "id": "lime",
+    "term": "LIME",
+    "aliases": [
+      "Local Interpretable Model-agnostic Explanations"
+    ],
+    "zhName": "LIME 局部代理可解释方法",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "把极其复杂的黑盒模型当成一块弯弯曲曲的大山坡，只盯着你要解释的那一条样本周围疯狂做微小随机扰动试探，用一块极简单的局部线性平面去近似它，从而一眼看出附近哪个词或图块最影响结果。",
+    "roleInAI": "完全不挑模型内部结构（Model-Agnostic）的经典黑盒局部解释入门方法，支持表格、文本和图像超像素归因。",
+    "analogy": "像虽然地球是复杂的球体，但只要你只关心自家小区方圆一百米，拿一张平直的局部小地图就能准确指路。",
+    "formalDefinition": "通过在目标实例邻域内生成随机扰动样本查询黑盒输出、并按距离加权拟合稀疏线性等可解释局部代理模型的模型无关解释方法。",
+    "mechanismIntuition": "优点是任何黑盒 API 都能直接套用；缺点是随机采样扰动导致同一条样本跑两次解释结果可能轻微抖动，稳定性略逊于 TreeSHAP。",
+    "prerequisites": [
+      "Linear Regression",
+      "Saliency Map"
+    ],
+    "relatedTerms": [
+      "SHAP",
+      "Grad-CAM",
+      "Mechanistic Interpretability"
+    ]
+  },
+  {
+    "id": "causal-inference",
+    "term": "Causal Inference",
+    "aliases": [
+      "Causal Discovery",
+      "Counterfactual Inference",
+      "Propensity Score Matching"
+    ],
+    "zhName": "因果推断与反事实分析",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "普通机器学习只擅长发现“买冰淇淋越多、溺水人数越多”这种表面相关性，而因果推断要剥离“夏天高温”这种共同混杂因素，真正回答“如果强行干预不卖冰淇淋，溺水人数到底会不会变少（反事实）”。",
+    "roleInAI": "互联网广告/发券增量评估（Uplift）、医疗新药疗效估计、打破模型虚假捷径依赖以及鲁棒分布外泛化的重要科学方法论。",
+    "analogy": "像公鸡打鸣和太阳升起 100% 相关，但相关性模型以为“把公鸡捂嘴就能阻止天亮”，因果推断才能分辨谁才是真正的因。",
+    "formalDefinition": "利用有向无环因果图（DAG）、do-算子干预分布、倾向得分匹配（PSM）与工具变量等框架，从观测或实验数据中识别变量间真实因果效应与反事实结果的学科。",
+    "mechanismIntuition": "因果干预思想不仅用于业务 A/B 与观测数据纠偏，也直接驱动了大模型 Mechanistic Interpretability 里的 Activation Patching 因果验证。",
+    "prerequisites": [
+      "Distribution Shift",
+      "Bayesian Inference"
+    ],
+    "relatedTerms": [
+      "Activation Patching",
+      "Counterfactual Visual Reasoning",
+      "Ablation Study"
+    ]
+  },
+  {
+    "id": "swin-transformer",
+    "term": "Swin Transformer",
+    "aliases": [
+      "Shifted Window Transformer"
+    ],
+    "zhName": "移动窗口层级视觉 Transformer",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "普通 ViT 算全局注意力遇到高分辨率大图算力立刻爆炸；Swin 像拼瓷砖一样把注意力锁在局部小窗口里，隔一层就把窗口错位平移半格让相邻窗口无缝串门，既保持线性复杂度又天生输出多尺度金字塔特征。",
+    "roleInAI": "荣获 ICCV 最佳论文的通用视觉骨干网络，让 Transformer 首次在目标检测、实例分割等高分辨率稠密任务上全面接管传统 CNN。",
+    "analogy": "像砌砖墙上下两层错缝叠砌：每块砖只跟贴身邻居打交道省力无比，但靠上下错缝层层咬合整面墙照样连成一体。",
+    "formalDefinition": "采用分层多尺度特征图（类 FPN）并在非重叠局部窗口自注意力与跨层移位窗口（Shifted Window）自注意力间交替进行的线性复杂度视觉 Transformer。",
+    "mechanismIntuition": "兼顾了 CNN 的局部多尺度归纳偏置与 Transformer 的动态全局建模能力，衍生出视频版 Video Swin 与大规模版 SwinV2。",
+    "prerequisites": [
+      "Vision Transformer",
+      "Self-Attention",
+      "Feature Pyramid Network"
+    ],
+    "relatedTerms": [
+      "ConvNeXt",
+      "Stochastic Depth",
+      "Object Detection"
+    ]
+  },
+  {
+    "id": "convnext",
+    "term": "ConvNeXt",
+    "aliases": [
+      "Modernized ConvNet"
+    ],
+    "zhName": "ConvNeXt 现代化纯卷积网络",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "把经典 ResNet 拿出来，一口气把 Swin Transformer 成功的全部现代配方（大 7×7 深度卷积核、GELU、LayerNorm、倒残差瓶颈、更少归一化）逐项移植回纯卷积里，结果纯 CNN 居然在分类检测上正面打平甚至反超 Swin。",
+    "roleInAI": "Meta 提出的纯卷积复兴标杆，至今仍在高分辨率视觉编码器、实时边缘推理与 CLIP 视觉塔中与 ViT 分庭抗礼。",
+    "analogy": "像给经典老牌机械跑车换上最新空气动力学套件、轻量化碳纤维底盘和现代变速箱，赛道圈速瞬间追平最新超跑。",
+    "formalDefinition": "在纯卷积框架下系统吸收 Transformer 宏观阶段比例、Patchify 主干、7×7 大核深度可分离卷积、倒瓶颈结构与 LayerNorm/GELU 设计的现代化 CNN 架构。",
+    "mechanismIntuition": "深刻证明了当年视觉 Transformer 暴打老 ResNet 的一大半功劳其实来自现代训练配方（Mixup/AdamW/DropPath）和宏观架构微调，而非纯注意力本身。",
+    "prerequisites": [
+      "ResNet",
+      "Depthwise Separable Convolution",
+      "Swin Transformer"
+    ],
+    "relatedTerms": [
+      "LayerScale",
+      "Stochastic Depth",
+      "Convolutional Neural Network"
+    ]
+  },
+  {
+    "id": "efficientnet",
+    "term": "EfficientNet",
+    "aliases": [
+      "Compound Scaling"
+    ],
+    "zhName": "EfficientNet 复合缩放高效网络",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "以前放大视觉模型总爱单方面狂堆层数或狂加宽度，很快遇到收益瓶颈；EfficientNet 发现深度、宽度和输入图像分辨率必须按固定黄金比例“三位一体复合放大”，用几分之一参数量就能刷出顶级精度。",
+    "roleInAI": "开启高效视觉分类与端侧轻量模型复合缩放设计法则的代表作（B0–B7 及 EfficientNetV2）。",
+    "analogy": "像建体育馆不能光把屋顶加高到 100 米却不扩宽场地和看台，高、宽、占地面积按比例同步扩大才最省料实用。",
+    "formalDefinition": "先以神经架构搜索得到高性价比基线网络（MBConv + SE 注意力），再通过统一复合系数按固定比例同步缩放网络深度、通道宽度与输入分辨率的 CNN 家族。",
+    "mechanismIntuition": "EfficientNetV2 进一步发现早期浅层用普通融合卷积（Fused-MBConv）在现代 GPU 上比深度可分离卷积快得多，大幅改善了实际训练速度。",
+    "prerequisites": [
+      "Convolutional Neural Network",
+      "Neural Architecture Search"
+    ],
+    "relatedTerms": [
+      "MobileNet",
+      "Depthwise Separable Convolution",
+      "RandAugment"
+    ]
+  },
+  {
+    "id": "mobilenet",
+    "term": "MobileNet",
+    "aliases": [
+      "MobileNetV2",
+      "MobileNetV3",
+      "Inverted Residual"
+    ],
+    "zhName": "MobileNet 移动端轻量视觉网络",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "专为算力和电量都极其抠门的手机、摄像头和嵌入式芯片打造的超轻量视觉网络，核心靠把笨重的标准卷积拆成极轻的“深度可分离卷积”，算力瞬间暴砍 8–9 倍。",
+    "roleInAI": "手机扫码、实时人脸美颜、端侧 OCR 与边缘 IoT 视觉检测装机量最高的轻量级经典视觉主干家族。",
+    "analogy": "像把需要一台重型卡车运的整块大石板，拆成两趟轻便电动小摩托就能轻松拉完的模块化预制板。",
+    "formalDefinition": "以深度可分离卷积（V1）、倒残差线性瓶颈模块（Inverted Residual，V2）及硬件感知 NAS 与轻量注意力（V3）为核心的移动端高效 CNN 家族。",
+    "mechanismIntuition": "倒残差结构与 ResNet 正好相反——两头窄、中间宽：先用 1×1 升维让轻量深度卷积在丰富高维通道里提特征，再用无 ReLU 的线性 1×1 压回窄维度防信息丢失。",
+    "prerequisites": [
+      "Convolutional Neural Network",
+      "Depthwise Separable Convolution"
+    ],
+    "relatedTerms": [
+      "EfficientNet",
+      "Neural Architecture Search",
+      "MACs"
+    ]
+  },
+  {
+    "id": "yolo",
+    "term": "YOLO",
+    "aliases": [
+      "You Only Look Once",
+      "Real-Time Object Detection"
+    ],
+    "zhName": "YOLO 实时单阶段目标检测家族",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "抛弃传统“先找几百个候选区域再挨个放大分类”的两阶段慢吞吞做法，把整张图只看一眼（一次前向传播）就一口气把全图所有物体的框和类别全吐出来，快到能跑几十上百帧实时视频。",
+    "roleInAI": "工业质检、安防监控、无人机追踪与边缘实时视觉部署应用最广泛的单阶段目标检测家族（演进至无 NMS 端到端变体与开放词汇 YOLO-World）。",
+    "analogy": "像经验老到的门卫扫一眼大厅瞬间就能报出“左角两个快递箱、门口三个人、窗台一只猫”，不用拿放大镜把地板一格格挨个排查。",
+    "formalDefinition": "将目标检测统一建模为单次前向密集回归与分类问题、在多尺度特征网格上直接并行预测边界框坐标与类别概率的实时检测器架构家族。",
+    "mechanismIntuition": "历经十余代演进，已从依赖预设 Anchor Box 和后处理 NMS，逐步演化为 Anchor-Free 与借鉴 DETR 一对一匹配的无 NMS 端到端实时架构。",
+    "prerequisites": [
+      "Object Detection",
+      "Non-Maximum Suppression",
+      "Intersection over Union"
+    ],
+    "relatedTerms": [
+      "Anchor Box",
+      "DETR",
+      "Mask R-CNN"
+    ]
+  },
+  {
+    "id": "mask-r-cnn",
+    "term": "Mask R-CNN",
+    "aliases": [
+      "Faster R-CNN",
+      "Two-Stage Detector"
+    ],
+    "zhName": "Mask R-CNN 两阶段检测与实例分割",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "在经典两阶段检测器 Faster R-CNN（先提候选框再精分类回归）旁边极其优雅地并联一条轻量卷积小分支，顺手给每个检测框里的物体画出精确像素轮廓，实现一网双收。",
+    "roleInAI": "荣获 ICCV 最佳论文的实例分割里程碑框架，其提出的 RoIAlign 解决了池化错位顽疾，深刻影响后续十年视觉感知架构。",
+    "analogy": "像先用红笔在画上框出每个行人的大概位置（Faster R-CNN），再顺手在同一块局部特写里沿衣服边缘精准勾出剪纸轮廓（Mask 分支）。",
+    "formalDefinition": "由区域提议网络（RPN）、消除量化错位的 RoIAlign 特征提取层，以及并行的分类、框回归与逐类别二值像素掩码预测头组成的两阶段实例分割架构。",
+    "mechanismIntuition": "关键细节是“分类与掩码解耦”：为每个类别独立预测二值掩码并仅对目标类算损失，避免了多类 Softmax 之间的恶性竞争。",
+    "prerequisites": [
+      "Instance Segmentation",
+      "Object Detection",
+      "Feature Pyramid Network"
+    ],
+    "relatedTerms": [
+      "RoIAlign",
+      "Anchor Box",
+      "YOLO"
+    ]
+  },
+  {
+    "id": "anchor-box",
+    "term": "Anchor Box",
+    "aliases": [
+      "Prior Box",
+      "Anchor-Free Detection"
+    ],
+    "zhName": "先验锚框（与无锚框检测）",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "在图像特征图每个网格点提前铺好几个不同长宽比（高瘦行人、扁宽汽车、正方形标志）的参考模板框，让检测网络只需预测“比最贴合的模板框偏移了几个像素”，比从零硬猜坐标容易得多。",
+    "roleInAI": "Faster R-CNN、早期 YOLO/SSD 等经典目标检测器稳定回归边界框的核心几何先验；现代检测器（FCOS/DETR/新 YOLO）正转向更简洁的 Anchor-Free 中心点/查询范式。",
+    "analogy": "像裁缝店提前挂好 S/M/L 和修身/宽松几款标准衣模，量体裁衣时只需在最接近的模版上微调两厘米，比从零画版快得多。",
+    "formalDefinition": "预定义于多尺度特征网格各空间位置的一组固定尺度与宽高比参考矩形框，检测头基于其预测相对偏移量与目标置信度。",
+    "mechanismIntuition": "Anchor-Based 需繁琐手工设计锚框超参且产生大量负样本；现代 Anchor-Free 直接预测中心点到四边距离，简洁且跨尺度泛化更好。",
+    "prerequisites": [
+      "Object Detection",
+      "Bounding Box Prediction"
+    ],
+    "relatedTerms": [
+      "YOLO",
+      "Mask R-CNN",
+      "Intersection over Union"
+    ]
+  },
+  {
+    "id": "roialign",
+    "term": "RoIAlign",
+    "aliases": [
+      "Region of Interest Align"
+    ],
+    "zhName": "感兴趣区域对齐特征提取",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "老式 RoIPool 把浮点候选框坐标粗暴四舍五入取整，放回原图时像素边界已经歪了好几格；RoIAlign 坚决不取整，直接用双线性插值在精确小数位置采样特征，让像素级分割严丝合缝。",
+    "roleInAI": "Mask R-CNN 得以实现高精度像素级实例分割与关键点定位的核心对齐算子。",
+    "analogy": "像裁玻璃时不再图省事把 3.4 厘米粗暴凑整成 3 厘米，而是按精确毫米刻度精细标线切割，装进窗框一丝不漏。",
+    "formalDefinition": "取消候选区域边界与网格划分中的坐标量化取整操作、在每个子网格固定采样点上利用双线性插值精确提取特征图值的区域池化算子。",
+    "mechanismIntuition": "哪怕在检测框 mAP 上只差一两点，在需要逐像素严密对齐的语义/实例分割与人体姿态估计中却是天壤之别。",
+    "prerequisites": [
+      "Mask R-CNN",
+      "Feature Map",
+      "Pooling Layer"
+    ],
+    "relatedTerms": [
+      "Instance Segmentation",
+      "Object Detection",
+      "Deformable Convolution"
+    ]
+  },
+  {
+    "id": "depthwise-separable-convolution",
+    "term": "Depthwise Separable Convolution",
+    "aliases": [
+      "Depthwise Convolution",
+      "Pointwise Convolution"
+    ],
+    "zhName": "深度可分离卷积",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "把标准卷积里“既看空间邻域又混全通道”的笨重一步拆成轻巧两步：先让每个通道各自独立算空间滤波（Depthwise），再用极便宜的 1×1 卷积把跨通道信息揉在一起（Pointwise），参数和算力直降 8–9 倍。",
+    "roleInAI": "MobileNet、Xception、EfficientNet 与 ConvNeXt 等轻量及现代高效视觉骨干网络不可或缺的基础算子。",
+    "analogy": "像洗碗和擦碗分开流水线做：每个厨师先各自把面前盘子的局部油污擦净（逐通道空间），最后统一汇总摆盘调味（1×1 跨通道）。",
+    "formalDefinition": "将标准 K×K 空间-通道耦合卷积因式分解为逐通道独立 K×K 深度卷积（Depthwise）与 1×1 逐点通道混合卷积（Pointwise）的高效卷积模块。",
+    "mechanismIntuition": "理论 FLOPs 大降，但由于 Depthwise 算术强度极低（访存占比高），在高端 GPU 上实际提速往往不如理论值，因此 ConvNeXt 采用 7×7 大核摊薄访存。",
+    "prerequisites": [
+      "Convolution",
+      "Convolutional Neural Network"
+    ],
+    "relatedTerms": [
+      "MobileNet",
+      "ConvNeXt",
+      "EfficientNet"
+    ]
+  },
+  {
+    "id": "dilated-convolution",
+    "term": "Dilated Convolution",
+    "aliases": [
+      "Atrous Convolution"
+    ],
+    "zhName": "空洞卷积（膨胀卷积）",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "把原本紧挨着的 3×3 卷积核往外拉稀疏、在采样点之间留出固定空隙（膨胀率），不用下采样丢分辨率也不增加一个额外参数，一眼就能把感受野撑大好几倍。",
+    "roleInAI": "经典语义分割（DeepLab ASPP）与音频波形自回归生成（WaveNet）兼顾高清分辨率与超大上下文感受野的标志性算子。",
+    "analogy": "像张开五指而不是并拢五指去摸桌面，手指数量没变，但一巴掌能同时感知的跨度瞬间翻倍。",
+    "formalDefinition": "在标准卷积核相邻权重采样点之间插入固定间隔（膨胀率 d）零空洞，从而在不降特征图分辨率且不增参数量的前提下指数级扩大感受野的卷积变体。",
+    "mechanismIntuition": "连续叠加相同膨胀率的空洞卷积可能引发局部采样盲区（棋盘格效应 Gridding Effect），通常采用互质膨胀率组合（如 1, 2, 5）缓解。",
+    "prerequisites": [
+      "Convolution",
+      "Receptive Field"
+    ],
+    "relatedTerms": [
+      "Deformable Convolution",
+      "Semantic Segmentation",
+      "Depthwise Separable Convolution"
+    ]
+  },
+  {
+    "id": "deformable-convolution",
+    "term": "Deformable Convolution",
+    "aliases": [
+      "DCN",
+      "Deformable Attention"
+    ],
+    "zhName": "可变形卷积（与可变形注意力）",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "普通卷积核死板地永远是方方正正的 3×3 格子，遇到细长电线杆或歪斜旋转的物体只能框进一大堆背景；可变形卷积额外学一组偏移量，让采样点像八爪鱼触手一样自动弯折贴紧物体的真实几何轮廓。",
+    "roleInAI": "高精度检测分割（DCNv1–v4）与加速视觉 Transformer（Deformable DETR、BEVFormer）应对尺度形变与几何扭曲的核心自适应算子。",
+    "analogy": "像把固定死板的九宫格印章换成 9 根长着眼睛的灵活手指，按到哪儿都能自动伸长弯曲精准捏住不规则物体的关键边缘。",
+    "formalDefinition": "通过轻量旁路分支为每个空间位置的卷积采样网格预测连续二维坐标偏移量（及调制幅值），再经双线性插值自适应采样的几何感知卷积算子。",
+    "mechanismIntuition": "这一思想被直接迁移到 Transformer 形成 Deformable Attention——每个 Query 只动态采样极少数参考点周围的稀疏键值，把高分辨率 DETR 训练速度加快十倍。",
+    "prerequisites": [
+      "Convolution",
+      "Receptive Field",
+      "DETR"
+    ],
+    "relatedTerms": [
+      "Dilated Convolution",
+      "RoIAlign",
+      "Bird's-Eye View"
+    ]
+  },
+  {
+    "id": "homography",
+    "term": "Homography",
+    "aliases": [
+      "Homography Matrix",
+      "Perspective Transform"
+    ],
+    "zhName": "单应性变换矩阵",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "拍同一张平坦海报、地面车道或白板的两张不同角度斜拍照片之间，存在一个神奇的 3×3 透视变换矩阵，乘一下就能把歪斜的文档瞬间拉平摆正或把两张全景照片严丝合缝拼在一起。",
+    "roleInAI": "扫描 App 文档矫正、全景图拼接、体育转播虚拟广告贴片、AR 平面贴图与自动驾驶地面投影变换的经典几何基石。",
+    "analogy": "像拿一张透明塑料片斜着投影在白板上，只要知道四个角对准哪四个点，就能算出唯一的数学拉伸公式把整张图完美拉平。",
+    "formalDefinition": "描述同一三维平面在两个不同相机投影视图之间（或纯旋转相机之间）齐次像素坐标一一映射关系的 3×3 可逆射影变换矩阵（8 个自由度）。",
+    "mechanismIntuition": "只需 4 对不共线的匹配点即可解出单应矩阵，实际中存在大量误匹配噪点，几乎总是与 RANSAC 联合使用。",
+    "prerequisites": [
+      "Camera Intrinsics",
+      "Camera Extrinsics"
+    ],
+    "relatedTerms": [
+      "RANSAC",
+      "Epipolar Geometry",
+      "Optical Character Recognition"
+    ]
+  },
+  {
+    "id": "ransac",
+    "term": "RANSAC",
+    "aliases": [
+      "Random Sample Consensus"
+    ],
+    "zhName": "随机抽样一致算法",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "哪怕点对匹配里混进了一半胡乱指认的垃圾错点，直接做最小二乘肯定算歪；RANSAC 反复随机挑最小必需的几个点先猜一条模型，再数全集里有多少“内点”附和它，最后挑票数最多的真理模型。",
+    "roleInAI": "SfM/COLMAP 相机位姿估计、点云配准、全景单应矩阵拟合与几何视觉抵抗极端离群外点的黄金稳健估计算法。",
+    "analogy": "像班里混进 40% 故意胡说的捣蛋鬼，每次随机挑 2 位同学画一条直线让全班举手表决贴不贴合，多试几轮就能稳稳找出大多数诚实同学所在的真实直线。",
+    "formalDefinition": "通过反复随机抽取最小样本集拟合假设模型、统计误差小于阈值的内点（Inliers）数量并迭代保留最大共识集的抗离群值鲁棒参数估计算法。",
+    "mechanismIntuition": "面对高达 50% 以上的外点污染依然稳如磐石，是传统最小二乘和 Huber 损失在重度外点场景下无可替代的几何兜底神器。",
+    "prerequisites": [
+      "Homography",
+      "Structure from Motion"
+    ],
+    "relatedTerms": [
+      "Epipolar Geometry",
+      "Visual Odometry",
+      "Outlier Detection"
+    ]
+  },
+  {
+    "id": "kalman-filter",
+    "term": "Kalman Filter",
+    "aliases": [
+      "Extended Kalman Filter",
+      "SORT Tracking"
+    ],
+    "zhName": "卡尔曼滤波器",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "一边用物理运动规律预测“汽车下一帧大概开到哪”，一边看检测器/GPS 发来带抖动误差的新观测，按两边各自的不确定度做最优加权融合，把跳来跳去的噪点框平滑成一条丝滑精准的真实轨迹。",
+    "roleInAI": "多目标追踪（SORT / ByteTrack）、自动驾驶传感器融合、无人机飞控状态估计与机器人 SLAM 后端的核心递归贝叶斯滤波算法。",
+    "analogy": "像你在隧道里 GPS 信号忽断忽续，导航仪综合“惯性匀速推算的位置”和“偶尔冒出来的抖动 GPS 定位”，画出平滑准确的实时车标。",
+    "formalDefinition": "针对线性高斯动态系统，交替执行“先验状态预测”与“基于卡尔曼增益的观测后验更新”以输出最小均方误差估计的递归贝叶斯滤波器；非线性推广为 EKF/UKF。",
+    "mechanismIntuition": "即使目标被短暂遮挡几帧检测器丢框，卡尔曼滤波依然能靠速度惯性稳稳续上轨迹 ID（大幅拉高 MOTA 与 IDF1/HOTA）。",
+    "prerequisites": [
+      "Bayesian Inference",
+      "MOTA"
+    ],
+    "relatedTerms": [
+      "IDF1",
+      "HOTA",
+      "Visual Odometry"
+    ]
+  },
+  {
+    "id": "pointnet",
+    "term": "PointNet",
+    "aliases": [
+      "PointNet++"
+    ],
+    "zhName": "PointNet 原始点云神经网络",
+    "domain": "cv-classic-ml",
+    "difficulty": "intermediate",
+    "briefIntuition": "三维点云就是一袋没有先后顺序的 (x, y, z) 散点，换个排列顺序还是同一个物体；PointNet 对每个点独立跑共享 MLP，再用天生无视顺序的全局 Max Pooling 汇总特征，首次实现不转体素直接吃原始点云。",
+    "roleInAI": "开创三维点云深度学习时代的奠基架构，PointNet++ 进一步加入多尺度局部邻域分组，成为 3D 检测、机器人抓取与点云分割的基础骨干。",
+    "analogy": "像点名统计一群散落操场的学生里谁跳得最高、谁臂展最长，不管按什么顺序挨个量完取最大值，结果永远完全一样。",
+    "formalDefinition": "通过逐点共享多层感知机、空间变换对齐网络（T-Net）与排列不变对称聚合函数（最大池化）直接处理无序三维点集的神经网络架构。",
+    "mechanismIntuition": "原版 PointNet 只做全局池化漏掉了局部细粒度几何结构，因此 PointNet++ 引入最远点采样（FPS）与局部球查询层级提取，形成 3D 界的“卷积金字塔”。",
+    "prerequisites": [
+      "Point Cloud",
+      "Multi-Layer Perceptron"
+    ],
+    "relatedTerms": [
+      "Voxelization",
+      "3D Object Detection",
+      "Chamfer Distance"
+    ]
+  },
+  {
+    "id": "voxelization",
+    "term": "Voxelization",
+    "aliases": [
+      "3D Voxel Grid",
+      "Sparse Voxel"
+    ],
+    "zhName": "三维体素化",
+    "domain": "cv-classic-ml",
+    "difficulty": "beginner",
+    "briefIntuition": "像把 2D 照片切成一个个正方形像素格（Pixel）一样，把连续三维空间或散乱激光雷达点云切成一个个规整的小立方体“三维积木块”（Voxel），方便套用三维卷积高效算几何。",
+    "roleInAI": "自动驾驶激光雷达 3D 检测（VoxelNet/CenterPoint）、三维占据预测（Occupancy Network）与体渲染的基础三维离散数据结构。",
+    "analogy": "像把现实世界里的汽车和行人用《我的世界》里的标准方块格精准搭出来，规整好算，只是方块切太粗会失真、切太细又太占显存。",
+    "formalDefinition": "将连续三维空间或无序点云量化离散化为规则三维立方体网格单元（Volume Element）的过程；仅对非空体素存储计算的优化版称稀疏体素（Sparse Voxel）。",
+    "mechanismIntuition": "由于真实三维空间绝大部分是空的，稀疏三维卷积（SparseConv / MinkowskiEngine）只算有物体占据的非空体素，彻底化解了 O(N³) 显存爆炸。",
+    "prerequisites": [
+      "Point Cloud",
+      "Occupancy Network"
+    ],
+    "relatedTerms": [
+      "PointNet",
+      "Marching Cubes",
+      "3D Object Detection"
+    ]
   }
 ]

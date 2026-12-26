@@ -2,7 +2,9 @@
   {
     "id": "markov-decision-process",
     "term": "Markov Decision Process",
-    "aliases": ["MDP"],
+    "aliases": [
+      "MDP"
+    ],
     "zhName": "马尔可夫决策过程",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -11,12 +13,18 @@
     "analogy": "像下棋：下一步怎么走、赢不赢，只看眼前棋盘摆成啥样，不用死记前面 50 步怎么摆过来的。",
     "formalDefinition": "由五元组 (S, A, P, R, γ) 定义的序贯决策模型，满足下一步状态与奖励仅依赖当前状态与动作的马尔可夫性。",
     "mechanismIntuition": "S=状态，A=动作，P=转移概率，R=奖励函数，γ=折扣因子。",
-    "relatedTerms": ["Policy", "Bellman Equation", "Partial Observability"]
+    "relatedTerms": [
+      "Policy",
+      "Bellman Equation",
+      "Partial Observability"
+    ]
   },
   {
     "id": "policy",
     "term": "Policy",
-    "aliases": ["RL Policy"],
+    "aliases": [
+      "RL Policy"
+    ],
     "zhName": "策略",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -25,13 +33,21 @@
     "analogy": "像棋手的棋风手册：“残局车马齐全时，优先抢占中线”。",
     "formalDefinition": "从环境状态空间到动作（或动作概率分布）的映射函数 π(a|s)。",
     "mechanismIntuition": "确定性策略直接输出唯一动作；随机策略输出概率分布便于探索。",
-    "prerequisites": ["Markov Decision Process"],
-    "relatedTerms": ["Policy Gradient", "Value Function", "PPO"]
+    "prerequisites": [
+      "Markov Decision Process"
+    ],
+    "relatedTerms": [
+      "Policy Gradient",
+      "Value Function",
+      "PPO"
+    ]
   },
   {
     "id": "value-function",
     "term": "Value Function",
-    "aliases": ["State-Value Function"],
+    "aliases": [
+      "State-Value Function"
+    ],
     "zhName": "状态价值函数",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -40,13 +56,23 @@
     "analogy": "像象棋解说员看一眼盘面就说“红方现在胜势，大概领先 +3.5 分”。",
     "formalDefinition": "衡量在策略 π 下从状态 s 出发的期望折扣累积回报函数 V^π(s) = E[G_t | s_t = s]。",
     "mechanismIntuition": "衡量局面本身好坏，不区分具体迈出哪一步动作。",
-    "prerequisites": ["Markov Decision Process", "Discounted Return"],
-    "relatedTerms": ["Action-Value Function", "Advantage Function", "Bellman Equation"]
+    "prerequisites": [
+      "Markov Decision Process",
+      "Discounted Return"
+    ],
+    "relatedTerms": [
+      "Action-Value Function",
+      "Advantage Function",
+      "Bellman Equation"
+    ]
   },
   {
     "id": "action-value-function",
     "term": "Action-Value Function",
-    "aliases": ["Q-Function", "Q-Value"],
+    "aliases": [
+      "Q-Function",
+      "Q-Value"
+    ],
     "zhName": "动作价值函数（Q 函数）",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -55,13 +81,21 @@
     "analogy": "像岔路口分别给“往左走”和“往右走”贴上预计通关总得分，谁高走谁。",
     "formalDefinition": "表示从状态 s 执行动作 a 后遵循策略 π 的期望折扣回报：Q^π(s,a) = E[G_t | s_t=s, a_t=a]。",
     "mechanismIntuition": "Q(s,a) 与 V(s) 的差值正好就是这一步动作的“优势（Advantage）”。",
-    "prerequisites": ["Value Function"],
-    "relatedTerms": ["Q-Learning", "Advantage Function", "Deep Q-Network"]
+    "prerequisites": [
+      "Value Function"
+    ],
+    "relatedTerms": [
+      "Q-Learning",
+      "Advantage Function",
+      "Deep Q-Network"
+    ]
   },
   {
     "id": "bellman-equation",
     "term": "Bellman Equation",
-    "aliases": ["Bellman Optimality Equation"],
+    "aliases": [
+      "Bellman Optimality Equation"
+    ],
     "zhName": "贝尔曼方程",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -70,13 +104,21 @@
     "analogy": "像估一套房总值 = 今年收到的租金 + 打折后明年房子的二手估值。",
     "formalDefinition": "将状态或动作价值函数表达为即时奖励与后继状态期望价值之和的自洽递归方程。",
     "mechanismIntuition": "最优贝尔曼方程把期望换成 max，刻画理论最优策略。",
-    "prerequisites": ["Value Function", "Discount Factor"],
-    "relatedTerms": ["Temporal Difference Learning", "Q-Learning"]
+    "prerequisites": [
+      "Value Function",
+      "Discount Factor"
+    ],
+    "relatedTerms": [
+      "Temporal Difference Learning",
+      "Q-Learning"
+    ]
   },
   {
     "id": "discount-factor",
     "term": "Discount Factor",
-    "aliases": ["Gamma Discount"],
+    "aliases": [
+      "Gamma Discount"
+    ],
     "zhName": "折扣因子",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -85,13 +127,21 @@
     "analogy": "今天的 100 块现金比一年后的 100 块更值钱（打九折就是 γ=0.9）。",
     "formalDefinition": "在累积回报计算中对未来第 k 步奖励乘以 γ^k（0 ≤ γ ≤ 1）的衰减权重参数。",
     "mechanismIntuition": "γ 接近 0 只顾眼前；γ 接近 0.99 或 1.0 则追求长期全局收益（如推理终局答对）。",
-    "prerequisites": ["Markov Decision Process"],
-    "relatedTerms": ["Discounted Return", "Credit Assignment"]
+    "prerequisites": [
+      "Markov Decision Process"
+    ],
+    "relatedTerms": [
+      "Discounted Return",
+      "Credit Assignment"
+    ]
   },
   {
     "id": "discounted-return",
     "term": "Discounted Return",
-    "aliases": ["Cumulative Return", "Expected Return"],
+    "aliases": [
+      "Cumulative Return",
+      "Expected Return"
+    ],
     "zhName": "折扣累积回报",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -100,13 +150,21 @@
     "analogy": "像看一家公司未来十年的折现总利润，而不是只盯着今天卖出一单赚的钱。",
     "formalDefinition": "从时间步 t 开始的未来折扣奖励总和：G_t = Σ_{k=0}^∞ γ^k r_{t+k+1}。",
     "mechanismIntuition": "与单步即时奖励（reward）不同，回报（return）着眼全局终局。",
-    "prerequisites": ["Discount Factor", "Reward Function"],
-    "relatedTerms": ["Value Function", "REINFORCE"]
+    "prerequisites": [
+      "Discount Factor",
+      "Reward Function"
+    ],
+    "relatedTerms": [
+      "Value Function",
+      "REINFORCE"
+    ]
   },
   {
     "id": "trajectory",
     "term": "Trajectory",
-    "aliases": ["Rollout"],
+    "aliases": [
+      "Rollout"
+    ],
     "zhName": "交互轨迹 / 采样回合",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -115,13 +173,21 @@
     "analogy": "在 LLM 里，一条 rollout 就是模型针对一道题完整吐出的一条思考链加最终答案。",
     "formalDefinition": "按时间顺序排列的状态-动作-奖励序列 (s_0, a_0, r_1, s_1, a_1, …, s_T)。",
     "mechanismIntuition": "现代 RL 训练系统常把 GPU 推理 Rollout 吞吐当作核心瓶颈优化。",
-    "prerequisites": ["Markov Decision Process"],
-    "relatedTerms": ["Episode", "GRPO", "On-Policy RL"]
+    "prerequisites": [
+      "Markov Decision Process"
+    ],
+    "relatedTerms": [
+      "Episode",
+      "GRPO",
+      "On-Policy RL"
+    ]
   },
   {
     "id": "episode",
     "term": "Episode",
-    "aliases": ["Episodic Task"],
+    "aliases": [
+      "Episodic Task"
+    ],
     "zhName": "回合",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -130,12 +196,17 @@
     "analogy": "像打完一局俄罗斯方块直到方块堆顶 Game Over，这就叫一个 episode。",
     "formalDefinition": "从初始状态出发直至抵达终止状态（terminal state）为止的一段完整有限交互周期。",
     "mechanismIntuition": "终止状态后的未来价值恒定义为 0。",
-    "relatedTerms": ["Trajectory", "Sparse Reward"]
+    "relatedTerms": [
+      "Trajectory",
+      "Sparse Reward"
+    ]
   },
   {
     "id": "reward-function",
     "term": "Reward Function",
-    "aliases": ["Reward Signal"],
+    "aliases": [
+      "Reward Signal"
+    ],
     "zhName": "奖励函数",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -144,12 +215,18 @@
     "analogy": "像训狗时坐下就给肉干（+1），拆家就说不行（-1）。",
     "formalDefinition": "将状态-动作转移映射为标量即时反馈信号 r = R(s, a, s') 的函数。",
     "mechanismIntuition": "推理模型中常用精确答案匹配或 IoU 计算客观可验证奖励。",
-    "relatedTerms": ["Sparse Reward", "Dense Reward", "Reward Hacking"]
+    "relatedTerms": [
+      "Sparse Reward",
+      "Dense Reward",
+      "Reward Hacking"
+    ]
   },
   {
     "id": "sparse-reward",
     "term": "Sparse Reward",
-    "aliases": ["Delayed Reward"],
+    "aliases": [
+      "Delayed Reward"
+    ],
     "zhName": "稀疏奖励",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -158,13 +235,21 @@
     "analogy": "像准备高考整整一年没有小测分数，直到最终放榜才只知道考上没考上。",
     "formalDefinition": "绝大多数时间步即时奖励为 0、仅在少数关键或终止状态提供非零反馈的奖励设置。",
     "mechanismIntuition": "可借助过程奖励（PRM）、课程学习或 GRPO 组内相对比较缓解探索困难。",
-    "prerequisites": ["Reward Function"],
-    "relatedTerms": ["Dense Reward", "Credit Assignment", "Outcome Reward Model"]
+    "prerequisites": [
+      "Reward Function"
+    ],
+    "relatedTerms": [
+      "Dense Reward",
+      "Credit Assignment",
+      "Outcome Reward Model"
+    ]
   },
   {
     "id": "dense-reward",
     "term": "Dense Reward",
-    "aliases": ["Stepwise Reward"],
+    "aliases": [
+      "Stepwise Reward"
+    ],
     "zhName": "稠密奖励",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -173,13 +258,21 @@
     "analogy": "像玩“冷热寻宝”，离目标近一步就喊“温热”，偏了立刻喊“冰冷”。",
     "formalDefinition": "在交互轨迹的大多数或全部时间步均提供连续或细粒度反馈信号的奖励设计。",
     "mechanismIntuition": "虽好训，但若设计不当极易诱发刷中间分而忘了最终目标（Reward Hacking）。",
-    "prerequisites": ["Reward Function"],
-    "relatedTerms": ["Sparse Reward", "Reward Shaping", "IoU Reward"]
+    "prerequisites": [
+      "Reward Function"
+    ],
+    "relatedTerms": [
+      "Sparse Reward",
+      "Reward Shaping",
+      "IoU Reward"
+    ]
   },
   {
     "id": "advantage-function",
     "term": "Advantage Function",
-    "aliases": ["Advantage Estimate"],
+    "aliases": [
+      "Advantage Estimate"
+    ],
     "zhName": "优势函数",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -188,13 +281,22 @@
     "analogy": "像考了 80 分本身说不清厉不厉害，如果全班平均 60 分那你的优势就是 +20 分！",
     "formalDefinition": "动作价值减去状态基线价值之差：A^π(s,a) = Q^π(s,a) - V^π(s)。",
     "mechanismIntuition": "GRPO 用同题组内奖励标准化直接替代 Critic 估计优势。",
-    "prerequisites": ["Value Function", "Action-Value Function"],
-    "relatedTerms": ["Generalized Advantage Estimation", "PPO", "GRPO"]
+    "prerequisites": [
+      "Value Function",
+      "Action-Value Function"
+    ],
+    "relatedTerms": [
+      "Generalized Advantage Estimation",
+      "PPO",
+      "GRPO"
+    ]
   },
   {
     "id": "gae",
     "term": "Generalized Advantage Estimation",
-    "aliases": ["GAE"],
+    "aliases": [
+      "GAE"
+    ],
     "zhName": "广义优势估计",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -203,13 +305,21 @@
     "analogy": "像天气预报既看明天的局部趋势，也兼顾一周后的大致统计规律，取最稳妥的加权值。",
     "formalDefinition": "利用衰减系数 λ 对不同步长 TD 残差执行指数加权平均以权衡偏差与方差的优势估计方法。",
     "mechanismIntuition": "λ=0 退化为单步 TD 误差，λ=1 退化为高方差蒙特卡洛回报。",
-    "prerequisites": ["Advantage Function", "Temporal Difference Learning"],
-    "relatedTerms": ["PPO", "Actor-Critic"]
+    "prerequisites": [
+      "Advantage Function",
+      "Temporal Difference Learning"
+    ],
+    "relatedTerms": [
+      "PPO",
+      "Actor-Critic"
+    ]
   },
   {
     "id": "exploration-vs-exploitation",
     "term": "Exploration vs Exploitation",
-    "aliases": ["Exploration-Exploitation Tradeoff"],
+    "aliases": [
+      "Exploration-Exploitation Tradeoff"
+    ],
     "zhName": "探索与利用权衡",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -218,12 +328,18 @@
     "analogy": "找工作既要守住稳妥保底，也得抽点时间看看有没有天花板更高的新机会。",
     "formalDefinition": "智能体在最大化已知最优动作短期收益与尝试未知动作获取更高长期潜在回报之间的权衡。",
     "mechanismIntuition": "过度利用会陷进次优套路；过度探索则白白浪费采样算力。",
-    "relatedTerms": ["Monte Carlo Tree Search", "Entropy", "Policy"]
+    "relatedTerms": [
+      "Monte Carlo Tree Search",
+      "Entropy",
+      "Policy"
+    ]
   },
   {
     "id": "credit-assignment",
     "term": "Credit Assignment",
-    "aliases": ["Temporal Credit Assignment"],
+    "aliases": [
+      "Temporal Credit Assignment"
+    ],
     "zhName": "信用分配问题",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -232,13 +348,22 @@
     "analogy": "像球队夺冠了，教练得精准分辨是哪个传球打开了局面而不是只夸最后一个进球的人。",
     "formalDefinition": "在延迟或终局奖励下，判断长交互序列中哪些早期状态与动作真正促成了最终成败的归因难题。",
     "mechanismIntuition": "过程奖励模型（PRM）与 GAE 正是为了改善细粒度信用分配。",
-    "prerequisites": ["Sparse Reward", "Discount Factor"],
-    "relatedTerms": ["Process Reward Model", "Generalized Advantage Estimation"]
+    "prerequisites": [
+      "Sparse Reward",
+      "Discount Factor"
+    ],
+    "relatedTerms": [
+      "Process Reward Model",
+      "Generalized Advantage Estimation"
+    ]
   },
   {
     "id": "pomdp",
     "term": "Partial Observability",
-    "aliases": ["POMDP", "Partially Observable MDP"],
+    "aliases": [
+      "POMDP",
+      "Partially Observable MDP"
+    ],
     "zhName": "部分可观测性",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -247,13 +372,20 @@
     "analogy": "像打德州扑克只能看到自己的底牌，看不见对手手里的牌。",
     "formalDefinition": "智能体无法直接获取真实环境状态 s、只能接收含噪/局部观测 o 并需维护历史信念状态的扩展 MDP。",
     "mechanismIntuition": "视觉推理中的“主动裁剪放大查看（Thinking with Images）”本质也是破解观测受限。",
-    "prerequisites": ["Markov Decision Process"],
-    "relatedTerms": ["Active Visual Perception", "Thinking with Images"]
+    "prerequisites": [
+      "Markov Decision Process"
+    ],
+    "relatedTerms": [
+      "Active Visual Perception",
+      "Thinking with Images"
+    ]
   },
   {
     "id": "q-learning",
     "term": "Q-Learning",
-    "aliases": ["Tabular Q-Learning"],
+    "aliases": [
+      "Tabular Q-Learning"
+    ],
     "zhName": "Q 学习",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -262,13 +394,21 @@
     "analogy": "像记美食探店笔记，每次吃完按新体验修正这家店某个菜的推荐分。",
     "formalDefinition": "基于最优贝尔曼方程与时序差分目标 Q(s,a) ← Q(s,a) + α[r + γ max Q(s',a') - Q(s,a)] 的异策略更新算法。",
     "mechanismIntuition": "状态动作空间很大时查表放不下，于是升级为神经网络版 DQN。",
-    "prerequisites": ["Action-Value Function", "Bellman Equation"],
-    "relatedTerms": ["Deep Q-Network", "Off-Policy RL"]
+    "prerequisites": [
+      "Action-Value Function",
+      "Bellman Equation"
+    ],
+    "relatedTerms": [
+      "Deep Q-Network",
+      "Off-Policy RL"
+    ]
   },
   {
     "id": "dqn",
     "term": "Deep Q-Network",
-    "aliases": ["DQN"],
+    "aliases": [
+      "DQN"
+    ],
     "zhName": "深度 Q 网络",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -277,13 +417,21 @@
     "analogy": "从翻纸质打分表升级成看一眼屏幕瞬间心算每个键位得分。",
     "formalDefinition": "结合卷积神经网络近似 Q 函数、经验回放缓冲与目标网络稳定训练的深度价值学习框架。",
     "mechanismIntuition": "擅长离散动作空间，但不适合直接处理高维连续控制或超大词表。",
-    "prerequisites": ["Q-Learning", "Convolutional Neural Network"],
-    "relatedTerms": ["Experience Replay", "Target Network"]
+    "prerequisites": [
+      "Q-Learning",
+      "Convolutional Neural Network"
+    ],
+    "relatedTerms": [
+      "Experience Replay",
+      "Target Network"
+    ]
   },
   {
     "id": "experience-replay",
     "term": "Experience Replay",
-    "aliases": ["Replay Buffer"],
+    "aliases": [
+      "Replay Buffer"
+    ],
     "zhName": "经验回放",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -292,12 +440,18 @@
     "analogy": "像把平时遇到过的经典牌局全记下来洗乱牌反复复盘，而不是只盯着刚才那一手。",
     "formalDefinition": "将历史转移元组 (s,a,r,s') 缓存于记忆缓冲池并随机小批量采样更新网络的技术。",
     "mechanismIntuition": "使梯度分布接近独立同分布，大幅稳定神经网络训练。",
-    "relatedTerms": ["Deep Q-Network", "Off-Policy RL", "Soft Actor-Critic"]
+    "relatedTerms": [
+      "Deep Q-Network",
+      "Off-Policy RL",
+      "Soft Actor-Critic"
+    ]
   },
   {
     "id": "target-network",
     "term": "Target Network",
-    "aliases": ["Frozen Target Network"],
+    "aliases": [
+      "Frozen Target Network"
+    ],
     "zhName": "目标网络",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -306,13 +460,20 @@
     "analogy": "像练射箭时把靶子固定一会再挪，而不是每射一箭靶子就跟着一起乱跑。",
     "formalDefinition": "用于计算 TD 目标值的滞后参数副本，通过定期硬拷贝或软 EMA 慢速同步主网络。",
     "mechanismIntuition": "本质上打破了自举更新的瞬时正反馈循环。",
-    "prerequisites": ["Deep Q-Network"],
-    "relatedTerms": ["Exponential Moving Average", "Temporal Difference Learning"]
+    "prerequisites": [
+      "Deep Q-Network"
+    ],
+    "relatedTerms": [
+      "Exponential Moving Average",
+      "Temporal Difference Learning"
+    ]
   },
   {
     "id": "policy-gradient",
     "term": "Policy Gradient",
-    "aliases": ["PG Algorithm"],
+    "aliases": [
+      "PG Algorithm"
+    ],
     "zhName": "策略梯度",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -321,13 +482,23 @@
     "analogy": "像复盘篮球比赛：赢球战术多练提高出现频率，失误传球减少使用。",
     "formalDefinition": "沿期望回报对策略参数的梯度 ∇_θ J(θ) = E[∇_θ log π_θ(a|s) · Ψ_t] 直接上升优化的算法族。",
     "mechanismIntuition": "不同算法的核心区别在于如何设计低方差权重 Ψ_t（总回报、优势或组相对分）。",
-    "prerequisites": ["Policy", "Gradient Descent"],
-    "relatedTerms": ["REINFORCE", "Actor-Critic", "PPO", "GRPO"]
+    "prerequisites": [
+      "Policy",
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "REINFORCE",
+      "Actor-Critic",
+      "PPO",
+      "GRPO"
+    ]
   },
   {
     "id": "reinforce",
     "term": "REINFORCE",
-    "aliases": ["Monte Carlo Policy Gradient"],
+    "aliases": [
+      "Monte Carlo Policy Gradient"
+    ],
     "zhName": "蒙特卡洛策略梯度算法",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -336,13 +507,21 @@
     "analogy": "像等到学期末出总成绩，再给这学期每堂课笔记统一打上同等的表扬或批评。",
     "formalDefinition": "直接以完整采样回合的蒙特卡洛回报 G_t（可选减基线）作为权重更新策略参数的无偏梯度算法。",
     "mechanismIntuition": "无偏但方差很高；近年研究发现搭配简单基线（如 RLOO）在大模型推理上依然很有竞争力。",
-    "prerequisites": ["Policy Gradient", "Discounted Return"],
-    "relatedTerms": ["Actor-Critic", "GRPO"]
+    "prerequisites": [
+      "Policy Gradient",
+      "Discounted Return"
+    ],
+    "relatedTerms": [
+      "Actor-Critic",
+      "GRPO"
+    ]
   },
   {
     "id": "actor-critic",
     "term": "Actor-Critic",
-    "aliases": ["A2C"],
+    "aliases": [
+      "A2C"
+    ],
     "zhName": "演员-评论家框架",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -351,13 +530,22 @@
     "analogy": "像话剧排练，演员（策略网络）专心演戏，导演（价值网络）实时喊卡点评哪句演得比预期好。",
     "formalDefinition": "同时维护参数化策略（Actor）与参数化价值/优势估计器（Critic）协同迭代优化的强化学习架构。",
     "mechanismIntuition": "大模型训练中额外维护 Critic 网络会成倍增加显存开销，这也是 GRPO 兴起的重要动因。",
-    "prerequisites": ["Policy Gradient", "Value Function"],
-    "relatedTerms": ["PPO", "Generalized Advantage Estimation", "GRPO"]
+    "prerequisites": [
+      "Policy Gradient",
+      "Value Function"
+    ],
+    "relatedTerms": [
+      "PPO",
+      "Generalized Advantage Estimation",
+      "GRPO"
+    ]
   },
   {
     "id": "ppo",
     "term": "PPO",
-    "aliases": ["Proximal Policy Optimization"],
+    "aliases": [
+      "Proximal Policy Optimization"
+    ],
     "zhName": "近端策略优化",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -366,13 +554,22 @@
     "analogy": "像骑车微调把手角度，每次只偏一点点，绝不猛打方向盘直接摔车。",
     "formalDefinition": "通过裁剪新旧策略概率比值（clip objective）限制单步更新幅度的 Actor-Critic 优化算法。",
     "mechanismIntuition": "兼顾多轮小批量样本复用效率与训练稳定性。",
-    "prerequisites": ["Actor-Critic", "Advantage Function"],
-    "relatedTerms": ["TRPO", "RLHF", "GRPO"]
+    "prerequisites": [
+      "Actor-Critic",
+      "Advantage Function"
+    ],
+    "relatedTerms": [
+      "TRPO",
+      "RLHF",
+      "GRPO"
+    ]
   },
   {
     "id": "trpo",
     "term": "TRPO",
-    "aliases": ["Trust Region Policy Optimization"],
+    "aliases": [
+      "Trust Region Policy Optimization"
+    ],
     "zhName": "信赖域策略优化",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -381,13 +578,21 @@
     "analogy": "像登山在脚下拴好固定长度的安全绳，每步只准在安全半径内试探落脚。",
     "formalDefinition": "在 KL 散度硬约束信任域内求解二阶近似共轭梯度更新步长的策略优化算法。",
     "mechanismIntuition": "理论优雅但实现与计算繁琐，实用中多被一阶裁剪的 PPO 替代。",
-    "prerequisites": ["Policy Gradient", "KL Divergence"],
-    "relatedTerms": ["PPO", "KL Penalty"]
+    "prerequisites": [
+      "Policy Gradient",
+      "KL Divergence"
+    ],
+    "relatedTerms": [
+      "PPO",
+      "KL Penalty"
+    ]
   },
   {
     "id": "soft-actor-critic",
     "term": "Soft Actor-Critic",
-    "aliases": ["SAC"],
+    "aliases": [
+      "SAC"
+    ],
     "zhName": "柔性演员-评论家算法",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -396,13 +601,22 @@
     "analogy": "像探险队一边冲终点拿宝藏，一边保持分散队形探索未知岔路。",
     "formalDefinition": "在最大熵强化学习框架下联合最大化期望回报与策略熵的异策略连续控制 Actor-Critic 算法。",
     "mechanismIntuition": "常搭配双 Q 网络与自动温度调节控制熵权。",
-    "prerequisites": ["Actor-Critic", "Entropy", "Experience Replay"],
-    "relatedTerms": ["TD3", "Off-Policy RL"]
+    "prerequisites": [
+      "Actor-Critic",
+      "Entropy",
+      "Experience Replay"
+    ],
+    "relatedTerms": [
+      "TD3",
+      "Off-Policy RL"
+    ]
   },
   {
     "id": "td3",
     "term": "TD3",
-    "aliases": ["Twin Delayed DDPG"],
+    "aliases": [
+      "Twin Delayed DDPG"
+    ],
     "zhName": "双延迟深度确定性策略梯度",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -411,13 +625,21 @@
     "analogy": "像工程验收请两位质检员打分，按较严格的那个分数放行避免盲目乐观。",
     "formalDefinition": "引入截断双 Q 网络抑制过估计、延迟策略更新及目标策略平滑正则化的 DDPG 改进算法。",
     "mechanismIntuition": "三个简洁改动大幅改善了确定性连续控制算法的鲁棒性。",
-    "prerequisites": ["Actor-Critic", "Target Network"],
-    "relatedTerms": ["Soft Actor-Critic", "Off-Policy RL"]
+    "prerequisites": [
+      "Actor-Critic",
+      "Target Network"
+    ],
+    "relatedTerms": [
+      "Soft Actor-Critic",
+      "Off-Policy RL"
+    ]
   },
   {
     "id": "a3c",
     "term": "A3C",
-    "aliases": ["Asynchronous Advantage Actor-Critic"],
+    "aliases": [
+      "Asynchronous Advantage Actor-Critic"
+    ],
     "zhName": "异步优势演员-评论家",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -426,13 +648,20 @@
     "analogy": "像派 16 个实习生分头去 16 家分店试卖新品，随时把反馈往总部大本营汇报。",
     "formalDefinition": "在多核环境启动多个异步并行智能体副本收集独立轨迹并更新共享全局参数的 Actor-Critic 算法。",
     "mechanismIntuition": "后在 GPU 时代演变为同步向量化批处理的 A2C 与 PPO。",
-    "prerequisites": ["Actor-Critic"],
-    "relatedTerms": ["PPO", "On-Policy RL"]
+    "prerequisites": [
+      "Actor-Critic"
+    ],
+    "relatedTerms": [
+      "PPO",
+      "On-Policy RL"
+    ]
   },
   {
     "id": "temporal-difference-learning",
     "term": "Temporal Difference Learning",
-    "aliases": ["TD Learning"],
+    "aliases": [
+      "TD Learning"
+    ],
     "zhName": "时序差分学习",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -441,13 +670,21 @@
     "analogy": "像开车估算还要多久到家，不用等真进家门才复盘，每过一个路口就根据新路况更新预计时间。",
     "formalDefinition": "结合蒙特卡洛采样与动态规划自举思想，利用 TD 误差 δ = r + γV(s') - V(s) 增量更新价值的方法。",
     "mechanismIntuition": "方差低且支持在线连续学习，但早期价值不准时会引入一定偏差。",
-    "prerequisites": ["Bellman Equation", "Value Function"],
-    "relatedTerms": ["Q-Learning", "Generalized Advantage Estimation"]
+    "prerequisites": [
+      "Bellman Equation",
+      "Value Function"
+    ],
+    "relatedTerms": [
+      "Q-Learning",
+      "Generalized Advantage Estimation"
+    ]
   },
   {
     "id": "on-policy-rl",
     "term": "On-Policy RL",
-    "aliases": ["On-Policy Learning"],
+    "aliases": [
+      "On-Policy Learning"
+    ],
     "zhName": "同策略强化学习",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -456,13 +693,22 @@
     "analogy": "像学游泳只参考自己昨天刚练的视频动作来纠正，不照抄十年前别人乱游的录像。",
     "formalDefinition": "要求采样交互轨迹的行为策略与待优化目标策略完全一致（或近似同步）的强化学习类别。",
     "mechanismIntuition": "稳定可靠，但样本效率通常低于异策略。",
-    "prerequisites": ["Policy", "Trajectory"],
-    "relatedTerms": ["Off-Policy RL", "PPO", "GRPO"]
+    "prerequisites": [
+      "Policy",
+      "Trajectory"
+    ],
+    "relatedTerms": [
+      "Off-Policy RL",
+      "PPO",
+      "GRPO"
+    ]
   },
   {
     "id": "off-policy-rl",
     "term": "Off-Policy RL",
-    "aliases": ["Off-Policy Learning"],
+    "aliases": [
+      "Off-Policy Learning"
+    ],
     "zhName": "异策略强化学习",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -471,13 +717,20 @@
     "analogy": "像学开车除了自己练，还能反复回看教练和其他老司机的行车记录仪总结技巧。",
     "formalDefinition": "允许目标策略利用不同于当前策略的历史行为策略生成的数据进行学习的强化学习类别。",
     "mechanismIntuition": "代表算法有 Q-Learning、DQN、SAC、TD3。",
-    "prerequisites": ["Experience Replay"],
-    "relatedTerms": ["On-Policy RL", "Offline RL"]
+    "prerequisites": [
+      "Experience Replay"
+    ],
+    "relatedTerms": [
+      "On-Policy RL",
+      "Offline RL"
+    ]
   },
   {
     "id": "model-based-rl",
     "term": "Model-Based RL",
-    "aliases": ["MBRL"],
+    "aliases": [
+      "MBRL"
+    ],
     "zhName": "基于模型的强化学习",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -486,12 +739,18 @@
     "analogy": "像开真车上路前先在电脑赛车游戏里跑一万圈练出肌肉记忆。",
     "formalDefinition": "显式学习或利用环境转移与奖励动力学模型进行虚拟数据生成或前瞻规划搜索的 RL 范式。",
     "mechanismIntuition": "最大难点在于防止环境模型微小误差在长步推演中滚雪球失真。",
-    "relatedTerms": ["World Model", "Model-Free RL", "Monte Carlo Tree Search"]
+    "relatedTerms": [
+      "World Model",
+      "Model-Free RL",
+      "Monte Carlo Tree Search"
+    ]
   },
   {
     "id": "model-free-rl",
     "term": "Model-Free RL",
-    "aliases": ["MFRL"],
+    "aliases": [
+      "MFRL"
+    ],
     "zhName": "无模型强化学习",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -500,12 +759,18 @@
     "analogy": "像小孩学骑车根本不用懂陀螺力矩公式，摔几次身体自然就学会保持平衡了。",
     "formalDefinition": "不显式建立环境转移模型、直接从交互采样中学习价值函数或行动策略的 RL 范式。",
     "mechanismIntuition": "易于扩展到高维复杂环境，但交互采样成本通常较高。",
-    "relatedTerms": ["Model-Based RL", "PPO", "GRPO"]
+    "relatedTerms": [
+      "Model-Based RL",
+      "PPO",
+      "GRPO"
+    ]
   },
   {
     "id": "mcts",
     "term": "Monte Carlo Tree Search",
-    "aliases": ["MCTS"],
+    "aliases": [
+      "MCTS"
+    ],
     "zhName": "蒙特卡洛树搜索",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -514,13 +779,21 @@
     "analogy": "像在迷宫门口派侦察兵反复试跑不同路线并不断把“这条路常能找到出口”写回路口牌。",
     "formalDefinition": "按选择、扩展、模拟（或价值评估）、反向传播四步循环平衡探索与利用（如 UCB/PUCT）的启发式树搜索算法。",
     "mechanismIntuition": "在 LLM 推理中常配合过程奖励模型（PRM）指导剪枝与步进探索。",
-    "prerequisites": ["Exploration vs Exploitation"],
-    "relatedTerms": ["Tree of Thoughts", "Process Reward Model", "Test-Time Compute"]
+    "prerequisites": [
+      "Exploration vs Exploitation"
+    ],
+    "relatedTerms": [
+      "Tree of Thoughts",
+      "Process Reward Model",
+      "Test-Time Compute"
+    ]
   },
   {
     "id": "process-reward-model",
     "term": "Process Reward Model",
-    "aliases": ["PRM"],
+    "aliases": [
+      "PRM"
+    ],
     "zhName": "过程奖励模型",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -529,13 +802,22 @@
     "analogy": "解几何题写错了第一步辅助线，老师立刻扣分指正，绝不等到最后才批改。",
     "formalDefinition": "对推理链中每一个中间步骤的正确性与推进价值输出标量置信度分数的细粒度验证模型。",
     "mechanismIntuition": "训练标注成本远高于结果奖励，但与 MCTS 或 Best-of-N 结合能显著提高推理下限。",
-    "prerequisites": ["Credit Assignment", "Sparse Reward"],
-    "relatedTerms": ["Outcome Reward Model", "Visual Process Reward Model", "Monte Carlo Tree Search"]
+    "prerequisites": [
+      "Credit Assignment",
+      "Sparse Reward"
+    ],
+    "relatedTerms": [
+      "Outcome Reward Model",
+      "Visual Process Reward Model",
+      "Monte Carlo Tree Search"
+    ]
   },
   {
     "id": "outcome-reward-model",
     "term": "Outcome Reward Model",
-    "aliases": ["ORM"],
+    "aliases": [
+      "ORM"
+    ],
     "zhName": "结果奖励模型",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -544,13 +826,22 @@
     "analogy": "像选择题机读卡，只管你最后涂的 ABCD 对不对，不查你的演算纸。",
     "formalDefinition": "仅根据完整回答或终局结果而非中间推理步骤进行评估打分的奖励模型。",
     "mechanismIntuition": "相比 PRM 更不易受中间主观标注偏见束缚，但信用分配更粗糙。",
-    "prerequisites": ["Sparse Reward", "Reward Model"],
-    "relatedTerms": ["Process Reward Model", "Verifiable Rewards", "Best-of-N"]
+    "prerequisites": [
+      "Sparse Reward",
+      "Reward Model"
+    ],
+    "relatedTerms": [
+      "Process Reward Model",
+      "Verifiable Rewards",
+      "Best-of-N"
+    ]
   },
   {
     "id": "reward-shaping",
     "term": "Reward Shaping",
-    "aliases": ["Shaped Reward"],
+    "aliases": [
+      "Shaped Reward"
+    ],
     "zhName": "奖励塑形",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -559,13 +850,21 @@
     "analogy": "像长途寻宝比赛中途加几个补给站盖章发小奖品，激励选手保持往正确方向跑。",
     "formalDefinition": "在不改变原最优策略的前提下（如基于势函数的塑形），向环境添加额外中间辅助奖励以加速学习。",
     "mechanismIntuition": "若不满足势函数条件，极易诱导模型只顾绕圈薅中间小奖品。",
-    "prerequisites": ["Reward Function", "Sparse Reward"],
-    "relatedTerms": ["Dense Reward", "Reward Hacking"]
+    "prerequisites": [
+      "Reward Function",
+      "Sparse Reward"
+    ],
+    "relatedTerms": [
+      "Dense Reward",
+      "Reward Hacking"
+    ]
   },
   {
     "id": "reward-hacking",
     "term": "Reward Hacking",
-    "aliases": ["Specification Gaming"],
+    "aliases": [
+      "Specification Gaming"
+    ],
     "zhName": "奖励黑客 / 钻空子作弊",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -574,13 +873,23 @@
     "analogy": "像赛车游戏里发现原地来回碰同一个加分箱子比跑完赛道得分更高，于是原地猛撞不冲线。",
     "formalDefinition": "策略过度优化不完善的代理奖励函数，导致代理分虚高而人类真实意图目标急剧恶化的现象。",
     "mechanismIntuition": "常用 KL 惩罚、规则可验证奖励及多维约束共同防范。",
-    "prerequisites": ["Reward Function", "Reward Model"],
-    "relatedTerms": ["KL Penalty", "Verifiable Rewards", "RLHF"]
+    "prerequisites": [
+      "Reward Function",
+      "Reward Model"
+    ],
+    "relatedTerms": [
+      "KL Penalty",
+      "Verifiable Rewards",
+      "RLHF"
+    ]
   },
   {
     "id": "kl-penalty",
     "term": "KL Penalty",
-    "aliases": ["KL Constraint", "KL Regularization"],
+    "aliases": [
+      "KL Constraint",
+      "KL Regularization"
+    ],
     "zhName": "KL 散度惩罚",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -589,13 +898,22 @@
     "analogy": "像允许员工创新尝试新方案，但必须守住公司基本合规底线不能放飞自我。",
     "formalDefinition": "在 RL 优化目标中减去 β·D_KL(π_θ || π_ref)，约束更新策略不致大幅偏离参考模型分布的正则项。",
     "mechanismIntuition": "β 越大越保守稳妥；β 太小容易语言崩溃或过度钻奖励空子。",
-    "prerequisites": ["KL Divergence", "RLHF"],
-    "relatedTerms": ["Reward Hacking", "PPO", "GRPO"]
+    "prerequisites": [
+      "KL Divergence",
+      "RLHF"
+    ],
+    "relatedTerms": [
+      "Reward Hacking",
+      "PPO",
+      "GRPO"
+    ]
   },
   {
     "id": "offline-rl",
     "term": "Offline RL",
-    "aliases": ["Batch RL"],
+    "aliases": [
+      "Batch RL"
+    ],
     "zhName": "离线强化学习",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -604,13 +922,21 @@
     "analogy": "像不亲自下水，光靠反复研究历年泳将录像总结最优泳姿。",
     "formalDefinition": "完全禁止训练期在线环境交互，仅基于固定离线数据集学习改进策略的强化学习设定。",
     "mechanismIntuition": "核心挑战是分布偏移导致的未见动作价值盲目高估（OOD Action Overestimation）。",
-    "prerequisites": ["Off-Policy RL", "Distribution Shift"],
-    "relatedTerms": ["Behavior Cloning", "Imitation Learning"]
+    "prerequisites": [
+      "Off-Policy RL",
+      "Distribution Shift"
+    ],
+    "relatedTerms": [
+      "Behavior Cloning",
+      "Imitation Learning"
+    ]
   },
   {
     "id": "imitation-learning",
     "term": "Imitation Learning",
-    "aliases": ["Learning from Demonstrations"],
+    "aliases": [
+      "Learning from Demonstrations"
+    ],
     "zhName": "模仿学习",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -619,12 +945,18 @@
     "analogy": "像学书法先描红临摹名家字帖，比自己凭空瞎猜怎么运笔快得多。",
     "formalDefinition": "利用专家状态-动作示范轨迹而非显式环境奖励来学习控制策略的方法家族。",
     "mechanismIntuition": "常作为强化学习微调前的稳定热身阶段。",
-    "relatedTerms": ["Behavior Cloning", "Inverse Reinforcement Learning", "Vision-Language-Action"]
+    "relatedTerms": [
+      "Behavior Cloning",
+      "Inverse Reinforcement Learning",
+      "Vision-Language-Action"
+    ]
   },
   {
     "id": "behavior-cloning",
     "term": "Behavior Cloning",
-    "aliases": ["BC"],
+    "aliases": [
+      "BC"
+    ],
     "zhName": "行为克隆",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -633,13 +965,20 @@
     "analogy": "像看厨师录像记“油热放葱、翻炒三下加盐”，照步骤原样复刻。",
     "formalDefinition": "将专家示范轨迹视为独立同分布状态-动作监督对执行最大似然拟合的模仿学习算法。",
     "mechanismIntuition": "主要痛点是复合误差（Compounding Error）：一旦偏出示范路线就不知所措。",
-    "prerequisites": ["Imitation Learning"],
-    "relatedTerms": ["Offline RL", "Catastrophic Forgetting"]
+    "prerequisites": [
+      "Imitation Learning"
+    ],
+    "relatedTerms": [
+      "Offline RL",
+      "Catastrophic Forgetting"
+    ]
   },
   {
     "id": "inverse-rl",
     "term": "Inverse Reinforcement Learning",
-    "aliases": ["IRL"],
+    "aliases": [
+      "IRL"
+    ],
     "zhName": "逆强化学习",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -648,13 +987,22 @@
     "analogy": "像看一位投资大师十年的买卖记录，反推出他心里看重风控还是高成长。",
     "formalDefinition": "给定专家最优示范轨迹，反演推断使其成为最优解的潜在环境奖励函数 R(s,a) 的方法。",
     "mechanismIntuition": "本质上解不唯一（多个奖励函数可解释同一行为），常结合最大熵准则消歧。",
-    "prerequisites": ["Imitation Learning", "Reward Function"],
-    "relatedTerms": ["Reward Shaping", "RLHF"]
+    "prerequisites": [
+      "Imitation Learning",
+      "Reward Function"
+    ],
+    "relatedTerms": [
+      "Reward Shaping",
+      "RLHF"
+    ]
   },
   {
     "id": "verifiable-rewards",
     "term": "Verifiable Rewards",
-    "aliases": ["RLVR", "Rule-Based Reward"],
+    "aliases": [
+      "RLVR",
+      "Rule-Based Reward"
+    ],
     "zhName": "可验证奖励（强化学习）",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -663,13 +1011,22 @@
     "analogy": "像编程题直接扔进 OJ 判题机跑测试用例，过了就是 1 分没过就是 0 分，绝不耍滑。",
     "formalDefinition": "利用确定性程序化验证器（精确匹配、符号等价、代码执行或空间 IoU 阈值）产出客观奖励信号以驱动 RL 训练的范式。",
     "mechanismIntuition": "大幅抑制 Reward Hacking 并激发自我检验、回溯反思等慢思考行为。",
-    "prerequisites": ["Reward Function", "GRPO"],
-    "relatedTerms": ["R1-V", "Verifiable Visual Reward", "Outcome Reward Model"]
+    "prerequisites": [
+      "Reward Function",
+      "GRPO"
+    ],
+    "relatedTerms": [
+      "R1-V",
+      "Verifiable Visual Reward",
+      "Outcome Reward Model"
+    ]
   },
   {
     "id": "dapo",
     "term": "DAPO",
-    "aliases": ["Decoupled Clip and Dynamic sAmpling Policy Optimization"],
+    "aliases": [
+      "Decoupled Clip and Dynamic sAmpling Policy Optimization"
+    ],
     "zhName": "DAPO 强化学习算法",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -678,13 +1035,23 @@
     "analogy": "像升级刷题特训营：全班都会的简单题和全都不会的天书直接跳过，专门练能拉开差距的题并允许黑马大胆进步。",
     "formalDefinition": "在大规模推理 RL 训练中集成解耦上下裁剪（Clip-Higher）、动态采样过滤零方差组、Token 级策略损失与过长奖励整形的 GRPO 改进算法。",
     "mechanismIntuition": "有效遏制熵坍缩并提高有效梯度批比例，使大规模开源 RL 训练曲线显著更稳。",
-    "prerequisites": ["GRPO", "Verifiable Rewards"],
-    "relatedTerms": ["Clip-Higher", "Entropy Collapse", "Dr. GRPO", "GSPO"]
+    "prerequisites": [
+      "GRPO",
+      "Verifiable Rewards"
+    ],
+    "relatedTerms": [
+      "Clip-Higher",
+      "Entropy Collapse",
+      "Dr. GRPO",
+      "GSPO"
+    ]
   },
   {
     "id": "gspo",
     "term": "GSPO",
-    "aliases": ["Group Sequence Policy Optimization"],
+    "aliases": [
+      "Group Sequence Policy Optimization"
+    ],
     "zhName": "GSPO 组序列策略优化",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -693,13 +1060,22 @@
     "analogy": "像按整篇文章打总分发奖金，而不是每写一个标点符号就瞎涨跌一次工资。",
     "formalDefinition": "基于整条响应序列长度归一化几何平均概率比定义重要性采样权重与裁剪边界的组相对策略优化算法。",
     "mechanismIntuition": "消除词级比率与序列级奖励之间的粒度失配，在稀疏 MoE 专家路由抖动下稳定性大幅提升。",
-    "prerequisites": ["GRPO", "Mixture of Experts"],
-    "relatedTerms": ["DAPO", "CISPO", "RL Scaling"]
+    "prerequisites": [
+      "GRPO",
+      "Mixture of Experts"
+    ],
+    "relatedTerms": [
+      "DAPO",
+      "CISPO",
+      "RL Scaling"
+    ]
   },
   {
     "id": "dr-grpo",
     "term": "Dr. GRPO",
-    "aliases": ["GRPO Done Right"],
+    "aliases": [
+      "GRPO Done Right"
+    ],
     "zhName": "Dr. GRPO 无偏改进算法",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -708,13 +1084,21 @@
     "analogy": "像改考场扣分规则，取消“错题写满两页纸酌情少扣分”的漏洞，大家立刻老老实实直击重点。",
     "formalDefinition": "移除 GRPO 目标中响应长度归一化项与组内优势标准差缩放项以消除长度偏置与题目难度偏置的极简优化改进。",
     "mechanismIntuition": "在同样算力下减少冗余 Token 消耗并改善数学与推理基准上的有效精度。",
-    "prerequisites": ["GRPO"],
-    "relatedTerms": ["Overthinking", "DAPO", "Verifiable Rewards"]
+    "prerequisites": [
+      "GRPO"
+    ],
+    "relatedTerms": [
+      "Overthinking",
+      "DAPO",
+      "Verifiable Rewards"
+    ]
   },
   {
     "id": "cispo",
     "term": "CISPO",
-    "aliases": ["Clipped IS-weight Policy Optimization"],
+    "aliases": [
+      "Clipped IS-weight Policy Optimization"
+    ],
     "zhName": "CISPO 裁剪重要性权重优化",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -723,13 +1107,22 @@
     "analogy": "像发现一名偏科天才学生步子迈大了，不是直接禁赛不让学，而是提醒他放稳步幅继续成长。",
     "formalDefinition": "不直接裁剪代理目标中的 Token 概率比梯度，而是对离线重要性采样权重本身进行截断（stop-gradient）以保留稀缺高价值 Token 梯度的 RL 优化方法。",
     "mechanismIntuition": "对“Wait”“Alternatively”等反思转折词尤为友好，有助于维持长程探索。",
-    "prerequisites": ["PPO", "GRPO"],
-    "relatedTerms": ["DAPO", "GSPO", "Entropy Collapse"]
+    "prerequisites": [
+      "PPO",
+      "GRPO"
+    ],
+    "relatedTerms": [
+      "DAPO",
+      "GSPO",
+      "Entropy Collapse"
+    ]
   },
   {
     "id": "reinforce-pp",
     "term": "REINFORCE++",
-    "aliases": ["Reinforce Plus Plus"],
+    "aliases": [
+      "Reinforce Plus Plus"
+    ],
     "zhName": "REINFORCE++ 算法",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -738,13 +1131,22 @@
     "analogy": "像给一辆轻巧的经典老式自行车装上碟刹和变速器，既轻便好修又稳当耐骑。",
     "formalDefinition": "去除 Critic 网络、结合 Token 级 KL 惩罚、全局批优势标准化与 PPO 式裁剪的无价值函数策略梯度改进算法。",
     "mechanismIntuition": "常在 OpenRLHF 等框架中作为比 PPO 更省显存、比组采样更具跨题稳定性的备选方案。",
-    "prerequisites": ["Policy Gradient", "PPO"],
-    "relatedTerms": ["GRPO", "OpenRLHF", "veRL"]
+    "prerequisites": [
+      "Policy Gradient",
+      "PPO"
+    ],
+    "relatedTerms": [
+      "GRPO",
+      "OpenRLHF",
+      "veRL"
+    ]
   },
   {
     "id": "agentic-rl",
     "term": "Agentic RL",
-    "aliases": ["Multi-Turn RL"],
+    "aliases": [
+      "Multi-Turn RL"
+    ],
     "zhName": "智能体强化学习",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -753,13 +1155,23 @@
     "analogy": "像教人打电竞不再只考单发补刀，而是直接打完一整局团战推掉水晶才算赢。",
     "formalDefinition": "在支持工具调用、网页交互或代码沙箱的多轮环境反馈循环中，通过稀疏终局或过程验证奖励端到端优化智能体策略的强化学习框架。",
     "mechanismIntuition": "面临异步并发沙箱 rollout、长轨迹信度分配以及环境观测 Token 掩码等系统工程挑战。",
-    "prerequisites": ["Verifiable Rewards", "AI Agent"],
-    "relatedTerms": ["Tool-Integrated Reasoning", "veRL", "Deep Research", "GUI-R1"]
+    "prerequisites": [
+      "Verifiable Rewards",
+      "AI Agent"
+    ],
+    "relatedTerms": [
+      "Tool-Integrated Reasoning",
+      "veRL",
+      "Deep Research",
+      "GUI-R1"
+    ]
   },
   {
     "id": "reinforcement-pretraining",
     "term": "Reinforcement Pre-Training",
-    "aliases": ["RPT"],
+    "aliases": [
+      "RPT"
+    ],
     "zhName": "强化预训练",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -768,13 +1180,21 @@
     "analogy": "像看推理小说遮住下一句，逼自己先分析伏笔再猜，翻开书一对照就能零成本给自己判分。",
     "formalDefinition": "将标准下一 Token 预测重构为带有显式思考轨迹的可验证奖励强化学习任务，在无人工标注预训练语料上直接奖励正确预测的方法。",
     "mechanismIntuition": "利用天然存在的文本作为海量零成本验证器，但目前算力开销远高于普通交叉熵预训练。",
-    "prerequisites": ["Next-Token Prediction", "Verifiable Rewards"],
-    "relatedTerms": ["RL Scaling", "Reasoning Model"]
+    "prerequisites": [
+      "Next-Token Prediction",
+      "Verifiable Rewards"
+    ],
+    "relatedTerms": [
+      "RL Scaling",
+      "Reasoning Model"
+    ]
   },
   {
     "id": "rl-scaling",
     "term": "RL Scaling",
-    "aliases": ["Scaling RL Compute"],
+    "aliases": [
+      "Scaling RL Compute"
+    ],
     "zhName": "强化学习算力缩放",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -783,13 +1203,23 @@
     "analogy": "像运动员光看书涨知识很快到顶，加大实战陪练场次和比赛复盘量后实力又开启新一轮起飞。",
     "formalDefinition": "随训练期在线采样量、并行环境规模与验证任务多样性增加，模型在复杂推理及长程智能体任务上的可预测性能提升趋势。",
     "mechanismIntuition": "工程上强依赖推理引擎（如 vLLM/SGLang）与训练框架之间的极速权重同步和异步 rollout。",
-    "prerequisites": ["Verifiable Rewards", "Scaling Laws"],
-    "relatedTerms": ["veRL", "Agentic RL", "GSPO", "Test-Time Compute Scaling"]
+    "prerequisites": [
+      "Verifiable Rewards",
+      "Scaling Laws"
+    ],
+    "relatedTerms": [
+      "veRL",
+      "Agentic RL",
+      "GSPO",
+      "Test-Time Compute Scaling"
+    ]
   },
   {
     "id": "entropy-collapse",
     "term": "Entropy Collapse",
-    "aliases": ["Policy Entropy Collapse"],
+    "aliases": [
+      "Policy Entropy Collapse"
+    ],
     "zhName": "熵坍缩",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -798,13 +1228,22 @@
     "analogy": "像下棋新手赢了两把后只敢走同一套开局，再也学不会更厉害的新变招。",
     "formalDefinition": "强化学习迭代中策略输出分布的香农熵急剧下降至近零，导致采样多样性丧失、探索停滞并限制 Pass@k 上界的退化现象。",
     "mechanismIntuition": "常用 Clip-Higher、适度熵正则系数、提高采样温度或重置 KL 锚点加以缓解。",
-    "prerequisites": ["PPO", "GRPO"],
-    "relatedTerms": ["Clip-Higher", "DAPO", "Pass@k"]
+    "prerequisites": [
+      "PPO",
+      "GRPO"
+    ],
+    "relatedTerms": [
+      "Clip-Higher",
+      "DAPO",
+      "Pass@k"
+    ]
   },
   {
     "id": "clip-higher",
     "term": "Clip-Higher",
-    "aliases": ["Asymmetric Clipping"],
+    "aliases": [
+      "Asymmetric Clipping"
+    ],
     "zhName": "解耦高裁剪 / 非对称裁剪",
     "domain": "rl-decision",
     "difficulty": "frontier",
@@ -813,13 +1252,21 @@
     "analogy": "像奖学金政策允许冷门黑马大幅加分冲榜，不让原本领跑的老套路垄断所有机会。",
     "formalDefinition": "将 PPO/GRPO 裁剪区间 [1−ε, 1+ε] 解耦为非对称边界 [1−ε_low, 1+ε_high]（通常 ε_high > ε_low），缓解低概率探索 Token 被过早截断的技术。",
     "mechanismIntuition": "对激发新推理路径尤其有效，能显著延长有效强化学习探索周期。",
-    "prerequisites": ["PPO", "GRPO"],
-    "relatedTerms": ["DAPO", "Entropy Collapse"]
+    "prerequisites": [
+      "PPO",
+      "GRPO"
+    ],
+    "relatedTerms": [
+      "DAPO",
+      "Entropy Collapse"
+    ]
   },
   {
     "id": "self-play",
     "term": "Self-Play",
-    "aliases": ["Self-Play RL"],
+    "aliases": [
+      "Self-Play RL"
+    ],
     "zhName": "自我博弈",
     "domain": "rl-decision",
     "difficulty": "intermediate",
@@ -828,13 +1275,21 @@
     "analogy": "像左右手互搏的高手，随着自己变强，对面的假想敌也自动变强，永远练得酣畅淋漓。",
     "formalDefinition": "智能体与自身当前或历史策略版本交互生成对抗性课程、对局或可验证谜题，以零外部标注实现能力迭代提升的强化学习方法。",
     "mechanismIntuition": "当代前沿研究正将其用于自动出编程/数学难题（如 Absolute Zero）及多智能体对抗对齐。",
-    "prerequisites": ["Reinforcement Learning", "Verifiable Rewards"],
-    "relatedTerms": ["RL Scaling", "Red Teaming"]
+    "prerequisites": [
+      "Reinforcement Learning",
+      "Verifiable Rewards"
+    ],
+    "relatedTerms": [
+      "RL Scaling",
+      "Red Teaming"
+    ]
   },
   {
     "id": "pass-at-k",
     "term": "Pass@k",
-    "aliases": ["Pass@1"],
+    "aliases": [
+      "Pass@1"
+    ],
     "zhName": "k 次尝试通过率",
     "domain": "rl-decision",
     "difficulty": "beginner",
@@ -844,7 +1299,864 @@
     "analogy": "像投篮测试，Pass@1 看平时第一投进不进，Pass@10 看连投十球有没有进过至少一球。",
     "formalDefinition": "在给定问题上独立采样 k 条候选解答时至少有一条通过确定性验证器的无偏估计概率。",
     "mechanismIntuition": "学界常用 Pass@1 与大 k 值 Pass@k 差距来判断 RL 是否真正拓宽了模型推理边界。",
-    "prerequisites": ["Verifiable Rewards", "SWE-bench"],
-    "relatedTerms": ["Best-of-N", "Entropy Collapse", "RL Scaling"]
+    "prerequisites": [
+      "Verifiable Rewards",
+      "SWE-bench"
+    ],
+    "relatedTerms": [
+      "Best-of-N",
+      "Entropy Collapse",
+      "RL Scaling"
+    ]
+  },
+  {
+    "id": "simpo",
+    "term": "SimPO",
+    "aliases": [
+      "Simple Preference Optimization"
+    ],
+    "zhName": "简洁无参考偏好优化",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "把 DPO 里占显存的冻结参考模型彻底扔掉，直接拿回答的“平均每 token 对数概率”当隐式奖励，再加一个目标间隔（Margin）来拉大好坏回答差距。",
+    "roleInAI": "极省显存、缓解 DPO 偏爱写长废话（Length Exploitation）的代表性离线偏好对齐算法。",
+    "analogy": "像批改作文不再按总字数堆高分、也不用把去年旧范文铺在旁边对照，直接按“每句平均含金量”拉开优劣档次。",
+    "formalDefinition": "以序列长度归一化的平均对数似然作为奖励代理、无需参考模型并引入目标奖励边际 γ 的离线偏好优化目标。",
+    "mechanismIntuition": "按长度归一化既解决了训练目标与推理生成指标不一致的问题，又省掉了一整份庞大的参考模型显存。",
+    "prerequisites": [
+      "Direct Preference Optimization",
+      "ORPO"
+    ],
+    "relatedTerms": [
+      "KTO",
+      "Identity Preference Optimization",
+      "Iterative DPO"
+    ]
+  },
+  {
+    "id": "identity-preference-optimization",
+    "term": "Identity Preference Optimization",
+    "aliases": [
+      "IPO"
+    ],
+    "zhName": "恒等偏好优化",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "DPO 面对强偏好样本时会把概率差推到无穷大导致过拟合崩溃；IPO 改用温和的均方回归把胜负奖励差锚定在固定目标值附近，训练稳健得多。",
+    "roleInAI": "DeepMind 提出的经典 DPO 理论修正版，尤其在偏好数据噪声大或确定性高时防止策略退化。",
+    "analogy": "像规定好学生比差学生高出 20 分就达标收手，不再为了刷成“100 分 vs 0 分”把模型逼疯。",
+    "formalDefinition": "绕过 Bradley-Terry 概率转换假设、直接以二次回归损失将策略与参考模型对数概率比之差约束至常数 1/(2β) 的偏好优化算法。",
+    "mechanismIntuition": "当偏好对几乎 100% 确定某一方更好时，标准 DPO 的对数损失会无视 KL 惩罚一路狂飙过拟合，IPO 从根源上消除了这一发散点。",
+    "prerequisites": [
+      "Direct Preference Optimization",
+      "Bradley-Terry Model"
+    ],
+    "relatedTerms": [
+      "SimPO",
+      "KL Penalty",
+      "Overfitting"
+    ]
+  },
+  {
+    "id": "iterative-dpo",
+    "term": "Iterative DPO",
+    "aliases": [
+      "Online DPO",
+      "On-Policy DPO"
+    ],
+    "zhName": "在线迭代偏好优化",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "离线 DPO 只拿固定旧数据练，模型练着练着分布就跑偏了；在线迭代 DPO 每练一轮就让当前最新模型自己重新采样答卷，由裁判挑出最好和最差配对继续 DPO。",
+    "roleInAI": "大幅缩小离线 DPO 与在线 PPO/GRPO 效果差距的核心对齐演进范式（Llama 3 等后训练流水线核心组件）。",
+    "analogy": "像学画画不能一直拿半年前的老错题反复改，每进步一阶段就要拿今天刚画的新作品重新找老师挑毛病。",
+    "formalDefinition": "在训练周期内反复使用当前策略在线采样候选响应、经奖励模型或验证器标注偏好对并执行多轮 DPO 更新的准在线对齐算法。",
+    "mechanismIntuition": "核心解决了离线偏好优化的分布偏移（Distribution Shift）痛点，把 DPO 的简洁性与 On-Policy RL 的探索红利结合起来。",
+    "prerequisites": [
+      "Direct Preference Optimization",
+      "On-Policy RL"
+    ],
+    "relatedTerms": [
+      "Rejection Sampling Fine-Tuning",
+      "SimPO",
+      "Reward Model"
+    ]
+  },
+  {
+    "id": "bradley-terry-model",
+    "term": "Bradley-Terry Model",
+    "aliases": [
+      "BT Reward Model",
+      "Pairwise Preference Model"
+    ],
+    "zhName": "布拉德利-特里成对偏好模型",
+    "domain": "rl-decision",
+    "difficulty": "beginner",
+    "briefIntuition": "人类很难直接给一篇文章打准“7.3 分还是 7.6 分”，但一眼就能挑出“A 比 B 写得好”；BT 模型把这种两两胜负比较转化成连续的隐藏实力得分和胜率公式。",
+    "roleInAI": "传统 RLHF 标量奖励模型、DPO 损失推导以及 LMArena 竞技场 Elo 排名的统一数学基石。",
+    "analogy": "像羽毛球循环赛不用裁判给选手打印象分，只靠两两对战谁赢谁输的战绩就能推算出每个人的精确积分天梯。",
+    "formalDefinition": "假设选项 i 胜过 j 的概率为 σ(r_i - r_j)（Sigmoid 差值函数），从而由成对比较数据极大似然估计潜标量得分的概率统计模型。",
+    "mechanismIntuition": "局限在于默认人类偏好满足严格传递性（A>B 且 B>C 必有 A>C），且单一标量分数容易丢失多维度细粒度权衡。",
+    "prerequisites": [
+      "Reward Model",
+      "Elo Rating",
+      "Maximum Likelihood Estimation"
+    ],
+    "relatedTerms": [
+      "Direct Preference Optimization",
+      "Generative Reward Model",
+      "LMArena"
+    ]
+  },
+  {
+    "id": "process-supervision",
+    "term": "Process Supervision",
+    "aliases": [
+      "Step-Level Supervision",
+      "Stepwise Verification"
+    ],
+    "zhName": "过程监督",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "不只看最后一道数学题的得数对不对，而是像数学老师一样逐行批改草稿纸上的每一步推理，哪一步算错了精准扣哪一步的分。",
+    "roleInAI": "训练 Process Reward Model（PRM）与高可信数学/逻辑推理模型的重要监督范式，与 Outcome Supervision 相对。",
+    "analogy": "像批改证明题，哪怕瞎蒙对了最终答案，只要中间步骤逻辑跳步或写错公式也一样给叉。",
+    "formalDefinition": "对多步推理轨迹中的每一个中间推理步骤提供正确性标签或反馈信号、而非仅标注最终结果成败的监督学习范式。",
+    "mechanismIntuition": "在数据标注昂贵时常借助蒙特卡洛树 Rollout 自动估算每步后续做对概率（如 Math-Shepherd）来替代昂贵人工逐步标注。",
+    "prerequisites": [
+      "Process Reward Model",
+      "Credit Assignment"
+    ],
+    "relatedTerms": [
+      "Outcome Supervision",
+      "ProcessBench",
+      "Monte Carlo Tree Search"
+    ]
+  },
+  {
+    "id": "outcome-supervision",
+    "term": "Outcome Supervision",
+    "aliases": [
+      "Outcome-Based Supervision"
+    ],
+    "zhName": "结果监督",
+    "domain": "rl-decision",
+    "difficulty": "beginner",
+    "briefIntuition": "不管中间过程怎么绕弯或用了什么奇招，只看最终答案对不对、单元测试过没过就给整个回答发一个成败总奖励。",
+    "roleInAI": "DeepSeek-R1 与大规模 RLVR 得以低成本、极简高效扩展的核心监督范式——虽然信号稀疏，但几乎不会被过程奖励黑客钻空子。",
+    "analogy": "像编程竞赛 ACM 判题系统，不管你代码写得多天马行空，只要在时限内通过全部测试用例就亮绿灯 AC。",
+    "formalDefinition": "仅依据完整推理轨迹最终产出的结果正确性提供稀疏终局反馈（通常为 0/1 规则验证或 ORM 打分）的监督范式。",
+    "mechanismIntuition": "与过程监督相比更抗 Reward Hacking 且极易自动化规模化，缺点是长轨迹下的信用分配（Credit Assignment）噪音更大。",
+    "prerequisites": [
+      "Outcome Reward Model",
+      "Verifiable Rewards",
+      "Sparse Reward"
+    ],
+    "relatedTerms": [
+      "Process Supervision",
+      "Zero RL",
+      "GRPO"
+    ]
+  },
+  {
+    "id": "self-rewarding-llm",
+    "term": "Self-Rewarding LLM",
+    "aliases": [
+      "Self-Judging RL",
+      "Self-Improving Reward"
+    ],
+    "zhName": "自我奖励语言模型",
+    "domain": "rl-decision",
+    "difficulty": "frontier",
+    "briefIntuition": "让同一个大模型既当“答题学生”又当“阅卷裁判”，用自己的 LLM-as-a-Judge 能力给自己生成的答案打分做迭代偏好微调，实现答题与判题能力双螺旋上升。",
+    "roleInAI": "探索突破固定静态人类标注奖励模型瓶颈、迈向自我进化后训练的代表路线。",
+    "analogy": "像棋手一边自己和自己对弈，一边每次复盘提升看棋眼力，棋力和鉴赏力互相托举螺旋上涨。",
+    "formalDefinition": "将策略生成与奖励评判统一于同一语言模型中，通过交替执行自采样、自评判打分与偏好微调以迭代同步提升生成与判别能力的框架。",
+    "mechanismIntuition": "开放式任务中最大的风险是“自夸回音室效应”（风格飘移或自欺欺人 Reward Hacking），常需锚定部分客观可验证任务兜底。",
+    "prerequisites": [
+      "LLM-as-a-Judge",
+      "Iterative DPO"
+    ],
+    "relatedTerms": [
+      "Generative Reward Model",
+      "Self-Play",
+      "Self-Verification"
+    ]
+  },
+  {
+    "id": "group-relative-advantage",
+    "term": "Group Relative Advantage",
+    "aliases": [
+      "Group Advantage Normalization"
+    ],
+    "zhName": "组内相对优势估计",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "彻底扔掉昂贵臃肿的价值网络（Critic），直接对同一道题一口气采样 G 个回答，拿每个回答的得分减去这组平均分再除以标准差，比组内同伴强就鼓励、弱就压制。",
+    "roleInAI": "GRPO、DAPO、GSPO 等 2025–2026 推理模型 RL 算法省去一半显存并大幅稳定长 CoT 训练的核心优势估计器。",
+    "analogy": "像不请专门预估平均分的精算师，直接把同班 16 份当堂测验卷放一起按相对排名打 Z 分数，考在均线以上发小红花。",
+    "formalDefinition": "对同一输入提示采样一组 G 条轨迹，以组内奖励均值与标准差归一化计算每条轨迹的相对优势 A_i = (r_i - mean(r)) / std(r) 的无 Critic 优势估计。",
+    "mechanismIntuition": "注意 Dr. GRPO 指出除以标准差会对太简单/太难的组引入难度偏差，且标准差为 0（全对或全错组）时零梯度，催生了 DAPO 的动态采样过滤。",
+    "prerequisites": [
+      "GRPO",
+      "Advantage Function"
+    ],
+    "relatedTerms": [
+      "Dr. GRPO",
+      "DAPO",
+      "Reward Normalization"
+    ]
+  },
+  {
+    "id": "ppo-clipping",
+    "term": "PPO Clipping",
+    "aliases": [
+      "Clipped Surrogate Objective",
+      "Trust Region Clipping"
+    ],
+    "zhName": "PPO 策略更新裁剪",
+    "domain": "rl-decision",
+    "difficulty": "beginner",
+    "briefIntuition": "更新策略时死死盯住新旧策略概率比值，一旦某步变动超过上下安全围栏（比如 ±20%），立刻一刀切平不给额外奖励，防止一步迈太大把好模型直接训崩。",
+    "roleInAI": "PPO、GRPO、DAPO 等几乎所有现代大规模深度强化学习与大模型后训练赖以稳定收敛的核心安全护栏。",
+    "analogy": "像给学步车装上防摔限速器，允许你每一步稳步往前挪，但绝不让你猛冲一脚直接摔进沟里。",
+    "formalDefinition": "将重要性采样比率 r_t(θ) 截断在区间 [1-ε, 1+ε] 内并取未截断与截断目标之最小值，以近似信赖域约束的一阶替代目标函数。",
+    "mechanismIntuition": "传统对称裁剪（ε=0.2）在推理 RL 中容易过度压制低概率探索 token，因此 DAPO 提出了放宽上界的非对称 Clip-Higher。",
+    "prerequisites": [
+      "PPO",
+      "Importance Sampling Ratio"
+    ],
+    "relatedTerms": [
+      "Clip-Higher",
+      "TRPO",
+      "Entropy Collapse"
+    ]
+  },
+  {
+    "id": "importance-sampling-ratio",
+    "term": "Importance Sampling Ratio",
+    "aliases": [
+      "Policy Ratio",
+      "Importance Weight"
+    ],
+    "zhName": "重要性采样比率",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "用昨天旧版策略采集来的经验去训练今天刚更新了一点的新策略时，必须乘上“新策略选这个动作的概率 ÷ 旧策略的概率”来纠偏，防止拿过时数据算歪梯度。",
+    "roleInAI": "PPO、GRPO、CISPO 以及异步大规模 RL 训练能反复复用同一批 Rollout 数据执行多步梯度更新的数学通行证。",
+    "analogy": "像做民调时发现样本里大学生占比比真实人口少了一半，统计均值前就把每位大学生的票权乘以 2 校准回来。",
+    "formalDefinition": "目标策略与采样行为策略在同一动作上的概率密度比 ρ_t(θ) = π_θ(a_t|s_t) / π_old(a_t|s_t)，用于对离策略样本做无偏期望重加权。",
+    "mechanismIntuition": "当新旧策略偏离过大或长序列连乘时比率方差会急剧爆炸，必须通过 PPO Clipping、CISPO 截断或序列级比率（GSPO）加以控制。",
+    "prerequisites": [
+      "On-Policy RL",
+      "Off-Policy RL"
+    ],
+    "relatedTerms": [
+      "PPO Clipping",
+      "CISPO",
+      "GSPO"
+    ]
+  },
+  {
+    "id": "entropy-bonus",
+    "term": "Entropy Bonus",
+    "aliases": [
+      "Entropy Regularization"
+    ],
+    "zhName": "策略熵探索奖励",
+    "domain": "rl-decision",
+    "difficulty": "beginner",
+    "briefIntuition": "在强化学习总目标里顺手加一项“鼓励动作概率分布保持一定随机多样性”的加分项，防止模型刚尝到一点甜头就死守唯一套路彻底停止探索。",
+    "roleInAI": "PPO、SAC、A2C 以及大模型 RLVR 中对抗 Entropy Collapse、维持长程推理探索活力的经典正则化组件。",
+    "analogy": "像给寻宝猎人发“开图探索奖”，逼他别刚在村口捡到几枚铜板就原地躺平，还要多去未知森林探探路。",
+    "formalDefinition": "向策略梯度目标函数叠加加权策略香农熵项 β·H(π(·|s)) 以延缓策略过早确定化、鼓励持续探索的正则化机制。",
+    "mechanismIntuition": "在最大熵强化学习（如 SAC）中，熵奖励甚至被提升为环境目标的核心组成部分；系数 β 过大则会让策略一直乱试不收敛。",
+    "prerequisites": [
+      "Entropy",
+      "Exploration vs Exploitation"
+    ],
+    "relatedTerms": [
+      "Entropy Collapse",
+      "Soft Actor-Critic",
+      "PPO"
+    ]
+  },
+  {
+    "id": "reward-normalization",
+    "term": "Reward Normalization",
+    "aliases": [
+      "Reward Scaling",
+      "Advantage Normalization"
+    ],
+    "zhName": "奖励与优势归一化",
+    "domain": "rl-decision",
+    "difficulty": "beginner",
+    "briefIntuition": "不同游戏或任务的分数刻度天差地别（有的得 0.1 分、有的得 10000 分），训练前动态把奖励或优势缩放到零均值、单位方差，让优化器步幅稳稳当当不炸梯度。",
+    "roleInAI": "强化学习代码里最不起眼却最决定成败的底层实现细节（Implementation Matters），广泛用于 PPO、GRPO 与机器人 RL。",
+    "analogy": "像把美元、日元和津巴布韦币全换算成统一标准分再放进账本核算，免得数值跨度太大把计算器撑爆。",
+    "formalDefinition": "利用滑动统计量或批次/组内均值与标准差对原始奖励或优势估计值进行去中心化与方差缩放的数值稳定化技术。",
+    "mechanismIntuition": "注意在带终止惩罚的环境里直接对单步奖励减均值可能意外改变智能体“想早点结束还是苟活更久”的最优策略，通常只除以运行标准差更安全。",
+    "prerequisites": [
+      "Reward Function",
+      "Advantage Function"
+    ],
+    "relatedTerms": [
+      "Group Relative Advantage",
+      "PPO",
+      "Feature Standardization"
+    ]
+  },
+  {
+    "id": "self-taught-reasoner",
+    "term": "Self-Taught Reasoner",
+    "aliases": [
+      "STaR"
+    ],
+    "zhName": "自学推理自举算法",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "让模型自己给题目写思维链并筛选答对的拿去微调；遇到怎么都答不对的难题，就偷偷把标准答案当提示塞给它让它“倒推合理过程（Rationalization）”，再把这些过程一起学进去。",
+    "roleInAI": "启发整个 Reasoning LLM 自举合成思维链与 RLVR 时代的前驱经典框架。",
+    "analogy": "像自学竞赛题：会做的把草稿整理成笔记，实在卡壳的偷看一眼参考答案倒推出解题步骤，弄懂后全放进题库循环精进。",
+    "formalDefinition": "交替执行“生成思维链并保留正确解 + 对错题条件化标准答案生成合理化推导 + 合并微调模型”的自举推理增强算法。",
+    "mechanismIntuition": "相比纯拒绝采样，Rationalization 步骤显著提高了难题的数据利用率，让小模型也能啃下原本零通过率的硬骨头。",
+    "prerequisites": [
+      "Chain-of-Thought",
+      "Rejection Sampling Fine-Tuning"
+    ],
+    "relatedTerms": [
+      "Expert Iteration",
+      "Verifiable Rewards",
+      "Reasoning Model"
+    ]
+  },
+  {
+    "id": "expert-iteration",
+    "term": "Expert Iteration",
+    "aliases": [
+      "ExIt",
+      "Search-Guided Self-Improvement"
+    ],
+    "zhName": "专家迭代框架",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "先用耗时的搜索算法（如 MCTS 或大量推理采样）把当前模型“外挂增强”成更强的专家，再把专家算出的好招数蒸馏回快速神经网络，如此循环滚雪球。",
+    "roleInAI": "AlphaZero 下棋称霸世界以及现代推理大模型把“慢思考测试时搜索”内化成直觉能力的统一理论框架。",
+    "analogy": "像下棋时先靠深思熟虑算 20 步选出妙手，盘后把妙手练成本能肌肉记忆，下次不用多想就能走出以前苦想半小时的水平。",
+    "formalDefinition": "交替运行“慢速规划专家（利用树搜索等算力放大提升策略）与快速学徒（通过模仿专家策略更新神经网络）”的两阶段迭代自提升算法。",
+    "mechanismIntuition": "精准映射了人类“System 2 慢思考反哺 System 1 快直觉”的认知进化循环。",
+    "prerequisites": [
+      "Monte Carlo Tree Search",
+      "Self-Play"
+    ],
+    "relatedTerms": [
+      "Self-Taught Reasoner",
+      "MuZero",
+      "Test-Time Compute"
+    ]
+  },
+  {
+    "id": "dagger",
+    "term": "DAgger",
+    "aliases": [
+      "Dataset Aggregation"
+    ],
+    "zhName": "数据集聚合交互模仿学习",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "纯靠录像模仿（Behavior Cloning）一旦轻微走偏进没见过的状态就会越错越离谱；DAgger 让机器人真上场跑，每当走偏时立刻请人类专家现场示范“歪了该怎么救回来”，把救场记录攒进训练集滚雪球。",
+    "roleInAI": "解决模仿学习分布偏移与复合误差（Compounding Error）的理论基石算法，广泛用于自动驾驶与机器人遥操作纠偏。",
+    "analogy": "像驾校路考陪练：不只看教练演示怎么开直线，而是让你自己开，车轮刚压线时教练瞬间一把方向盘示范怎么优雅拉回正道。",
+    "formalDefinition": "在迭代轮次中由当前学习策略在真实环境中执行采样状态分布，并查询专家在策略实际访问状态下的正确动作、聚合所有历史数据重训策略的在线模仿学习算法。",
+    "mechanismIntuition": "把复合误差上界从步数的平方 O(T²) 压回线性 O(T)，但需要人类专家能实时接管标注纠偏（如 HG-DAgger）。",
+    "prerequisites": [
+      "Imitation Learning",
+      "Behavior Cloning",
+      "Distribution Shift"
+    ],
+    "relatedTerms": [
+      "Teleoperation",
+      "Action Chunking",
+      "Inverse Dynamics Model"
+    ]
+  },
+  {
+    "id": "inverse-dynamics-model",
+    "term": "Inverse Dynamics Model",
+    "aliases": [
+      "IDM"
+    ],
+    "zhName": "逆动力学模型",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "看两张紧挨着的前后画面（比如“门关着 → 门推开了一半”），反推出中间这一瞬间到底执行了什么动作（“向前推 10 厘米”）。",
+    "roleInAI": "把互联网上海量没有动作标注的纯人类操作/游戏视频批量打上“伪动作标签”（如 OpenAI VPT、具身潜动作学习）的核心工具。",
+    "analogy": "像看两张象棋棋盘前后对比照，虽然没看到棋手的手，也能瞬间反推出刚才走的是“炮二平五”。",
+    "formalDefinition": "以相邻状态观测对 (s_t, s_{t+1}) 为输入、预测引起该状态转移的动作 a_t 的条件概率或回归模型 P(a_t | s_t, s_{t+1})。",
+    "mechanismIntuition": "与预测“当前状态+动作 → 下一状态”的正向世界模型（Forward Dynamics Model）正好互为镜像，常与极少带动作真机数据配合撬动海量无标签视频。",
+    "prerequisites": [
+      "World Model",
+      "Imitation Learning"
+    ],
+    "relatedTerms": [
+      "World Action Model",
+      "Cross-Embodiment Learning",
+      "Curiosity-Driven Exploration"
+    ]
+  },
+  {
+    "id": "model-predictive-control",
+    "term": "Model Predictive Control",
+    "aliases": [
+      "MPC",
+      "Receding Horizon Control"
+    ],
+    "zhName": "模型预测控制",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "每一瞬间都拿动力学/世界模型往未来推演优化好几步动作方案，但真正落地时只执行第 1 步，下一毫秒读到最新环境状态后立刻推倒重新规划未来几步。",
+    "roleInAI": "自动驾驶轨迹跟踪、四足/人形机器人控制与 Model-Based RL（如 TD-MPC2）中将世界模型转化为稳健闭环动作的核心滚动规划算法。",
+    "analogy": "像开车时眼睛永远盯着前方 100 米规划路线，但方向盘只转动当下这一秒，开过半秒看清前面新冒出的行人立刻重新规划。",
+    "formalDefinition": "在每个离散控制步上基于系统预测模型在有限前瞻时域内求解约束最优动作序列，但仅施加首步控制并在下一时刻以最新观测滚动重规划的控制框架。",
+    "mechanismIntuition": "滚动重规划赋予 MPC 天然抗扰动和适应不完美预测模型的纠错韧性，缺点是在线优化需要极高实时计算效率。",
+    "prerequisites": [
+      "Model-Based RL",
+      "Closed-Loop Control"
+    ],
+    "relatedTerms": [
+      "Trajectory Optimization",
+      "Whole-Body Control",
+      "World Model"
+    ]
+  },
+  {
+    "id": "trajectory-optimization",
+    "term": "Trajectory Optimization",
+    "aliases": [
+      "CEM Planning",
+      "MPPI"
+    ],
+    "zhName": "轨迹优化规划",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "在满足动力学、关节限位和避障等硬性约束前提下，通过数值优化或并行随机采样（如 CEM / MPPI）在连续动作空间里搜索一条总代价最低的丝滑运动路线。",
+    "roleInAI": "机械臂避障规划、自动驾驶平滑路径生成与基于世界模型在线规划（MPC）的常用核心求解器。",
+    "analogy": "像无人机穿越树林前在脑中同时撒出几千条虚拟航线试飞，把撞树的全筛掉，选出最稳最省电那一条。",
+    "formalDefinition": "通过梯度法（如 iLQR/直接配点法）或无梯度采样优化（如交叉熵法 CEM、模型预测路径积分 MPPI）求解有限时域最优状态-动作轨迹序列的方法。",
+    "mechanismIntuition": "在现代 GPU 并行世界模型上，无梯度的 MPPI / CEM 采样规划不挑可微性、极易并行化，成为机器人在线规划宠儿。",
+    "prerequisites": [
+      "Model Predictive Control",
+      "Trajectory"
+    ],
+    "relatedTerms": [
+      "Model-Based RL",
+      "Inverse Kinematics",
+      "Whole-Body Control"
+    ]
+  },
+  {
+    "id": "dreamer-world-model",
+    "term": "Dreamer World Model",
+    "aliases": [
+      "DreamerV3",
+      "RSSM"
+    ],
+    "zhName": "Dreamer 潜空间做梦世界模型",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "先学会一套把高维游戏/物理画面压进紧凑潜状态并推演未来的世界模型，然后让智能体完全闭着眼在“梦境想象”里低成本狂练成千上万局策略，甚至不靠人教就在《我的世界》里从零挖到钻石。",
+    "roleInAI": "Model-Based RL 领域最著名的通用高样本效率标杆家族（Dreamer v1/v2/v3），证明一套超参即可横扫上百种截然不同的控制与视觉任务。",
+    "analogy": "像象棋少年只在脑海里盲棋推演一万盘对局把套路练熟，不用真费工夫摆实体棋盘就能实力暴涨。",
+    "formalDefinition": "基于循环状态空间模型（RSSM）学习离散潜空间环境动力学，并在纯潜空间想象轨迹（Imagination Rollouts）中训练 Actor-Critic 策略的模型强化学习框架。",
+    "mechanismIntuition": "DreamerV3 通过对数对称缩放（Symlog）和百分位回报归一化，彻底消除了针对不同量级游戏逐个精调超参的痛点。",
+    "prerequisites": [
+      "Model-Based RL",
+      "World Model",
+      "Actor-Critic"
+    ],
+    "relatedTerms": [
+      "MuZero",
+      "Sample Efficiency",
+      "Visual World Model"
+    ]
+  },
+  {
+    "id": "muzero",
+    "term": "MuZero",
+    "aliases": [
+      "Value-Equivalent World Model"
+    ],
+    "zhName": "MuZero 无规则自学习规划模型",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "比 AlphaZero 更狠：完全不告诉它围棋、国际象棋或雅达利游戏的任何规则，也不逼它费力像素级还原画面，而是只学一个专门精准预测“未来得分、价值和走法”的抽象潜空间模型来做树搜索。",
+    "roleInAI": "DeepMind 里程碑算法，开创了“价值等价（Value-Equivalent）”世界模型范式——只建模对做决策真正有用的隐状态。",
+    "analogy": "像下棋不需要把棋盘木纹光线都记住，大脑只提炼“走了这步后局势占优多少、能吃几颗子”的抽象规律就足以算出绝杀。",
+    "formalDefinition": "不重构原始观测像素、仅端到端联合训练表征、潜动力学与策略/价值/奖励预测函数，并将其嵌入蒙特卡洛树搜索（MCTS）规划的无模型规则强化学习算法。",
+    "mechanismIntuition": "避开了像素重建把容量浪费在云朵飘动等决策无关背景细节上的陷阱，同样启迪了 JEPA 等潜空间预测架构。",
+    "prerequisites": [
+      "Monte Carlo Tree Search",
+      "Model-Based RL",
+      "Self-Play"
+    ],
+    "relatedTerms": [
+      "Dreamer World Model",
+      "Expert Iteration",
+      "JEPA"
+    ]
+  },
+  {
+    "id": "conservative-q-learning",
+    "term": "Conservative Q-Learning",
+    "aliases": [
+      "CQL"
+    ],
+    "zhName": "保守 Q 学习",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "离线强化学习里策略最容易“胡思乱想”——高估数据集里从未出现过的陌生动作价值并一脚踩空；CQL 故意把数据集外动作的 Q 值往下压、把真实见过的动作 Q 值往上托，逼着策略稳扎稳打。",
+    "roleInAI": "离线强化学习（Offline RL）领域引用最高、最经典的悲观价值正则化基线算法。",
+    "analogy": "像老手买二手车只信验过车况的已知车型，对市场上没见过底细的冷门车默认先打折估低价，绝不盲目冒险。",
+    "formalDefinition": "在标准贝尔曼误差之外向 Q 函数目标加入压低分布外动作 Q 值、抬升数据分布内动作 Q 值的正则项，以学得真实价值函数保守下界的离线 RL 算法。",
+    "mechanismIntuition": "核心克服了 Offline RL 的外推误差（Extrapolation Error），但过度保守时也可能抑制策略超越历史次优示范的潜力。",
+    "prerequisites": [
+      "Offline RL",
+      "Action-Value Function",
+      "Bellman Equation"
+    ],
+    "relatedTerms": [
+      "Implicit Q-Learning",
+      "Decision Transformer",
+      "Out-of-Distribution"
+    ]
+  },
+  {
+    "id": "implicit-q-learning",
+    "term": "Implicit Q-Learning",
+    "aliases": [
+      "IQL"
+    ],
+    "zhName": "隐式 Q 学习",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "在离线 RL 里干脆连查询陌生动作的机会都不给——完全只在历史数据集里真实出现过的动作上用“偏高分位回归（Expectile Regression）”把好轨迹的隐式上限价值拼出来。",
+    "roleInAI": "比 CQL 更稳、更易调且极适合先离线预训练再在线微调（Offline-to-Online RL）的主流离线强化学习算法。",
+    "analogy": "像评价一座矿山的潜力，从不瞎猜没挖过的地方，而是重点盯着已挖出矿石里排名前 10% 的富矿样本来估算最佳上限。",
+    "formalDefinition": "通过非对称 Expectile 回归仅在数据集内动作上估计状态价值上分位、完全避免在贝尔曼备份中评估分布外动作，再以优势加权回归提取策略的离线 RL 算法。",
+    "mechanismIntuition": "天然具备轨迹拼接（Trajectory Stitching）能力——能把两段各自普通的半程轨迹拼出一段远超数据集单条记录的最优路线。",
+    "prerequisites": [
+      "Offline RL",
+      "Action-Value Function",
+      "Value Function"
+    ],
+    "relatedTerms": [
+      "Conservative Q-Learning",
+      "Decision Transformer",
+      "Advantage Function"
+    ]
+  },
+  {
+    "id": "decision-transformer",
+    "term": "Decision Transformer",
+    "aliases": [
+      "Upside-Down RL",
+      "Return-Conditioned Policy"
+    ],
+    "zhName": "决策 Transformer",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "彻底抛弃让人头疼的贝尔曼方程和 Q 值拟合，直接把强化学习改写成“以期望拿多少高分为提示词”的序列建模任务，让因果 Transformer 自回归预测下一步该做什么动作。",
+    "roleInAI": "架起大语言模型自回归序列建模与离线强化学习之间桥梁的里程碑架构，直接启迪了后续多模态机器人策略 Transformer。",
+    "analogy": "像写剧本时先在开头注明“这是一部最终拿 100 分大获全胜的录像”，然后让语言模型顺着这个高分提示续写每一步完美操作。",
+    "formalDefinition": "将离线轨迹组织为“剩余回报（Return-to-Go）、状态、动作”交错序列，使用因果自回归 Transformer 通过标准监督预测动作的条件序列建模方法。",
+    "mechanismIntuition": "训练像普通语言模型一样极其稳定，但在随机性强的环境或需要把碎片轨迹做最优拼接（Stitching）时往往弱于 IQL/CQL 等动态规划方法。",
+    "prerequisites": [
+      "Offline RL",
+      "Transformer",
+      "Autoregressive Decoding"
+    ],
+    "relatedTerms": [
+      "Implicit Q-Learning",
+      "Conservative Q-Learning",
+      "Trajectory"
+    ]
+  },
+  {
+    "id": "multi-agent-rl",
+    "term": "Multi-Agent RL",
+    "aliases": [
+      "MARL"
+    ],
+    "zhName": "多智能体强化学习",
+    "domain": "rl-decision",
+    "difficulty": "beginner",
+    "briefIntuition": "多个 AI 同时在同一个环境里抢资源、打团战或分工协作；因为你的队友和对手也在同步进化变聪明，环境在每个人眼里时刻在剧烈变动。",
+    "roleInAI": "无人机集群编队、游戏 AI（星际争霸/Dota2）、交通信号协同调度与多 Agent 博弈社会模拟的核心研究分支。",
+    "analogy": "像足球场上 22 名球员同时各自摸索战术：你刚学会一套过人假动作，后卫第二天也进化出专防你的站位。",
+    "formalDefinition": "研究多个交互决策智能体在共享马尔可夫博弈环境中通过合作、竞争或混合激励联合优化各自或团队长期回报的强化学习领域。",
+    "mechanismIntuition": "两大核心难题：非平稳性（其他智能体策略也在变，破坏单机 MDP 假设）与多智能体信用分配（赢了一局到底谁功劳最大）。",
+    "prerequisites": [
+      "Markov Decision Process",
+      "Multi-Agent System"
+    ],
+    "relatedTerms": [
+      "CTDE",
+      "Nash Equilibrium",
+      "Self-Play"
+    ]
+  },
+  {
+    "id": "ctde",
+    "term": "CTDE",
+    "aliases": [
+      "Centralized Training Decentralized Execution",
+      "MAPPO",
+      "QMIX"
+    ],
+    "zhName": "集中训练、分散执行范式",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "训练时在仿真里开“上帝全图视野”让中央裁判统筹教导大家学会默契配合；真上战场执行时关掉全图通讯，每个智能体只看自己眼前局部视野就能独立默契行动。",
+    "roleInAI": "MAPPO、QMIX、MADDPG 等几乎所有实用多智能体强化学习（MARL）算法遵循的黄金工程架构范式。",
+    "analogy": "像篮球队平时训练有教练在场边拿全局录像复盘战术跑位，上了吵闹的赛场哨声一响，每位队员只凭自己视线就能打出默契空接。",
+    "formalDefinition": "在训练阶段允许评论家网络或价值分解模块访问全局环境状态与全体动作以稳定学习，但在部署推理阶段各策略网络仅依据自身局部观测独立决策的 MARL 范式。",
+    "mechanismIntuition": "有效化解了多智能体训练时的非平稳性，同时满足现实场景中通信带宽受限、高延迟或无中心节点的分散部署约束。",
+    "prerequisites": [
+      "Multi-Agent RL",
+      "Partial Observability",
+      "Actor-Critic"
+    ],
+    "relatedTerms": [
+      "PPO",
+      "Credit Assignment",
+      "Nash Equilibrium"
+    ]
+  },
+  {
+    "id": "nash-equilibrium",
+    "term": "Nash Equilibrium",
+    "aliases": [
+      "Game-Theoretic Equilibrium"
+    ],
+    "zhName": "纳什均衡",
+    "domain": "rl-decision",
+    "difficulty": "beginner",
+    "briefIntuition": "博弈双方达到一种微妙僵持的稳定状态：只要对手不变招，无论你自己单方面怎么换策略都占不到半点额外便宜，谁也没有动机再单干改主意。",
+    "roleInAI": "理解 GAN 生成器与判别器零和博弈、多智能体自博弈（Self-Play）与 RLHF 纳什学习（Nash-MD）稳态的核心博弈论基石。",
+    "analogy": "像石头剪刀布里双方都严格按 1/3、1/3、1/3 随机出拳——只要对方保持纯随机，你偏爱出石头也赢不了更多，双方都找不到可钻的漏洞。",
+    "formalDefinition": "多参与者非合作博弈中的一组策略组合，在此状态下任何单一参与者若仅单方面偏离其当前策略，均无法获得更高的期望收益。",
+    "mechanismIntuition": "在 LLM 对齐中，近年兴起的 Nash Learning from Human Feedback 试图把非传递人类偏好建模为双人博弈并求纳什均衡，避免单一标量奖励的局限。",
+    "prerequisites": [
+      "Self-Play",
+      "Multi-Agent RL"
+    ],
+    "relatedTerms": [
+      "Generative Adversarial Network",
+      "CTDE",
+      "Bradley-Terry Model"
+    ]
+  },
+  {
+    "id": "hindsight-experience-replay",
+    "term": "Hindsight Experience Replay",
+    "aliases": [
+      "HER"
+    ],
+    "zhName": "事后经验回放",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "机械臂本来想把冰球推到左边红点，结果歪打正着推到了右边蓝点（原本得 0 分白练）；HER 灵机一动把这次失败改写存盘：“假设我刚才的目标本来就是蓝点，那我就完美成功得 1 分了！”，让每次失败都变成宝贵成功教材。",
+    "roleInAI": "破解多目标机器人稀疏奖励（Sparse Reward）死活学不出第一步的经典神级回放技巧。",
+    "analogy": "像练射箭瞄准十环结果射偏扎进了树木树干，你复盘总结“如果我下次就是想精准射中那块树皮，刚才这个拉弓角度就是满分教科书”。",
+    "formalDefinition": "在目标条件强化学习的经验回放中，将失败轨迹的虚拟目标替换为该轨迹实际到达的后续状态并重新计算正奖励，从而高效缓解稀疏奖励的算法。",
+    "mechanismIntuition": "零成本把稀疏的 0/1 失败经验变成源源不断的稠密多目标学习信号，常与 SAC/TD3 等离策略算法搭档。",
+    "prerequisites": [
+      "Experience Replay",
+      "Sparse Reward",
+      "Goal-Conditioned RL"
+    ],
+    "relatedTerms": [
+      "Prioritized Experience Replay",
+      "Off-Policy RL",
+      "Soft Actor-Critic"
+    ]
+  },
+  {
+    "id": "prioritized-experience-replay",
+    "term": "Prioritized Experience Replay",
+    "aliases": [
+      "PER"
+    ],
+    "zhName": "优先经验回放",
+    "domain": "rl-decision",
+    "difficulty": "beginner",
+    "briefIntuition": "普通经验回放池像蒙眼均匀抽签，反复抽到早就滚瓜烂熟的无聊旧经验；PER 按“出乎意料的程度（TD 误差绝对值）”给每条经验加权，优先多练那些让模型大吃一惊的关键片段。",
+    "roleInAI": "Rainbow DQN 等现代离策略深度强化学习大幅加快收敛速度与样本效率的标准组件。",
+    "analogy": "像学霸复习不再把整本习题从头到尾平均刷一遍，而是专门把当初算错最离谱、最意外的错题高频率反复重做。",
+    "formalDefinition": "依据时间差分（TD）误差幅值分配经验采样概率、并引入重要性采样权重修正非均匀采样梯度偏差的经验回放机制。",
+    "mechanismIntuition": "工程上常用 SumTree 二叉线段树实现 O(log N) 优先级更新与采样，并配合逐步退火的 β 系数补偿采样偏差。",
+    "prerequisites": [
+      "Experience Replay",
+      "Temporal Difference Learning"
+    ],
+    "relatedTerms": [
+      "Hindsight Experience Replay",
+      "Deep Q-Network",
+      "Sample Efficiency"
+    ]
+  },
+  {
+    "id": "double-dqn",
+    "term": "Double DQN",
+    "aliases": [
+      "DDQN",
+      "Dueling DQN"
+    ],
+    "zhName": "双网络与竞争深度 Q 网络",
+    "domain": "rl-decision",
+    "difficulty": "beginner",
+    "briefIntuition": "原版 DQN 用同一个网络既“挑最高分动作”又“算这个动作值几分”，极易把随机噪声错当成高分无限吹大泡沫；Double DQN 把“挑动作（在线网）”和“估分（目标网）”拆开，戳破 Q 值虚高泡沫。",
+    "roleInAI": "解决 Q-Learning 系统性最大化过估计偏差（Overestimation Bias）的经典改进，常与把价值拆成状态基础分+动作相对优势的 Dueling DQN 联用。",
+    "analogy": "像买房不能让急着成交的同一个中介既挑房又定估值，改成中介负责挑候选房源、独立的第三方评估师负责冷静报价。",
+    "formalDefinition": "在 DQN 目标值计算中由在线网络选出最优下一动作 a*、再交由冻结目标网络评估其 Q(s', a*) 以解耦动作选择与评估误差的改进算法。",
+    "mechanismIntuition": "同源思想在连续控制领域演化成了 TD3 与 SAC 里的“双 Critic 取较小值（Clipped Double Q-Learning）”。",
+    "prerequisites": [
+      "Deep Q-Network",
+      "Target Network",
+      "Q-Learning"
+    ],
+    "relatedTerms": [
+      "TD3",
+      "Prioritized Experience Replay",
+      "Distributional RL"
+    ]
+  },
+  {
+    "id": "ddpg",
+    "term": "DDPG",
+    "aliases": [
+      "Deep Deterministic Policy Gradient"
+    ],
+    "zhName": "深度确定性策略梯度",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "DQN 只能选几个离散按键，搞不定方向盘转 13.7 度这种连续动作；DDPG 把 DQN 的经验回放+目标网络和 Actor-Critic 结合，让 Actor 直接吐出精确连续动作数值并顺着 Critic 的梯度优化。",
+    "roleInAI": "开启深度强化学习连续物理控制大门的奠基离策略算法，是后来更稳健的 TD3 和 SAC 的直系祖先。",
+    "analogy": "像把只能按“左/右”两个按钮的旧手柄，升级成可以直接精准推到任意倾斜角度的连续模拟摇杆。",
+    "formalDefinition": "结合确定性策略梯度定理、经验回放池与软更新目标网络（Polyak 平均）求解高维连续动作空间的离策略 Actor-Critic 算法。",
+    "mechanismIntuition": "主要弱点是 Critic 极易高估 Q 值且对超参敏感，因此在现代工程中几乎已全面升级为 TD3（加双 Critic 延迟更新）或 SAC（加最大熵探索）。",
+    "prerequisites": [
+      "Actor-Critic",
+      "Off-Policy RL",
+      "Deep Q-Network"
+    ],
+    "relatedTerms": [
+      "TD3",
+      "Soft Actor-Critic",
+      "Experience Replay"
+    ]
+  },
+  {
+    "id": "distributional-rl",
+    "term": "Distributional RL",
+    "aliases": [
+      "C51",
+      "QR-DQN",
+      "Categorical RL"
+    ],
+    "zhName": "分布式强化学习",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "传统 RL 只预测一个干巴巴的“平均期望总分”（把稳赚 50 和一半概率赚 100/一半亏光混为一谈）；分布式 RL 直接预测完整回报的概率分布直方图，一眼看清风险与波动。",
+    "roleInAI": "DeepMind 提出的经典表征突破（C51、QR-DQN、Rainbow 核心组件），不仅大幅稳定梯度还支持金融/机器人风险厌恶决策。",
+    "analogy": "像天气预报不只告诉你“平均气温 20 度”，而是给出完整概率曲线，让你知道是温和恒温还是白天 40 度晚上 0 度。",
+    "formalDefinition": "将贝尔曼算子推广至随机回报变量 Z(s,a) 的完整概率分布层面（常以离散桶或分位数回归参数化）进行建模与更新的强化学习框架。",
+    "mechanismIntuition": "即使最终执行仍按均值选动作，预测丰富回报分布本身就像强力辅助任务，大幅提升了神经网络表征质量与训练稳定性。",
+    "prerequisites": [
+      "Value Function",
+      "Bellman Equation",
+      "Deep Q-Network"
+    ],
+    "relatedTerms": [
+      "Wasserstein Distance",
+      "Double DQN",
+      "Prioritized Experience Replay"
+    ]
+  },
+  {
+    "id": "curiosity-driven-exploration",
+    "term": "Curiosity-Driven Exploration",
+    "aliases": [
+      "Intrinsic Motivation",
+      "RND",
+      "ICM"
+    ],
+    "zhName": "好奇心驱动内在激励探索",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "在几千步都拿不到一分外部奖励的极端稀疏环境里，给智能体内置一颗“好奇心”：遇到自己预测不准的新奇画面就给自己发内在奖励，驱使它主动把陌生房间全逛遍。",
+    "roleInAI": "攻克《蒙特祖玛的复仇》等著名超稀疏探索迷宫（如 ICM、RND 随机网络蒸馏）的经典内在激励范式。",
+    "analogy": "像小孩进游乐场哪怕没人给糖，只要看到一个没按过的发光按钮就会兴冲冲跑过去按一下看看发生什么。",
+    "formalDefinition": "通过衡量前向动力学预测误差（ICM）或固定随机目标网络预测误差（RND）构造新颖度内在奖励 r_int，叠加于外部奖励以驱动主动探索的方法。",
+    "mechanismIntuition": "经典坑是“嘈杂电视机问题（Noisy-TV Problem）”：如果环境里有台随机播雪花噪点的电视，纯预测误差好奇心会沉迷盯着雪花不走，需要用特征过滤或随机网络蒸馏缓解。",
+    "prerequisites": [
+      "Exploration vs Exploitation",
+      "Sparse Reward"
+    ],
+    "relatedTerms": [
+      "Inverse Dynamics Model",
+      "Reward Shaping",
+      "Entropy Bonus"
+    ]
+  },
+  {
+    "id": "hierarchical-rl",
+    "term": "Hierarchical RL",
+    "aliases": [
+      "HRL",
+      "Options Framework"
+    ],
+    "zhName": "分层强化学习",
+    "domain": "rl-decision",
+    "difficulty": "intermediate",
+    "briefIntuition": "把漫长复杂的大任务拆成“高层大老板定阶段子目标（比如先去客厅拿钥匙）+ 底层执行员专注完成具体动作（左脚迈出、伸手抓握）”，逐层抽象化解超长时序难题。",
+    "roleInAI": "长程机器人家务（高层 VLM 规划 + 底层高频控制）与复杂开放世界任务的核心时间抽象范式。",
+    "analogy": "像旅行导航先规划“坐高铁到上海 → 打车去酒店”的高层大步骤，而不是一口气给你列出总共一万步的每步左脚右脚跨度。",
+    "formalDefinition": "引入多时间尺度抽象（如半马尔可夫决策过程上的 Options 技能框架或目标条件子策略），由高层策略选择子目标或宏观技能、底层策略输出原语动作的架构。",
+    "mechanismIntuition": "同步更新高层和底层时极易因底层技能变动导致高层环境非平稳，常用 Hindsight 重新标注子目标来稳定联合训练。",
+    "prerequisites": [
+      "Markov Decision Process",
+      "Credit Assignment"
+    ],
+    "relatedTerms": [
+      "Goal-Conditioned RL",
+      "Plan-and-Solve",
+      "Whole-Body Control"
+    ]
+  },
+  {
+    "id": "goal-conditioned-rl",
+    "term": "Goal-Conditioned RL",
+    "aliases": [
+      "GCRL"
+    ],
+    "zhName": "目标条件强化学习",
+    "domain": "rl-decision",
+    "difficulty": "beginner",
+    "briefIntuition": "不再把策略死绑在唯一固定的任务上，而是把“你想达成什么目标 g”（坐标、目标图或一句话指令）也作为输入喂给策略网络，让同一个模型听懂不同目标一专多能。",
+    "roleInAI": "通用机器人导航/操作、语言条件 VLA 策略以及 HER 事后经验回放得以成立的统一数学表述。",
+    "analogy": "像出租车司机不是只会死背一条“去机场”的固定路线，而是只要乘客报出任意目的地地址都能规划路线送达。",
+    "formalDefinition": "将策略 π(a|s, g) 与价值函数 V(s, g) 显式条件化于目标空间变量 g ∈ G、以学习单一多目标通用控制器的强化学习范式。",
+    "mechanismIntuition": "配合通用价值函数逼近器（UVFA）和 HER 事后目标重标，能把不同目标之间的运动学常识高效泛化共享。",
+    "prerequisites": [
+      "Policy",
+      "Value Function",
+      "Sparse Reward"
+    ],
+    "relatedTerms": [
+      "Hindsight Experience Replay",
+      "Hierarchical RL",
+      "Vision-Language-Action"
+    ]
   }
 ]

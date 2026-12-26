@@ -2,7 +2,10 @@
   {
     "id": "vision-language-model",
     "term": "Vision-Language Model",
-    "aliases": ["VLM", "LVLM"],
+    "aliases": [
+      "VLM",
+      "LVLM"
+    ],
     "zhName": "视觉语言模型",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -11,13 +14,23 @@
     "analogy": "像一个一边看着幻灯片一边给你做专业讲解的助教。",
     "formalDefinition": "联合建模图像/视频表征与自然语言序列，可执行图文匹配、看图问答、描述与跨模态推理的神经网络模型。",
     "mechanismIntuition": "现代生成式 VLM 通常由“视觉编码器 + 模态投影桥 + 大语言模型”三段拼接构成。",
-    "prerequisites": ["Vision Transformer", "Transformer"],
-    "relatedTerms": ["Multimodal Large Language Model", "CLIP", "LLaVA"]
+    "prerequisites": [
+      "Vision Transformer",
+      "Transformer"
+    ],
+    "relatedTerms": [
+      "Multimodal Large Language Model",
+      "CLIP",
+      "LLaVA"
+    ]
   },
   {
     "id": "multimodal-llm",
     "term": "Multimodal Large Language Model",
-    "aliases": ["MLLM", "LMM"],
+    "aliases": [
+      "MLLM",
+      "LMM"
+    ],
     "zhName": "多模态大语言模型",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -26,13 +39,21 @@
     "analogy": "像总指挥部，同时听着雷达（视觉）、无线电（语音）和战报（文字）统一做决策。",
     "formalDefinition": "将多种异构模态编码器输出映射至大型语言模型语义空间并联合指令微调的通用多模态基座模型。",
     "mechanismIntuition": "相比窄任务双塔模型，MLLM 具备更强的开放世界推理与指令跟随能力。",
-    "prerequisites": ["Vision-Language Model"],
-    "relatedTerms": ["Unified Multimodal Model", "Omni-Modal Model", "Visual Chain-of-Thought"]
+    "prerequisites": [
+      "Vision-Language Model"
+    ],
+    "relatedTerms": [
+      "Unified Multimodal Model",
+      "Omni-Modal Model",
+      "Visual Chain-of-Thought"
+    ]
   },
   {
     "id": "clip",
     "term": "CLIP",
-    "aliases": ["Contrastive Language-Image Pre-training"],
+    "aliases": [
+      "Contrastive Language-Image Pre-training"
+    ],
     "zhName": "图文对比预训练模型",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -41,13 +62,23 @@
     "analogy": "像把英文小说和中文译本翻到同一页对齐，让你用文字就能瞬间搜到画面。",
     "formalDefinition": "在数亿级图文对上使用对称 InfoNCE 对比损失联合训练图像与文本双塔编码器的跨模态基础模型。",
     "mechanismIntuition": "虽然擅长全局语义匹配，但对文字 OCR、精细空间位置和计数往往不够敏感。",
-    "prerequisites": ["Contrastive Loss", "InfoNCE", "Embedding"],
-    "relatedTerms": ["SigLIP", "Vision-Language Model", "CLIP Score"]
+    "prerequisites": [
+      "Contrastive Loss",
+      "InfoNCE",
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "SigLIP",
+      "Vision-Language Model",
+      "CLIP Score"
+    ]
   },
   {
     "id": "blip",
     "term": "BLIP",
-    "aliases": ["Bootstrapping Language-Image Pre-training"],
+    "aliases": [
+      "Bootstrapping Language-Image Pre-training"
+    ],
     "zhName": "自举图文预训练框架",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -56,13 +87,21 @@
     "analogy": "像请了个实习编辑，一边读资料一边把写得含糊的图注重新润色改写，反过来当更好的教材。",
     "formalDefinition": "结合对比损失、图文匹配与生成式标题损失，并用 Captioner/Filter 机制自举清洗网络图文数据的预训练框架。",
     "mechanismIntuition": "BLIP-2 进一步引入 Q-Former 高效桥接冻结的视觉编码器与冻结的 LLM。",
-    "prerequisites": ["CLIP"],
-    "relatedTerms": ["Q-Former", "Image-Text Matching", "LLaVA"]
+    "prerequisites": [
+      "CLIP"
+    ],
+    "relatedTerms": [
+      "Q-Former",
+      "Image-Text Matching",
+      "LLaVA"
+    ]
   },
   {
     "id": "llava",
     "term": "LLaVA",
-    "aliases": ["Large Language and Vision Assistant"],
+    "aliases": [
+      "Large Language and Vision Assistant"
+    ],
     "zhName": "大型语言与视觉助手",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -71,13 +110,22 @@
     "analogy": "像给聪明的大脑配了根简单转接线接上高清摄像头，再教它几万道看图聊天题就能上岗。",
     "formalDefinition": "将 CLIP ViT 特征经简单线性/MLP 投影器映射到 LLM token 空间，经特征对齐与视觉指令微调两阶段训练的开源 VLM。",
     "mechanismIntuition": "其后续版本（LLaVA-NeXT）引入了 AnyRes 动态高分辨率切片。",
-    "prerequisites": ["CLIP", "Vision-Language Model"],
-    "relatedTerms": ["Vision-Language Projector", "Dynamic Resolution", "Instruction Tuning"]
+    "prerequisites": [
+      "CLIP",
+      "Vision-Language Model"
+    ],
+    "relatedTerms": [
+      "Vision-Language Projector",
+      "Dynamic Resolution",
+      "Instruction Tuning"
+    ]
   },
   {
     "id": "cross-modal-alignment",
     "term": "Cross-Modal Alignment",
-    "aliases": ["Multimodal Alignment"],
+    "aliases": [
+      "Multimodal Alignment"
+    ],
     "zhName": "跨模态对齐",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -86,13 +134,21 @@
     "analogy": "像给中文、英文和手语请了个统一翻译官，确保所有人听到“苹果”想的是同一件东西。",
     "formalDefinition": "学习映射函数将不同模态的异构特征投影至共享语义空间，使相同概念跨模态靠近的训练过程。",
     "mechanismIntuition": "常见方式包括对比学习、交叉注意力桥接和自回归下一 token 预测对齐。",
-    "prerequisites": ["Embedding"],
-    "relatedTerms": ["Modality Gap", "CLIP", "Visual Feature Alignment"]
+    "prerequisites": [
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "Modality Gap",
+      "CLIP",
+      "Visual Feature Alignment"
+    ]
   },
   {
     "id": "image-text-matching",
     "term": "Image-Text Matching",
-    "aliases": ["ITM"],
+    "aliases": [
+      "ITM"
+    ],
     "zhName": "图文匹配判别",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -101,13 +157,20 @@
     "analogy": "像相亲红娘先用简介粗筛，再拉两人面对面聊五分钟看究竟合不合适。",
     "formalDefinition": "通过跨模态交叉注意力深度交互视觉与文本特征，输出图文是否匹配的二分类概率任务。",
     "mechanismIntuition": "训练时常使用难负样本（长得像但描述略有差别的图文）来提升细粒度辨别力。",
-    "prerequisites": ["Cross-Attention"],
-    "relatedTerms": ["Image-Text Contrastive Learning", "BLIP"]
+    "prerequisites": [
+      "Cross-Attention"
+    ],
+    "relatedTerms": [
+      "Image-Text Contrastive Learning",
+      "BLIP"
+    ]
   },
   {
     "id": "image-text-contrastive",
     "term": "Image-Text Contrastive Learning",
-    "aliases": ["ITC"],
+    "aliases": [
+      "ITC"
+    ],
     "zhName": "图文对比学习",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -116,13 +179,22 @@
     "analogy": "像班级连线题，把每张照片精准连向它自己对应的那一条说明文字。",
     "formalDefinition": "在批次内最大化匹配图文全局嵌入相似度并最小化非匹配对相似度的双塔对比训练目标。",
     "mechanismIntuition": "双塔结构可预先离线建好图库向量索引，搜索速度极快。",
-    "prerequisites": ["Contrastive Loss", "InfoNCE"],
-    "relatedTerms": ["CLIP", "SigLIP", "Image-Text Matching"]
+    "prerequisites": [
+      "Contrastive Loss",
+      "InfoNCE"
+    ],
+    "relatedTerms": [
+      "CLIP",
+      "SigLIP",
+      "Image-Text Matching"
+    ]
   },
   {
     "id": "visual-question-answering",
     "term": "Visual Question Answering",
-    "aliases": ["VQA"],
+    "aliases": [
+      "VQA"
+    ],
     "zhName": "视觉问答",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -131,12 +203,18 @@
     "analogy": "像指着绘本考小朋友：“小熊旁边站着什么动物？”",
     "formalDefinition": "给定图像与自然语言问题，要求模型综合视觉内容与世界知识生成准确文本答案的任务。",
     "mechanismIntuition": "现代推理时代已延伸出 DocVQA、ChartQA、MathVista 等细分硬核基准。",
-    "relatedTerms": ["Vision-Language Model", "Document Visual QA", "MathVista"]
+    "relatedTerms": [
+      "Vision-Language Model",
+      "Document Visual QA",
+      "MathVista"
+    ]
   },
   {
     "id": "open-vocabulary-detection",
     "term": "Open-Vocabulary Detection",
-    "aliases": ["OVD"],
+    "aliases": [
+      "OVD"
+    ],
     "zhName": "开放词汇目标检测",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -145,13 +223,21 @@
     "analogy": "以前只会找名单里印好的 80 种东西，现在给它任意新词描述也能现场认出来。",
     "formalDefinition": "利用图文预训练语义对齐能力，在测试阶段检测训练集中未显式标注类别目标的任务。",
     "mechanismIntuition": "常借助 CLIP/文本编码器生成类别查询向量替代固定分类头。",
-    "prerequisites": ["Object Detection", "CLIP"],
-    "relatedTerms": ["Visual Grounding", "Zero-Shot"]
+    "prerequisites": [
+      "Object Detection",
+      "CLIP"
+    ],
+    "relatedTerms": [
+      "Visual Grounding",
+      "Zero-Shot"
+    ]
   },
   {
     "id": "unified-multimodal-model",
     "term": "Unified Multimodal Model",
-    "aliases": ["Unified Understanding and Generation"],
+    "aliases": [
+      "Unified Understanding and Generation"
+    ],
     "zhName": "统一多模态模型",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -160,12 +246,18 @@
     "analogy": "像一个既精通读图评画又能亲自执笔画画的全才美术老师。",
     "formalDefinition": "在同一参数骨干网络内统一处理多模态输入理解与多模态内容（图像/视频/音频）生成的端到端模型。",
     "mechanismIntuition": "常见技术路线包括离散视觉 token 自回归统一、以及 AR+Diffusion 混合框架。",
-    "relatedTerms": ["Omni-Modal Model", "Visual Tokenizer", "Thinking with Images"]
+    "relatedTerms": [
+      "Omni-Modal Model",
+      "Visual Tokenizer",
+      "Thinking with Images"
+    ]
   },
   {
     "id": "omni-modal-model",
     "term": "Omni-Modal Model",
-    "aliases": ["Omni Model"],
+    "aliases": [
+      "Omni Model"
+    ],
     "zhName": "全模态模型",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -174,12 +266,17 @@
     "analogy": "像不用先语音转文字再文字转语音，耳朵听完眼神一瞥就能直接张嘴接话的真人伙伴。",
     "formalDefinition": "原生支持文本、图像、视频、音频等多种模态流式端到端联合理解与生成的统一基础模型。",
     "mechanismIntuition": "核心挑战在于多模态时序同步、低延迟流式解码与模态间能力平衡。",
-    "relatedTerms": ["Multimodal Large Language Model", "Unified Multimodal Model"]
+    "relatedTerms": [
+      "Multimodal Large Language Model",
+      "Unified Multimodal Model"
+    ]
   },
   {
     "id": "modality-gap",
     "term": "Modality Gap",
-    "aliases": ["Cross-Modal Gap"],
+    "aliases": [
+      "Cross-Modal Gap"
+    ],
     "zhName": "模态鸿沟",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -188,13 +285,21 @@
     "analogy": "像两个部门虽然说同一种语言，但平时还是各自坐在大楼东翼和西翼。",
     "formalDefinition": "多模态联合嵌入空间中，不同模态表征分布彼此分离而非完全混叠的几何现象。",
     "mechanismIntuition": "初始化与对比温度都会加剧模态鸿沟；更深的联合 Transformer 融合有助于缓解。",
-    "prerequisites": ["Cross-Modal Alignment", "CLIP"],
-    "relatedTerms": ["Language Prior Bias", "Visual Feature Alignment"]
+    "prerequisites": [
+      "Cross-Modal Alignment",
+      "CLIP"
+    ],
+    "relatedTerms": [
+      "Language Prior Bias",
+      "Visual Feature Alignment"
+    ]
   },
   {
     "id": "diffusion-model",
     "term": "Diffusion Model",
-    "aliases": ["DDPM"],
+    "aliases": [
+      "DDPM"
+    ],
     "zhName": "扩散模型",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -203,13 +308,22 @@
     "analogy": "像雕塑家从粗糙原石里一锤锤凿掉碎屑，每一步都让轮廓更清晰一点。",
     "formalDefinition": "通过前向马尔可夫加噪过程将数据退化为高斯噪声，并训练神经网络学习反向去噪以采样生成的概率模型。",
     "mechanismIntuition": "配合文本条件引导（如 CFG），可将文字描述逐步对齐到生成轨迹。",
-    "prerequisites": ["Backpropagation", "Mean Squared Error"],
-    "relatedTerms": ["Latent Diffusion Model", "DDIM", "Flow Matching"]
+    "prerequisites": [
+      "Backpropagation",
+      "Mean Squared Error"
+    ],
+    "relatedTerms": [
+      "Latent Diffusion Model",
+      "DDIM",
+      "Flow Matching"
+    ]
   },
   {
     "id": "ddim",
     "term": "DDIM",
-    "aliases": ["Denoising Diffusion Implicit Models"],
+    "aliases": [
+      "Denoising Diffusion Implicit Models"
+    ],
     "zhName": "去噪扩散隐式模型",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -218,13 +332,20 @@
     "analogy": "下楼梯时原来一级一级挪，现在掌握节奏两三步并作一步稳稳往下跨。",
     "formalDefinition": "构造与 DDPM 共享相同边缘分布与训练目标、但采样过程可确定性跳步执行的非马尔可夫扩散采样框架。",
     "mechanismIntuition": "因采样过程确定，给定同一初始噪声可实现稳定可复现的图像反演与编辑。",
-    "prerequisites": ["Diffusion Model"],
-    "relatedTerms": ["Consistency Model", "Noise Schedule"]
+    "prerequisites": [
+      "Diffusion Model"
+    ],
+    "relatedTerms": [
+      "Consistency Model",
+      "Noise Schedule"
+    ]
   },
   {
     "id": "latent-diffusion-model",
     "term": "Latent Diffusion Model",
-    "aliases": ["LDM"],
+    "aliases": [
+      "LDM"
+    ],
     "zhName": "潜空间扩散模型",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -233,13 +354,22 @@
     "analogy": "像画家先在小草稿纸上构思光影和构图，满意后再等比放大成大幅油画。",
     "formalDefinition": "先利用感知压缩自编码器（VAE）将图像映射至低维潜在空间，再在潜在空间执行扩散生成并解码回像素的架构。",
     "mechanismIntuition": "计算量成倍下降的同时保留视觉关键语义结构。",
-    "prerequisites": ["Diffusion Model", "Variational Autoencoder", "Latent Space"],
-    "relatedTerms": ["Diffusion Transformer", "Classifier-Free Guidance"]
+    "prerequisites": [
+      "Diffusion Model",
+      "Variational Autoencoder",
+      "Latent Space"
+    ],
+    "relatedTerms": [
+      "Diffusion Transformer",
+      "Classifier-Free Guidance"
+    ]
   },
   {
     "id": "diffusion-transformer",
     "term": "Diffusion Transformer",
-    "aliases": ["DiT"],
+    "aliases": [
+      "DiT"
+    ],
     "zhName": "扩散 Transformer",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -248,13 +378,22 @@
     "analogy": "像给老牌手工作坊换上全自动标准化流水线，加人加机器产能就能线性暴涨。",
     "formalDefinition": "将潜在空间图像/视频切成 patch token，采用含自适应层归一化（adaLN）条件注入的 Transformer 替代 U-Net 的扩散架构。",
     "mechanismIntuition": "展现出与 LLM 相似的算力扩展规律（Scaling Laws）。",
-    "prerequisites": ["Latent Diffusion Model", "Vision Transformer"],
-    "relatedTerms": ["Flow Matching", "Scaling Laws", "Video Diffusion"]
+    "prerequisites": [
+      "Latent Diffusion Model",
+      "Vision Transformer"
+    ],
+    "relatedTerms": [
+      "Flow Matching",
+      "Scaling Laws",
+      "Video Diffusion"
+    ]
   },
   {
     "id": "flow-matching",
     "term": "Flow Matching",
-    "aliases": ["FM"],
+    "aliases": [
+      "FM"
+    ],
     "zhName": "流匹配",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -263,12 +402,18 @@
     "analogy": "相比在弯弯曲曲的山路上慢慢蹭，直接给你指一条笔直滑向目的地的航线速度矢量。",
     "formalDefinition": "通过回归目标连续归一化流（CNF）的瞬时速度场，直接学习将先验噪声分布传输至数据分布的生成建模方法。",
     "mechanismIntuition": "训练目标简洁稳定，搭配直路径设计能显著减少推理采样步数。",
-    "relatedTerms": ["Rectified Flow", "Diffusion Transformer", "Score Matching"]
+    "relatedTerms": [
+      "Rectified Flow",
+      "Diffusion Transformer",
+      "Score Matching"
+    ]
   },
   {
     "id": "rectified-flow",
     "term": "Rectified Flow",
-    "aliases": ["RF Flow"],
+    "aliases": [
+      "RF Flow"
+    ],
     "zhName": "矫正流",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -277,13 +422,20 @@
     "analogy": "像把蜿蜒的盘山公路截弯取直打成隧道，走直线当然省油又省时间。",
     "formalDefinition": "通过在噪声 x_0 与数据 x_1 之间构造线性插值路径学习恒定速度向量场，并可经迭代 Reflow 进一步拉直轨迹。",
     "mechanismIntuition": "轨迹曲率越小，欧拉求解器用极少步数时的离散化误差就越小。",
-    "prerequisites": ["Flow Matching"],
-    "relatedTerms": ["Consistency Model", "Diffusion Transformer"]
+    "prerequisites": [
+      "Flow Matching"
+    ],
+    "relatedTerms": [
+      "Consistency Model",
+      "Diffusion Transformer"
+    ]
   },
   {
     "id": "score-matching",
     "term": "Score Matching",
-    "aliases": ["Score-Based Modeling"],
+    "aliases": [
+      "Score-Based Modeling"
+    ],
     "zhName": "分数匹配",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -292,12 +444,17 @@
     "analogy": "像在雪山不需要知道海拔是多少米，只要每步顺着指向上方山脊的箭头走就行。",
     "formalDefinition": "训练神经网络估计数据对数概率密度梯度 ∇_x log p(x)（即 score function）以指导迭代采样的建模方法。",
     "mechanismIntuition": "避开了难解的配分函数归一化常数计算。",
-    "relatedTerms": ["Diffusion Model", "Flow Matching"]
+    "relatedTerms": [
+      "Diffusion Model",
+      "Flow Matching"
+    ]
   },
   {
     "id": "noise-schedule",
     "term": "Noise Schedule",
-    "aliases": ["Beta Schedule"],
+    "aliases": [
+      "Beta Schedule"
+    ],
     "zhName": "加噪时间表",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -306,13 +463,20 @@
     "analogy": "像调鸡尾酒的配方表，规定每分钟倒多少冰水与烈酒才能风味刚刚好。",
     "formalDefinition": "决定扩散前向过程各时间步 t 信噪比（SNR）与方差系数 β_t / σ_t 的递增/衰减曲线设计。",
     "mechanismIntuition": "分辨率越高时，往往需要向高噪声偏移时间表以免大结构信息残留在低噪区。",
-    "prerequisites": ["Diffusion Model"],
-    "relatedTerms": ["DDIM", "Flow Matching"]
+    "prerequisites": [
+      "Diffusion Model"
+    ],
+    "relatedTerms": [
+      "DDIM",
+      "Flow Matching"
+    ]
   },
   {
     "id": "denoising-process",
     "term": "Denoising Process",
-    "aliases": ["Reverse Diffusion"],
+    "aliases": [
+      "Reverse Diffusion"
+    ],
     "zhName": "去噪过程 / 反向扩散",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -321,13 +485,20 @@
     "analogy": "像给一张满是灰尘和涂鸦的老照片反复做修复，每擦一轮画面就更锐利一分。",
     "formalDefinition": "扩散模型在推理阶段从标准高斯噪声 x_T 出发，迭代调用去噪网络逐步恢复目标数据分布 x_0 的采样过程。",
     "mechanismIntuition": "早期步决定大体构图与色调，后期步精雕纹理与边缘细节。",
-    "prerequisites": ["Diffusion Model"],
-    "relatedTerms": ["Classifier-Free Guidance", "Noise Schedule"]
+    "prerequisites": [
+      "Diffusion Model"
+    ],
+    "relatedTerms": [
+      "Classifier-Free Guidance",
+      "Noise Schedule"
+    ]
   },
   {
     "id": "classifier-free-guidance",
     "term": "Classifier-Free Guidance",
-    "aliases": ["CFG"],
+    "aliases": [
+      "CFG"
+    ],
     "zhName": "无分类器引导",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -336,13 +507,20 @@
     "analogy": "像写作文时对比“跑题版本”和“紧扣题目版本”，刻意把扣题的那部分特色再夸张强调一遍。",
     "formalDefinition": "在同一模型中随机丢弃条件进行联合训练，推理时外推有条件预测与无条件预测之差：ε̃ = ε_uncond + w(ε_cond - ε_uncond)。",
     "mechanismIntuition": "不需要额外训练单独的噪声分类器，推理时需跑两次前向（batch 翻倍）。",
-    "prerequisites": ["Diffusion Model"],
-    "relatedTerms": ["Guidance Scale", "Negative Prompt"]
+    "prerequisites": [
+      "Diffusion Model"
+    ],
+    "relatedTerms": [
+      "Guidance Scale",
+      "Negative Prompt"
+    ]
   },
   {
     "id": "guidance-scale",
     "term": "Guidance Scale",
-    "aliases": ["CFG Scale"],
+    "aliases": [
+      "CFG Scale"
+    ],
     "zhName": "引导强度系数",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -351,13 +529,20 @@
     "analogy": "像修图软件里的“锐化强度”，开恰当很清晰，拉到 100% 照片就变诡异失真。",
     "formalDefinition": "控制无分类器引导中有条件与无条件预测差值外推倍率的标量权重参数 w。",
     "mechanismIntuition": "SD 系列常见推荐 5–8；Flow Matching 蒸馏模型往往可用更低值甚至 1。",
-    "prerequisites": ["Classifier-Free Guidance"],
-    "relatedTerms": ["Negative Prompt", "Text-to-Image"]
+    "prerequisites": [
+      "Classifier-Free Guidance"
+    ],
+    "relatedTerms": [
+      "Negative Prompt",
+      "Text-to-Image"
+    ]
   },
   {
     "id": "variational-autoencoder",
     "term": "Variational Autoencoder",
-    "aliases": ["VAE"],
+    "aliases": [
+      "VAE"
+    ],
     "zhName": "变分自编码器",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -366,13 +551,21 @@
     "analogy": "相比把每幅画锁在死胡同储物柜，VAE 把它们整齐摆在连续的书架上，两本书中间也合理存在过渡。",
     "formalDefinition": "通过最大化证据下界（ELBO）同时优化重构误差与后验分布到高斯先验的 KL 散度的概率生成自编码器。",
     "mechanismIntuition": "利用重参数化技巧 z = μ + σ ⊙ ε 使采样过程可微。",
-    "prerequisites": ["KL Divergence", "Latent Space"],
-    "relatedTerms": ["Latent Diffusion Model", "VQ-VAE"]
+    "prerequisites": [
+      "KL Divergence",
+      "Latent Space"
+    ],
+    "relatedTerms": [
+      "Latent Diffusion Model",
+      "VQ-VAE"
+    ]
   },
   {
     "id": "vq-vae",
     "term": "VQ-VAE",
-    "aliases": ["Vector Quantized VAE"],
+    "aliases": [
+      "Vector Quantized VAE"
+    ],
     "zhName": "向量量化变分自编码器",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -381,13 +574,20 @@
     "analogy": "像把彩虹无穷无尽的渐变色归类成 8192 种标准 Pantone 色号方便写进表里。",
     "formalDefinition": "在自编码器瓶颈处引入可学习离散码本（codebook），将连续特征量化为最近邻码字索引的架构。",
     "mechanismIntuition": "使用直通估计器（STE）绕过 argmin 离散查表不可微的问题。",
-    "prerequisites": ["Variational Autoencoder"],
-    "relatedTerms": ["Visual Tokenizer", "Autoregressive Image Generation"]
+    "prerequisites": [
+      "Variational Autoencoder"
+    ],
+    "relatedTerms": [
+      "Visual Tokenizer",
+      "Autoregressive Image Generation"
+    ]
   },
   {
     "id": "visual-tokenizer",
     "term": "Visual Tokenizer",
-    "aliases": ["Image Tokenizer"],
+    "aliases": [
+      "Image Tokenizer"
+    ],
     "zhName": "视觉分词器",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -396,13 +596,20 @@
     "analogy": "像乐谱记号把连续流畅的钢琴声转译成一个个标准音符。",
     "formalDefinition": "将原始图像或视频编码为离散索引序列或压缩连续 latent 令牌序列、并支持解码重构的模块。",
     "mechanismIntuition": "理解任务偏好高级语义（如 SigLIP），生成任务偏好像素保真（如 VQ-VAE），二者平衡是前沿热点。",
-    "prerequisites": ["VQ-VAE"],
-    "relatedTerms": ["Unified Multimodal Model", "Autoregressive Image Generation"]
+    "prerequisites": [
+      "VQ-VAE"
+    ],
+    "relatedTerms": [
+      "Unified Multimodal Model",
+      "Autoregressive Image Generation"
+    ]
   },
   {
     "id": "autoregressive-image-generation",
     "term": "Autoregressive Image Generation",
-    "aliases": ["Visual Autoregression"],
+    "aliases": [
+      "Visual Autoregression"
+    ],
     "zhName": "自回归图像生成",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -411,13 +618,22 @@
     "analogy": "像十字绣从左上角一针针绣到右下角，每一针都参照前面已绣好的图案。",
     "formalDefinition": "将图像离散化为 token 序列（或由粗到细尺度金字塔），利用因果 Transformer 按链式概率逐个预测生成的范式。",
     "mechanismIntuition": "可直接复用 LLM 推理加速与 RL 对齐基础设施。",
-    "prerequisites": ["Visual Tokenizer", "Autoregressive Decoding"],
-    "relatedTerms": ["Unified Multimodal Model", "Diffusion Model"]
+    "prerequisites": [
+      "Visual Tokenizer",
+      "Autoregressive Decoding"
+    ],
+    "relatedTerms": [
+      "Unified Multimodal Model",
+      "Diffusion Model"
+    ]
   },
   {
     "id": "masked-image-modeling",
     "term": "Masked Image Modeling",
-    "aliases": ["MIM", "MAE"],
+    "aliases": [
+      "MIM",
+      "MAE"
+    ],
     "zhName": "掩码图像建模",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -426,13 +642,21 @@
     "analogy": "像拼图缺了四分之三的块，全靠推理脑补整只猫应该长什么样。",
     "formalDefinition": "随机遮挡图像部分 patch token 并训练编码-解码器重建原始像素或视觉特征的自监督预训练目标。",
     "mechanismIntuition": "相比文本掩码 15%，图像空间冗余高，通常需要高达 75% 的掩码率才能迫使模型学语义。 注：在回归与误差评估表中，缩写 MAE 也常指平均绝对误差（Mean Absolute Error，↓ 越低越好），注意结合上下文区分。",
-    "prerequisites": ["Self-Supervised Learning", "Vision Transformer"],
-    "relatedTerms": ["DINOv2", "Representation Learning"]
+    "prerequisites": [
+      "Self-Supervised Learning",
+      "Vision Transformer"
+    ],
+    "relatedTerms": [
+      "DINOv2",
+      "Representation Learning"
+    ]
   },
   {
     "id": "gan",
     "term": "Generative Adversarial Network",
-    "aliases": ["GAN"],
+    "aliases": [
+      "GAN"
+    ],
     "zhName": "生成对抗网络",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -441,12 +665,17 @@
     "analogy": "像伪钞犯与验钞官长期较量，两边水平一起突飞猛进。",
     "formalDefinition": "由生成器 G 与判别器 D 构成极小极大零和博弈，共同推动生成分布逼近真实数据分布的模型。",
     "mechanismIntuition": "单步生成极快，但训练极易震荡或出现模式塌缩。",
-    "relatedTerms": ["Mode Collapse", "Diffusion Model"]
+    "relatedTerms": [
+      "Mode Collapse",
+      "Diffusion Model"
+    ]
   },
   {
     "id": "mode-collapse",
     "term": "Mode Collapse",
-    "aliases": ["Diversity Collapse"],
+    "aliases": [
+      "Diversity Collapse"
+    ],
     "zhName": "模式塌缩",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -455,13 +684,20 @@
     "analogy": "像厨师发现评委特别爱吃番茄炒蛋，从此菜单上一百道菜全端出同一盘番茄炒蛋。",
     "formalDefinition": "生成模型将概率质量过度集中在真实数据分布少数几个模式上，丧失输出多样性的退化现象。",
     "mechanismIntuition": "扩散模型凭借似然覆盖目标显著缓解了此问题；LLM RL 中也可借助 KL 惩罚抑制。",
-    "prerequisites": ["Generative Adversarial Network"],
-    "relatedTerms": ["KL Penalty", "Entropy"]
+    "prerequisites": [
+      "Generative Adversarial Network"
+    ],
+    "relatedTerms": [
+      "KL Penalty",
+      "Entropy"
+    ]
   },
   {
     "id": "controlnet",
     "term": "ControlNet",
-    "aliases": ["Condition ControlNet"],
+    "aliases": [
+      "Condition ControlNet"
+    ],
     "zhName": "条件控制网络",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -470,13 +706,20 @@
     "analogy": "像先在画布打好铅笔底稿线，再让大师顺着你的底稿上色渲染。",
     "formalDefinition": "冻结预训练扩散主干，克隆其编码器分支并以零卷积连接注入额外空间条件（边缘/深度/姿态）的可插拔架构。",
     "mechanismIntuition": "零初始化卷积确保训练第 0 步完全不破坏原模型的画质与常识。",
-    "prerequisites": ["Latent Diffusion Model"],
-    "relatedTerms": ["IP-Adapter", "Depth Estimation"]
+    "prerequisites": [
+      "Latent Diffusion Model"
+    ],
+    "relatedTerms": [
+      "IP-Adapter",
+      "Depth Estimation"
+    ]
   },
   {
     "id": "ip-adapter",
     "term": "IP-Adapter",
-    "aliases": ["Image Prompt Adapter"],
+    "aliases": [
+      "Image Prompt Adapter"
+    ],
     "zhName": "图像提示适配器",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -485,13 +728,21 @@
     "analogy": "像去理发店不再费劲口述发型，直接掏出手机给发型师看参考照片。",
     "formalDefinition": "在扩散模型注意力层中引入解耦的图像交叉注意力支路，将参考图像特征作为视觉提示注入生成的适配器。",
     "mechanismIntuition": "仅训练极少量交叉注意力参数即可兼容原生态与多种 ControlNet。",
-    "prerequisites": ["Cross-Attention", "Latent Diffusion Model"],
-    "relatedTerms": ["ControlNet", "Style Transfer"]
+    "prerequisites": [
+      "Cross-Attention",
+      "Latent Diffusion Model"
+    ],
+    "relatedTerms": [
+      "ControlNet",
+      "Style Transfer"
+    ]
   },
   {
     "id": "text-to-image",
     "term": "Text-to-Image",
-    "aliases": ["T2I"],
+    "aliases": [
+      "T2I"
+    ],
     "zhName": "文生图",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -500,12 +751,18 @@
     "analogy": "像雇了一位秒级交稿、任你反复提修改要求的插画师。",
     "formalDefinition": "以自然语言提示词为条件采样生成对应视觉图像的跨模态生成任务。",
     "mechanismIntuition": "主流系统基于 Latent Diffusion / DiT + 文本编码器实现。",
-    "relatedTerms": ["Diffusion Model", "Classifier-Free Guidance", "CLIP Score"]
+    "relatedTerms": [
+      "Diffusion Model",
+      "Classifier-Free Guidance",
+      "CLIP Score"
+    ]
   },
   {
     "id": "image-to-video",
     "term": "Image-to-Video",
-    "aliases": ["I2V"],
+    "aliases": [
+      "I2V"
+    ],
     "zhName": "图生视频",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -514,12 +771,17 @@
     "analogy": "像把魔法世界里的静止油画施法，画中人开始转头微笑。",
     "formalDefinition": "以首帧图像（常辅以文本动作指令）为条件生成时序连贯视频帧序列的任务。",
     "mechanismIntuition": "难度在于长时程一致性、镜头运动与物理规律合理性。",
-    "relatedTerms": ["Video Diffusion", "World Model"]
+    "relatedTerms": [
+      "Video Diffusion",
+      "World Model"
+    ]
   },
   {
     "id": "video-diffusion",
     "term": "Video Diffusion",
-    "aliases": ["Video Diffusion Model"],
+    "aliases": [
+      "Video Diffusion Model"
+    ],
     "zhName": "视频扩散模型",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -528,13 +790,21 @@
     "analogy": "像画手翻连环动画册，必须前后每一页一起统筹着画人物才不会忽大忽小。",
     "formalDefinition": "在时空联合潜在空间（如 3D VAE + 时空注意力 / DiT）上执行去噪生成的视频建模架构。",
     "mechanismIntuition": "由于 token 随帧数乘倍暴涨，常结合时空压缩与分块注意力优化。",
-    "prerequisites": ["Diffusion Transformer", "Latent Diffusion Model"],
-    "relatedTerms": ["Image-to-Video", "World Model"]
+    "prerequisites": [
+      "Diffusion Transformer",
+      "Latent Diffusion Model"
+    ],
+    "relatedTerms": [
+      "Image-to-Video",
+      "World Model"
+    ]
   },
   {
     "id": "world-model",
     "term": "World Model",
-    "aliases": ["Predictive World Model"],
+    "aliases": [
+      "Predictive World Model"
+    ],
     "zhName": "世界模型",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -543,12 +813,18 @@
     "analogy": "像棋手不用真落子，先在脑海里推演接下来五步棋盘会变成什么样子。",
     "formalDefinition": "能够学习环境状态转移规律并基于动作预测未来观测状态与奖励的内部动态预测模型。",
     "mechanismIntuition": "允许智能体在想象空间里安全低成本地试错和规划。",
-    "relatedTerms": ["Model-Based RL", "Video Diffusion", "Embodied Visual Reasoning"]
+    "relatedTerms": [
+      "Model-Based RL",
+      "Video Diffusion",
+      "Embodied Visual Reasoning"
+    ]
   },
   {
     "id": "consistency-model",
     "term": "Consistency Model",
-    "aliases": ["Consistency Distillation"],
+    "aliases": [
+      "Consistency Distillation"
+    ],
     "zhName": "一致性模型",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -557,13 +833,21 @@
     "analogy": "无论你在迷宫第几步问路，它都直接给你画一条直通出口的瞬移传送门。",
     "formalDefinition": "约束同一概率流常微分方程（PF-ODE）轨迹上任意点均映射至同一干净数据起点的单/少步生成模型。",
     "mechanismIntuition": "既可从预训练扩散模型蒸馏获得，也可从头独立训练。",
-    "prerequisites": ["Diffusion Model", "Flow Matching"],
-    "relatedTerms": ["DDIM", "Rectified Flow"]
+    "prerequisites": [
+      "Diffusion Model",
+      "Flow Matching"
+    ],
+    "relatedTerms": [
+      "DDIM",
+      "Rectified Flow"
+    ]
   },
   {
     "id": "inpainting",
     "term": "Inpainting",
-    "aliases": ["Image Inpainting"],
+    "aliases": [
+      "Image Inpainting"
+    ],
     "zhName": "图像修复 / 局部重绘",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -572,12 +856,17 @@
     "analogy": "像文物修复师照着残画周边的云彩纹理，把破损缺口天衣无缝地补画完整。",
     "formalDefinition": "给定带掩码缺失区域的图像与可选文本引导，合成与未遮挡区域语义及纹理一致像素的任务。",
     "mechanismIntuition": "扩散修复中常在每步去噪后将已知区域重新替换回对应噪声级的原图潜变量。",
-    "relatedTerms": ["Outpainting", "Diffusion Model"]
+    "relatedTerms": [
+      "Outpainting",
+      "Diffusion Model"
+    ]
   },
   {
     "id": "outpainting",
     "term": "Outpainting",
-    "aliases": ["Image Outpainting"],
+    "aliases": [
+      "Image Outpainting"
+    ],
     "zhName": "图像扩图 / 画幅外延",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -586,12 +875,17 @@
     "analogy": "像把一张拍得太窄的旅游照往左右两边慢慢拉开，补出本该存在的街道与天空。",
     "formalDefinition": "在原图像边界之外扩展画布并生成符合原有透视、光照与语义上下文的新内容。",
     "mechanismIntuition": "本质上是掩码位于画布外圈的特殊图像修复任务。",
-    "relatedTerms": ["Inpainting", "Text-to-Image"]
+    "relatedTerms": [
+      "Inpainting",
+      "Text-to-Image"
+    ]
   },
   {
     "id": "style-transfer",
     "term": "Style Transfer",
-    "aliases": ["Neural Style Transfer"],
+    "aliases": [
+      "Neural Style Transfer"
+    ],
     "zhName": "风格迁移",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -600,12 +894,17 @@
     "analogy": "像用同一套建筑素描线条，分别用水彩、油画和铅笔重新上色一遍。",
     "formalDefinition": "将内容图像的语义结构与参考风格图像的纹理、笔触及色彩统计分布融合重组的生成任务。",
     "mechanismIntuition": "现代扩散方案常通过注意力键值注入或 IP-Adapter 实现。",
-    "relatedTerms": ["IP-Adapter", "Zero-Shot Image Editing"]
+    "relatedTerms": [
+      "IP-Adapter",
+      "Zero-Shot Image Editing"
+    ]
   },
   {
     "id": "zero-shot-image-editing",
     "term": "Zero-Shot Image Editing",
-    "aliases": ["Instruction-Based Editing"],
+    "aliases": [
+      "Instruction-Based Editing"
+    ],
     "zhName": "零样本图像编辑",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -614,12 +913,18 @@
     "analogy": "像直接对着修图师口头说一句修改意见，不用框选钢笔工具也不重拍。",
     "formalDefinition": "在推理阶段仅凭文本指令或参考提示，不进行目标样本参数优化即可完成局部/全局编辑的方法。",
     "mechanismIntuition": "常借助 DDIM 反演、交叉注意力图替换或指令编辑多模态模型实现。",
-    "relatedTerms": ["Inpainting", "DDIM", "Unified Multimodal Model"]
+    "relatedTerms": [
+      "Inpainting",
+      "DDIM",
+      "Unified Multimodal Model"
+    ]
   },
   {
     "id": "fid",
     "term": "Fréchet Inception Distance",
-    "aliases": ["FID"],
+    "aliases": [
+      "FID"
+    ],
     "zhName": "Fréchet Inception 距离",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -629,12 +934,18 @@
     "analogy": "像拿两箱苹果对比平均个头和大小波动，差距越小说明仿造得越接近真货。",
     "formalDefinition": "在 Inception 特征空间将真实与生成图像建模为多元高斯分布后计算的 Fréchet（Wasserstein-2）距离。",
     "mechanismIntuition": "依赖大样本量估算均值与协方差，且对细节美学偏好与人类感知有时不完全一致。",
-    "relatedTerms": ["CLIP Score", "Diffusion Model", "Generative Adversarial Network"]
+    "relatedTerms": [
+      "CLIP Score",
+      "Diffusion Model",
+      "Generative Adversarial Network"
+    ]
   },
   {
     "id": "clip-score",
     "term": "CLIP Score",
-    "aliases": ["CLIP Similarity"],
+    "aliases": [
+      "CLIP Similarity"
+    ],
     "zhName": "CLIP 图文一致性分数",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -644,13 +955,21 @@
     "analogy": "像找个第三方评委看图对文，判断画出来的东西是不是你点的那道菜。",
     "formalDefinition": "利用预训练 CLIP 模型计算生成图像嵌入与对应文本提示嵌入之间余弦相似度的自动评价指标。",
     "mechanismIntuition": "对复杂空间关系和计数有时不敏感，论文常配合人类评测或 VLM 裁判互补。",
-    "prerequisites": ["CLIP", "Cosine Similarity"],
-    "relatedTerms": ["Fréchet Inception Distance", "Text-to-Image"]
+    "prerequisites": [
+      "CLIP",
+      "Cosine Similarity"
+    ],
+    "relatedTerms": [
+      "Fréchet Inception Distance",
+      "Text-to-Image"
+    ]
   },
   {
     "id": "negative-prompt",
     "term": "Negative Prompt",
-    "aliases": ["Negative Prompting"],
+    "aliases": [
+      "Negative Prompting"
+    ],
     "zhName": "负向提示词",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -659,13 +978,20 @@
     "analogy": "像点外卖备注“不要香菜不要葱”，帮厨师精准避开你的雷区。",
     "formalDefinition": "在无分类器引导推理中替代空无条件文本输入，用于排斥特定语义概念特征的条件文本。",
     "mechanismIntuition": "本质上是把生成轨迹往远离负向文本条件分布的方向推。",
-    "prerequisites": ["Classifier-Free Guidance"],
-    "relatedTerms": ["Guidance Scale", "Text-to-Image"]
+    "prerequisites": [
+      "Classifier-Free Guidance"
+    ],
+    "relatedTerms": [
+      "Guidance Scale",
+      "Text-to-Image"
+    ]
   },
   {
     "id": "native-multimodal",
     "term": "Native Multimodal",
-    "aliases": ["Any-to-Any"],
+    "aliases": [
+      "Any-to-Any"
+    ],
     "zhName": "原生多模态",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -674,13 +1000,24 @@
     "analogy": "像天生会边看、边听、边说、边画画的全能孩子，而不是一位聋哑作家靠对讲机指挥旁边两位摄影师和画家。",
     "formalDefinition": "在单一端到端模型架构中原生统一离散或连续表征，自预训练阶段即联合学习跨文本、图像、音频与视频的理解及生成任务的范式。",
     "mechanismIntuition": "能够自然解锁图文交错推理、指令式精准修图与实时多模态对话。",
-    "prerequisites": ["Multimodal LLM", "Diffusion Transformer"],
-    "relatedTerms": ["Unified Multimodal Model", "Interleaved Multimodal Generation", "Speech-to-Speech", "Discrete Audio Tokens"]
+    "prerequisites": [
+      "Multimodal LLM",
+      "Diffusion Transformer"
+    ],
+    "relatedTerms": [
+      "Unified Multimodal Model",
+      "Interleaved Multimodal Generation",
+      "Speech-to-Speech",
+      "Discrete Audio Tokens"
+    ]
   },
   {
     "id": "discrete-audio-tokens",
     "term": "Discrete Audio Tokens",
-    "aliases": ["Audio Codec Tokens", "Neural Audio Codec"],
+    "aliases": [
+      "Audio Codec Tokens",
+      "Neural Audio Codec"
+    ],
     "zhName": "离散音频 Token / 神经音频编解码",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -689,13 +1026,23 @@
     "analogy": "像把小提琴拉出的连续旋律记成简谱数字，大模型只要会续写简谱就能原汁原味唱回来。",
     "formalDefinition": "利用残差矢量量化（RVQ）等神经编解码器将连续音频波形压缩为离散码本索引序列，使之可与文本 Token 统一建模的表示方法。",
     "mechanismIntuition": "常分为语义 Token（偏重说了什么词）与声学 Token（偏重音色、停顿与笑声等细节）。",
-    "prerequisites": ["VQ-VAE", "Tokenization"],
-    "relatedTerms": ["Speech-to-Speech", "Native Multimodal", "Codebook Collapse"]
+    "prerequisites": [
+      "VQ-VAE",
+      "Tokenization"
+    ],
+    "relatedTerms": [
+      "Speech-to-Speech",
+      "Native Multimodal",
+      "Codebook Collapse"
+    ]
   },
   {
     "id": "speech-to-speech",
     "term": "Speech-to-Speech",
-    "aliases": ["S2S", "End-to-End Voice"],
+    "aliases": [
+      "S2S",
+      "End-to-End Voice"
+    ],
     "zhName": "端到端语音到语音",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -704,13 +1051,22 @@
     "analogy": "像面对面打电话秒接话茬、能听出对方叹气，而不是发语音条等对方先转文字再回语音。",
     "formalDefinition": "绕过显式 ASR+TTS 级联瓶颈，直接从输入音频流端到端生成输出音频 Token 或波形的实时多模态交互模型。",
     "mechanismIntuition": "难点在于双工监听（边说边听是否被打断）以及同时保持强逻辑智商与拟人韵律。",
-    "prerequisites": ["Discrete Audio Tokens", "Native Multimodal"],
-    "relatedTerms": ["Audio-Video Joint Generation", "Latency"]
+    "prerequisites": [
+      "Discrete Audio Tokens",
+      "Native Multimodal"
+    ],
+    "relatedTerms": [
+      "Audio-Video Joint Generation",
+      "Latency"
+    ]
   },
   {
     "id": "visual-autoregressive-modeling",
     "term": "Visual Autoregressive Modeling",
-    "aliases": ["VAR", "Next-Scale Prediction"],
+    "aliases": [
+      "VAR",
+      "Next-Scale Prediction"
+    ],
     "zhName": "视觉自回归建模（下一尺度预测）",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -719,8 +1075,15 @@
     "analogy": "像油画大师先在画布上铺满整张构图的大色块，再一层层叠加中景轮廓与最后的高光细节。",
     "formalDefinition": "将图像生成重构为由低分辨率到高分辨率Token 图的逐尺度自回归预测（Next-Scale Prediction）范式，天然兼容扩散模型难以比拟的缩放特性。",
     "mechanismIntuition": "同一尺度内的所有位置可并行预测，大幅加快采样速度并改善全局构图一致性。",
-    "prerequisites": ["VQ-VAE", "Transformer"],
-    "relatedTerms": ["Diffusion Transformer", "Discrete Audio Tokens", "Codebook Collapse"]
+    "prerequisites": [
+      "VQ-VAE",
+      "Transformer"
+    ],
+    "relatedTerms": [
+      "Diffusion Transformer",
+      "Discrete Audio Tokens",
+      "Codebook Collapse"
+    ]
   },
   {
     "id": "diffusion-forcing",
@@ -734,13 +1097,21 @@
     "analogy": "像你在迷雾森林里往前走，脚下路看得清清楚楚，十米外半糊，五十米外全白，边走边把前方慢慢显影。",
     "formalDefinition": "为序列中不同时间步的 Token 独立分配不同等级噪声调度、联合训练因果去噪网络以兼顾自回归滚动生成与扩散稳定性的序列建模范式。",
     "mechanismIntuition": "有效减轻长视频滚动预测中的误差累积与画面闪烁飘移。",
-    "prerequisites": ["Diffusion Model", "Video Generation"],
-    "relatedTerms": ["Visual World Model", "4D Generation"]
+    "prerequisites": [
+      "Diffusion Model",
+      "Video Generation"
+    ],
+    "relatedTerms": [
+      "Visual World Model",
+      "4D Generation"
+    ]
   },
   {
     "id": "4d-generation",
     "term": "4D Generation",
-    "aliases": ["Dynamic 3D Generation"],
+    "aliases": [
+      "Dynamic 3D Generation"
+    ],
     "zhName": "四维动态生成",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -749,13 +1120,23 @@
     "analogy": "像从打印一座静态兵马俑升级成变出一整个能绕圈拍摄的活灵活现立体皮影戏舞台。",
     "formalDefinition": "基于文本、单图或视频条件合成随时间连续演化的三维几何与外观表示（如动态高斯泼溅或形变神经场）的生成任务。",
     "mechanismIntuition": "通常需同时协调跨视角空间几何一致性与跨帧时序运动自然性。",
-    "prerequisites": ["3D Gaussian Splatting", "Video Generation"],
-    "relatedTerms": ["Visual World Model", "NeRF", "Diffusion Forcing"]
+    "prerequisites": [
+      "3D Gaussian Splatting",
+      "Video Generation"
+    ],
+    "relatedTerms": [
+      "Visual World Model",
+      "NeRF",
+      "Diffusion Forcing"
+    ]
   },
   {
     "id": "audio-video-joint-generation",
     "term": "Audio-Video Joint Generation",
-    "aliases": ["AV Generation", "Synchronized Audio-Video"],
+    "aliases": [
+      "AV Generation",
+      "Synchronized Audio-Video"
+    ],
     "zhName": "音视频联合生成",
     "domain": "multimodal-gen",
     "difficulty": "frontier",
@@ -764,13 +1145,22 @@
     "analogy": "像拍电影时画面和同期声同时收音开机，摔杯子的画面帧正好撞上脆响的声音波峰。",
     "formalDefinition": "在同一扩散 Transformer 或统一自回归网络中双向耦合视频潜变量与音频潜变量，同步生成语义与时间对齐的视听内容。",
     "mechanismIntuition": "口型同步、环境混响及物理撞击音的时间对齐是最核心的感知评估维度。",
-    "prerequisites": ["Diffusion Transformer", "Video Generation"],
-    "relatedTerms": ["Discrete Audio Tokens", "Speech-to-Speech", "Native Multimodal"]
+    "prerequisites": [
+      "Diffusion Transformer",
+      "Video Generation"
+    ],
+    "relatedTerms": [
+      "Discrete Audio Tokens",
+      "Speech-to-Speech",
+      "Native Multimodal"
+    ]
   },
   {
     "id": "codebook-collapse",
     "term": "Codebook Collapse",
-    "aliases": ["VQ Collapse"],
+    "aliases": [
+      "VQ Collapse"
+    ],
     "zhName": "码本坍缩",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -779,13 +1169,21 @@
     "analogy": "像学画画买了一盒 128 色水彩，结果整幅画偷懒只用了黑白灰三支笔，其他全干掉了。",
     "formalDefinition": "矢量量化模型训练中绝大部分离散码向量长期未被选中分配，导致有效码本利用率骤降与重建保真度恶化的退化问题。",
     "mechanismIntuition": "常用 EMA 码本更新、死码重初始化、余弦归一化或无查找表量化（LFQ/FSQ）加以根治。",
-    "prerequisites": ["VQ-VAE"],
-    "relatedTerms": ["Discrete Audio Tokens", "Visual Autoregressive Modeling", "Entropy Collapse"]
+    "prerequisites": [
+      "VQ-VAE"
+    ],
+    "relatedTerms": [
+      "Discrete Audio Tokens",
+      "Visual Autoregressive Modeling",
+      "Entropy Collapse"
+    ]
   },
   {
     "id": "cfg-distillation",
     "term": "CFG Distillation",
-    "aliases": ["Guidance Distillation"],
+    "aliases": [
+      "Guidance Distillation"
+    ],
     "zhName": "无分类器引导蒸馏",
     "domain": "multimodal-gen",
     "difficulty": "intermediate",
@@ -794,13 +1192,22 @@
     "analogy": "像把老师批改完的对比草稿直接印成肌肉记忆，以后自己写一遍就能直接出精修稿。",
     "formalDefinition": "训练学生扩散/流匹配模型在单次前向传递中直接拟合同步长教师模型经由 Classifier-Free Guidance 放大后的条件速度/噪声预测。",
     "mechanismIntuition": "常与一致性蒸馏或步数蒸馏结合，把几十步推理压缩到 4–8 步极速出图。",
-    "prerequisites": ["Classifier-Free Guidance", "Knowledge Distillation"],
-    "relatedTerms": ["Flow Matching", "Latent Diffusion Model"]
+    "prerequisites": [
+      "Classifier-Free Guidance",
+      "Knowledge Distillation"
+    ],
+    "relatedTerms": [
+      "Flow Matching",
+      "Latent Diffusion Model"
+    ]
   },
   {
     "id": "lora-for-diffusion",
     "term": "LoRA for Diffusion",
-    "aliases": ["Style LoRA", "Character LoRA"],
+    "aliases": [
+      "Style LoRA",
+      "Character LoRA"
+    ],
     "zhName": "扩散模型 LoRA 微调",
     "domain": "multimodal-gen",
     "difficulty": "beginner",
@@ -809,7 +1216,987 @@
     "analogy": "像给通用单反相机拧上不同滤镜镜头，换个几十兆的镜片就能瞬间拍出胶片风或水彩风。",
     "formalDefinition": "在扩散/DiT 去噪主干的注意力及线性投影权重旁挂载低秩旁路矩阵，仅用少量图像-文本对微调即可注入特定视觉概念或风格的方法。",
     "mechanismIntuition": "支持运行时多个 LoRA 权重按系数线性叠加融合，但过强权重容易造成过拟合失真。",
-    "prerequisites": ["LoRA", "Diffusion Model"],
-    "relatedTerms": ["Diffusion Transformer", "Negative Prompt", "Text-to-Image"]
+    "prerequisites": [
+      "LoRA",
+      "Diffusion Model"
+    ],
+    "relatedTerms": [
+      "Diffusion Transformer",
+      "Negative Prompt",
+      "Text-to-Image"
+    ]
+  },
+  {
+    "id": "meanflow",
+    "term": "MeanFlow",
+    "aliases": [
+      "Mean Flows",
+      "Average Velocity Flow"
+    ],
+    "zhName": "平均速度流模型",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "传统 Flow Matching 学的是每一瞬间的局部速度所以要走几十步积分；MeanFlow 直接学整段起止时间内的“平均速度”，免蒸馏就能一步直接出高清图。",
+    "roleInAI": "何恺明团队 2025–2026 年提出的单步生成模型里程碑，从头训练即可实现极高质量的 1-NFE 单步图像与策略生成。",
+    "analogy": "像导航不再每走十米重新看一次瞬时车速，而是直接算清从起点直达终点的平均位移向量，一步直达。",
+    "formalDefinition": "通过建立平均速度场 u(z_t, r, t) 与瞬时速度场 v(z_t, t) 之间的微积分恒等式（MeanFlow Identity），利用 JVP 自包含训练实现一步采样的流生成框架。",
+    "mechanismIntuition": "摆脱了以往单步生成高度依赖预训练教师模型蒸馏或复杂课程学习的枷锁，开启无蒸馏极速生成新路线。",
+    "prerequisites": [
+      "Flow Matching",
+      "Jacobian Matrix"
+    ],
+    "relatedTerms": [
+      "Rectified Flow",
+      "Consistency Model",
+      "Number of Function Evaluations"
+    ]
+  },
+  {
+    "id": "teacache",
+    "term": "TeaCache",
+    "aliases": [
+      "Timestep Embedding Aware Cache",
+      "Diffusion Feature Caching"
+    ],
+    "zhName": "TeaCache 扩散步间特征缓存",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "视频生成模型相邻几个去噪步骤里算出的深度特征其实差得极小，TeaCache 盯着时间步嵌入变化量，变化小时直接复用上一步残差省去昂贵 Transformer 计算。",
+    "roleInAI": "2025–2026 年视频与图像 DiT 模型（Wan、HunyuanVideo、Flux 等）最普及的免训练即插即用推理加速技术，常见 2–4 倍提速。",
+    "analogy": "像画手翻动画相邻两帧背景几乎没动，直接复印上一帧的背景层只重画变化大的关键帧，出片速度翻倍。",
+    "formalDefinition": "以时间步调制输入变化量估计去噪轨迹相邻步的特征残差差异，在误差低于阈值时跳过 DiT 主干并复用缓存残差的免训练加速策略。",
+    "mechanismIntuition": "相比固定每隔 K 步跳算的粗暴缓存，TeaCache 根据去噪曲线前后两端变化快、中间变化慢的特性自适应动态分配跳过时机。",
+    "prerequisites": [
+      "Diffusion Transformer",
+      "Denoising Process"
+    ],
+    "relatedTerms": [
+      "SageAttention",
+      "Video Diffusion",
+      "Wall-Clock Speedup"
+    ]
+  },
+  {
+    "id": "mmdit",
+    "term": "MMDiT",
+    "aliases": [
+      "Multimodal Diffusion Transformer"
+    ],
+    "zhName": "多模态扩散 Transformer",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "让文本 token 和图像/视频 token 各自保留一套独立的线性投影与归一化权重，但把它们的 Q/K/V 拼在同一条序列里做双向联合自注意力，实现深度图文互看。",
+    "roleInAI": "Stable Diffusion 3、Flux 等新一代旗舰文生图与文生视频模型全面取代旧式 Cross-Attention U-Net 的主流骨架。",
+    "analogy": "像中英双语设计师各自戴着专属母语翻译器坐上同一张圆桌，既保留各自专业表达习惯，又能全程双向实时对焦。",
+    "formalDefinition": "为文本与视觉模态分配独立参数流、在自注意力层将双模态序列拼接以执行联合双向注意力交互的扩散 Transformer 架构。",
+    "mechanismIntuition": "相比单向交叉注意力只能让图去查字，MMDiT 让文字表征也在每层跟着画面实时演化，大幅提升复杂排版、文字渲染与多主体遵循力。",
+    "prerequisites": [
+      "Diffusion Transformer",
+      "Self-Attention"
+    ],
+    "relatedTerms": [
+      "AdaLN-Zero",
+      "Flow Matching",
+      "Text-to-Image"
+    ]
+  },
+  {
+    "id": "adaln-zero",
+    "term": "AdaLN-Zero",
+    "aliases": [
+      "Adaptive Layer Norm Zero"
+    ],
+    "zhName": "零初始化自适应层归一化",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "把当前去噪时间步 t 和类别/文本条件编码成缩放和平移参数塞进 LayerNorm，同时把残差门控权重初始化为 0，让整个 DiT 起步稳得像恒等映射。",
+    "roleInAI": "DiT、MMDiT 与现代视频生成模型注入时间步与条件信号的标准标配模块。",
+    "analogy": "像给每层特征装上一套带“初始关闭保险”的调光阀，条件信号通过阀门精细调节亮度和对比度，起步绝不乱闪。",
+    "formalDefinition": "从时间步与条件嵌入回归出 LayerNorm 的偏移 β、缩放 γ 及残差门控 α，并将 α 对应的线性层零初始化的条件调制模块。",
+    "mechanismIntuition": "兼具极高条件控制效率与极低计算开销，使扩散 Transformer 能够平稳扩展至百亿参数规模。",
+    "prerequisites": [
+      "Layer Normalization",
+      "Diffusion Transformer"
+    ],
+    "relatedTerms": [
+      "MMDiT",
+      "LayerScale",
+      "Instance Normalization"
+    ]
+  },
+  {
+    "id": "classifier-guidance",
+    "term": "Classifier Guidance",
+    "aliases": [
+      "Gradient-Based Classifier Guidance"
+    ],
+    "zhName": "分类器梯度引导",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "外挂一个专门认得带噪图片的分类器，每去噪一步就顺着“让分类器更确信这是金毛犬”的梯度方向轻轻推一把生成图。",
+    "roleInAI": "首次让扩散模型在 ImageNet FID 上击败 GAN 的历史性技术，也是后来更优雅的 Classifier-Free Guidance（CFG）的直接前身。",
+    "analogy": "像画画时旁边站着一位鉴赏老师，每画一笔就指点“耳朵再尖一点更像柴犬”，推着画面向目标类别靠拢。",
+    "formalDefinition": "在扩散模型逆向采样每一步叠加额外噪声图像分类器对数概率梯度 ∇log p(y|x_t) 以换取更高类别保真度的条件引导方法。",
+    "mechanismIntuition": "需要单独训练一套抗噪分类器且易受对抗梯度伪影影响，很快被无需额外分类器的 Classifier-Free Guidance 取代。",
+    "prerequisites": [
+      "Diffusion Model",
+      "Denoising Process"
+    ],
+    "relatedTerms": [
+      "Classifier-Free Guidance",
+      "Guidance Scale",
+      "Fréchet Inception Distance"
+    ]
+  },
+  {
+    "id": "flow-grpo",
+    "term": "Flow-GRPO",
+    "aliases": [
+      "DanceGRPO",
+      "RL for Flow Matching"
+    ],
+    "zhName": "流匹配组相对强化学习对齐",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "把推理大模型爆火的 GRPO 搬进文生图和文生视频流模型里：先临时把确定性 ODE 转成带随机探索的 SDE 采样一组候选图，再用美学/OCR/物理奖励做组内择优微调。",
+    "roleInAI": "2025–2026 年显著拉升文生图文字渲染、复杂构图遵循（GenEval）与视频物理合理性的主流生成式后训练方法。",
+    "analogy": "像让画师按同一句要求略带变化地画 8 张草稿，挑出构图最准、字没写错的那几张狠狠夸奖，让画师迅速改掉老毛病。",
+    "formalDefinition": "通过将确定性流匹配 ODE 等价改写为随机 SDE 以引入探索方差，并结合去噪步降噪与多奖励组相对优势（GRPO）优化生成策略的后训练算法。",
+    "mechanismIntuition": "确定性 ODE 本身无法给出可探索的策略概率密度，转成 SDE 并配合 KL 约束是 Flow Matching 接轨 RLVR 的关键一步。",
+    "prerequisites": [
+      "Flow Matching",
+      "GRPO",
+      "Stochastic Differential Equation"
+    ],
+    "relatedTerms": [
+      "GenEval",
+      "HPSv2",
+      "Verifiable Rewards"
+    ]
+  },
+  {
+    "id": "shortcut-model",
+    "term": "Shortcut Model",
+    "aliases": [
+      "One-Step Shortcut Flow"
+    ],
+    "zhName": "捷径流生成模型",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "让流模型同时输入当前时间 t 和“打算跨多大的步长 d”，并用“跨一大步等于连续跨两小步”的自洽约束从头训练，让同一套权重既能一步出图也能多步精修。",
+    "roleInAI": "与 MeanFlow 并行的免蒸馏少步/单步生成新范式，支持推理时自由权衡步数与画质。",
+    "analogy": "像练跳远时训练自己“一步跳两米”和“连续两步各跳一米”落在完全相同的位置，想赶时间就一步跳、想稳就小步走。",
+    "formalDefinition": "以步长 d 为显式条件输入并联合优化标准流匹配目标与自洽二分步长一致性目标的单阶段少步生成模型。",
+    "mechanismIntuition": "推理时只需传入 d=1 即可 1 步直达，或传入 d=1/4 走 4 步精修，无需为不同步数分别蒸馏模型。",
+    "prerequisites": [
+      "Flow Matching",
+      "Consistency Model"
+    ],
+    "relatedTerms": [
+      "MeanFlow",
+      "Number of Function Evaluations",
+      "CFG Distillation"
+    ]
+  },
+  {
+    "id": "latent-consistency-model",
+    "term": "Latent Consistency Model",
+    "aliases": [
+      "LCM",
+      "LCM-LoRA"
+    ],
+    "zhName": "潜空间一致性模型",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "把原本需要迭代 30–50 步才能画清楚的潜空间扩散模型蒸馏成“无论在去噪轨迹哪一点都能一步直指终点”，2–4 步就能实时出图。",
+    "roleInAI": "实现消费级显卡实时交互绘图与低延迟视频草稿预览的代表性极速扩散蒸馏方案（含通用插件 LCM-LoRA）。",
+    "analogy": "像把需要转 30 趟公交才能到站的老路线，直接修成从沿途任意一站都能一趟直达终点的城际快线。",
+    "formalDefinition": "在 Latent Diffusion 的潜空间中利用一致性蒸馏（Consistency Distillation）求解 Probability Flow ODE 映射，实现 1–4 步高质量采样的模型。",
+    "mechanismIntuition": "LCM-LoRA 更是把加速能力封装成一个通用 LoRA 插件，直接插在同底座的任意动漫/写实风格微调模型上都能瞬间提速。",
+    "prerequisites": [
+      "Consistency Model",
+      "Latent Diffusion Model",
+      "LoRA for Diffusion"
+    ],
+    "relatedTerms": [
+      "CFG Distillation",
+      "Distribution Matching Distillation",
+      "Number of Function Evaluations"
+    ]
+  },
+  {
+    "id": "distribution-matching-distillation",
+    "term": "Distribution Matching Distillation",
+    "aliases": [
+      "DMD",
+      "DMD2"
+    ],
+    "zhName": "分布匹配蒸馏",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "不死扣单步学生画的图必须和老师逐像素一模一样，而是用两个分数估计网络比对“学生生成的整体分布”与“老师真实分布”的 KL 散度，单步出图锐度逼真度极高。",
+    "roleInAI": "现代极速文生图与实时交互视频世界模型（如 CausVid/Self-Forcing）的核心 1–4 步蒸馏引擎。",
+    "analogy": "像学国画不强求描红每一根线条分毫不差，而是请两位鉴赏师把关你画出的整批作品神韵是否和大师流派完全同源。",
+    "formalDefinition": "通过最小化单步/少步生成器输出分布与预训练教师扩散模型分布之间的近似反向 KL 散度（借助真假双分数网络之差）的扩散蒸馏方法。",
+    "mechanismIntuition": "DMD2 进一步去掉昂贵的成对回归数据并加入 GAN 判别损失，使少步学生甚至能在部分视觉锐度上反超多步老师。",
+    "prerequisites": [
+      "Score Matching",
+      "KL Divergence",
+      "Knowledge Distillation"
+    ],
+    "relatedTerms": [
+      "Latent Consistency Model",
+      "Score Distillation Sampling",
+      "CFG Distillation"
+    ]
+  },
+  {
+    "id": "score-distillation-sampling",
+    "term": "Score Distillation Sampling",
+    "aliases": [
+      "SDS",
+      "DreamFusion"
+    ],
+    "zhName": "分数蒸馏采样",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "不用海量 3D 标注数据集从头训练 3D 模型，而是把可微 3D 场景从不同角度渲染成 2D 图片，借用现成 2D 文生图扩散模型的去噪梯度反过来雕琢 3D 几何。",
+    "roleInAI": "开创“用 2D 扩散先验零样本驱动 Text-to-3D（NeRF/3DGS）”热潮的奠基算法（DreamFusion）。",
+    "analogy": "像雕塑家蒙眼雕木头，每转一个角度就拍照请懂 2D 画作的大师指点“这里削一点、那里补一点更像狮子”，慢慢雕出立体像。",
+    "formalDefinition": "将可微参数化表征（如 NeRF/3DGS）的渲染图加噪后送入冻结的 2D 扩散模型，忽略 U-Net 雅可比项直接用噪声预测残差回传梯度优化 3D 参数的方法。",
+    "mechanismIntuition": "经典痛点是高 CFG 下容易颜色过饱和、几何过平滑且易出现“多面雅努斯问题（Janus Problem）”，催生了多视角扩散模型。",
+    "prerequisites": [
+      "Diffusion Model",
+      "Neural Radiance Fields",
+      "Classifier-Free Guidance"
+    ],
+    "relatedTerms": [
+      "Text-to-3D",
+      "Multi-View Diffusion",
+      "Distribution Matching Distillation"
+    ]
+  },
+  {
+    "id": "dreambooth",
+    "term": "DreamBooth",
+    "aliases": [
+      "Subject-Driven Generation"
+    ],
+    "zhName": "DreamBooth 个性化主体定制微调",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "只要喂给扩散模型 3–5 张你家小狗的照片，把它绑定到一个罕见专属代号（比如 `[V] dog`）上微调，以后就能让这只小狗出现在月球、海滩或油画里。",
+    "roleInAI": "个性化文生图、AI 写真与品牌 IP 视觉一致性定制最经典的小样本微调范式。",
+    "analogy": "像给画师看 5 张你家橘猫的照片并起名“阿橘”，以后只要说“画阿橘穿宇航服”，画师就能分毫不差画出来。",
+    "formalDefinition": "使用极少量目标主体图像微调扩散模型、将其身份绑定至罕见词元，并引入同类先验保留损失（Prior Preservation Loss）防止语言漂移的个性化方法。",
+    "mechanismIntuition": "若不加同类先验保留损失，模型会灾难性遗忘“普通狗”的概念，导致以后不管画什么狗全都长成你家那一只；常与 LoRA 结合降低成本。",
+    "prerequisites": [
+      "Text-to-Image",
+      "Fine-Tuning",
+      "LoRA for Diffusion"
+    ],
+    "relatedTerms": [
+      "Textual Inversion",
+      "InstantID",
+      "IP-Adapter"
+    ]
+  },
+  {
+    "id": "textual-inversion",
+    "term": "Textual Inversion",
+    "aliases": [
+      "Concept Embedding Inversion"
+    ],
+    "zhName": "文本反演个性化嵌入",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "完全冻结庞大的扩散模型权重一动不动，只往文本编码器词表里塞进一个全新的“虚拟词向量”并只优化这几个 KB 的向量，就能学会新物体或新画风。",
+    "roleInAI": "极其轻量（仅几十 KB）的扩散模型概念注入技术，便于社区分享和灵活组合多个概念。",
+    "analogy": "像不改动整个画室的画师习惯，只往词典里新编一个生造词并精确写好它的词义坐标，画师读到就能画出来。",
+    "formalDefinition": "固定预训练文生图模型全部参数，仅在文本编码器嵌入空间中优化新增伪词元（Pseudo-Word）向量以重构少量参考图概念的方法。",
+    "mechanismIntuition": "优点是文件极小、绝不破坏原模型画质；缺点是表达上限不如 DreamBooth/LoRA，复杂人脸细节还原度较弱。",
+    "prerequisites": [
+      "Embedding",
+      "Text-to-Image"
+    ],
+    "relatedTerms": [
+      "DreamBooth",
+      "Prompt Tuning",
+      "IP-Adapter"
+    ]
+  },
+  {
+    "id": "instantid",
+    "term": "InstantID",
+    "aliases": [
+      "Identity-Preserving Generation"
+    ],
+    "zhName": "InstantID 免微调人脸身份保持",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "只需上传一张单人照片，不用花几十分钟微调模型，通过人脸特征适配器加面部五官关键点控制双管齐下，几秒就能换装换场景且脸型极其像本人。",
+    "roleInAI": "开源 AI 写真、虚拟试衣与影视角色一致性生成中极具影响力的零样本人脸定制框架。",
+    "analogy": "像把真人五官骨架草图（IdentityNet）和神态特征卡（人脸嵌入）同时递给画师，换任何古装科幻背景都能一眼认出是本人。",
+    "formalDefinition": "结合强人脸识别嵌入（ArcFace）解耦交叉注意力适配器与仅以面部关键点为条件的轻量 ControlNet（IdentityNet）的零样本身份保持生成架构。",
+    "mechanismIntuition": "通过把人脸定位和身份语义解耦，避免了传统 IP-Adapter 容易把参考图背景和僵硬表情一起粘过来的毛病。",
+    "prerequisites": [
+      "ControlNet",
+      "IP-Adapter",
+      "ArcFace Loss"
+    ],
+    "relatedTerms": [
+      "PuLID",
+      "DreamBooth",
+      "Zero-Shot Image Editing"
+    ]
+  },
+  {
+    "id": "pulid",
+    "term": "PuLID",
+    "aliases": [
+      "Pure and Lightning ID Customization"
+    ],
+    "zhName": "PuLID 纯净闪电身份定制",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "在保持参考人脸高度相似的同时，靠对比对齐损失确保绝对不破坏原模型的光影构图和提示词遵循能力，完美适配 Flux 等新一代 DiT 模型。",
+    "roleInAI": "解决 InstantID 容易导致画面“塑料脸”或压制原提示词风格的新一代零样本人脸定制主流方案。",
+    "analogy": "像精准把人物长相融进大师油画的光影笔触里，既像本人又完全不显得像生硬贴上去的证件照。",
+    "formalDefinition": "结合闪电 T2I 分支加速去噪重建与双路对比对齐损失（ID 损失 + 非身份特征保真损失）的无微调身份注入方法。",
+    "mechanismIntuition": "对比分支强制模型只在身份特征子空间施加干预，使原图构图、光影和文字风格几乎零污染。",
+    "prerequisites": [
+      "InstantID",
+      "ArcFace Loss",
+      "Diffusion Transformer"
+    ],
+    "relatedTerms": [
+      "IP-Adapter",
+      "MMDiT",
+      "DreamBooth"
+    ]
+  },
+  {
+    "id": "causal-video-vae",
+    "term": "Causal Video VAE",
+    "aliases": [
+      "3D Video VAE",
+      "3D Causal VAE"
+    ],
+    "zhName": "因果三维视频变分自编码器",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "把高帧率视频同时在空间（宽×高）和时间（帧）三个维度压缩进紧凑潜空间，而且靠“因果卷积”保证第 1 帧独立编码、后续帧只看过去不偷看未来。",
+    "roleInAI": "Sora、CogVideoX、Wan、HunyuanVideo 等现代视频生成大模型的标配压缩底座，让同一套模型能同时兼容静态单图与长视频训练。",
+    "analogy": "像流媒体视频实时压缩器：第一张定格画面能单独当作照片解压，后面的画面只参考已经放过的旧帧来省流量。",
+    "formalDefinition": "采用时间维度因果卷积（仅依赖当前与历史帧）对视频执行时空联合下采样（如 4×8×8）与重建的 3D 变分自编码器。",
+    "mechanismIntuition": "因为第 1 帧不依赖未来帧，图片天然就是“长度为 1 的视频”，极大简化了图文+视频联合训练与流式续写。",
+    "prerequisites": [
+      "Variational Autoencoder",
+      "Video Diffusion"
+    ],
+    "relatedTerms": [
+      "Spatio-Temporal Patchification",
+      "Diffusion Forcing",
+      "World Model"
+    ]
+  },
+  {
+    "id": "spatio-temporal-patchification",
+    "term": "Spatio-Temporal Patchification",
+    "aliases": [
+      "Spacetime Patches",
+      "3D Patchify"
+    ],
+    "zhName": "时空块切分（Spacetime Patches）",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "把 2D 图像的切方块（Patchify）推广到三维时空立方体，把不同分辨率、不同横竖屏、不同时长的视频统统切成一串标准“视频 token”喂给 Transformer。",
+    "roleInAI": "Sora 等现代视频 DiT 摆脱固定正方形裁剪、原生支持任意长宽比与时长视频生成的核心输入表示。",
+    "analogy": "像把不同尺寸的长方体蛋糕全都切成同样大小的魔方小块，无论原蛋糕多宽多长都能放进同一条烤盘传送带。",
+    "formalDefinition": "将视频潜张量按时间与二维空间三维步长划分为定尺寸时空立方体并线性映射为统一维度 token 序列的编码方式。",
+    "mechanismIntuition": "思想直接对应 ViT 的图像块切分与 NaViT 的动态分辨率打包，让视频也能像文本一样吃尽 Transformer 的 Scaling 红利。",
+    "prerequisites": [
+      "Vision Transformer",
+      "Causal Video VAE",
+      "Video Diffusion"
+    ],
+    "relatedTerms": [
+      "Diffusion Transformer",
+      "Dynamic Resolution",
+      "Multimodal RoPE"
+    ]
+  },
+  {
+    "id": "image-to-3d",
+    "term": "Image-to-3D",
+    "aliases": [
+      "Single-Image 3D Reconstruction",
+      "Text-to-3D"
+    ],
+    "zhName": "单图/文本生成三维资产",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "只给 AI 一张正面商品图或一句文字描述，它就自动脑补出背面和侧面的立体结构，直接吐出带纹理贴图、能放进游戏引擎旋转的 3D 模型。",
+    "roleInAI": "游戏美术建模、工业设计、AR/VR 内容创作与具身仿真资产批量生产的核心生成任务。",
+    "analogy": "像给雕塑师看一张玩具的正面照，他凭对三维世界的常识立刻捏出 360 度严丝合缝的完整手办。",
+    "formalDefinition": "从单视图图像或文本提示推断并生成具备几何一致性与材质纹理的三维表征（网格 Mesh、3DGS 或隐式场）的生成任务。",
+    "mechanismIntuition": "2024–2026 已从慢速逐场景优化的 SDS 全面演进为前馈大重建模型（LRM/TripoSR）与原生 3D 潜扩散（TRELLIS/Hunyuan3D），秒级出精模。",
+    "prerequisites": [
+      "3D Gaussian Splatting",
+      "Neural Radiance Fields"
+    ],
+    "relatedTerms": [
+      "Multi-View Diffusion",
+      "Triplane Representation",
+      "Signed Distance Field"
+    ]
+  },
+  {
+    "id": "multi-view-diffusion",
+    "term": "Multi-View Diffusion",
+    "aliases": [
+      "Multi-View Generation",
+      "Zero123"
+    ],
+    "zhName": "多视角一致性扩散生成",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "把相机拍摄角度作为条件塞进扩散模型，并让多个不同机位生成的图在注意力层互相“对眼神”，一次性画出前、后、左、右完全严丝合缝的多视角套图。",
+    "roleInAI": "解决单图生成 3D 背面“长出两张脸（多面问题）”的咽喉桥梁技术，大幅抬升 3D 重建质量。",
+    "analogy": "像四位画师分别站在模特四个方向同时速写，并不断互相核对衣领和袖口位置，确保四张画严丝合缝拼回同一个立体人。",
+    "formalDefinition": "以相机位姿为条件并通过跨视角自注意力（Multi-View Attention）同步生成同一三维目标多角度几何一致图像的扩散架构。",
+    "mechanismIntuition": "先用 2D 扩散强大先验产出 4–16 张一致多视角图，再交给前馈 3D 重建或 3DGS 快速融合成网格，已成为工业界主流管线。",
+    "prerequisites": [
+      "Diffusion Model",
+      "Camera Extrinsics"
+    ],
+    "relatedTerms": [
+      "Image-to-3D",
+      "Novel View Synthesis",
+      "Score Distillation Sampling"
+    ]
+  },
+  {
+    "id": "novel-view-synthesis",
+    "term": "Novel View Synthesis",
+    "aliases": [
+      "NVS"
+    ],
+    "zhName": "新视角合成",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "只拍了一个场景的若干张照片，就能让计算机自由移动虚拟摄像机，从现实里从未拍过的全新角度渲染出逼真画面。",
+    "roleInAI": "NeRF、3D Gaussian Splatting 与神经渲染领域最核心的标准任务（常用 PSNR/SSIM/LPIPS 评估）。",
+    "analogy": "像绕着雕塑拍了 20 张游客照，电脑就能让你戴上 VR 眼镜从正上方俯视或贴地仰视，仿佛置身现场。",
+    "formalDefinition": "给定一组已知相机位姿的输入图像，重构场景三维几何与外观辐射场并在任意未观测相机位姿下合成真实感视图的任务。",
+    "mechanismIntuition": "经典管线通常先用 SfM（如 COLMAP）求相机位姿，再用 3DGS/NeRF 拟合；2025–2026 前沿前馈模型（如 VGGT）已开始摆脱慢速逐场景优化。",
+    "prerequisites": [
+      "Neural Radiance Fields",
+      "3D Gaussian Splatting"
+    ],
+    "relatedTerms": [
+      "Structure from Motion",
+      "4D Gaussian Splatting",
+      "PSNR"
+    ]
+  },
+  {
+    "id": "4d-gaussian-splatting",
+    "term": "4D Gaussian Splatting",
+    "aliases": [
+      "4DGS",
+      "Dynamic 3DGS"
+    ],
+    "zhName": "四维动态高斯泼溅",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "给静态 3D 高斯球加上“时间”第四维，让成千上万颗彩色半透明椭球跟着时间平滑位移、旋转和变形，实时渲染会动的三维场景。",
+    "roleInAI": "实时动态三维重建、自由视角体育/演出回放与 4D 世界建模的核心高效渲染表征。",
+    "analogy": "像把定格的立体粒子雕塑变成会随音乐起舞的动态光影粒子群，你能边播放边绕着舞者 360 度任意看。",
+    "formalDefinition": "通过时空四维高斯原语或形变场（Deformation Field）建模动态三维场景随时间演化的实时可微神经渲染表示。",
+    "mechanismIntuition": "相比动态 NeRF 动辄数秒一帧的缓慢体渲染，4DGS 可在单卡上达到几十至上百 FPS 的实时交互帧率。",
+    "prerequisites": [
+      "3D Gaussian Splatting",
+      "4D Generation"
+    ],
+    "relatedTerms": [
+      "Novel View Synthesis",
+      "World Model",
+      "Neural Radiance Fields"
+    ]
+  },
+  {
+    "id": "signed-distance-field",
+    "term": "Signed Distance Field",
+    "aliases": [
+      "SDF",
+      "Neural SDF"
+    ],
+    "zhName": "有符号距离场",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "给三维空间里每一个坐标点标一个带正负号的数字：数值大小是它离物体表面有多远，正号代表在物体外面、负号代表在里面，等于 0 的地方恰好就是严密表面。",
+    "roleInAI": "3D 表面精准几何重建（NeuS）、物理碰撞检测、机器人避障与高质 3D Mesh 生成的基础隐式表征。",
+    "analogy": "像一张立体地形等高线图：海拔 0 米线勾出完美海岸线，正数是你离海边多远、负数是你潜到水下多深。",
+    "formalDefinition": "将三维空间坐标映射到其到物体边界最短欧氏距离并赋予内部负号、外部正号的标量场函数，零等值面即定义物体几何表面。",
+    "mechanismIntuition": "比普通体素或密度场（NeRF）提取出的表面光滑、封闭、水密得多，常配合 Eikonal 正则（梯度模长为 1）和 Marching Cubes 导出三角网格。",
+    "prerequisites": [
+      "Neural Radiance Fields",
+      "Image-to-3D"
+    ],
+    "relatedTerms": [
+      "Marching Cubes",
+      "Triplane Representation",
+      "Occupancy Network"
+    ]
+  },
+  {
+    "id": "marching-cubes",
+    "term": "Marching Cubes",
+    "aliases": [
+      "Iso-Surface Extraction"
+    ],
+    "zhName": "移动立方体等值面提取算法",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "把连续隐式三维场（如 SDF 或占据网格）切成一个个微小立方体格子，逐格查表把零等值面穿过的边连成三角面片，变成游戏和 3D 打印机认得的标准 Mesh 模型。",
+    "roleInAI": "将 Neural SDF、NeRF 与生成式 3D 潜表征转换为标准 `.obj`/`.glb` 三角网格资产的必经几何后处理桥梁。",
+    "analogy": "像拿一块 3D 网格切刀扫过隐形雕塑，在每个小方格里标出表面切痕并连成紧密的折纸外壳。",
+    "formalDefinition": "通过遍历三维规则体素网格并根据每个立方体 8 个顶点的标量符号查表生成对应三角面片以提取等值面的经典计算机图形学算法。",
+    "mechanismIntuition": "传统 Marching Cubes 不可微；3D 生成训练中若需端到端反传网格梯度，常使用其可微变体如 FlexiCubes 或 DMTet。",
+    "prerequisites": [
+      "Signed Distance Field",
+      "Voxelization"
+    ],
+    "relatedTerms": [
+      "Image-to-3D",
+      "Triplane Representation",
+      "Chamfer Distance"
+    ]
+  },
+  {
+    "id": "triplane-representation",
+    "term": "Triplane Representation",
+    "aliases": [
+      "Tri-Plane",
+      "Triplane Features"
+    ],
+    "zhName": "三平面高效三维表征",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "存完整 3D 体素太爆显存（O(N³)），不如把 3D 特征巧妙投影压缩到 XY、XZ、YZ 三张互相垂直的 2D 特征图里，查任意 3D 点时只需往三张平面投影取值相加。",
+    "roleInAI": "EG3D、LRM（大型 3D 重建模型）与众多前馈 3D 生成器把成熟 2D 卷积/ViT/扩散工具直接搬到 3D 的核心数据结构。",
+    "analogy": "像工程制图不用把实心铁块存进电脑，只画主视图、俯视图、左视图三张高清 2D 图纸就能精准还原三维细节。",
+    "formalDefinition": "用三张相互正交的 2D 特征平面以 O(N²) 显存复杂度编码连续 3D 空间特征、并通过投影双线性插值聚合查询点特征的混合 3D 表示。",
+    "mechanismIntuition": "兼顾了显式网格的快速查询与 2D 神经网络的成熟算力生态，是单图秒出 3D 模型（LRM 系列）的关键支点。",
+    "prerequisites": [
+      "Neural Radiance Fields",
+      "Feature Map"
+    ],
+    "relatedTerms": [
+      "Image-to-3D",
+      "Signed Distance Field",
+      "Voxelization"
+    ]
+  },
+  {
+    "id": "camera-control-in-video",
+    "term": "Camera Control in Video",
+    "aliases": [
+      "Camera Trajectory Control",
+      "Plücker Embedding"
+    ],
+    "zhName": "视频生成运镜控制",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "不再只能靠碰运气写“镜头缓缓推近”，而是把精确的 3D 摄像机轨迹（常编码为 Plücker 射线坐标）喂进视频扩散模型，像专业摄影师一样精准控制推拉摇移环绕。",
+    "roleInAI": "让 AI 视频从“盲盒抽卡”走向影视工业可控镜头语言与可交互世界模型的核心可控生成技术。",
+    "analogy": "像给无人机装上预设的 GPS 航线轨道，画面内容由 AI 创作，但镜头怎么飞、往哪转完全按导演轨迹分毫不差执行。",
+    "formalDefinition": "将每帧相机内外参转换为逐像素 Plücker 射线嵌入并注入视频扩散/流模型时空注意力的精确视角轨迹条件控制方法。",
+    "mechanismIntuition": "Plücker 射线为每个像素提供了与平移和旋转几何对齐的 6 维位置编码，远比单纯把 4×4 相机矩阵拼成向量更容易被模型学懂。",
+    "prerequisites": [
+      "Video Diffusion",
+      "Camera Extrinsics",
+      "Camera Intrinsics"
+    ],
+    "relatedTerms": [
+      "World Model",
+      "Image-to-Video",
+      "4D Generation"
+    ]
+  },
+  {
+    "id": "image-to-image",
+    "term": "Image-to-Image",
+    "aliases": [
+      "Img2Img",
+      "SDEdit"
+    ],
+    "zhName": "图生图（重绘引导）",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "不从纯随机雪花噪点起步，而是把你的草图或原图加到一半噪声（由重绘幅度决定），再让扩散模型按新提示词重新去噪，既留住原构图又彻底翻新画风。",
+    "roleInAI": "草图上色、老照片翻新、风格改绘与交互式图像编辑的基础生成工作流（核心原理即 SDEdit）。",
+    "analogy": "像把铅笔线稿稍微模糊淡化当底稿，再请插画师顺着底稿轮廓重新厚涂成赛博朋克大片。",
+    "formalDefinition": "对给定参考图像施加受控强度（Denoising Strength）的前向加噪后，从中间时间步启动条件逆向去噪以实现结构保留编辑的方法。",
+    "mechanismIntuition": "重绘强度（Strength）是一把直观滑动条：调低忠实保留原图细节，调高放飞模型创意但易偏离原构图。",
+    "prerequisites": [
+      "Diffusion Model",
+      "Denoising Process"
+    ],
+    "relatedTerms": [
+      "Inpainting",
+      "ControlNet",
+      "Zero-Shot Image Editing"
+    ]
+  },
+  {
+    "id": "super-resolution-diffusion",
+    "term": "Super-Resolution Diffusion",
+    "aliases": [
+      "Diffusion Upscaler",
+      "Image Super-Resolution"
+    ],
+    "zhName": "扩散超分辨率放大",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "不只做传统平滑插值拉大模糊照片，而是以低清图为条件引导扩散模型在放大同时“脑补”出逼真的皮肤毛孔、发丝和建筑砖纹。",
+    "roleInAI": "级联高清生成、老片修复以及 4K 商业出图管线中的关键细节增强环节。",
+    "analogy": "像修复大师看着一张模糊小人像，结合对人体与材质的丰富常识，按原轮廓重绘出一幅毫发毕现的高清大图。",
+    "formalDefinition": "以低分辨率退化图像为条件输入，利用生成式扩散先验恢复高频纹理细节并输出高分辨率图像的超分重建方法。",
+    "mechanismIntuition": "典型感知-保真权衡：扩散超分在 LPIPS 和人眼观感上碾压传统回归超分，但 PSNR 往往更低且需防范过度“脑补”改歪原人脸或文字。",
+    "prerequisites": [
+      "Diffusion Model",
+      "PSNR",
+      "LPIPS"
+    ],
+    "relatedTerms": [
+      "Image-to-Image",
+      "SSIM",
+      "ControlNet"
+    ]
+  },
+  {
+    "id": "encodec",
+    "term": "EnCodec",
+    "aliases": [
+      "Meta EnCodec",
+      "SoundStream"
+    ],
+    "zhName": "EnCodec 实时神经音频编解码器",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "Meta 开源的代表性实时流式神经音频压缩器，用多级残差矢量量化把 24kHz/48kHz 音频压到区区几 kbps 的离散 token 流且听感清晰自然。",
+    "roleInAI": "VALL-E、MusicGen、AudioCraft 等早期爆发的音频与音乐大模型共同依赖的里程碑音频分词底座。",
+    "analogy": "像音频界的“现代超级 MP3”，不仅体积极小，还天生把声音切成大模型最爱吃的整数 token 块。",
+    "formalDefinition": "结合流式编解码卷积网络、多尺度频谱对抗判别器与残差矢量量化（RVQ）实现低延迟高保真音频离散化的神经编解码模型。",
+    "mechanismIntuition": "配合损失平衡器（Loss Balancer）稳住多尺度对抗训练，直接推动了“音频即语言 token”范式的普及。",
+    "prerequisites": [
+      "Neural Audio Codec",
+      "Residual Vector Quantization"
+    ],
+    "relatedTerms": [
+      "Discrete Audio Tokens",
+      "Zero-Shot TTS",
+      "Mel-Spectrogram"
+    ]
+  },
+  {
+    "id": "residual-vector-quantization",
+    "term": "Residual Vector Quantization",
+    "aliases": [
+      "RVQ"
+    ],
+    "zhName": "残差矢量量化",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "单本小词典近似连续向量精度太粗，大词典又太大难训；RVQ 叠放 8 本小词典，第 1 本先抓大轮廓，第 2 本专补第 1 本剩下的误差，层层找零越补越细。",
+    "roleInAI": "EnCodec、SoundStream、Mimi 等几乎所有主流神经音频编解码器以及部分多尺度图像分词器的核心量化模块。",
+    "analogy": "像量身高先报整米（1 米），再报整厘米（75 厘米），最后补毫米（3 毫米），用几张小刻度表精准拼出超高精度。",
+    "formalDefinition": "将多级量化码本串联，每级码本对前一级量化后残留的残差向量继续执行最近邻离散量化并逐级叠加重构的多层矢量量化方法。",
+    "mechanismIntuition": "天然形成由粗到细的层次结构：第 1 层往往承载核心语义/音素，后面几层承载音色、混响与高频空气感。",
+    "prerequisites": [
+      "VQ-VAE",
+      "Neural Audio Codec"
+    ],
+    "relatedTerms": [
+      "Finite Scalar Quantization",
+      "EnCodec",
+      "Codebook Collapse"
+    ]
+  },
+  {
+    "id": "finite-scalar-quantization",
+    "term": "Finite Scalar Quantization",
+    "aliases": [
+      "FSQ"
+    ],
+    "zhName": "有限标量量化",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "干脆抛弃容易坍缩、需要复杂辅助损失伺候的 VQ 码本查找表，直接把低维潜向量每一维压到 [-1, 1] 后简单四舍五入取几个离散整数档位，天然零坍缩。",
+    "roleInAI": "Google 提出的 VQ-VAE 极简替代方案，在现代视频/图像/音频分词器中以超高码本利用率迅速取代传统 VQ。",
+    "analogy": "像不用维护一本容易积灰失效的几万词大辞典，直接用 5 位十进制数字拨盘就能稳稳组合出 10 万个永不浪费的编号。",
+    "formalDefinition": "将潜向量投影至低维（如 5–8 维）后对各通道分别施加有界激活与标量舍入取整、通过直积隐式构造超大码本的无辅助损失离散化方法。",
+    "mechanismIntuition": "彻底根治了 Codebook Collapse 问题，不需要 Commitment Loss 或码本重启技巧，码本利用率常接近 100%。",
+    "prerequisites": [
+      "VQ-VAE",
+      "Codebook Collapse"
+    ],
+    "relatedTerms": [
+      "Residual Vector Quantization",
+      "Visual Tokenizer",
+      "Neural Audio Codec"
+    ]
+  },
+  {
+    "id": "mel-spectrogram",
+    "term": "Mel-Spectrogram",
+    "aliases": [
+      "Log-Mel Spectrogram",
+      "Mel Filterbank"
+    ],
+    "zhName": "梅尔频谱图",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "把一维声音波形按时间切片做频谱分析，再按人耳“对低频敏感、对高频迟钝”的听觉刻度（梅尔刻度）压成一张像热力图一样的 2D 图片。",
+    "roleInAI": "Whisper 语音识别、TTS 声学模型与多模态音频编码器最通用的基础声学特征输入表示。",
+    "analogy": "像把一段看不懂的震动折线翻译成一张“横轴是时间、纵轴是音高、亮度是音量”的彩色五线谱热力图。",
+    "formalDefinition": "对音频信号执行短时傅里叶变换（STFT）后经梅尔刻度三角滤波器组加权并对数压缩得到的二维时频特征表示。",
+    "mechanismIntuition": "把声音变成 2D 矩阵后，CNN 与 Transformer 就能像看图像一样高效提取语音语义；反向还原波形则通常交给神经声码器（Vocoder）。",
+    "prerequisites": [
+      "Automatic Speech Recognition",
+      "Text-to-Speech"
+    ],
+    "relatedTerms": [
+      "Whisper ASR",
+      "Neural Audio Codec",
+      "Connectionist Temporal Classification"
+    ]
+  },
+  {
+    "id": "whisper-asr",
+    "term": "Whisper ASR",
+    "aliases": [
+      "OpenAI Whisper"
+    ],
+    "zhName": "Whisper 多语种语音识别架构",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "OpenAI 用 68 万小时互联网弱监督多语种音频训出的通用编解码 Transformer，能直接抗住口音、背景噪音做精准转写、时间戳对齐和语音翻译。",
+    "roleInAI": "现代语音转文字的事实标准基线，其编码器也常被直接拔下来当成多模态大模型的“耳朵”。",
+    "analogy": "像听遍全球各种方言和嘈杂街头录音练出来的速记大师，不挑麦克风也能稳稳记下带标点的双语文字。",
+    "formalDefinition": "以 30 秒音频的对数梅尔频谱为输入、通过标准 Encoder-Decoder Transformer 统一执行多语种语音识别、语种检测与翻译的模型架构。",
+    "mechanismIntuition": "证明了大规模弱监督数据足以取代繁琐的传统声学模型+发音词典+语言模型流水线；注意在极长静音片段偶尔可能出现重复幻觉。",
+    "prerequisites": [
+      "Mel-Spectrogram",
+      "Encoder-Decoder",
+      "Weak Supervision"
+    ],
+    "relatedTerms": [
+      "Automatic Speech Recognition",
+      "WER",
+      "Voice Activity Detection"
+    ]
+  },
+  {
+    "id": "connectionist-temporal-classification",
+    "term": "Connectionist Temporal Classification",
+    "aliases": [
+      "CTC",
+      "CTC Loss"
+    ],
+    "zhName": "联结主义时序分类损失",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "语音或手写文字的每一帧到底对应哪个字母事先根本标不准；CTC 引入一个特殊的“空白符”并把所有合法的对齐路径概率全加起来优化，彻底免去逐帧对齐标注。",
+    "roleInAI": "端到端流式语音识别（ASR）与传统印刷/手写 OCR（CRNN）中不可或缺的经典变长序列对齐损失函数。",
+    "analogy": "像不管你把“好——啊——”拉长念成几拍，只要合并连续重复字再删掉停顿空白符，最终都能稳稳对上“好啊”两个字。",
+    "formalDefinition": "通过在输出词表引入空白符（Blank）并利用前向-后向动态规划边际化所有单调帧-标签对齐路径的端到端序列损失函数。",
+    "mechanismIntuition": "假设各输出帧条件独立，因此解码极快适合超低延迟流式 ASR，常与 Attention/Transducer（RNN-T）联合训练兼顾语义建模。",
+    "prerequisites": [
+      "Automatic Speech Recognition",
+      "Optical Character Recognition"
+    ],
+    "relatedTerms": [
+      "Mel-Spectrogram",
+      "WER",
+      "CER"
+    ]
+  },
+  {
+    "id": "automatic-speech-recognition",
+    "term": "Automatic Speech Recognition",
+    "aliases": [
+      "ASR",
+      "Speech-to-Text",
+      "STT"
+    ],
+    "zhName": "自动语音识别",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "把人类说出的连续声波准确听懂并转写成带标点的文字，是语音助手和会议纪要系统的第一道“耳朵”。",
+    "roleInAI": "连接人类自然口语交互与大语言模型文本世界的核心入口任务（常用 WER / CER 衡量错误率）。",
+    "analogy": "像随身配备的实时专业速录员，把你脱口而出的话瞬间敲成干净整齐的文字稿。",
+    "formalDefinition": "将连续人类语音声学信号映射为对应自然语言词序列或子词序列的语音处理任务。",
+    "mechanismIntuition": "正从级联“ASR → LLM → TTS”逐步向端到端原生多模态语音大模型演进，以保留语气、情绪与笑声等副语言信息。",
+    "prerequisites": [
+      "Mel-Spectrogram",
+      "WER"
+    ],
+    "relatedTerms": [
+      "Whisper ASR",
+      "Connectionist Temporal Classification",
+      "Text-to-Speech"
+    ]
+  },
+  {
+    "id": "text-to-speech",
+    "term": "Text-to-Speech",
+    "aliases": [
+      "TTS",
+      "Speech Synthesis"
+    ],
+    "zhName": "文本转语音（语音合成）",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "把文字变成自然流畅、带呼吸感、停顿和情感起伏的人声朗读，彻底告别早年机械僵硬的机器人电子音。",
+    "roleInAI": "有声书、语音交互助手、视频配音与全双工对话 AI 的核心发声模块（常用 MOS / UTMOS 评估自然度）。",
+    "analogy": "像一位 24 小时待命的顶级配音演员，拿到任意一段文字就能瞬间带感情读出来。",
+    "formalDefinition": "将输入文本序列转化为自然、可懂且富有韵律表现力的连续语音波形的生成任务。",
+    "mechanismIntuition": "2024–2026 主流路线已转向“自回归语言模型生成语义 token + Flow Matching 声学解码器合成高清波形”（如 CosyVoice、F5-TTS、Fish Speech）。",
+    "prerequisites": [
+      "Flow Matching",
+      "MOS"
+    ],
+    "relatedTerms": [
+      "Zero-Shot TTS",
+      "Voice Cloning",
+      "UTMOS"
+    ]
+  },
+  {
+    "id": "zero-shot-tts",
+    "term": "Zero-Shot TTS",
+    "aliases": [
+      "Voice Cloning",
+      "In-Context Speech Synthesis"
+    ],
+    "zhName": "零样本语音克隆合成",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "不需要录几小时语料重训模型，只要给一段 3–10 秒的参考人声录音，模型就能当场学会这位说话人的音色、语速甚至口音，开口朗读任意全新文本。",
+    "roleInAI": "现代语音生成（VALL-E、CosyVoice、F5-TTS）最惊艳的上下文学习能力，广泛用于跨语种配音与个性化助手。",
+    "analogy": "像天才模仿秀演员只听你随口说一句自我介绍，下一秒就能用你的嗓音流利播报整篇新闻联播。",
+    "formalDefinition": "在不微调模型参数的前提下，仅以数秒未见说话人的参考音频作为声学提示（Prompt）即可合成保持该说话人音色与韵律的新语音技术。",
+    "mechanismIntuition": "本质上是把 LLM 的 In-Context Learning 迁移到了音频 token 或 Flow Matching 条件掩码补全上；同时也带来了声纹防伪与水印治理需求。",
+    "prerequisites": [
+      "Text-to-Speech",
+      "In-Context Learning",
+      "Neural Audio Codec"
+    ],
+    "relatedTerms": [
+      "Speech-to-Speech",
+      "Speaker Diarization",
+      "MOS"
+    ]
+  },
+  {
+    "id": "speaker-diarization",
+    "term": "Speaker Diarization",
+    "aliases": [
+      "Who Spoke When"
+    ],
+    "zhName": "说话人日志（声纹分离标注）",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "面对一场五个人轮流发言甚至互相插嘴的会议录音，自动切分出“第几秒到第几秒是甲说的、接着是乙说的”。",
+    "roleInAI": "会议纪要转写、播客分析、客服质检与多人语音对话数据集自动清洗的关键前置步骤。",
+    "analogy": "像看一场多人访谈的纯文字速记稿，自动帮你给每一段话标上“[主持人]”“[嘉宾 A]”“[嘉宾 B]”。",
+    "formalDefinition": "在无预先注册说话人信息的情况下，将连续多说话人音频流分割并聚类归属为不同说话人时间段的任务。",
+    "mechanismIntuition": "经典流水线为 VAD 切静音 → 提取声纹嵌入（如 ECAPA-TDNN）→ 谱聚类；端到端神经 Diarization（EEND）更擅长处理多人重叠插话。",
+    "prerequisites": [
+      "Automatic Speech Recognition",
+      "Voice Activity Detection"
+    ],
+    "relatedTerms": [
+      "Zero-Shot TTS",
+      "K-Means Clustering",
+      "WER"
+    ]
+  },
+  {
+    "id": "voice-activity-detection",
+    "term": "Voice Activity Detection",
+    "aliases": [
+      "VAD"
+    ],
+    "zhName": "语音端点检测",
+    "domain": "multimodal-gen",
+    "difficulty": "beginner",
+    "briefIntuition": "实时听着麦克风，毫秒级分辨此刻究竟是真人在开口说话，还是键盘声、空调底噪或纯静音，决定什么时候开始收音、什么时候算说完该 AI 接话了。",
+    "roleInAI": "实时语音助手、Whisper 防静音幻觉切分与全双工对话系统不可或缺的超轻量守门组件（代表如 Silero VAD）。",
+    "analogy": "像对讲机的智能声控开关，有人开口瞬间自动接通录音，话音落下背景风声响起立刻静音省电。",
+    "formalDefinition": "对连续音频流逐帧执行二分类以判定当前帧是否包含有效人类语音活动、并切分话语起止边界的信号处理与轻量建模任务。",
+    "mechanismIntuition": "现代对话系统常在声学 VAD 之上叠加语义端点检测（Semantic Turn-Taking），避免用户稍微停顿喘气就被 AI 粗暴抢话。",
+    "prerequisites": [
+      "Automatic Speech Recognition"
+    ],
+    "relatedTerms": [
+      "Full-Duplex Speech",
+      "Speaker Diarization",
+      "Whisper ASR"
+    ]
+  },
+  {
+    "id": "full-duplex-speech",
+    "term": "Full-Duplex Speech",
+    "aliases": [
+      "Full-Duplex Dialogue",
+      "Barge-In Dialogue"
+    ],
+    "zhName": "全双工实时语音交互",
+    "domain": "multimodal-gen",
+    "difficulty": "frontier",
+    "briefIntuition": "打破传统“你说完我才能想、我说完你才能插嘴”的对讲机模式，让 AI 像真人打电话一样一边开口说话一边实时竖着耳朵听你打断、附和甚至笑声。",
+    "roleInAI": "Moshi、GPT-4o Realtime、Qwen-Omni 等 2025–2026 原生语音大模型追求的自然低延迟人类级通话体验。",
+    "analogy": "像从“说完一句必须喊 Over 才能换人”的步话机，升级成随时可以插话接梗的自然电话聊天。",
+    "formalDefinition": "允许用户与语音模型在同一时间轴上并行收听输入音频流与生成输出音频流、原生支持随时打断（Barge-In）与反馈插话（Backchanneling）的建模范式。",
+    "mechanismIntuition": "架构上常采用双流并行音轨 token 同步自回归建模（用户流 + 助手流），在毫秒级处理打断与静默状态转换。",
+    "prerequisites": [
+      "Speech-to-Speech",
+      "Voice Activity Detection",
+      "Discrete Audio Tokens"
+    ],
+    "relatedTerms": [
+      "Omni-Modal Model",
+      "Neural Audio Codec",
+      "Real-Time Factor"
+    ]
+  },
+  {
+    "id": "lip-sync-generation",
+    "term": "Lip Sync Generation",
+    "aliases": [
+      "Audio-Driven Talking Head",
+      "Lip Synchronization"
+    ],
+    "zhName": "语音驱动口型同步生成",
+    "domain": "multimodal-gen",
+    "difficulty": "intermediate",
+    "briefIntuition": "输入一段任意配音和一张人物视频或照片，自动让画面里人物的嘴唇开合、下巴联动和微表情严丝合缝地对上每一个音节。",
+    "roleInAI": "跨语种影视译制、数字人播报与音视频联合生成中的高频核心应用能力。",
+    "analogy": "像给外国电影配完中文音后，用魔法直接把演员的嘴型也重拍成自然说中文的样子，毫无配音违和感。",
+    "formalDefinition": "以驱动音频声学特征为条件，生成或局部重绘目标人物面部唇动与表情序列使其在时间上与语音音素精确对齐的跨模态生成任务。",
+    "mechanismIntuition": "现代扩散/流式口型同步模型（如 LatentSync、MuseTalk、Hallo）已从仅改嘴部局部演进到全身肢体与眼神自然协同。",
+    "prerequisites": [
+      "Audio-Video Joint Generation",
+      "Video Diffusion"
+    ],
+    "relatedTerms": [
+      "Zero-Shot TTS",
+      "Mel-Spectrogram",
+      "FVD"
+    ]
   }
 ]

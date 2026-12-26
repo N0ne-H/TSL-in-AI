@@ -9,18 +9,29 @@
 
 | 模块 | 目录 | 最新已发布 | 当前 `main` 状态 |
 | --- | --- | --- | --- |
-| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.6`（含在 `v0.2.2` Release 附件） | 与 `v0.2.2` Release 同步（含 631 词库、论文指标方向、`@tsl-in-ai/ui` 浅色画廊风升级、Google Drive / Acrobat 快捷入口、连续滚动阅读器） |
-| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.2` | 与 `v0.2.2` Release 同步（含浅色画廊风 + 流动彩色数字符号背景与浮窗排版重设计） |
-| 内置离线 AI 词库 | `packages/core/` | **631 条 / 8 大领域** | 含 91 条 `metricDirection`（`↑ 越高越好` / `↓ 越低越好`）标注，只增不删 |
+| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.6`（含在 `v0.2.2` Release 附件） | 随内置词库扩容待发 `v0.1.7` |
+| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.2` | 浅色画廊风 + 流动彩色数字符号背景已发布；内置词库扩容待发 `v0.2.3` |
+| 内置离线 AI 词库 | `packages/core/` | **1029 条 / 8 大领域**（待合入 PR #17） | 含 138 条 `metricDirection`（`↑ 越高越好` / `↓ 越低越好`）标注，只增不删 |
 | 共享 UI 组件 | `packages/ui/` | `@tsl-in-ai/ui` | 零扩展 API 依赖；新增 `MathGlyphFlowBackground`，同时服务扩展与桌面端 |
 
-- **当前分支基线**：`main`（PR #16 已合并）
+- **当前分支基线**：`main`（`c215c7e`，PR #16 已合并）
 - **最近已发布 Release**：`v0.2.2`（含 `v0.1.6` Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
-- **待发布版本**：无（`main` 与最新 Release `v0.2.2` 同步）
+- **待发布版本**：`v0.2.3` / `v0.1.7`（内置词库扩容 631 → 1029，待合入 PR #17 后统一打 tag 发布）
 
 ---
 
 ## 2. 完整版本演进记录
+
+### `v0.2.3` / `v0.1.7`（待合入 PR #17）
+- **内置离线词库大幅扩容 631 → 1029（+398 条零冲突新词，只增不删）**，`metricDirection` 标注从 **91 → 138 条**，全库精确术语图谱连通率提升至 **99.20%**：
+  - `llm-transformer`（131 → 208，+77）：稀疏注意力（MoBA / DSA / MSA）、Engram 条件记忆、Mamba-3、BLT、潜空间推理、GenRM、Rubric 奖励、Agent 记忆与安全（Sycophancy / Emergent Misalignment / Sandbagging / Sleeper Agent / CoT Monitoring / Refusal Direction）及机制可解释性（Circuit Discovery / Superposition / Transcoder / CLT / Crosscoder）。
+  - `dl-foundations`（81 → 138，+57）：初始化、归一化、正则与损失（Focal / Huber / Dice / Triplet / ArcFace）、ELBO / Score SDE / Neural ODE、WSD 调度、Lion / Adafactor / Shampoo、NTK / Spectral Bias、GNN / RNN / LSTM / GRU、MAE / SimCLR / MoCo / BYOL / DINO、元学习 / 持续学习 / 联邦学习与差分隐私。
+  - `infra-systems`（72 → 122，+50）：Mooncake、NIXL、NVIDIA Dynamo、vLLM V1、SageAttention、FlexAttention、FA2/FA4、TileLang、ThunderKittens、CUTLASS / cuBLAS / cuDNN、TorchInductor、Pallas、S-LoRA、KV 驱逐与稀疏检索（H2O / SnapKV / PyramidKV / Quest）、推测解码树验证、QuaRot / SpinQuant / HQQ / BitsAndBytes、FP8 / Microscaling、Roofline 与并行调度（Zero-Bubble PP / 1F1B / HSDP / Async RL）。
+  - `cv-classic-ml`（58 → 106，+48）：LightGBM / CatBoost / AdaBoost / Bagging / Stacking、经典概率图与聚类（Naive Bayes / KNN / DBSCAN / GMM / EM / HMM / CRF）、正则回归（Ridge / Lasso / Elastic Net）、核技巧与高斯过程、特征工程/SHAP/LIME/因果推断，以及 Swin / ConvNeXt / EfficientNet / MobileNet / YOLO / Mask R-CNN / RoIAlign / Homography / RANSAC / Kalman Filter / PointNet / Voxelization。
+  - `paper-metrics`（90 → 150，+60）：2025–2026 前沿与经典基准（LiveCodeBench / FrontierMath / AIME / MATH-500 / GSM8K / HumanEval / BBH / SimpleQA / BrowseComp / Tau-bench / BFCL / GAIA / WebArena / RULER / NIAH / LongBench / LiveBench / Video-MME / Video-MMMU / OCRBench / MM-Vet / HallusionBench / RewardBench / ProcessBench / TruthfulQA / WildBench / SciCode / SuperGLUE / ImageNet / MS COCO / LIBERO）及统计指标与实验方法（MAPE / NFE / Maj@K / G-Eval / BLEURT / Silhouette / ARI / NMI / R² / Sample Efficiency / Statistical Power / Linear Probing / k-NN Eval / Pareto Frontier / Bootstrap / Bonferroni / Effect Size / McNemar / Wilcoxon / Calibration Curve / A/B Testing 等）。
+  - `multimodal-gen`（55 → 94，+39）：MeanFlow、TeaCache、MMDiT、AdaLN-Zero、Flow-GRPO、Shortcut Model、LCM、DMD / SDS、DreamBooth / Textual Inversion / InstantID / PuLID、Causal Video VAE / Spatio-Temporal Patchification、Image-to-3D / 4DGS / SDF / Marching Cubes / Triplane / 运镜控制，以及神经音频编解码（EnCodec / RVQ / FSQ）、Whisper / CTC / ASR / TTS / Zero-Shot TTS / VAD / Full-Duplex Speech / Lip Sync。
+  - `rl-decision`（57 → 91，+34）：SimPO / IPO / Iterative DPO / Bradley-Terry、过程/结果监督、Self-Rewarding LLM、组内相对优势与 PPO Clipping / Importance Sampling、STaR / Expert Iteration / DAgger / IDM、MPC / 轨迹优化、Dreamer / MuZero、离线 RL（CQL / IQL / Decision Transformer）、MARL / CTDE / 纳什均衡、HER / PER / Double DQN / DDPG / Distributional RL / 好奇心探索与分层/目标条件 RL。
+  - `visual-reasoning`（87 → 120，+33）：具身与物理 AI（WAM / WLA / Physical AI / Action Chunking / Diffusion Policy / Flow Matching Policy / Sim-to-Real / Domain Randomization / Proprioception / End-Effector / IK / Teleop / 双臂操作 / WBC / 触觉感知 / 跨本体 / 灵巧手 / 视觉运动与闭环控制）与 3D 几何视觉（VGGT / SfM / MVS / Neural SLAM / VO / 单目深度 / 相机内外参 / 对极几何 / BEV / 3D 检测 / 开放词汇与指代分割 / VPT）。
 
 ### `v0.2.2` / `v0.1.6`（PR #16 · 已发布）
 - **新增流动彩色数字符号画布背景（`MathGlyphFlowBackground`）**：在 `packages/ui/src/components/MathGlyphFlowBackground.tsx` 中基于纯 React + HTML5 `<canvas>` 实现（零 `wxt`/`chrome` 依赖），浅色画廊底色上轻柔漂浮随机彩色的数字（`0-9`）与运算符号（`+ - * / =`）；采用连续虚拟网格坐标避免循环回弹跳帧，卡片变体自带中心阅读区柔光遮罩，支持 `prefers-reduced-motion` 静态降级、`document.hidden` 自动暂停、~24fps 节流与 `dpr <= 2`。
@@ -81,7 +92,7 @@
 1. **保留 Chrome 原生 PDF 高清体验**：不自动接管替换为 PDF.js 阅读器；桌面端阅读场景（Chrome 原生 PDF、Adobe、Word、PPT 等）统一由 Windows 桌面版承接。
 2. **桌面版功能节奏**：一期聚焦最稳的「划词浮标 + `Alt+Q` + `Alt+S` 截图离线 OCR」；鼠标悬停取词（OCR）明确暂缓，避免延迟与误识别干扰。
 3. **词库与架构红线**：
-   - 内置 631 条词库**只增不删、不覆盖旧词**；
+   - 内置 1029 条词库**只增不删、不覆盖旧词**；
    - `@tsl-in-ai/core` 必须保持零浏览器 / DOM / React / WXT / PDF.js 依赖；
    - `@tsl-in-ai/ui` 必须保持零 `wxt` / `chrome` 依赖（由 `architecturePurity.test.ts` 守护）。
 4. **Windows 桌面版关键技术备忘**：
@@ -98,5 +109,7 @@
 - [x] 打标发布 **`v0.2.1`** Release（PR #14、PR #15 已合并发布）
 - [x] **桌面版与共享 UI 首轮视觉重设计**（PR #16：浅色画廊底 + 流动彩色数字符号背景、`@tsl-in-ai/ui` 核心浮窗排版升级、去嵌套边框与多视口自检）
 - [x] 合并 PR #16 并打标发布 **`v0.2.2`** Release（含 `v0.1.6` 扩展包与 Windows 双 `.exe`）
+- [x] **内置离线词库扩容 631 → 1029（+398 条）**（覆盖 2025–2026 前沿架构/Agent/安全/可解释性、推理系统/内核/量化、流与视频/3D/语音生成、具身与三维几何、RL/MARL、经典 ML/CV 及基准与统计指标）
+- [ ] 提交合并词库扩容 PR 并打标发布 **`v0.2.3`** Release（含 `v0.1.7` 扩展包与 Windows 双 `.exe`）
 - [ ] 结合日常读论文反馈持续微调划词触发、截图 OCR 与多模型切换体验（含轻量化本地模型 / 云端快模型引导）
 - [ ] （暂缓 / 可选）鼠标悬停感应查词（`Alt` 悬停局部截图 OCR）

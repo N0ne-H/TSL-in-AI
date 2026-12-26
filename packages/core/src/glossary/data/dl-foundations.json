@@ -2,7 +2,10 @@
   {
     "id": "backpropagation",
     "term": "Backpropagation",
-    "aliases": ["Backprop", "Error Backpropagation"],
+    "aliases": [
+      "Backprop",
+      "Error Backpropagation"
+    ],
     "zhName": "反向传播",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -11,13 +14,22 @@
     "analogy": "像老师改完作文发现结尾跑题，顺着提纲逐段追查是哪一步偏了，再按责任大小各自修改。",
     "formalDefinition": "利用微积分链式法则，从损失函数出发沿计算图反向递推各层参数偏导数（梯度）的自动微分方法。",
     "mechanismIntuition": "前向传播算预测值与误差，反向传播缓存中间激活并复用局部导数，避免指数级重复求导。",
-    "prerequisites": ["Gradient Descent", "Loss Function"],
-    "relatedTerms": ["Embedding", "Vanishing Gradient", "Exploding Gradient"]
+    "prerequisites": [
+      "Gradient Descent",
+      "Loss Function"
+    ],
+    "relatedTerms": [
+      "Embedding",
+      "Vanishing Gradient",
+      "Exploding Gradient"
+    ]
   },
   {
     "id": "gradient-descent",
     "term": "Gradient Descent",
-    "aliases": ["GD"],
+    "aliases": [
+      "GD"
+    ],
     "zhName": "梯度下降",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -26,13 +38,22 @@
     "analogy": "像大雾天在山上找山谷最低点，每一步都感受脚下最陡的下坡方向往那儿迈。",
     "formalDefinition": "沿着目标函数关于参数的负梯度方向迭代更新参数 θ ← θ - η∇L(θ) 的一阶优化算法。",
     "mechanismIntuition": "步长 η 即学习率：太大容易来回震荡甚至飞出去，太小收敛极其缓慢。",
-    "prerequisites": ["Loss Function"],
-    "relatedTerms": ["Backpropagation", "Stochastic Gradient Descent", "AdamW"]
+    "prerequisites": [
+      "Loss Function"
+    ],
+    "relatedTerms": [
+      "Backpropagation",
+      "Stochastic Gradient Descent",
+      "AdamW"
+    ]
   },
   {
     "id": "stochastic-gradient-descent",
     "term": "Stochastic Gradient Descent",
-    "aliases": ["SGD", "Mini-Batch SGD"],
+    "aliases": [
+      "SGD",
+      "Mini-Batch SGD"
+    ],
     "zhName": "随机梯度下降",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -41,13 +62,21 @@
     "analogy": "像民意调查不用问完全国十几亿人，随机抽几百人问一问就大概知道趋势并调整方案。",
     "formalDefinition": "在每次迭代中使用单个样本或小批量（mini-batch）样本计算无偏梯度估计来更新参数的梯度下降变体。",
     "mechanismIntuition": "小批量噪声虽然带来抖动，反而有助于模型跳出尖锐局部极小值。",
-    "prerequisites": ["Gradient Descent"],
-    "relatedTerms": ["Momentum", "AdamW", "Loss Landscape"]
+    "prerequisites": [
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "Momentum",
+      "AdamW",
+      "Loss Landscape"
+    ]
   },
   {
     "id": "adamw",
     "term": "AdamW",
-    "aliases": ["Adam with Weight Decay"],
+    "aliases": [
+      "Adam with Weight Decay"
+    ],
     "zhName": "解耦权重衰减 Adam 优化器",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -56,13 +85,23 @@
     "analogy": "像赛车手既记住过去的平均速度（动量），又根据每个弯道颠簸程度分别调整油门，同时定期轻踩刹车防止失控。",
     "formalDefinition": "结合一阶动量、二阶梯度平方移动平均及解耦 L2 权重衰减（decoupled weight decay）的自适应优化算法。",
     "mechanismIntuition": "修正了传统 Adam 中 L2 正则化被自适应分母扭曲的问题，泛化更稳。",
-    "prerequisites": ["Stochastic Gradient Descent", "Momentum", "Weight Decay"],
-    "relatedTerms": ["Cosine Annealing", "Learning Rate Warmup"]
+    "prerequisites": [
+      "Stochastic Gradient Descent",
+      "Momentum",
+      "Weight Decay"
+    ],
+    "relatedTerms": [
+      "Cosine Annealing",
+      "Learning Rate Warmup"
+    ]
   },
   {
     "id": "learning-rate-schedule",
     "term": "Learning Rate Schedule",
-    "aliases": ["LR Schedule", "LR Scheduler"],
+    "aliases": [
+      "LR Schedule",
+      "LR Scheduler"
+    ],
     "zhName": "学习率调度策略",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -71,13 +110,21 @@
     "analogy": "像画画先用大刷子快速铺底色，快完成时换成细毛笔一点点修描细节。",
     "formalDefinition": "在训练过程中按预设规则（如余弦衰减、阶梯衰减或线性衰减）动态调整优化器学习率的函数策略。",
     "mechanismIntuition": "常与预热阶段搭配：先升后降，兼顾初期稳定与末期收敛精度。",
-    "prerequisites": ["Gradient Descent"],
-    "relatedTerms": ["Learning Rate Warmup", "Cosine Annealing"]
+    "prerequisites": [
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "Learning Rate Warmup",
+      "Cosine Annealing"
+    ]
   },
   {
     "id": "learning-rate-warmup",
     "term": "Learning Rate Warmup",
-    "aliases": ["LR Warmup", "Linear Warmup"],
+    "aliases": [
+      "LR Warmup",
+      "Linear Warmup"
+    ],
     "zhName": "学习率预热",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -86,13 +133,21 @@
     "analogy": "像冬天刚发动汽车先怠速热车一两分钟，再踩油门上高速。",
     "formalDefinition": "在训练初始若干步内将学习率从接近 0 线性或平滑递增至目标峰值的稳定化策略。",
     "mechanismIntuition": "避免随机初始化阶段的大梯度破坏 Adam 的二阶矩估计与浅层表征。",
-    "prerequisites": ["Learning Rate Schedule"],
-    "relatedTerms": ["Cosine Annealing", "AdamW", "Exploding Gradient"]
+    "prerequisites": [
+      "Learning Rate Schedule"
+    ],
+    "relatedTerms": [
+      "Cosine Annealing",
+      "AdamW",
+      "Exploding Gradient"
+    ]
   },
   {
     "id": "cosine-annealing",
     "term": "Cosine Annealing",
-    "aliases": ["Cosine Decay"],
+    "aliases": [
+      "Cosine Decay"
+    ],
     "zhName": "余弦退火衰减",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -101,13 +156,21 @@
     "analogy": "像高铁进站先平稳减速、中段明显放慢、最后几米轻柔刹停不晃人。",
     "formalDefinition": "按 cos(π·t/T) 的半周期曲线将学习率从最大值平滑衰减至最小值的调度方法。",
     "mechanismIntuition": "末期较长的低学习率阶段帮助模型稳定落入更平坦的损失盆地。",
-    "prerequisites": ["Learning Rate Schedule"],
-    "relatedTerms": ["Learning Rate Warmup", "Loss Landscape"]
+    "prerequisites": [
+      "Learning Rate Schedule"
+    ],
+    "relatedTerms": [
+      "Learning Rate Warmup",
+      "Loss Landscape"
+    ]
   },
   {
     "id": "gradient-clipping",
     "term": "Gradient Clipping",
-    "aliases": ["Grad Clipping", "Clip Norm"],
+    "aliases": [
+      "Grad Clipping",
+      "Clip Norm"
+    ],
     "zhName": "梯度裁剪",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -116,13 +179,20 @@
     "analogy": "像给音响装了限幅器，突然有人大喊也不会把喇叭直接震爆。",
     "formalDefinition": "当梯度向量的范数（常为 L2 范数）超过阈值 c 时，按 c/||g|| 缩放梯度而不改变其更新方向的约束技巧。",
     "mechanismIntuition": "大模型训练中常见将 max_grad_norm 设为 1.0。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["Exploding Gradient", "Mixed Precision Training"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Exploding Gradient",
+      "Mixed Precision Training"
+    ]
   },
   {
     "id": "gradient-accumulation",
     "term": "Gradient Accumulation",
-    "aliases": ["Grad Accumulation"],
+    "aliases": [
+      "Grad Accumulation"
+    ],
     "zhName": "梯度累积",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -131,13 +201,21 @@
     "analogy": "像小卡车一次拉不了全部货物，先多跑几趟堆在仓库，等凑满一整批再统一发货。",
     "formalDefinition": "连续执行 K 次前向与反向传播并累加（取平均）参数梯度，再执行一次优化器 step 并清零梯度的技术。",
     "mechanismIntuition": "等效 batch size = 单卡 micro-batch × 累积步数 × 卡数，不增加峰值激活显存。",
-    "prerequisites": ["Stochastic Gradient Descent", "Backpropagation"],
-    "relatedTerms": ["Gradient Checkpointing", "Mixed Precision Training"]
+    "prerequisites": [
+      "Stochastic Gradient Descent",
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Gradient Checkpointing",
+      "Mixed Precision Training"
+    ]
   },
   {
     "id": "vanishing-gradient",
     "term": "Vanishing Gradient",
-    "aliases": ["Gradient Vanishing"],
+    "aliases": [
+      "Gradient Vanishing"
+    ],
     "zhName": "梯度消失",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -146,13 +224,21 @@
     "analogy": "像传话游戏经过二十个人后，每一人都轻声一点，传到开头已经听不见任何内容。",
     "formalDefinition": "反向传播中连乘的雅可比矩阵范数或激活导数持续小于 1，使靠近输入层的参数梯度呈指数级衰减至接近零的现象。",
     "mechanismIntuition": "残差连接（跳过层直接相加）和归一化层是最有效的解决手段。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["Residual Connection", "Exploding Gradient", "ReLU"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Residual Connection",
+      "Exploding Gradient",
+      "ReLU"
+    ]
   },
   {
     "id": "exploding-gradient",
     "term": "Exploding Gradient",
-    "aliases": ["Gradient Explosion"],
+    "aliases": [
+      "Gradient Explosion"
+    ],
     "zhName": "梯度爆炸",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -161,13 +247,21 @@
     "analogy": "像麦克风对着音箱造成啸叫，一点微小声音循环放大几圈就刺耳爆音。",
     "formalDefinition": "反向传播过程中多层导数连乘结果远大于 1，造成梯度范数指数级飙升与权重剧烈发散的数值不稳定现象。",
     "mechanismIntuition": "通常通过梯度裁剪、合理权重初始化与层归一化协同控制。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["Gradient Clipping", "Vanishing Gradient", "Layer Normalization"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Gradient Clipping",
+      "Vanishing Gradient",
+      "Layer Normalization"
+    ]
   },
   {
     "id": "weight-decay",
     "term": "Weight Decay",
-    "aliases": ["L2 Regularization"],
+    "aliases": [
+      "L2 Regularization"
+    ],
     "zhName": "权重衰减",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -176,13 +270,21 @@
     "analogy": "像园丁定期修剪窜得太高的枝条，让整棵树长得匀称稳健、不容易被风吹倒。",
     "formalDefinition": "通过在每次更新时按比例衰减权重或加入 L2 惩罚项 λ||θ||²，限制参数幅值以降低模型复杂度的正则化技术。",
     "mechanismIntuition": "在 AdamW 中权重衰减直接作用于参数，不参与自适应梯度缩放。",
-    "prerequisites": ["Regularization"],
-    "relatedTerms": ["AdamW", "Dropout", "Overfitting"]
+    "prerequisites": [
+      "Regularization"
+    ],
+    "relatedTerms": [
+      "AdamW",
+      "Dropout",
+      "Overfitting"
+    ]
   },
   {
     "id": "momentum",
     "term": "Momentum",
-    "aliases": ["SGD with Momentum"],
+    "aliases": [
+      "SGD with Momentum"
+    ],
     "zhName": "动量优化",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -191,13 +293,22 @@
     "analogy": "像一颗沉甸甸的铁球从山坡滚下，不会被路面的小石子弹得左右乱跳。",
     "formalDefinition": "对历史梯度进行指数加权移动平均形成速度向量 v_t = βv_{t-1} + g_t，再用速度更新参数的优化方法。",
     "mechanismIntuition": "常见动量系数 β 为 0.9，在梯度一致的维度累加加速、在正负震荡维度互相抵消。",
-    "prerequisites": ["Stochastic Gradient Descent"],
-    "relatedTerms": ["AdamW", "Loss Landscape"]
+    "prerequisites": [
+      "Stochastic Gradient Descent"
+    ],
+    "relatedTerms": [
+      "AdamW",
+      "Loss Landscape"
+    ]
   },
   {
     "id": "mixed-precision-training",
     "term": "Mixed Precision Training",
-    "aliases": ["AMP", "BF16", "FP16"],
+    "aliases": [
+      "AMP",
+      "BF16",
+      "FP16"
+    ],
     "zhName": "混合精度训练",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -206,13 +317,21 @@
     "analogy": "像日常记账分角抹零用口算很快，但最终核对总账时依然保留精确小数位。",
     "formalDefinition": "在前向与反向矩阵运算中采用 FP16/BF16 低精度表示，在主权重与损失累加处保留 FP32 以兼顾速度与数值稳定的训练方法。",
     "mechanismIntuition": "BF16 拥有与 FP32 相同的指数范围，通常比 FP16 更不易溢出，无需复杂 Loss Scaling。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["Gradient Checkpointing", "Gradient Accumulation", "Quantization"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Gradient Checkpointing",
+      "Gradient Accumulation",
+      "Quantization"
+    ]
   },
   {
     "id": "gradient-checkpointing",
     "term": "Gradient Checkpointing",
-    "aliases": ["Activation Checkpointing"],
+    "aliases": [
+      "Activation Checkpointing"
+    ],
     "zhName": "梯度检查点 / 激活重计算",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -221,13 +340,20 @@
     "analogy": "像玩闯关游戏不全程录像，只每隔三关存一个进度点，死了就从最近的存档点重打一小段。",
     "formalDefinition": "在前向阶段丢弃部分中间激活张量，并在反向传播需计算其局部梯度时从最近检查点重新执行局部前向计算的显存优化技术。",
     "mechanismIntuition": "通常增加约 20%–33% 的计算时间，但将激活显存从 O(L) 降到 O(√L)。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["Gradient Accumulation", "Mixed Precision Training"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Gradient Accumulation",
+      "Mixed Precision Training"
+    ]
   },
   {
     "id": "loss-landscape",
     "term": "Loss Landscape",
-    "aliases": ["Optimization Landscape"],
+    "aliases": [
+      "Optimization Landscape"
+    ],
     "zhName": "损失地形",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -236,13 +362,22 @@
     "analogy": "像看等高线地形图，尖锐深坑虽然最低但稍微走偏就坠崖，宽缓盆地则稳妥得多。",
     "formalDefinition": "高维参数空间到标量损失值映射所形成的几何曲面，刻画局部极小值、鞍点与曲率分布。",
     "mechanismIntuition": "平坦盆地对权重扰动与测试集分布偏移通常更鲁棒。",
-    "prerequisites": ["Loss Function", "Gradient Descent"],
-    "relatedTerms": ["Generalization", "Residual Connection", "Convergence"]
+    "prerequisites": [
+      "Loss Function",
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "Generalization",
+      "Residual Connection",
+      "Convergence"
+    ]
   },
   {
     "id": "convergence",
     "term": "Convergence",
-    "aliases": ["Model Convergence"],
+    "aliases": [
+      "Model Convergence"
+    ],
     "zhName": "收敛",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -251,13 +386,22 @@
     "analogy": "像调收音机旋钮，滋啦声慢慢消失并稳定停在最清晰的频道上。",
     "formalDefinition": "迭代优化过程中参数更新幅度、损失值或验证指标逐步趋于稳定邻域的数学与经验状态。",
     "mechanismIntuition": "收敛并不等同于泛化最好，过度继续训练可能滑入过拟合区间。",
-    "prerequisites": ["Gradient Descent", "Loss Function"],
-    "relatedTerms": ["Loss Landscape", "Overfitting"]
+    "prerequisites": [
+      "Gradient Descent",
+      "Loss Function"
+    ],
+    "relatedTerms": [
+      "Loss Landscape",
+      "Overfitting"
+    ]
   },
   {
     "id": "loss-function",
     "term": "Loss Function",
-    "aliases": ["Objective Function", "Cost Function"],
+    "aliases": [
+      "Objective Function",
+      "Cost Function"
+    ],
     "zhName": "损失函数",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -266,12 +410,19 @@
     "analogy": "像射箭时测量箭尖离靶心的距离，距离就是损失，教练要你不断把距离缩到零。",
     "formalDefinition": "衡量模型预测分布或数值与真实目标之间差异的可微标量函数。",
     "mechanismIntuition": "不同任务配不同损失：分类常用交叉熵，回归常用均方误差。",
-    "relatedTerms": ["Cross-Entropy Loss", "Mean Squared Error", "Backpropagation"]
+    "relatedTerms": [
+      "Cross-Entropy Loss",
+      "Mean Squared Error",
+      "Backpropagation"
+    ]
   },
   {
     "id": "cross-entropy-loss",
     "term": "Cross-Entropy Loss",
-    "aliases": ["Cross Entropy", "CE Loss"],
+    "aliases": [
+      "Cross Entropy",
+      "CE Loss"
+    ],
     "zhName": "交叉熵损失",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -280,13 +431,23 @@
     "analogy": "像猜题押注：正确答案本来 100% 在 A，你只押了 1% 给 A，结果被重罚 -log(0.01)。",
     "formalDefinition": "度量真实分布 p 与模型预测分布 q 之间信息编码平均长度的差异：H(p,q) = -Σ p(x) log q(x)。",
     "mechanismIntuition": "在 one-hot 标签下等价于正确答案预测概率的负对数（NLL）。",
-    "prerequisites": ["Loss Function", "Softmax"],
-    "relatedTerms": ["KL Divergence", "Perplexity", "Label Smoothing"]
+    "prerequisites": [
+      "Loss Function",
+      "Softmax"
+    ],
+    "relatedTerms": [
+      "KL Divergence",
+      "Perplexity",
+      "Label Smoothing"
+    ]
   },
   {
     "id": "kl-divergence",
     "term": "KL Divergence",
-    "aliases": ["Kullback-Leibler Divergence", "KL"],
+    "aliases": [
+      "Kullback-Leibler Divergence",
+      "KL"
+    ],
     "zhName": "KL 散度",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -295,13 +456,23 @@
     "analogy": "像拿新地图和老地图比对每个街区的人口占比变化，变化越大惩罚分越高。",
     "formalDefinition": "相对熵 D_KL(P || Q) = Σ P(x) log(P(x)/Q(x))，非负且不对称，衡量用 Q 近似 P 带来的额外信息损失。",
     "mechanismIntuition": "D_KL(P||Q) = H(P,Q) - H(P)，当且仅当 P 与 Q 几乎处处相等时为 0。",
-    "prerequisites": ["Entropy", "Cross-Entropy Loss"],
-    "relatedTerms": ["KL Penalty", "Variational Autoencoder", "Knowledge Distillation"]
+    "prerequisites": [
+      "Entropy",
+      "Cross-Entropy Loss"
+    ],
+    "relatedTerms": [
+      "KL Penalty",
+      "Variational Autoencoder",
+      "Knowledge Distillation"
+    ]
   },
   {
     "id": "mean-squared-error",
     "term": "Mean Squared Error",
-    "aliases": ["MSE", "L2 Loss"],
+    "aliases": [
+      "MSE",
+      "L2 Loss"
+    ],
     "zhName": "均方误差",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -311,13 +482,20 @@
     "analogy": "像考卷估分，偏 1 分不算啥，偏 10 分直接放大成 100 的罚分引起高度警觉。",
     "formalDefinition": "预测值 ŷ 与真实值 y 之差平方的样本期望：MSE = (1/n) Σ (y_i - ŷ_i)²。",
     "mechanismIntuition": "对极端离群点比较敏感，若异常值多常改用 Huber Loss 或 L1 损失。",
-    "prerequisites": ["Loss Function"],
-    "relatedTerms": ["Linear Regression", "Diffusion Model"]
+    "prerequisites": [
+      "Loss Function"
+    ],
+    "relatedTerms": [
+      "Linear Regression",
+      "Diffusion Model"
+    ]
   },
   {
     "id": "contrastive-loss",
     "term": "Contrastive Loss",
-    "aliases": ["Contrastive Learning Loss"],
+    "aliases": [
+      "Contrastive Learning Loss"
+    ],
     "zhName": "对比损失",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -326,13 +504,22 @@
     "analogy": "像分桌吃饭，让同一家人的座位尽量挨一起，不同桌的人保持明显间隔。",
     "formalDefinition": "通过度量正样本对与负样本对在嵌入空间中的相似度或距离，最大化正对相似度并分离负对的损失函数族。",
     "mechanismIntuition": "常借助较大 batch 或记忆库提供丰富负样本，防止所有向量塌缩成同一个点。",
-    "prerequisites": ["Embedding", "Cosine Similarity"],
-    "relatedTerms": ["InfoNCE", "CLIP", "Self-Supervised Learning"]
+    "prerequisites": [
+      "Embedding",
+      "Cosine Similarity"
+    ],
+    "relatedTerms": [
+      "InfoNCE",
+      "CLIP",
+      "Self-Supervised Learning"
+    ]
   },
   {
     "id": "infonce",
     "term": "InfoNCE",
-    "aliases": ["InfoNCE Loss"],
+    "aliases": [
+      "InfoNCE Loss"
+    ],
     "zhName": "信息噪声对比估计损失",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -341,13 +528,22 @@
     "analogy": "像在 1000 张模糊照片里，给你一句描述，让你一眼认出唯一匹配的那一张。",
     "formalDefinition": "基于互信息下界推导的 softmax 形式对比损失：-log[exp(sim(q,k+)/τ) / Σ exp(sim(q,k_i)/τ)]。",
     "mechanismIntuition": "温度系数 τ 控制模型对难负样本的关注尖锐程度。",
-    "prerequisites": ["Contrastive Loss", "Softmax"],
-    "relatedTerms": ["Mutual Information", "CLIP", "Cross-Entropy Loss"]
+    "prerequisites": [
+      "Contrastive Loss",
+      "Softmax"
+    ],
+    "relatedTerms": [
+      "Mutual Information",
+      "CLIP",
+      "Cross-Entropy Loss"
+    ]
   },
   {
     "id": "softmax",
     "term": "Softmax",
-    "aliases": ["Softmax Function"],
+    "aliases": [
+      "Softmax Function"
+    ],
     "zhName": "归一化指数函数",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -356,12 +552,18 @@
     "analogy": "像选秀投票先给每位选手的得分取指数放大强者差距，再换算成得票率百分比。",
     "formalDefinition": "将 K 维实数向量 z 映射为概率单纯形上的向量：σ(z)_i = exp(z_i) / Σ_j exp(z_j)。",
     "mechanismIntuition": "结合温度系数 T 可控制分布陡峭程度：T 越小越像赢者通吃，T 越大越均匀。",
-    "relatedTerms": ["Logits", "Cross-Entropy Loss", "Temperature Sampling"]
+    "relatedTerms": [
+      "Logits",
+      "Cross-Entropy Loss",
+      "Temperature Sampling"
+    ]
   },
   {
     "id": "logits",
     "term": "Logits",
-    "aliases": ["Logit"],
+    "aliases": [
+      "Logit"
+    ],
     "zhName": "原始未归一化得分",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -370,12 +572,18 @@
     "analogy": "像评委手里的原始分数条，还没按总分折算成百分比排名之前就是 logits。",
     "formalDefinition": "分类或自回归模型输出层在经过 Softmax 归一化之前的未约束实数得分向量。",
     "mechanismIntuition": "因为还没归一化，logit 可正可负；数值越大代表模型越倾向该类别。",
-    "relatedTerms": ["Softmax", "Temperature Sampling", "Top-K Sampling"]
+    "relatedTerms": [
+      "Softmax",
+      "Temperature Sampling",
+      "Top-K Sampling"
+    ]
   },
   {
     "id": "perplexity",
     "term": "Perplexity",
-    "aliases": ["PPL"],
+    "aliases": [
+      "PPL"
+    ],
     "zhName": "困惑度",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -385,13 +593,21 @@
     "analogy": "像填空猜词：困惑度为 3，大概相当于平均每次在 3 个等概率候选词里犹豫。",
     "formalDefinition": "测试序列交叉熵损失的指数形式：PPL = exp(-1/N Σ log P(w_i | w_<i))。",
     "mechanismIntuition": "不同分词器（tokenizer）算出的困惑度不能直接横向比较。",
-    "prerequisites": ["Cross-Entropy Loss"],
-    "relatedTerms": ["Entropy", "Tokenization", "Quantization"]
+    "prerequisites": [
+      "Cross-Entropy Loss"
+    ],
+    "relatedTerms": [
+      "Entropy",
+      "Tokenization",
+      "Quantization"
+    ]
   },
   {
     "id": "entropy",
     "term": "Entropy",
-    "aliases": ["Shannon Entropy"],
+    "aliases": [
+      "Shannon Entropy"
+    ],
     "zhName": "信息熵",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -400,12 +616,18 @@
     "analogy": "抛两面都是正面的假硬币熵为 0（毫无悬念），公平硬币熵最大（最难猜）。",
     "formalDefinition": "离散随机变量 X 的平均信息量期望：H(X) = -Σ p(x) log p(x)。",
     "mechanismIntuition": "在 RL 与推理训练中常通过监控策略熵防止模型过早塌缩丧失探索能力。",
-    "relatedTerms": ["Cross-Entropy Loss", "KL Divergence", "Mutual Information"]
+    "relatedTerms": [
+      "Cross-Entropy Loss",
+      "KL Divergence",
+      "Mutual Information"
+    ]
   },
   {
     "id": "mutual-information",
     "term": "Mutual Information",
-    "aliases": ["MI"],
+    "aliases": [
+      "MI"
+    ],
     "zhName": "互信息",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -414,13 +636,21 @@
     "analogy": "知道今天的乌云厚度能大幅帮你判断下不下雨（互信息高），知道星座则毫无帮助（互信息低）。",
     "formalDefinition": "两个随机变量共享信息量的度量：I(X;Y) = H(X) - H(X|Y) = D_KL(P(X,Y) || P(X)P(Y))。",
     "mechanismIntuition": "恒为非负，当 X 与 Y 相互独立时为 0。",
-    "prerequisites": ["Entropy", "KL Divergence"],
-    "relatedTerms": ["Information Bottleneck", "InfoNCE"]
+    "prerequisites": [
+      "Entropy",
+      "KL Divergence"
+    ],
+    "relatedTerms": [
+      "Information Bottleneck",
+      "InfoNCE"
+    ]
   },
   {
     "id": "information-bottleneck",
     "term": "Information Bottleneck",
-    "aliases": ["IB Principle"],
+    "aliases": [
+      "IB Principle"
+    ],
     "zhName": "信息瓶颈原则",
     "domain": "dl-foundations",
     "difficulty": "frontier",
@@ -429,13 +659,21 @@
     "analogy": "像写论文摘要，必须丢掉大量实验琐事，同时完整留住核心结论和关键数字。",
     "formalDefinition": "寻求中间表征 Z，在最小化 I(X;Z)（压缩输入冗余）的同时最大化 I(Z;Y)（保留任务相关信息）的优化准则。",
     "mechanismIntuition": "在视觉推理中也常指导如何在压缩视觉 token 时不丢关键细节。",
-    "prerequisites": ["Mutual Information"],
-    "relatedTerms": ["Vision Token Compression", "Latent Space", "Bottleneck Layer"]
+    "prerequisites": [
+      "Mutual Information"
+    ],
+    "relatedTerms": [
+      "Vision Token Compression",
+      "Latent Space",
+      "Bottleneck Layer"
+    ]
   },
   {
     "id": "cosine-similarity",
     "term": "Cosine Similarity",
-    "aliases": ["Cosine Sim"],
+    "aliases": [
+      "Cosine Sim"
+    ],
     "zhName": "余弦相似度",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -444,13 +682,21 @@
     "analogy": "两个指路牌一个写大字一个写小字，只要都朝正北指，方向相似度就是满分 1。",
     "formalDefinition": "两个非零向量夹角的余弦值：cos(θ) = (A·B) / (||A||·||B||)，取值范围 [-1, 1]。",
     "mechanismIntuition": "归一化为单位向量后，余弦相似度等价于简单的点积运算，计算极快。",
-    "prerequisites": ["Embedding"],
-    "relatedTerms": ["Contrastive Loss", "RAG", "CLIP"]
+    "prerequisites": [
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "Contrastive Loss",
+      "RAG",
+      "CLIP"
+    ]
   },
   {
     "id": "latent-space",
     "term": "Latent Space",
-    "aliases": ["Latent Representation"],
+    "aliases": [
+      "Latent Representation"
+    ],
     "zhName": "潜在空间 / 隐空间",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -459,13 +705,21 @@
     "analogy": "像把千万张人脸照片浓缩成“年龄、微笑程度、戴眼镜否”几个旋钮构成的控制面板。",
     "formalDefinition": "通过编码器将高维观测数据映射到的低维连续特征空间，其中相邻点通常对应相似语义属性。",
     "mechanismIntuition": "在潜在空间做插值或加减向量，往往能得到语义连贯的新样本。",
-    "prerequisites": ["Embedding"],
-    "relatedTerms": ["Variational Autoencoder", "Latent Diffusion Model", "Manifold Hypothesis"]
+    "prerequisites": [
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "Variational Autoencoder",
+      "Latent Diffusion Model",
+      "Manifold Hypothesis"
+    ]
   },
   {
     "id": "manifold-hypothesis",
     "term": "Manifold Hypothesis",
-    "aliases": ["Data Manifold"],
+    "aliases": [
+      "Data Manifold"
+    ],
     "zhName": "流形假设",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -474,12 +728,18 @@
     "analogy": "像一张皱巴巴的纸飘在三维房间里，纸本身其实只是个二维平面，真正有意义的图都在纸面上。",
     "formalDefinition": "认为自然高维数据分布实际上集中在嵌入于高维环境空间中的低维光滑流形（manifold）附近的经验假设。",
     "mechanismIntuition": "深度学习可视为逐步将扭曲的流形“展开拉平”以便线性区分。",
-    "relatedTerms": ["Latent Space", "Representation Learning", "Generalization"]
+    "relatedTerms": [
+      "Latent Space",
+      "Representation Learning",
+      "Generalization"
+    ]
   },
   {
     "id": "inductive-bias",
     "term": "Inductive Bias",
-    "aliases": ["Architectural Bias"],
+    "aliases": [
+      "Architectural Bias"
+    ],
     "zhName": "归纳偏置",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -488,12 +748,19 @@
     "analogy": "学英语前老师先告诉你“句子一般有主谓宾”，你不用从零死记硬背所有词序。",
     "formalDefinition": "学习算法为从有限训练样本推断未见样本而内置的一组偏好或假设约束。",
     "mechanismIntuition": "CNN 强偏置（局部性+平移等变）省数据；ViT/Transformer 弱偏置上限高但更吃数据。",
-    "relatedTerms": ["Convolutional Neural Network", "Vision Transformer", "Generalization"]
+    "relatedTerms": [
+      "Convolutional Neural Network",
+      "Vision Transformer",
+      "Generalization"
+    ]
   },
   {
     "id": "embedding",
     "term": "Embedding",
-    "aliases": ["Embeddings", "Vector Embedding"],
+    "aliases": [
+      "Embeddings",
+      "Vector Embedding"
+    ],
     "zhName": "词嵌入 / 向量表示",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -502,13 +769,22 @@
     "analogy": "像在图书馆三维地图上摆书，科幻小说都挤在同一片书架区域，食谱则在另一边。",
     "formalDefinition": "将高维离散符号或原始模态输入映射到低维连续稠密向量空间的可学习函数，其几何距离编码语义相似性。",
     "mechanismIntuition": "训练目标会把共现或语义相关样本的向量拉近、无关样本推远。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["Self-Attention", "RAG", "Cosine Similarity"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Self-Attention",
+      "RAG",
+      "Cosine Similarity"
+    ]
   },
   {
     "id": "layer-normalization",
     "term": "Layer Normalization",
-    "aliases": ["LayerNorm", "LN"],
+    "aliases": [
+      "LayerNorm",
+      "LN"
+    ],
     "zhName": "层归一化",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -517,13 +793,21 @@
     "analogy": "像乐队演出前调音师把每件乐器的音量拉到同一基准线，避免鼓声盖过小提琴。",
     "formalDefinition": "对单个样本在特征维度上计算均值与方差进行标准化，再经可学习缩放与偏置恢复表达能力的归一化层。",
     "mechanismIntuition": "不依赖 batch 大小，天然适合变长序列和自回归大模型推理。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["RMSNorm", "Batch Normalization", "Self-Attention"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "RMSNorm",
+      "Batch Normalization",
+      "Self-Attention"
+    ]
   },
   {
     "id": "rmsnorm",
     "term": "RMSNorm",
-    "aliases": ["Root Mean Square Normalization"],
+    "aliases": [
+      "Root Mean Square Normalization"
+    ],
     "zhName": "均方根归一化",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -532,13 +816,21 @@
     "analogy": "像调音量只统一响度大小，省去重新居中对齐那一步，又快效果还几乎一样。",
     "formalDefinition": "仅以特征向量均方根（RMS）除以其元素进行重新缩放、省略均值中心化步骤的归一化方法。",
     "mechanismIntuition": "减少归约统计量计算开销，在 GPU 上通常比标准 LayerNorm 更快。",
-    "prerequisites": ["Layer Normalization"],
-    "relatedTerms": ["SwiGLU", "Transformer"]
+    "prerequisites": [
+      "Layer Normalization"
+    ],
+    "relatedTerms": [
+      "SwiGLU",
+      "Transformer"
+    ]
   },
   {
     "id": "batch-normalization",
     "term": "Batch Normalization",
-    "aliases": ["BatchNorm", "BN"],
+    "aliases": [
+      "BatchNorm",
+      "BN"
+    ],
     "zhName": "批归一化",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -547,13 +839,22 @@
     "analogy": "像同班同学按全班平均分和标准差换算成标准分，方便不同科目公平比较。",
     "formalDefinition": "在训练阶段按 mini-batch 统计各通道均值与方差做标准化，推理阶段改用训练期滑动平均统计量的归一化层。",
     "mechanismIntuition": "对小 batch 敏感且推理行为依赖统计量，因此在 LLM 中被 LayerNorm/RMSNorm 取代。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["Layer Normalization", "ResNet", "Convolutional Neural Network"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Layer Normalization",
+      "ResNet",
+      "Convolutional Neural Network"
+    ]
   },
   {
     "id": "residual-connection",
     "term": "Residual Connection",
-    "aliases": ["Skip Connection", "Residual Pathway"],
+    "aliases": [
+      "Skip Connection",
+      "Residual Pathway"
+    ],
     "zhName": "残差连接 / 跳跃连接",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -562,13 +863,21 @@
     "analogy": "像改稿直接在原稿上标修改建议，而不是每次都从空白纸重写一整篇。",
     "formalDefinition": "将子层变换表示为 y = x + F(x)，令网络拟合残差映射 F(x) 并提供恒等梯度传导路径的连接结构。",
     "mechanismIntuition": "反向传播时恒等项直接产生 1，使梯度能几乎无损传回浅层。",
-    "prerequisites": ["Vanishing Gradient"],
-    "relatedTerms": ["ResNet", "Transformer", "Layer Normalization"]
+    "prerequisites": [
+      "Vanishing Gradient"
+    ],
+    "relatedTerms": [
+      "ResNet",
+      "Transformer",
+      "Layer Normalization"
+    ]
   },
   {
     "id": "dropout",
     "term": "Dropout",
-    "aliases": ["Random Dropout"],
+    "aliases": [
+      "Random Dropout"
+    ],
     "zhName": "随机失活",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -577,13 +886,20 @@
     "analogy": "像球队平时训练随机轮休几位主力，这样场上每个替补都得学会配合打硬仗。",
     "formalDefinition": "训练阶段以概率 p 独立将部分神经元激活置零并按 1/(1-p) 缩放，推理阶段全部保留的随机正则化技术。",
     "mechanismIntuition": "可近似看作同时训练指数多个共享权重子网络并做集成平均。",
-    "prerequisites": ["Regularization"],
-    "relatedTerms": ["Overfitting", "Weight Decay"]
+    "prerequisites": [
+      "Regularization"
+    ],
+    "relatedTerms": [
+      "Overfitting",
+      "Weight Decay"
+    ]
   },
   {
     "id": "regularization",
     "term": "Regularization",
-    "aliases": ["Regularizer"],
+    "aliases": [
+      "Regularizer"
+    ],
     "zhName": "正则化",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -592,12 +908,20 @@
     "analogy": "像解题时规定步骤要简洁优雅，防止学生靠堆砌奇葩特例凑出答案。",
     "formalDefinition": "通过在损失函数加入复杂度惩罚或施加训练约束，抑制模型方差与过拟合的所有技术统称。",
     "mechanismIntuition": "常见手段包括 Weight Decay、Dropout、数据增强与 Label Smoothing。",
-    "relatedTerms": ["Weight Decay", "Dropout", "Overfitting", "Generalization"]
+    "relatedTerms": [
+      "Weight Decay",
+      "Dropout",
+      "Overfitting",
+      "Generalization"
+    ]
   },
   {
     "id": "activation-function",
     "term": "Activation Function",
-    "aliases": ["Nonlinearity", "Activation Layer"],
+    "aliases": [
+      "Nonlinearity",
+      "Activation Layer"
+    ],
     "zhName": "激活函数",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -606,12 +930,19 @@
     "analogy": "像电路里的开关或调光器，不是傻乎乎直线放大，而是决定信号何时放行、何时压平。",
     "formalDefinition": "作用在神经元加权和上的逐元素非线性函数（如 ReLU、GELU、SiLU）。",
     "mechanismIntuition": "良好的激活函数需同时兼顾非线性和梯度传导流畅。",
-    "relatedTerms": ["ReLU", "GELU", "SiLU", "SwiGLU"]
+    "relatedTerms": [
+      "ReLU",
+      "GELU",
+      "SiLU",
+      "SwiGLU"
+    ]
   },
   {
     "id": "relu",
     "term": "ReLU",
-    "aliases": ["Rectified Linear Unit"],
+    "aliases": [
+      "Rectified Linear Unit"
+    ],
     "zhName": "修正线性单元",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -620,13 +951,21 @@
     "analogy": "像只记赚不记亏的筛选器：高于零的信号直接通过，低于零的统统截断。",
     "formalDefinition": "分段线性非线性函数：ReLU(x) = max(0, x)。",
     "mechanismIntuition": "正区间导数恒为 1 计算极快；缺点是部分神经元可能永远输出 0（Dead ReLU）。",
-    "prerequisites": ["Activation Function"],
-    "relatedTerms": ["GELU", "SiLU", "Vanishing Gradient"]
+    "prerequisites": [
+      "Activation Function"
+    ],
+    "relatedTerms": [
+      "GELU",
+      "SiLU",
+      "Vanishing Gradient"
+    ]
   },
   {
     "id": "gelu",
     "term": "GELU",
-    "aliases": ["Gaussian Error Linear Unit"],
+    "aliases": [
+      "Gaussian Error Linear Unit"
+    ],
     "zhName": "高斯误差线性单元",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -635,13 +974,22 @@
     "analogy": "像自动感应门不会瞬间哐当关死，而是根据你离多近丝滑地半开或全开。",
     "formalDefinition": "按高斯累积分布函数对输入加权的平滑激活函数：GELU(x) = x·Φ(x)。",
     "mechanismIntuition": "处处可微且保留微小的负区间梯度，减少神经元永久死亡。",
-    "prerequisites": ["Activation Function", "ReLU"],
-    "relatedTerms": ["SiLU", "SwiGLU", "Transformer"]
+    "prerequisites": [
+      "Activation Function",
+      "ReLU"
+    ],
+    "relatedTerms": [
+      "SiLU",
+      "SwiGLU",
+      "Transformer"
+    ]
   },
   {
     "id": "silu",
     "term": "SiLU",
-    "aliases": ["Swish"],
+    "aliases": [
+      "Swish"
+    ],
     "zhName": "Sigmoid 线性单元",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -650,13 +998,21 @@
     "analogy": "像带缓冲阻尼的水龙头，水流越强阀门开得越大，微弱倒流也有轻柔过渡。",
     "formalDefinition": "自门控平滑激活函数：SiLU(x) = x · sigmoid(x)。",
     "mechanismIntuition": "常与门控线性单元结合构成 SwiGLU 前馈层。",
-    "prerequisites": ["Activation Function"],
-    "relatedTerms": ["SwiGLU", "GELU", "ReLU"]
+    "prerequisites": [
+      "Activation Function"
+    ],
+    "relatedTerms": [
+      "SwiGLU",
+      "GELU",
+      "ReLU"
+    ]
   },
   {
     "id": "swiglu",
     "term": "SwiGLU",
-    "aliases": ["Swish-Gated Linear Unit"],
+    "aliases": [
+      "Swish-Gated Linear Unit"
+    ],
     "zhName": "Swish 门控线性单元",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -665,13 +1021,21 @@
     "analogy": "像安检通道，一条传送带送行李，旁边配个开关阀门按需要决定放行比例。",
     "formalDefinition": "采用 SiLU 作为门控激活的 GLU 变体：SwiGLU(x) = (SiLU(xW_g) ⊙ xW_u) W_d。",
     "mechanismIntuition": "相比普通两层 MLP 多一个投影矩阵，但通常通过略缩隐藏维度保持参数量一致且效果更佳。",
-    "prerequisites": ["SiLU", "Feed-Forward Network"],
-    "relatedTerms": ["RMSNorm", "Transformer"]
+    "prerequisites": [
+      "SiLU",
+      "Feed-Forward Network"
+    ],
+    "relatedTerms": [
+      "RMSNorm",
+      "Transformer"
+    ]
   },
   {
     "id": "multi-layer-perceptron",
     "term": "Multi-Layer Perceptron",
-    "aliases": ["MLP"],
+    "aliases": [
+      "MLP"
+    ],
     "zhName": "多层感知机",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -680,13 +1044,20 @@
     "analogy": "像工厂流水线上的多个加工车间，每个车间所有员工都汇总上一车间的全部零件重新组装。",
     "formalDefinition": "由输入层、若干全连接隐藏层（线性变换 + 非线性激活）与输出层堆叠而成的前馈神经网络。",
     "mechanismIntuition": "理论上是万能函数逼近器，但缺乏空间或序列结构先验。",
-    "prerequisites": ["Activation Function"],
-    "relatedTerms": ["Feed-Forward Network", "Vision-Language Projector"]
+    "prerequisites": [
+      "Activation Function"
+    ],
+    "relatedTerms": [
+      "Feed-Forward Network",
+      "Vision-Language Projector"
+    ]
   },
   {
     "id": "feed-forward-network",
     "term": "Feed-Forward Network",
-    "aliases": ["FFN"],
+    "aliases": [
+      "FFN"
+    ],
     "zhName": "前馈网络层",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -695,13 +1066,22 @@
     "analogy": "注意力是小组开会互相问信息，FFN 则是散会后每个人回工位独立整理笔记。",
     "formalDefinition": "Transformer 块内紧接注意力子层之后的逐位置独立双层/门控 MLP 变换模块。",
     "mechanismIntuition": "通常先升维扩展（如 4×）施加非线性激活，再压回原模型维度。",
-    "prerequisites": ["Multi-Layer Perceptron", "Activation Function"],
-    "relatedTerms": ["SwiGLU", "Mixture of Experts", "Self-Attention"]
+    "prerequisites": [
+      "Multi-Layer Perceptron",
+      "Activation Function"
+    ],
+    "relatedTerms": [
+      "SwiGLU",
+      "Mixture of Experts",
+      "Self-Attention"
+    ]
   },
   {
     "id": "bottleneck-layer",
     "term": "Bottleneck Layer",
-    "aliases": ["Bottleneck Architecture"],
+    "aliases": [
+      "Bottleneck Architecture"
+    ],
     "zhName": "瓶颈层",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -710,12 +1090,19 @@
     "analogy": "像沙漏中间最细的腰部，只有最核心的细沙能顺畅穿过。",
     "formalDefinition": "维度显著低于前后层的中间神经网络层，用于参数压缩、特征提炼与低秩约束。",
     "mechanismIntuition": "ResNet 用 1×1→3×3→1×1 瓶颈块显著降低深层卷积计算量。",
-    "relatedTerms": ["Information Bottleneck", "ResNet", "LoRA"]
+    "relatedTerms": [
+      "Information Bottleneck",
+      "ResNet",
+      "LoRA"
+    ]
   },
   {
     "id": "weight-sharing",
     "term": "Weight Sharing",
-    "aliases": ["Parameter Sharing", "Weight Tying"],
+    "aliases": [
+      "Parameter Sharing",
+      "Weight Tying"
+    ],
     "zhName": "权重共享",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -724,12 +1111,18 @@
     "analogy": "像同一把检票章在每个检票口通用，不用为每排座位单独刻一套印章。",
     "formalDefinition": "在网络不同空间位置、时间步或子模块之间复用完全相同的可学习参数矩阵的技术。",
     "mechanismIntuition": "LLM 常将输入 Embedding 矩阵与输出 LM Head 权重绑定以减少词表参数。",
-    "relatedTerms": ["Embedding", "Convolutional Neural Network", "Inductive Bias"]
+    "relatedTerms": [
+      "Embedding",
+      "Convolutional Neural Network",
+      "Inductive Bias"
+    ]
   },
   {
     "id": "exponential-moving-average",
     "term": "Exponential Moving Average",
-    "aliases": ["EMA"],
+    "aliases": [
+      "EMA"
+    ],
     "zhName": "指数移动平均",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -738,12 +1131,18 @@
     "analogy": "像看近 30 天平均气温而不是只看今天午后瞬时温度，判断季节变化靠谱多了。",
     "formalDefinition": "以衰减率 β 维护影子权重 θ_ema ← β·θ_ema + (1-β)·θ，用于评估或最终部署的平滑技术。",
     "mechanismIntuition": "常见 β=0.999 或 0.9999，相当于平滑掉训练末期 SGD 的随机抖动。",
-    "relatedTerms": ["Diffusion Model", "Convergence", "Momentum"]
+    "relatedTerms": [
+      "Diffusion Model",
+      "Convergence",
+      "Momentum"
+    ]
   },
   {
     "id": "label-smoothing",
     "term": "Label Smoothing",
-    "aliases": ["Label Smooth"],
+    "aliases": [
+      "Label Smooth"
+    ],
     "zhName": "标签平滑",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -752,13 +1151,22 @@
     "analogy": "像改卷老师不轻易打绝对满分 100 分，留出 5% 余地提醒学生别太骄傲。",
     "formalDefinition": "将硬 one-hot 标签与均匀分布按小系数 ε 加权混合作为软训练目标的正则化技术。",
     "mechanismIntuition": "防止 logits 无限增大导致梯度饱和与概率过度自信。",
-    "prerequisites": ["Cross-Entropy Loss", "Regularization"],
-    "relatedTerms": ["Overfitting", "Logits"]
+    "prerequisites": [
+      "Cross-Entropy Loss",
+      "Regularization"
+    ],
+    "relatedTerms": [
+      "Overfitting",
+      "Logits"
+    ]
   },
   {
     "id": "ablation-study",
     "term": "Ablation Study",
-    "aliases": ["Ablation", "Ablation Experiment"],
+    "aliases": [
+      "Ablation",
+      "Ablation Experiment"
+    ],
     "zhName": "消融实验",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -767,12 +1175,18 @@
     "analogy": "像排查一道菜为什么好吃，分别去掉姜、蒜或酱油再尝一遍，看少了哪样味道掉得最狠。",
     "formalDefinition": "在保持其余实验条件不变的前提下，系统性移除、替换或禁用模型特定组件以量化边际贡献的实验方法。",
     "mechanismIntuition": "本质上是严格控制变量法在机器学习系统评估中的应用。",
-    "relatedTerms": ["Generalization", "Distribution Shift"]
+    "relatedTerms": [
+      "Generalization",
+      "Distribution Shift"
+    ]
   },
   {
     "id": "distribution-shift",
     "term": "Distribution Shift",
-    "aliases": ["Dataset Shift", "Covariate Shift"],
+    "aliases": [
+      "Dataset Shift",
+      "Covariate Shift"
+    ],
     "zhName": "分布偏移",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -781,12 +1195,19 @@
     "analogy": "像一直在晴天跑车练驾照，结果考试突然遇到大暴雨夜路。",
     "formalDefinition": "训练数据分布 P_train(X,Y) 与测试或部署阶段数据分布 P_test(X,Y) 不一致的统计现象。",
     "mechanismIntuition": "包括协变量偏移（输入变）、标签偏移（占比变）和概念偏移（规律变）。",
-    "relatedTerms": ["Out-of-Distribution", "Domain Adaptation", "Generalization"]
+    "relatedTerms": [
+      "Out-of-Distribution",
+      "Domain Adaptation",
+      "Generalization"
+    ]
   },
   {
     "id": "out-of-distribution",
     "term": "Out-of-Distribution",
-    "aliases": ["OOD", "OOD Generalization"],
+    "aliases": [
+      "OOD",
+      "OOD Generalization"
+    ],
     "zhName": "分布外（样本 / 泛化）",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -795,13 +1216,21 @@
     "analogy": "像平时只练过苹果香蕉分类，考场突然端出一颗火龙果看它会不会瞎猜。",
     "formalDefinition": "来自训练集支撑分布之外的未见数据或子群，常用于鲁棒性与泛化基准测试。",
     "mechanismIntuition": "在视觉推理中，RL 训练（如 R1-V）常被证明比纯 SFT 拥有更强的 OOD 泛化能力。",
-    "prerequisites": ["Distribution Shift"],
-    "relatedTerms": ["Generalization", "Domain Adaptation", "R1-V"]
+    "prerequisites": [
+      "Distribution Shift"
+    ],
+    "relatedTerms": [
+      "Generalization",
+      "Domain Adaptation",
+      "R1-V"
+    ]
   },
   {
     "id": "domain-adaptation",
     "term": "Domain Adaptation",
-    "aliases": ["DA"],
+    "aliases": [
+      "DA"
+    ],
     "zhName": "域自适应",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -810,13 +1239,21 @@
     "analogy": "像在模拟器里练熟开飞机，再到真机上做少量适应训练就能平稳起降。",
     "formalDefinition": "针对源域与目标域任务相同但输入分布不同的情形，对齐特征空间或微调参数以提升目标域性能的迁移学习方法。",
     "mechanismIntuition": "常见方法包括特征分布对齐、对抗域判别与目标域伪标签自训练。",
-    "prerequisites": ["Transfer Learning", "Distribution Shift"],
-    "relatedTerms": ["Out-of-Distribution", "Fine-Tuning"]
+    "prerequisites": [
+      "Transfer Learning",
+      "Distribution Shift"
+    ],
+    "relatedTerms": [
+      "Out-of-Distribution",
+      "Fine-Tuning"
+    ]
   },
   {
     "id": "transfer-learning",
     "term": "Transfer Learning",
-    "aliases": ["Domain Transfer"],
+    "aliases": [
+      "Domain Transfer"
+    ],
     "zhName": "迁移学习",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -825,12 +1262,18 @@
     "analogy": "像会弹钢琴的人转学电子琴，识谱和手型经验直接复用，入门快十倍。",
     "formalDefinition": "将在源任务或大规模源数据上学到的参数与表征迁移用于改善目标任务学习效率与泛化性能的方法。",
     "mechanismIntuition": "在目标标注数据稀缺时收益尤为显著。",
-    "relatedTerms": ["Pre-training", "Fine-Tuning", "Domain Adaptation"]
+    "relatedTerms": [
+      "Pre-training",
+      "Fine-Tuning",
+      "Domain Adaptation"
+    ]
   },
   {
     "id": "pre-training",
     "term": "Pre-training",
-    "aliases": ["Pretraining"],
+    "aliases": [
+      "Pretraining"
+    ],
     "zhName": "预训练",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -839,12 +1282,18 @@
     "analogy": "像从小学到高中接受十几年通识教育，为以后学具体专业打底。",
     "formalDefinition": "在大规模无标注或弱标注语料上通过自监督目标（如下一个词预测、图文对比）训练通用基础模型的阶段。",
     "mechanismIntuition": "完成后得到基座模型（Base Model），再经后训练对齐才能成为好用助手。",
-    "relatedTerms": ["Fine-Tuning", "Self-Supervised Learning", "Next-Token Prediction"]
+    "relatedTerms": [
+      "Fine-Tuning",
+      "Self-Supervised Learning",
+      "Next-Token Prediction"
+    ]
   },
   {
     "id": "fine-tuning",
     "term": "Fine-Tuning",
-    "aliases": ["Finetuning"],
+    "aliases": [
+      "Finetuning"
+    ],
     "zhName": "微调",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -853,13 +1302,22 @@
     "analogy": "像医科通识生毕业后进入心内科做住院医师规培，把通用本事专精化。",
     "formalDefinition": "以预训练权重为初始化，在特定下游任务标注数据集上以较小学习率继续更新全部或部分参数的训练阶段。",
     "mechanismIntuition": "全参数微调显存消耗大，实践中常结合 LoRA 等高效方法。",
-    "prerequisites": ["Pre-training", "Transfer Learning"],
-    "relatedTerms": ["Supervised Fine-Tuning", "LoRA", "Catastrophic Forgetting"]
+    "prerequisites": [
+      "Pre-training",
+      "Transfer Learning"
+    ],
+    "relatedTerms": [
+      "Supervised Fine-Tuning",
+      "LoRA",
+      "Catastrophic Forgetting"
+    ]
   },
   {
     "id": "self-supervised-learning",
     "term": "Self-Supervised Learning",
-    "aliases": ["SSL"],
+    "aliases": [
+      "SSL"
+    ],
     "zhName": "自监督学习",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -868,12 +1326,18 @@
     "analogy": "像看英文文章自己拿胶带盖住几个词来猜填空，练着练着语法和常识就全会了。",
     "formalDefinition": "从输入数据本身自动构造代理监督信号（如掩码重建、下一个词预测、对比视图一致）以学习通用表征的学习范式。",
     "mechanismIntuition": "摆脱人工标注瓶颈，使预训练规模得以扩展到万亿 token 级别。",
-    "relatedTerms": ["Pre-training", "Contrastive Loss", "Masked Image Modeling"]
+    "relatedTerms": [
+      "Pre-training",
+      "Contrastive Loss",
+      "Masked Image Modeling"
+    ]
   },
   {
     "id": "curriculum-learning",
     "term": "Curriculum Learning",
-    "aliases": ["Data Curriculum"],
+    "aliases": [
+      "Data Curriculum"
+    ],
     "zhName": "课程学习",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -882,12 +1346,19 @@
     "analogy": "像学数学先加减乘除再学微积分，一上来扔高考压轴题只会把学生练崩溃。",
     "formalDefinition": "按样本难度或复杂度从低到高有组织地安排训练数据顺序以加快收敛并改善最终性能的训练策略。",
     "mechanismIntuition": "视觉推理中常从简单识别/计数逐步过渡到复杂几何与多步图表推理。",
-    "relatedTerms": ["Cold-Start Visual SFT", "R1-V", "Pre-training"]
+    "relatedTerms": [
+      "Cold-Start Visual SFT",
+      "R1-V",
+      "Pre-training"
+    ]
   },
   {
     "id": "knowledge-distillation",
     "term": "Knowledge Distillation",
-    "aliases": ["KD", "Model Distillation"],
+    "aliases": [
+      "KD",
+      "Model Distillation"
+    ],
     "zhName": "知识蒸馏",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -896,13 +1367,20 @@
     "analogy": "像老教授把多年解题直觉浓缩成精讲笔记传给学生，比学生自己瞎翻课本快得多。",
     "formalDefinition": "利用教师模型输出的软概率分布、中间特征或推理轨迹作为监督信号训练参数量更小的学生模型的方法。",
     "mechanismIntuition": "软标签里藏着类别间的相似暗知识，例如“猫有点像老虎但不像卡车”。",
-    "prerequisites": ["KL Divergence"],
-    "relatedTerms": ["Quantization", "Model Pruning"]
+    "prerequisites": [
+      "KL Divergence"
+    ],
+    "relatedTerms": [
+      "Quantization",
+      "Model Pruning"
+    ]
   },
   {
     "id": "data-augmentation",
     "term": "Data Augmentation",
-    "aliases": ["Image Augmentation"],
+    "aliases": [
+      "Image Augmentation"
+    ],
     "zhName": "数据增强",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -911,12 +1389,18 @@
     "analogy": "像让小孩看同一只猫的正面、倒立和阳光下照片，帮他明白换个光线它依然是猫。",
     "formalDefinition": "对训练样本施加保持语义标签不变的变换以人工扩充有效数据多样性的正则化手段。",
     "mechanismIntuition": "需警惕破坏标签的变换——例如空间推理题不能随便左右镜像翻转图片！",
-    "relatedTerms": ["Regularization", "Overfitting", "Synthetic Data"]
+    "relatedTerms": [
+      "Regularization",
+      "Overfitting",
+      "Synthetic Data"
+    ]
   },
   {
     "id": "synthetic-data",
     "term": "Synthetic Data",
-    "aliases": ["Synthesized Data"],
+    "aliases": [
+      "Synthesized Data"
+    ],
     "zhName": "合成数据",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -925,12 +1409,18 @@
     "analogy": "像程序员写脚本自动生成一万道几何题和标准解题过程给学生刷。",
     "formalDefinition": "由算法、物理仿真器或大模型自动生成而非直接采集自真实世界的训练数据。",
     "mechanismIntuition": "关键难点在于过滤低质幻觉样本与维持多样性，否则可能引发模型退化。",
-    "relatedTerms": ["Data Augmentation", "Knowledge Distillation", "Visual Program Synthesis"]
+    "relatedTerms": [
+      "Data Augmentation",
+      "Knowledge Distillation",
+      "Visual Program Synthesis"
+    ]
   },
   {
     "id": "catastrophic-forgetting",
     "term": "Catastrophic Forgetting",
-    "aliases": ["Catastrophic Interference"],
+    "aliases": [
+      "Catastrophic Interference"
+    ],
     "zhName": "灾难性遗忘",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -939,13 +1429,21 @@
     "analogy": "像突击背了一晚上法语单词，第二天醒来发现英语全不会说了。",
     "formalDefinition": "神经网络在适应新任务分布更新共享权重时，对早期已学习任务性能出现急剧断崖式下降的现象。",
     "mechanismIntuition": "常见缓解法：混入少量旧数据回放、使用低学习率、LoRA 或 KL 约束。",
-    "prerequisites": ["Fine-Tuning"],
-    "relatedTerms": ["LoRA", "KL Penalty", "Domain Adaptation"]
+    "prerequisites": [
+      "Fine-Tuning"
+    ],
+    "relatedTerms": [
+      "LoRA",
+      "KL Penalty",
+      "Domain Adaptation"
+    ]
   },
   {
     "id": "generalization",
     "term": "Generalization",
-    "aliases": ["Generalization Ability"],
+    "aliases": [
+      "Generalization Ability"
+    ],
     "zhName": "泛化能力",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -954,12 +1452,18 @@
     "analogy": "死背九九乘法表却不会算 12×13 叫记忆；懂了乘法原理算啥都对叫泛化。",
     "formalDefinition": "模型在训练集之外独立同分布（或分布外）未见测试样本上保持低误差的能力。",
     "mechanismIntuition": "核心受模型容量、数据多样性、正则化及训练范式影响。",
-    "relatedTerms": ["Overfitting", "Underfitting", "Out-of-Distribution"]
+    "relatedTerms": [
+      "Overfitting",
+      "Underfitting",
+      "Out-of-Distribution"
+    ]
   },
   {
     "id": "representation-learning",
     "term": "Representation Learning",
-    "aliases": ["Feature Learning"],
+    "aliases": [
+      "Feature Learning"
+    ],
     "zhName": "表征学习",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -968,12 +1472,18 @@
     "analogy": "从手工量“耳朵长度、胡须根数”辨猫狗，升级为模型自己提炼出高维特征。",
     "formalDefinition": "自动发现适合下游预测或生成任务的有用输入特征变换的机器学习分支。",
     "mechanismIntuition": "好的表征通常具有解耦性、不变性与良好的线性可分性。",
-    "relatedTerms": ["Embedding", "Latent Space", "Self-Supervised Learning"]
+    "relatedTerms": [
+      "Embedding",
+      "Latent Space",
+      "Self-Supervised Learning"
+    ]
   },
   {
     "id": "zero-shot",
     "term": "Zero-Shot",
-    "aliases": ["Zero-Shot Learning"],
+    "aliases": [
+      "Zero-Shot Learning"
+    ],
     "zhName": "零样本（推理 / 学习）",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -982,12 +1492,18 @@
     "analogy": "像你从没学过做西红柿炒蛋，只听了一句文字描述就直接下厨做出来。",
     "formalDefinition": "在推理阶段不提供目标任务任何带标签示范样本、仅依赖指令或语义描述完成任务的范式。",
     "mechanismIntuition": "依赖预训练积累的跨任务语义迁移能力。",
-    "relatedTerms": ["Few-Shot", "In-Context Learning", "CLIP"]
+    "relatedTerms": [
+      "Few-Shot",
+      "In-Context Learning",
+      "CLIP"
+    ]
   },
   {
     "id": "few-shot",
     "term": "Few-Shot",
-    "aliases": ["Few-Shot Learning"],
+    "aliases": [
+      "Few-Shot Learning"
+    ],
     "zhName": "少样本（学习 / 提示）",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -996,12 +1512,18 @@
     "analogy": "像刚入职实习生，先给他看 3 份往年写得最好的周报模板，他立刻就能写出同款。",
     "formalDefinition": "仅依赖极少量（通常 1–32 个）目标任务标注样本进行微调或上下文引导即可完成任务的学习范式。",
     "mechanismIntuition": "在 LLM 中通常以上下文示范（few-shot prompting）零参数更新地实现。",
-    "relatedTerms": ["Zero-Shot", "In-Context Learning", "Chain-of-Thought"]
+    "relatedTerms": [
+      "Zero-Shot",
+      "In-Context Learning",
+      "Chain-of-Thought"
+    ]
   },
   {
     "id": "muon-optimizer",
     "term": "Muon Optimizer",
-    "aliases": ["Muon"],
+    "aliases": [
+      "Muon"
+    ],
     "zhName": "Muon 正交动量优化器",
     "domain": "dl-foundations",
     "difficulty": "frontier",
@@ -1010,13 +1532,22 @@
     "analogy": "像拔河或划船时先用口号把所有人的发力方向校准整齐再一起用力，而不是各拽各的。",
     "formalDefinition": "面向神经网络二维隐藏层权重矩阵、通过 Newton-Schulz 迭代对动量矩阵执行近似正交化更新的谱归一化优化器。",
     "mechanismIntuition": "通常用于内部矩阵参数，词嵌入和输出头等非二维参数仍搭配 AdamW 混合使用。",
-    "prerequisites": ["AdamW", "Gradient Descent"],
-    "relatedTerms": ["FP8 Training", "Maximal Update Parameterization", "Model FLOPs Utilization"]
+    "prerequisites": [
+      "AdamW",
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "FP8 Training",
+      "Maximal Update Parameterization",
+      "Model FLOPs Utilization"
+    ]
   },
   {
     "id": "tensor",
     "term": "Tensor",
-    "aliases": ["Multi-Dimensional Array"],
+    "aliases": [
+      "Multi-Dimensional Array"
+    ],
     "zhName": "张量",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -1025,13 +1556,22 @@
     "analogy": "像从一颗积木（标量）、一条积木（向量）、一面墙（矩阵）一路搭成一整栋立体大楼（高维张量）。",
     "formalDefinition": "推广标量、向量与矩阵概念的多维数值数组，在深度学习框架中附带形状（shape）、数据类型（dtype）与设备位置等元信息。",
     "mechanismIntuition": "GPU 的高速并行算力正是为批量张量矩阵乘（GEMM）量身打造的。",
-    "prerequisites": ["Embedding"],
-    "relatedTerms": ["PyTorch", "JAX", "Computation Graph"]
+    "prerequisites": [
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "PyTorch",
+      "JAX",
+      "Computation Graph"
+    ]
   },
   {
     "id": "automatic-differentiation",
     "term": "Automatic Differentiation",
-    "aliases": ["Autodiff", "Autograd"],
+    "aliases": [
+      "Autodiff",
+      "Autograd"
+    ],
     "zhName": "自动微分",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -1040,13 +1580,22 @@
     "analogy": "像带全程录像的账房先生，顺着记完每一笔收支后能瞬间倒查出每件商品对最终利润的影响。",
     "formalDefinition": "通过将程序分解为基元算子并反复应用链式法则（反向模式或前向模式），以机器精度高效计算任意可微函数梯度的数值算法。",
     "mechanismIntuition": "深度学习参数极多而标量损失仅 1 个，因此反向模式（reverse-mode autodiff）效率远高于前向模式。",
-    "prerequisites": ["Backpropagation"],
-    "relatedTerms": ["Computation Graph", "PyTorch", "JAX"]
+    "prerequisites": [
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Computation Graph",
+      "PyTorch",
+      "JAX"
+    ]
   },
   {
     "id": "computation-graph",
     "term": "Computation Graph",
-    "aliases": ["Computational Graph", "DAG Graph"],
+    "aliases": [
+      "Computational Graph",
+      "DAG Graph"
+    ],
     "zhName": "计算图",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -1055,13 +1604,22 @@
     "analogy": "像工厂流水线蓝图，顺着箭头运进原料算出成品，发现次品也能沿箭头逆向追责到具体哪台机床。",
     "formalDefinition": "以张量为边、数学算子为节点的有向无环图（DAG），用于描述前向数据依赖并调度反向梯度传播与编译优化。",
     "mechanismIntuition": "动态图（PyTorch eager）灵活好调试，静态/编译图（torch.compile / JAX）则更利于内核融合提速。",
-    "prerequisites": ["Tensor", "Automatic Differentiation"],
-    "relatedTerms": ["Kernel Fusion", "CUDA Graph", "Backpropagation"]
+    "prerequisites": [
+      "Tensor",
+      "Automatic Differentiation"
+    ],
+    "relatedTerms": [
+      "Kernel Fusion",
+      "CUDA Graph",
+      "Backpropagation"
+    ]
   },
   {
     "id": "qk-norm",
     "term": "QK-Norm",
-    "aliases": ["Query-Key Normalization"],
+    "aliases": [
+      "Query-Key Normalization"
+    ],
     "zhName": "查询-键归一化",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -1070,13 +1628,23 @@
     "analogy": "像大家打分投票前先把每个人的嗓门调到同一音量，免得光凭喊得最响就把别人全盖过去。",
     "formalDefinition": "在缩放点积注意力计算之前分别对 Query 与 Key 向量（常按头维度）施加 LayerNorm 或 RMSNorm 的训练稳定化技术。",
     "mechanismIntuition": "有效遏制注意力 logits 发散与训练后期损失尖峰（Loss Spike）。",
-    "prerequisites": ["Self-Attention", "RMSNorm"],
-    "relatedTerms": ["Z-Loss", "Layer Normalization", "Diffusion Transformer"]
+    "prerequisites": [
+      "Self-Attention",
+      "RMSNorm"
+    ],
+    "relatedTerms": [
+      "Z-Loss",
+      "Layer Normalization",
+      "Diffusion Transformer"
+    ]
   },
   {
     "id": "z-loss",
     "term": "Z-Loss",
-    "aliases": ["Router Z-Loss", "Logit Z-Loss"],
+    "aliases": [
+      "Router Z-Loss",
+      "Logit Z-Loss"
+    ],
     "zhName": "Z 损失稳定项",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -1085,13 +1653,23 @@
     "analogy": "像给电子秤加个防超量程提醒，读数都保持在干净中间段，加减对比才不容易算错。",
     "formalDefinition": "对 Softmax 配分函数对数平方 log²(Z) 施加微小惩罚系数（如 1e-4），迫使 logits 漂移维持在零附近数值稳定区间的辅助正则项。",
     "mechanismIntuition": "尤其适用于 BF16/FP8 低精度预训练与 MoE 门控路由器稳定性保障。",
-    "prerequisites": ["Softmax", "Cross-Entropy Loss"],
-    "relatedTerms": ["QK-Norm", "Mixture of Experts", "FP8 Training"]
+    "prerequisites": [
+      "Softmax",
+      "Cross-Entropy Loss"
+    ],
+    "relatedTerms": [
+      "QK-Norm",
+      "Mixture of Experts",
+      "FP8 Training"
+    ]
   },
   {
     "id": "maximal-update-parameterization",
     "term": "Maximal Update Parameterization",
-    "aliases": ["muP", "μP"],
+    "aliases": [
+      "muP",
+      "μP"
+    ],
     "zhName": "最大更新参数化",
     "domain": "dl-foundations",
     "difficulty": "frontier",
@@ -1100,8 +1678,14 @@
     "analogy": "像造飞机前先做等比例风洞小模型，只要按严密比例公式缩好，小模型试出的最佳翼角拿到真机上一样稳飞。",
     "formalDefinition": "随网络宽度 N 变化按层定制权重初始化方差与参数化学习率缩放律，以保证特征更新幅度在任意宽度下均保持 Θ(1) 的零样本超参迁移理论。",
     "mechanismIntuition": "打破标准参数化下“模型越大、最佳学习率越小且难以预测”的痛点。",
-    "prerequisites": ["Learning Rate", "Scaling Laws"],
-    "relatedTerms": ["Muon Optimizer", "AdamW"]
+    "prerequisites": [
+      "Learning Rate",
+      "Scaling Laws"
+    ],
+    "relatedTerms": [
+      "Muon Optimizer",
+      "AdamW"
+    ]
   },
   {
     "id": "grokking",
@@ -1115,8 +1699,15 @@
     "analogy": "像小孩背乘法口诀背熟了很久还算不清应用题，直到某天大脑突然打通本质，一下子全会了。",
     "formalDefinition": "在过参数化模型配合权重衰减训练时，验证集泛化准确率在训练集早已过拟合收敛后仍经历漫长平台期并最终骤升的延迟泛化现象。",
     "mechanismIntuition": "常被归因于权重衰减长期偏好参数范数更小、结构更简洁的可泛化电路。",
-    "prerequisites": ["Overfitting", "Regularization", "Weight Decay"],
-    "relatedTerms": ["Double Descent", "Mechanistic Interpretability"]
+    "prerequisites": [
+      "Overfitting",
+      "Regularization",
+      "Weight Decay"
+    ],
+    "relatedTerms": [
+      "Double Descent",
+      "Mechanistic Interpretability"
+    ]
   },
   {
     "id": "double-descent",
@@ -1130,13 +1721,21 @@
     "analogy": "像刚够记住每个考点的半吊子最容易钻牛角尖，等学识渊博到融会贯通时反而答什么新题都更稳。",
     "formalDefinition": "随模型容量、数据量或训练轮数增加，测试误差先下降、在插值阈值附近反弹达峰后再次持续下降的反直觉泛化曲线。",
     "mechanismIntuition": "过参数化空间存在无数都能拟合数据的解，而梯度下降隐式偏向其中更平滑的解。",
-    "prerequisites": ["Overfitting", "Bias-Variance Tradeoff"],
-    "relatedTerms": ["Grokking", "Scaling Laws"]
+    "prerequisites": [
+      "Overfitting",
+      "Bias-Variance Tradeoff"
+    ],
+    "relatedTerms": [
+      "Grokking",
+      "Scaling Laws"
+    ]
   },
   {
     "id": "lottery-ticket-hypothesis",
     "term": "Lottery Ticket Hypothesis",
-    "aliases": ["LTH"],
+    "aliases": [
+      "LTH"
+    ],
     "zhName": "彩票假说",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -1145,13 +1744,21 @@
     "analogy": "像买了一大把刮刮乐，绝大多数只是凑数背景，真正决定能中头奖的只有里面那几张核心号码。",
     "formalDefinition": "假设密集随机初始化网络包含稀疏子网络（中奖彩票），在保持原始初始权重单独训练相同轮数时可匹配原网络准确率。",
     "mechanismIntuition": "超大网络之所以好练，某种意义上是因为同时并行“买了很多张彩票”提高了中签率。",
-    "prerequisites": ["Model Pruning", "Overfitting"],
-    "relatedTerms": ["Double Descent", "Weight Decay"]
+    "prerequisites": [
+      "Model Pruning",
+      "Overfitting"
+    ],
+    "relatedTerms": [
+      "Double Descent",
+      "Weight Decay"
+    ]
   },
   {
     "id": "sharpness-aware-minimization",
     "term": "Sharpness-Aware Minimization",
-    "aliases": ["SAM Optimizer"],
+    "aliases": [
+      "SAM Optimizer"
+    ],
     "zhName": "锐度感知最小化",
     "domain": "dl-foundations",
     "difficulty": "intermediate",
@@ -1160,13 +1767,23 @@
     "analogy": "像停车不往悬崖边那道窄缝里硬挤，而是停进宽敞平坦的大广场中央最安全。",
     "formalDefinition": "通过最小化参数邻域内的最大损失值（而非仅单点损失），引导优化器收敛至损失地形更平坦区域的二步极小极大优化算法。",
     "mechanismIntuition": "代价是每步需执行两次前向反向传播，计算开销约翻倍。",
-    "prerequisites": ["Gradient Descent", "Overfitting"],
-    "relatedTerms": ["Regularization", "Weight Decay", "Grokking"]
+    "prerequisites": [
+      "Gradient Descent",
+      "Overfitting"
+    ],
+    "relatedTerms": [
+      "Regularization",
+      "Weight Decay",
+      "Grokking"
+    ]
   },
   {
     "id": "data-mixture",
     "term": "Data Mixture",
-    "aliases": ["Data Mixing", "Data Curation"],
+    "aliases": [
+      "Data Mixing",
+      "Data Curation"
+    ],
     "zhName": "数据配比 / 数据策展",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -1175,13 +1792,22 @@
     "analogy": "像顶级厨师挑食材和控比例，同样一口锅（架构），好米配精炖高汤做出来的菜完全是另一个档次。",
     "formalDefinition": "在大规模预训练或后训练中对多来源语料执行去重、质量过滤、毒性清洗并动态优化采样权重分布的系统工程。",
     "mechanismIntuition": "常借助小代理模型进行配比实验拟合缩放规律，再推广至千亿参数主力训练。",
-    "prerequisites": ["Large Language Model", "Scaling Laws"],
-    "relatedTerms": ["Mid-Training", "Continued Pre-training", "Data Contamination"]
+    "prerequisites": [
+      "Large Language Model",
+      "Scaling Laws"
+    ],
+    "relatedTerms": [
+      "Mid-Training",
+      "Continued Pre-training",
+      "Data Contamination"
+    ]
   },
   {
     "id": "data-contamination",
     "term": "Data Contamination",
-    "aliases": ["Benchmark Leakage"],
+    "aliases": [
+      "Benchmark Leakage"
+    ],
     "zhName": "数据污染 / 基准泄题",
     "domain": "dl-foundations",
     "difficulty": "beginner",
@@ -1190,7 +1816,1414 @@
     "analogy": "像考前复习资料里夹带了期末真题卷答案，考满分也不代表真正学懂了知识。",
     "formalDefinition": "评测集样本（或高度相似改写体）无意或有意泄漏至训练集导致的基准分数虚高与泛化评估失真现象。",
     "mechanismIntuition": "常通过 n-gram 去重、语义相似度检测及持续更新防泄漏动态基准（如 HLE、LiveBench）加以防范。",
-    "prerequisites": ["Train/Val/Test Split", "Data Mixture"],
-    "relatedTerms": ["MMLU", "Humanity's Last Exam", "Overfitting"]
+    "prerequisites": [
+      "Train/Val/Test Split",
+      "Data Mixture"
+    ],
+    "relatedTerms": [
+      "MMLU",
+      "Humanity's Last Exam",
+      "Overfitting"
+    ]
+  },
+  {
+    "id": "xavier-initialization",
+    "term": "Xavier Initialization",
+    "aliases": [
+      "Glorot Initialization"
+    ],
+    "zhName": "Xavier 权重初始化",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "按网络层的输入和输出神经元数量精准缩窄初始随机权重范围，让信号往前传、梯度往回传都不至于瞬间放大爆炸或缩成零。",
+    "roleInAI": "深度神经网络避免早期梯度消失或爆炸的经典权重初始化准则，尤其适合 Sigmoid/Tanh 激活层。",
+    "analogy": "像接力传话前先定好统一音量，声音不大不小，传十个人依然清晰。",
+    "formalDefinition": "将权重方差设为 2/(n_in + n_out) 以在对称线性区保持前向激活与反向梯度方差近似恒定的初始化方法。",
+    "mechanismIntuition": "对 ReLU 类非对称激活会砍掉一半负半轴方差，因此 ReLU 网络通常改用 He Initialization。",
+    "prerequisites": [
+      "Vanishing Gradient",
+      "Exploding Gradient"
+    ],
+    "relatedTerms": [
+      "He Initialization",
+      "Activation Function",
+      "Backpropagation"
+    ]
+  },
+  {
+    "id": "he-initialization",
+    "term": "He Initialization",
+    "aliases": [
+      "Kaiming Initialization"
+    ],
+    "zhName": "何恺明权重初始化",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "专门针对 ReLU 会把一半负值直接归零的特性，把初始权重方差顺手乘以 2 补回来，让深层 ReLU 网络从第 1 步就能顺利收敛。",
+    "roleInAI": "现代 CNN、ResNet 与 ReLU 系深度网络的默认标准权重初始化方法。",
+    "analogy": "像预知过安检会没收一半水瓶，出发前特意多带一倍水量，保证到达终点刚好够喝。",
+    "formalDefinition": "将权重方差设为 2/n_in 以补偿 ReLU 激活截断负半轴带来的一半方差损失的初始化策略。",
+    "mechanismIntuition": "何恺明提出该初始化后，无须逐层预训练也能直接端到端训通数十层深度卷积网络。",
+    "prerequisites": [
+      "ReLU",
+      "Xavier Initialization"
+    ],
+    "relatedTerms": [
+      "ResNet",
+      "Vanishing Gradient",
+      "Batch Normalization"
+    ]
+  },
+  {
+    "id": "group-normalization",
+    "term": "Group Normalization",
+    "aliases": [
+      "GroupNorm"
+    ],
+    "zhName": "组归一化",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "把特征通道分成若干小组，在单张样本的每个小组内独立算均值和方差，彻底摆脱 BatchNorm 对大批量（Batch Size）的依赖。",
+    "roleInAI": "目标检测、视频理解以及扩散模型 U-Net（如 Stable Diffusion）中在小 Batch 条件下最稳的视觉归一化层。",
+    "analogy": "像不用等全班同学交卷才排排名，只把每个同学自己的语数外和理化生分组校准即可。",
+    "formalDefinition": "沿通道维度将 C 个通道划分为 G 组，并在每个样本的单个组及空间维度上计算统计量进行归一化的层。",
+    "mechanismIntuition": "当 G=1 时退化为 LayerNorm，当 G=C 时退化为 InstanceNorm，是两者的优雅折中。",
+    "prerequisites": [
+      "Batch Normalization",
+      "Layer Normalization"
+    ],
+    "relatedTerms": [
+      "Instance Normalization",
+      "U-Net",
+      "Diffusion Model"
+    ]
+  },
+  {
+    "id": "instance-normalization",
+    "term": "Instance Normalization",
+    "aliases": [
+      "InstanceNorm"
+    ],
+    "zhName": "实例归一化",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "对单张图片的每一个特征通道各自单独去均值、除方差，天然洗掉画面的整体明暗和色调对比度。",
+    "roleInAI": "风格迁移（AdaIN）、图像翻译与早期生成网络中用来解耦“画面内容”与“色彩风格”的核心组件。",
+    "analogy": "像先把每张照片独立调成标准中性灰底稿，再按需刷上梵高或水墨的色彩统计风格。",
+    "formalDefinition": "仅在单个样本的单个特征通道的空间维度上计算均值与方差并执行标准化的归一化操作。",
+    "mechanismIntuition": "在此基础上衍生出的 AdaIN（自适应实例归一化）让风格向量的均值和方差直接控制生成图像风格。",
+    "prerequisites": [
+      "Batch Normalization",
+      "Style Transfer"
+    ],
+    "relatedTerms": [
+      "Group Normalization",
+      "Layer Normalization",
+      "AdaLN-Zero"
+    ]
+  },
+  {
+    "id": "spectral-normalization",
+    "term": "Spectral Normalization",
+    "aliases": [
+      "Spectral Norm"
+    ],
+    "zhName": "谱归一化",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "把每一层权重矩阵除以它的最大奇异值，给神经网络套上“变化速度上限”，防止输出因为输入微调而剧烈暴走。",
+    "roleInAI": "稳定 GAN 判别器训练、强化模型对抗鲁棒性与不确定性估计的常用 Lipschitz 约束技巧。",
+    "analogy": "像给赛车油门装上限速阀，无论怎么猛踩，瞬时加速度都不会超过安全红线。",
+    "formalDefinition": "通过幂迭代高效估计权重矩阵最大奇异值（谱范数）并对其归一化，以强制网络满足 1-Lipschitz 连续性约束的正则化方法。",
+    "mechanismIntuition": "每次前向只需 1 步幂迭代即可追踪最大奇异值，计算开销极低且无需调整复杂超参。",
+    "prerequisites": [
+      "Singular Value Decomposition",
+      "Regularization"
+    ],
+    "relatedTerms": [
+      "Generative Adversarial Network",
+      "Wasserstein Distance",
+      "Weight Normalization"
+    ]
+  },
+  {
+    "id": "weight-normalization",
+    "term": "Weight Normalization",
+    "aliases": [
+      "WeightNorm"
+    ],
+    "zhName": "权重归一化",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "把权重向量拆成“方向向量”和“长度标量”两个独立参数来学，让优化器调角度和调幅度互不打架。",
+    "roleInAI": "启发了现代 DoRA 权重分解与无 Batch 依赖加速收敛机制的经典参数重参数化方法。",
+    "analogy": "像调整台灯照明时，把“灯头朝向”和“灯泡亮度”拆成两个独立旋钮，调起来精准顺手得多。",
+    "formalDefinition": "将神经网络权重重参数化为 w = g · v / ||v||，解耦权重幅值与方向以改善损失曲面条件数的技术。",
+    "mechanismIntuition": "不依赖批次统计量，因此可直接用于 RNN、强化学习与自回归解码等序列场景。",
+    "prerequisites": [
+      "Gradient Descent",
+      "Regularization"
+    ],
+    "relatedTerms": [
+      "DoRA",
+      "Spectral Normalization",
+      "Layer Normalization"
+    ]
+  },
+  {
+    "id": "layerscale",
+    "term": "LayerScale",
+    "aliases": [
+      "Layer Scale"
+    ],
+    "zhName": "层缩放残差调制",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "在每个残差分支汇入主干前乘上一个初始化得极小（如 1e-5）的可学习通道缩放向量，让超深网络起步时像恒等映射一样稳如泰山。",
+    "roleInAI": "CaiT、DINOv2、ConvNeXt 等深层视觉主干网络稳定收敛的标配小巧技巧。",
+    "analogy": "像给刚起步的新手司机先把辅助转向力度调到 1%，等跑稳了再慢慢放开全功率。",
+    "formalDefinition": "对每个残差块输出按通道乘以极小初值的可学习对角缩放参数 γ，以稳定深层 Transformer 与 CNN 优化的技术。",
+    "mechanismIntuition": "训练初期抑制深层未成熟子块对残差流的剧烈扰动，大幅降低对严格 Warmup 与学习率的敏感度。",
+    "prerequisites": [
+      "Residual Connection",
+      "Vision Transformer"
+    ],
+    "relatedTerms": [
+      "Stochastic Depth",
+      "DINOv2",
+      "ConvNeXt"
+    ]
+  },
+  {
+    "id": "stochastic-depth",
+    "term": "Stochastic Depth",
+    "aliases": [
+      "DropPath"
+    ],
+    "zhName": "随机深度（路径丢弃）",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "Dropout 是随机关掉单个神经元，而随机深度在训练时直接随机把一整层残差块跳过，逼着网络不要死依赖某几层。",
+    "roleInAI": "ViT、Swin Transformer、ConvNeXt 等现代深层视觉模型防止过拟合的核心正则化手段。",
+    "analogy": "像乐队排练时随机让某一排乐手歇一拍，逼着其余声部配合更默契，正式演出全员上阵时稳健无比。",
+    "formalDefinition": "在训练阶段按随层深度递增的概率随机丢弃残差分支（仅保留恒等捷径）、测试时保留全深度网络的结构化正则化方法。",
+    "mechanismIntuition": "可视作隐式集成大量不同深度的子网络，同时还顺带缩短了深层训练时的有效前向反向深度。",
+    "prerequisites": [
+      "Residual Connection",
+      "Dropout",
+      "Regularization"
+    ],
+    "relatedTerms": [
+      "LayerScale",
+      "Vision Transformer",
+      "Swin Transformer"
+    ]
+  },
+  {
+    "id": "mixup",
+    "term": "Mixup",
+    "aliases": [
+      "Mixup Augmentation"
+    ],
+    "zhName": "混合样本数据增强",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "把两张不同类别的图片按比例半透明叠在一起（比如 70% 猫 + 30% 狗），标签也同步混合成“0.7 猫 + 0.3 狗”来训练。",
+    "roleInAI": "提升图像分类泛化能力、压制过度自信校准误差与抗标签噪声的经典数据增强方法。",
+    "analogy": "像把橙汁和苹果汁按 7:3 混匀让品酒师猜比例，练出对过渡地带的细腻判断力，而不是非黑即白乱猜。",
+    "formalDefinition": "通过从 Beta 分布采样的系数 λ 对成对输入样本及其独热标签执行线性凸组合以构造虚拟训练样本的正则化方法。",
+    "mechanismIntuition": "鼓励模型在类别边界之间呈现平滑线性过渡，显著改善模型校准度（ECE）与对抗微扰鲁棒性。",
+    "prerequisites": [
+      "Data Augmentation",
+      "Regularization"
+    ],
+    "relatedTerms": [
+      "CutMix",
+      "Label Smoothing",
+      "Model Calibration"
+    ]
+  },
+  {
+    "id": "cutmix",
+    "term": "CutMix",
+    "aliases": [
+      "CutMix Augmentation"
+    ],
+    "zhName": "裁剪拼接数据增强",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "从图 B 剪下一块矩形贴到图 A 上，标签按两张图所占面积比例混合，既保留局部清晰像素又逼模型关注目标的多个部位。",
+    "roleInAI": "现代图像分类（ImageNet 训练配方）与目标定位中常与 Mixup 成对开启的强力正则化增强。",
+    "analogy": "像把猫脸贴纸贴在狗照片一角，让模型同时看懂画面里 80% 是狗、20% 是猫，不会只盯狗耳朵就草率下结论。",
+    "formalDefinition": "将一幅训练图像的随机矩形区域替换为另一幅图像的对应区域，并按面积占比线性混合标签的数据增强方法。",
+    "mechanismIntuition": "克服了 Cutout 留黑洞浪费像素和 Mixup 全局重影模糊局部纹理的问题，定位与分类双受益。",
+    "prerequisites": [
+      "Mixup",
+      "Data Augmentation"
+    ],
+    "relatedTerms": [
+      "RandAugment",
+      "Label Smoothing",
+      "Overfitting"
+    ]
+  },
+  {
+    "id": "randaugment",
+    "term": "RandAugment",
+    "aliases": [
+      "Random Augmentation"
+    ],
+    "zhName": "随机自动数据增强",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "不再费巨资搜索复杂增强策略，只需定两个数字：每张图随机挑 N 种变换（旋转、剪切、调色等），统一按强度 M 施加。",
+    "roleInAI": "ViT、EfficientNet、ConvNeXt 等视觉预训练与微调中开箱即用的标准化图像增强流水线。",
+    "analogy": "像炒菜不必做一万次实验配秘方，直接定“每次随机放 2 种调料、火候 7 分”就能稳定做出高分菜。",
+    "formalDefinition": "将自动数据增强搜索空间简化为变换次数 N 与统一幅值 M 两个离散超参数、从候选变换池等概率采样的增强算法。",
+    "mechanismIntuition": "彻底消除了 AutoAugment 昂贵的代理强化学习搜索阶段，极易迁移到不同分辨率和数据集规模。",
+    "prerequisites": [
+      "Data Augmentation",
+      "Regularization"
+    ],
+    "relatedTerms": [
+      "CutMix",
+      "Mixup",
+      "EfficientNet"
+    ]
+  },
+  {
+    "id": "l1-regularization",
+    "term": "L1 Regularization",
+    "aliases": [
+      "L1 Penalty",
+      "Sparse Penalty"
+    ],
+    "zhName": "L1 正则化",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "在损失函数里加上所有权重的绝对值之和，逼着不重要的参数干脆直接归零，顺手帮模型做自动特征筛选。",
+    "roleInAI": "稀疏编码、特征选择、Lasso 回归以及 Sparse Autoencoder 诱发稀疏激活的基础惩罚项。",
+    "analogy": "像按件收行李托运费，多带一件小杂物也要交钱，逼你干脆把可有可无的东西全扔掉只留核心。",
+    "formalDefinition": "向目标函数添加参数 L1 范数惩罚 λ∑|w_i|，利用坐标轴尖角几何性质诱发精确零值稀疏解的正则化技术。",
+    "mechanismIntuition": "与平滑把权重压小的 L2 不同，L1 的次梯度恒定朝零推，因此极易产生大量严格为 0 的稀疏系数。",
+    "prerequisites": [
+      "Regularization",
+      "Loss Function"
+    ],
+    "relatedTerms": [
+      "L2 Regularization",
+      "Lasso Regression",
+      "Sparse Autoencoder"
+    ]
+  },
+  {
+    "id": "early-stopping",
+    "term": "Early Stopping",
+    "aliases": [
+      "Validation Early Stopping"
+    ],
+    "zhName": "早停策略",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "边训边盯验证集分数，一旦发现验证集连续几轮不再变好反而开始变差，立刻见好就收停训并回滚到最佳检查点。",
+    "roleInAI": "最简单零开销的防过拟合正则化手段，广泛用于微调、表格树模型与中小规模训练。",
+    "analogy": "像烤牛排不能死等计时器走完，看到火候刚到五分熟就果断离火，再多烤一分钟就老柴了。",
+    "formalDefinition": "在训练过程中监控验证集损失或核心指标，当其在连续若干耐心周期（Patience）内无改善时提前终止训练并恢复最优权重的正则化策略。",
+    "mechanismIntuition": "注意在 Grokking 或长 Cosine 退火场景下，过早触发 Early Stopping 可能会错过后期的泛化相变。",
+    "prerequisites": [
+      "Overfitting",
+      "Generalization"
+    ],
+    "relatedTerms": [
+      "Regularization",
+      "Grokking",
+      "Cross-Validation"
+    ]
+  },
+  {
+    "id": "focal-loss",
+    "term": "Focal Loss",
+    "aliases": [
+      "Focal Cross-Entropy"
+    ],
+    "zhName": "焦点损失函数",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "把已经一眼认出来的大量简单背景样本权重压到接近零，让梯度火力全部集中去啃那些难分辨、稀缺的困难样本。",
+    "roleInAI": "单阶段目标检测（RetinaNet）及各类极度类别不平衡分类任务的标准救星损失函数。",
+    "analogy": "像复习错题本，早就滚瓜烂熟的送分题直接跳过，把 90% 的精力全花在反复做错的压轴难题上。",
+    "formalDefinition": "在标准交叉熵损失前乘以调制因子 (1 - p_t)^γ，按预测置信度动态下调易分类样本损失贡献的加权损失函数。",
+    "mechanismIntuition": "聚焦参数 γ 通常取 2，有效解决了目标检测中“成千上万背景框淹没寥寥几个前景物体”的梯度失衡问题。",
+    "prerequisites": [
+      "Cross-Entropy Loss",
+      "Class Imbalance"
+    ],
+    "relatedTerms": [
+      "Object Detection",
+      "Dice Loss",
+      "Long-Tail Distribution"
+    ]
+  },
+  {
+    "id": "huber-loss",
+    "term": "Huber Loss",
+    "aliases": [
+      "Smooth L1 Loss"
+    ],
+    "zhName": "Huber 鲁棒回归损失",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "误差小时像均方误差（MSE）一样光滑好收敛，误差大时自动切换成绝对误差（MAE）不跟极端离群脏点死磕。",
+    "roleInAI": "目标检测边界框回归、强化学习 DQN 价值更新与含噪回归任务的首选稳健损失函数。",
+    "analogy": "像弹簧减震器：小颠簸时柔和精密微调，突然撞上大坑时限力缓冲，防止整车翻掉。",
+    "formalDefinition": "在残差绝对值小于阈值 δ 时呈二次函数、大于 δ 时呈线性函数的分段连续可微鲁棒回归损失。",
+    "mechanismIntuition": "既避免了 L1 在零点不可导引起的震荡，又消除了 L2 面对离群点时梯度平方级爆炸的问题。",
+    "prerequisites": [
+      "Mean Squared Error",
+      "Mean Absolute Error"
+    ],
+    "relatedTerms": [
+      "Deep Q-Network",
+      "Bounding Box Prediction",
+      "Exploding Gradient"
+    ]
+  },
+  {
+    "id": "dice-loss",
+    "term": "Dice Loss",
+    "aliases": [
+      "Soft Dice Loss"
+    ],
+    "zhName": "Dice 区域重叠损失",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "直接拿预测分割区域和真实目标的重叠比例（1 - Dice 系数）当损失优化，哪怕病灶只占整张医学影像的 1% 也不会被背景淹没。",
+    "roleInAI": "医学影像分割、小目标语义分割与 SAM/U-Net 掩码预测中最常用的区域级损失函数。",
+    "analogy": "像瞄准微小靶心时直接按“圈中靶心的面积占比”算分，而不是按整面墙没打歪的空白面积算分。",
+    "formalDefinition": "基于可微 Soft Dice 相似系数构造的 1 - 2∑(p_i y_i)/(∑p_i + ∑y_i) 区域重叠优化目标。",
+    "mechanismIntuition": "实际训练常采用 Dice Loss + Cross-Entropy/Focal Loss 联合损失，兼顾全局区域重叠与像素边界梯度稳定。",
+    "prerequisites": [
+      "Dice Score",
+      "Semantic Segmentation"
+    ],
+    "relatedTerms": [
+      "Focal Loss",
+      "U-Net",
+      "mIoU"
+    ]
+  },
+  {
+    "id": "triplet-loss",
+    "term": "Triplet Loss",
+    "aliases": [
+      "Triplet Margin Loss"
+    ],
+    "zhName": "三元组度量损失",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "每次拿出“锚点、同类正样本、异类负样本”三个向量，逼着锚点离同类越近越好、离异类至少拉开一段安全间隔。",
+    "roleInAI": "人脸识别（FaceNet）、行人重识别与早期检索嵌入学习的经典度量学习目标。",
+    "analogy": "像排座位时规定：你跟同桌好友的距离，必须比你跟陌生人的距离至少近出两条过道。",
+    "formalDefinition": "对三元组 (a, p, n) 最小化 max(0, d(a,p) - d(a,n) + margin) 以塑造类内紧凑、类间分离嵌入空间的度量损失。",
+    "mechanismIntuition": "训练成败高度依赖难负样本挖掘（Hard Negative Mining），否则随机凑出的三元组大多太简单导致零梯度。",
+    "prerequisites": [
+      "Contrastive Loss",
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "InfoNCE",
+      "ArcFace Loss",
+      "Cosine Similarity"
+    ]
+  },
+  {
+    "id": "arcface-loss",
+    "term": "ArcFace Loss",
+    "aliases": [
+      "Additive Angular Margin Loss"
+    ],
+    "zhName": "加性角度间隔损失",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "把特征和类别中心都投到单位超球面上，给正确类别强行额外加一道角度门槛，逼着同类人脸特征抱成极其紧实的超球面小团。",
+    "roleInAI": "人脸识别、声纹识别与细粒度身份保持（如 InstantID/PuLID）特征提取器的行业标杆损失函数。",
+    "analogy": "像要求射箭选手不仅要中靶区，还必须把箭全扎在缩小了一圈的内环里才算及格。",
+    "formalDefinition": "在归一化超球面 Softmax 分类中向真实类别夹角直接叠加固定角度间隔 cos(θ_y + m) 的判别式度量学习损失。",
+    "mechanismIntuition": "相比三元组损失无需昂贵采样配对，直接随类别数线性扩展就能学出极具区分力的身份嵌入。",
+    "prerequisites": [
+      "Cosine Similarity",
+      "Softmax",
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "Triplet Loss",
+      "InstantID",
+      "PuLID"
+    ]
+  },
+  {
+    "id": "jensen-shannon-divergence",
+    "term": "Jensen-Shannon Divergence",
+    "aliases": [
+      "JS Divergence",
+      "JSD"
+    ],
+    "zhName": "JS 散度",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "KL 散度不对称还可能算到无穷大，JS 散度取两个分布的平均中点分别算 KL 再求平均，得到一个对称、永远落在 0 到 ln2 之间的温和距离。",
+    "roleInAI": "原始 GAN 理论上最小化的分布差异指标，以及分布偏移监控与蒸馏中常用的对称散度。",
+    "analogy": "像两人各走一半去中间广场碰头，把两人走的路程平均一下，谁先谁后算出的距离完全一样。",
+    "formalDefinition": "定义为 JSD(P||Q) = 0.5·KL(P||M) + 0.5·KL(Q||M)（其中 M=(P+Q)/2）的对称且有界的概率分布散度。",
+    "mechanismIntuition": "缺点是当 P 和 Q 完全不重叠时 JSD 恒为常数 log2、梯度瞬间变零，这也是原始 GAN 容易梯度消失的根源。",
+    "prerequisites": [
+      "KL Divergence",
+      "Entropy"
+    ],
+    "relatedTerms": [
+      "Wasserstein Distance",
+      "Generative Adversarial Network",
+      "Maximum Mean Discrepancy"
+    ]
+  },
+  {
+    "id": "maximum-mean-discrepancy",
+    "term": "Maximum Mean Discrepancy",
+    "aliases": [
+      "MMD"
+    ],
+    "zhName": "最大均值差异",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "不费劲去估计两个高维分布的复杂概率密度公式，直接把两批样本投射到高维核空间里比对它们的“平均重心”隔了多远。",
+    "roleInAI": "领域自适应（Domain Adaptation）、生成样本质量评估（KID）与双样本分布检验的经典无参数统计量。",
+    "analogy": "像比对两袋混合水果配比一不一样，不用逐个称重统计密度，直接用多维探针测两袋水果的均值特征差。",
+    "formalDefinition": "在再生核希尔伯特空间（RKHS）中衡量两个概率分布均值嵌入之间距离的非参数核检验统计量。",
+    "mechanismIntuition": "论文里评估图像生成的 KID 指标本质上就是在 Inception 特征空间里计算无偏多项式核 MMD。",
+    "prerequisites": [
+      "Kernel Trick",
+      "Distribution Shift"
+    ],
+    "relatedTerms": [
+      "KID",
+      "Domain Adaptation",
+      "Wasserstein Distance"
+    ]
+  },
+  {
+    "id": "evidence-lower-bound",
+    "term": "Evidence Lower Bound",
+    "aliases": [
+      "ELBO",
+      "Variational Lower Bound"
+    ],
+    "zhName": "证据下界",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "生成模型的真实数据对数似然根本算不出来，于是退而求其次找一个好算的“地板下界”拼命往上托，把真实似然顺带抬高。",
+    "roleInAI": "VAE、扩散模型（DDPM）以及所有变分贝叶斯推理得以端到端可微训练的数学总纲。",
+    "analogy": "像测不到气球最高处，但你可以一直把托着气球的升降台往上推，台子越高气球必然越高。",
+    "formalDefinition": "隐变量概率模型中通过引入变分后验 q(z|x) 构造的对数边际似然 log p(x) 的可计算下界，等于重构期望减去后验与先验的 KL 散度。",
+    "mechanismIntuition": "直观拆成两股拔河力：重构项逼模型把原图还原清楚，KL 项逼潜空间规整贴近高斯先验以便采样生成。",
+    "prerequisites": [
+      "Variational Autoencoder",
+      "KL Divergence",
+      "Bayesian Inference"
+    ],
+    "relatedTerms": [
+      "Reparameterization Trick",
+      "Diffusion Model",
+      "Latent Space"
+    ]
+  },
+  {
+    "id": "reparameterization-trick",
+    "term": "Reparameterization Trick",
+    "aliases": [
+      "Pathwise Gradient Estimator"
+    ],
+    "zhName": "重参数化技巧",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "直接从网络输出的均值方差里随机抽样会切断反向传播梯度；把随机性抽出来变成外部独立标准噪声 ε，再算 z = μ + σ·ε，梯度瞬间畅通无阻。",
+    "roleInAI": "让 VAE、变分推理和连续随机策略（SAC）能用常规反向传播高效训练的巧思。",
+    "analogy": "像把“掷一枚待调校的怪骰子”改写成“掷一枚固定标准骰子，再把点数乘以可调杠杆 σ 加上基准 μ”，杠杆就能顺畅求导。",
+    "formalDefinition": "将依赖可学习参数 θ 的随机采样操作改写为确定性可微变换与无参数外部噪声分布的复合，以实现低方差路径梯度反向传播的技巧。",
+    "mechanismIntuition": "对于离散采样（如 VQ-VAE 查码本或 Gumbel-Softmax）无法直接重参数化，需改用直通估计器（STE）或连续松弛。",
+    "prerequisites": [
+      "Variational Autoencoder",
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Evidence Lower Bound",
+      "Soft Actor-Critic",
+      "VQ-VAE"
+    ]
+  },
+  {
+    "id": "langevin-dynamics",
+    "term": "Langevin Dynamics",
+    "aliases": [
+      "Score-Based Langevin Sampling"
+    ],
+    "zhName": "朗之万动力学采样",
+    "domain": "dl-foundations",
+    "difficulty": "frontier",
+    "briefIntuition": "顺着概率密度爬坡方向（分数函数）一步步走，同时每步故意加一点微小的热扰动随机噪声，让粒子最终恰好按真实数据分布游走采样。",
+    "roleInAI": "早期分数匹配生成模型（Score-Based Generative Models）与能量模型从噪声中还原逼真图像的核心采样机制。",
+    "analogy": "像放一颗带微微抖动的弹珠滚进山谷，既沿着陡坡滚向低谷（高概率区），又不至于死死卡死在唯一谷底而能探索整片谷地。",
+    "formalDefinition": "依据对数概率密度梯度（Score Function）与高斯布朗噪声交替迭代更新粒子位置以逼近目标概率分布的随机微分采样过程。",
+    "mechanismIntuition": "退火朗之万动力学（在不同噪声尺度逐步降温）正是现代扩散模型逆向去噪的直系前身。",
+    "prerequisites": [
+      "Score Matching",
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "Stochastic Differential Equation",
+      "Diffusion Model",
+      "Denoising Process"
+    ]
+  },
+  {
+    "id": "stochastic-differential-equation",
+    "term": "Stochastic Differential Equation",
+    "aliases": [
+      "Score SDE",
+      "Probability Flow ODE"
+    ],
+    "zhName": "随机微分方程（生成建模）",
+    "domain": "dl-foundations",
+    "difficulty": "frontier",
+    "briefIntuition": "把扩散模型离散的一千步加噪与去噪推广到连续时间轴上，用一套带漂移项和随机扩散项的微积分方程统一起来。",
+    "roleInAI": "统一 DDPM、分数匹配模型与确定性常微分采样（Probability Flow ODE / Flow Matching）的连续时间理论框架。",
+    "analogy": "像把一部每秒拍 24 帧的逐格动画升级成一条平滑连续的物理运动方程，想按任意步长快进采样都能直接求解。",
+    "formalDefinition": "包含确定性漂移项与布朗运动随机扩散项的连续时间微分方程，用于描述生成建模中数据分布与先验噪声间的连续双向演化。",
+    "mechanismIntuition": "每条正向加噪 SDE 都对应一条具有完全相同边缘分布的确定性 Probability Flow ODE，让高阶数值求解器几十步就能出高清图。",
+    "prerequisites": [
+      "Diffusion Model",
+      "Score Matching"
+    ],
+    "relatedTerms": [
+      "Flow Matching",
+      "Langevin Dynamics",
+      "Neural ODE"
+    ]
+  },
+  {
+    "id": "neural-ode",
+    "term": "Neural ODE",
+    "aliases": [
+      "Neural Ordinary Differential Equations"
+    ],
+    "zhName": "神经常微分方程",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "不再一层一层堆固定深度的 ResNet，而是直接用神经网络去预测特征随“连续深度时间”的变化率，交给常微分方程求解器自动决定要走几步。",
+    "roleInAI": "启发了连续标准化流、Flow Matching、科学计算 AI（AI4Science）与不规则时间序列建模的经典架构。",
+    "analogy": "像把“踩 100 级离散台阶”变成“按一条连续平滑斜坡滑行”，坡陡的地方自动步子小一点、坡缓的地方一步跨过。",
+    "formalDefinition": "以神经网络参数化隐状态的连续导数 dh/dt = f(h, t, θ)，通过黑盒 ODE 求解器执行前向积分并利用伴随灵敏度法常数显存求梯度的模型。",
+    "mechanismIntuition": "伴随法（Adjoint Method）只需 O(1) 显存即可反向传播，但训练后期轨迹变扭曲会导致求解器步数飙升变慢。",
+    "prerequisites": [
+      "Residual Connection",
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Stochastic Differential Equation",
+      "Flow Matching",
+      "Rectified Flow"
+    ]
+  },
+  {
+    "id": "fisher-information-matrix",
+    "term": "Fisher Information Matrix",
+    "aliases": [
+      "Fisher Information",
+      "Empirical Fisher"
+    ],
+    "zhName": "费雪信息矩阵",
+    "domain": "dl-foundations",
+    "difficulty": "frontier",
+    "briefIntuition": "衡量改动模型的每一个参数时，模型输出的概率分布到底有多敏感——数值大的参数牵一发而动全身，动不得；数值小的可以大胆改或剪掉。",
+    "roleInAI": "自然梯度优化（K-FAC/Shampoo）、持续学习防遗忘（EWC）、模型剪枝与模型合并（Fisher Merging）的核心几何曲率度量。",
+    "analogy": "像给大楼每根柱子测承重敏感度：承重墙稍微挪一毫米整栋楼就晃，隔断墙随便拆改影响不大。",
+    "formalDefinition": "对数似然梯度外积的期望矩阵，局部等价于 KL 散度的二阶海森矩阵，刻画概率流形上的黎曼度量。",
+    "mechanismIntuition": "在大模型中完整矩阵维度为 N×N 存不下，工程上常用对角近似（EWC）或 Kronecker 分解（K-FAC）来高效近似。",
+    "prerequisites": [
+      "KL Divergence",
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "Hessian Matrix",
+      "Elastic Weight Consolidation",
+      "Shampoo Optimizer"
+    ]
+  },
+  {
+    "id": "hessian-matrix",
+    "term": "Hessian Matrix",
+    "aliases": [
+      "Second-Order Curvature"
+    ],
+    "zhName": "海森矩阵",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "损失函数对参数的二阶偏导数矩阵，告诉你脚下这片损失地形到底是平缓宽谷、陡峭窄沟还是鞍点，而不只知道往哪边下坡。",
+    "roleInAI": "分析 Loss Landscape 平坦度、二阶优化器设计以及 GPTQ 等精确权重补偿量化算法的关键数学工具。",
+    "analogy": "像梯度只告诉你前方是下坡，而海森矩阵还告诉你坡度变陡得有多快、前面是不是急转弯峡谷。",
+    "formalDefinition": "标量损失函数关于模型参数向量的全部二阶偏导数构成的对称方阵，其特征值刻画局部损失曲面的主曲率。",
+    "mechanismIntuition": "GPTQ 量化正是利用每层输入近似的逆海森矩阵，把量化一个权重造成的误差精准补偿分配到同层未量化的权重上。",
+    "prerequisites": [
+      "Loss Landscape",
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "Fisher Information Matrix",
+      "Jacobian Matrix",
+      "GPTQ"
+    ]
+  },
+  {
+    "id": "jacobian-matrix",
+    "term": "Jacobian Matrix",
+    "aliases": [
+      "Jacobian-Vector Product",
+      "Vector-Jacobian Product"
+    ],
+    "zhName": "雅可比矩阵",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "把多输入、多输出函数在某一点附近的所有一阶偏导数排成一张大表，完整描述输入动一点点时每个输出会怎么联动。",
+    "roleInAI": "自动微分底层（前向模式 JVP 与反向模式 VJP）以及 MeanFlow/扩散正则化计算的核心线性代数对象。",
+    "analogy": "像一份精密联动表，写明了调大音响高音、低音、平衡三个旋钮时，左右两个喇叭各频段分别变化多少。",
+    "formalDefinition": "向量值函数 f: R^n → R^m 的所有一阶偏导数构成的 m×n 矩阵，是多元函数在局部的最佳线性逼近。",
+    "mechanismIntuition": "深度学习中损失是标量（m=1）而参数数以亿计（n 极大），因此反向自动微分用 VJP 一次就够，远比 JVP 高效。",
+    "prerequisites": [
+      "Automatic Differentiation",
+      "Backpropagation"
+    ],
+    "relatedTerms": [
+      "Hessian Matrix",
+      "MeanFlow",
+      "Computation Graph"
+    ]
+  },
+  {
+    "id": "singular-value-decomposition",
+    "term": "Singular Value Decomposition",
+    "aliases": [
+      "SVD"
+    ],
+    "zhName": "奇异值分解",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "把任意一块大矩阵拆解成按重要性从高到低排好队的一串“主方向和强度”，扔掉尾巴里微弱的小数值就能无痛压缩矩阵。",
+    "roleInAI": "理解 LoRA 低秩微调、PCA 降维、模型压缩、谱归一化以及 Muon 优化器正交化的万能线性代数利器。",
+    "analogy": "像把一幅高清油画拆成“大轮廓草图 + 中等光影 + 细微笔触”按贡献度排序，只留前几层就还原出九成神韵。",
+    "formalDefinition": "将任意实或复矩阵 A 分解为正交矩阵 U、非负对角奇异值矩阵 Σ 与正交矩阵 V^T 乘积（A = UΣV^T）的矩阵分解定理。",
+    "mechanismIntuition": "截断前 r 个最大奇异值即可得到 Frobenius 范数下的最优秩 r 近似（Eckart-Young 定理）。",
+    "prerequisites": [
+      "Principal Component Analysis",
+      "Tensor"
+    ],
+    "relatedTerms": [
+      "Low-Rank Approximation",
+      "LoRA",
+      "Spectral Normalization"
+    ]
+  },
+  {
+    "id": "low-rank-approximation",
+    "term": "Low-Rank Approximation",
+    "aliases": [
+      "Low-Rank Factorization"
+    ],
+    "zhName": "低秩矩阵近似",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "用两块又细又长的小矩阵相乘去逼近一块臃肿的巨大方阵，参数量和计算量瞬间缩小几十倍，还能保留核心信息。",
+    "roleInAI": "LoRA 微调、DeepSeek MLA 键值压缩、GaLore 梯度低秩投影以及模型剪枝压缩共同的数学核心。",
+    "analogy": "像不用把 1000×1000 张像素格逐格手抄，只记下 16 条主笔顺和各自组合权重就能重建整张图案。",
+    "formalDefinition": "使用秩 r 远小于原矩阵维度的两个因子矩阵乘积 U·V^T 近似替代原始高维矩阵 W 的降维与压缩方法。",
+    "mechanismIntuition": "神经网络微调时的权重增量 ΔW 往往具有极低的内在秩（Intrinsic Rank），这正是 LoRA 用不到 1% 参数追平全参微调的秘密。",
+    "prerequisites": [
+      "Singular Value Decomposition",
+      "LoRA"
+    ],
+    "relatedTerms": [
+      "Multi-Head Latent Attention",
+      "DoRA",
+      "Rank Collapse"
+    ]
+  },
+  {
+    "id": "warmup-stable-decay",
+    "term": "Warmup-Stable-Decay",
+    "aliases": [
+      "WSD Schedule",
+      "Trapezoidal LR Schedule"
+    ],
+    "zhName": "预热-恒定-退火学习率调度",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "抛弃必须提前定死总步数的传统余弦衰减，改为“先预热 → 长期保持恒定高学习率 → 随时想停时再快速退火降温”，想续训多少万亿 token 都不用从头重来。",
+    "roleInAI": "MiniCPM、DeepSeek、Qwen 等现代大模型预训练与持续预训练全面取代经典 Cosine Annealing 的主流学习率配方。",
+    "analogy": "像跑马拉松不提前死磕终点线配速，先热身，然后一直匀速巡航，接到随时冲刺指令再在最后几公里降档收尾。",
+    "formalDefinition": "由线性预热期、可任意延长的高学习率恒定平台期与末端快速衰减退火期构成的三阶段学习率调度策略。",
+    "mechanismIntuition": "工程大杀器：在恒定平台期任意检查点都能分叉接上高质量数据做退火实验，彻底解耦了总训练量预算与学习率曲线。",
+    "prerequisites": [
+      "Learning Rate Schedule",
+      "Cosine Annealing",
+      "Learning Rate Warmup"
+    ],
+    "relatedTerms": [
+      "Mid-Training",
+      "Continued Pre-training",
+      "Scaling Laws"
+    ]
+  },
+  {
+    "id": "gradient-noise-scale",
+    "term": "Gradient Noise Scale",
+    "aliases": [
+      "Critical Batch Size"
+    ],
+    "zhName": "梯度噪声尺度与临界批大小",
+    "domain": "dl-foundations",
+    "difficulty": "frontier",
+    "briefIntuition": "衡量小批次随机梯度里的抖动有多大，直接算出一台集群把 Batch Size 放大到多大之前算力加速都是划算的、超过多大就开始白烧电。",
+    "roleInAI": "OpenAI 提出的大规模分布式预训练批大小与计算效率最优配置理论指导。",
+    "analogy": "像工地盖楼：10 个工人比 1 个快 10 倍，但硬塞进 1000 个工人挤在同一间卧室里互相绊脚，再加人也没用了。",
+    "formalDefinition": "定义为单样本梯度方差迹与真实全量梯度平方范数之比（B_noise = tr(Σ)/|G|²），近似决定训练效率拐点的临界批大小（Critical Batch Size）。",
+    "mechanismIntuition": "随着训练推进、损失下降，梯度噪声尺度通常会逐渐变大，因此前沿大模型预训练常采用“批大小逐步递增（Batch Size Warmup）”策略。",
+    "prerequisites": [
+      "Stochastic Gradient Descent",
+      "Effective Batch Size"
+    ],
+    "relatedTerms": [
+      "Scaling Laws",
+      "Data Parallelism",
+      "Compute-Optimal"
+    ]
+  },
+  {
+    "id": "lion-optimizer",
+    "term": "Lion Optimizer",
+    "aliases": [
+      "Evolved Sign Momentum"
+    ],
+    "zhName": "Lion 符号动量优化器",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "通过符号搜索程序进化出来的极简优化器，只存一阶动量、更新时只看动量的正负号（sign），比 AdamW 省一半优化器显存，视觉与扩散训练里常更快。",
+    "roleInAI": "Google 用自动化程序发现的代表性省显存优化器，在 ViT、CLIP 和扩散模型训练中表现亮眼。",
+    "analogy": "像指挥倒车不报精确厘米数，只干脆利落喊“往左一步、往右一步”，省内存且每维步伐完全均匀。",
+    "formalDefinition": "仅维护一阶动量并通过符号函数 sign() 使每个参数按统一幅值更新、配合更小学习率与更大权重衰减的优化算法。",
+    "mechanismIntuition": "通常需把学习率调为 AdamW 的 1/3 到 1/10、权重衰减调大 3–10 倍，且更偏爱较大的 Batch Size。",
+    "prerequisites": [
+      "AdamW",
+      "Momentum"
+    ],
+    "relatedTerms": [
+      "Muon Optimizer",
+      "Adafactor",
+      "Shampoo Optimizer"
+    ]
+  },
+  {
+    "id": "adafactor",
+    "term": "Adafactor",
+    "aliases": [
+      "Factorized Adaptive Optimizer"
+    ],
+    "zhName": "Adafactor 低显存自适应优化器",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "不给矩阵里的每个权重都存一份臃肿的二阶方差状态，而是只存每一行和每一列的均值再用外积近似还原，把优化器显存占用砍到几乎忽略不计。",
+    "roleInAI": "T5、PaLM 等超大规模模型以及显存吃紧场景下替代 AdamW 的经典省内存优化器。",
+    "analogy": "像不用记 1000×1000 张明细表里的百万个数字，只记下 1000 个行平均和 1000 个列平均来近似估算每个格子。",
+    "formalDefinition": "通过非负矩阵行/列均值因子分解近似二阶矩估计、并可省略一阶动量以将优化器状态显存从 O(mn) 降至 O(m+n) 的自适应优化器。",
+    "mechanismIntuition": "大幅省显存的同时在部分大模型上收敛略逊于全状态 AdamW，常与相对步长缩放和更新裁剪联合使用。",
+    "prerequisites": [
+      "AdamW",
+      "Low-Rank Approximation"
+    ],
+    "relatedTerms": [
+      "Lion Optimizer",
+      "Peak Memory",
+      "Mixed Precision Training"
+    ]
+  },
+  {
+    "id": "shampoo-optimizer",
+    "term": "Shampoo Optimizer",
+    "aliases": [
+      "SOAP Optimizer",
+      "Kronecker Preconditioned Optimizer"
+    ],
+    "zhName": "Shampoo / SOAP 二阶预处理优化器",
+    "domain": "dl-foundations",
+    "difficulty": "frontier",
+    "briefIntuition": "利用矩阵行和列的曲率预处理梯度，比只逐元素看方差的 AdamW 更懂参数之间的相关性，能用更少训练步数压出更低损失。",
+    "roleInAI": "与 Muon 并列引领 2025–2026 超越 AdamW 的新一代二阶/矩阵结构优化器浪潮（SOAP 将其与 Adam 结合更稳更易调）。",
+    "analogy": "像爬山时 Adam 只分别调整东西和南北步幅，而 Shampoo 直接顺着斜向山谷的主轴旋转坐标系大步下坡。",
+    "formalDefinition": "对矩阵层维护左右两侧梯度外积统计量并用 Kronecker 积预处理器做近似二阶自然梯度更新的优化算法族；SOAP 在其本征基上运行 Adam。",
+    "mechanismIntuition": "Muon 可视作 Shampoo 的极端轻量化正交特例，而 SOAP 通过降频更新特征基在工程开销与收敛速度间取得极佳平衡。",
+    "prerequisites": [
+      "AdamW",
+      "Hessian Matrix",
+      "Muon Optimizer"
+    ],
+    "relatedTerms": [
+      "Fisher Information Matrix",
+      "Lion Optimizer",
+      "Convergence"
+    ]
+  },
+  {
+    "id": "neural-tangent-kernel",
+    "term": "Neural Tangent Kernel",
+    "aliases": [
+      "NTK"
+    ],
+    "zhName": "神经正切核",
+    "domain": "dl-foundations",
+    "difficulty": "frontier",
+    "briefIntuition": "当神经网络宽到近乎无限大时，它在梯度下降训练时的复杂非线性演化奇迹般退化成了一个固定的线性核机器，从而能用解析数学直接算清楚收敛与频谱偏置。",
+    "roleInAI": "深度网络优化理论的里程碑工具，直接启发了 NeRF 傅里叶位置编码、μP 参数化与 NTK-Aware RoPE 外推。",
+    "analogy": "像把弯曲复杂的地球表面放大到极宽极平的局部，原本难算的球面几何瞬间变成好解的平面几何。",
+    "formalDefinition": "定义为网络输出关于参数梯度内积 Θ(x,x') = ∇_θ f(x)·∇_θ f(x')^T 的核函数，在无限宽懒惰训练极限下于整个训练期保持恒定。",
+    "mechanismIntuition": "解释了为什么标准 MLP 天生先学低频平滑轮廓、很难学高频细节（Spectral Bias），促成了 NeRF 的高频位置编码。",
+    "prerequisites": [
+      "Kernel Trick",
+      "Gradient Descent"
+    ],
+    "relatedTerms": [
+      "Spectral Bias",
+      "Maximal Update Parameterization",
+      "NTK-Aware RoPE"
+    ]
+  },
+  {
+    "id": "spectral-bias",
+    "term": "Spectral Bias",
+    "aliases": [
+      "Frequency Principle"
+    ],
+    "zhName": "神经网络频谱偏置",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "神经网络天生偷懒：训练早期永远先学会平滑粗糙的低频大轮廓，最后才慢吞吞啃下锐利精细的高频纹理和细节。",
+    "roleInAI": "解释为什么过参数化网络不易立刻过拟合噪声，也解释了为什么 NeRF/隐式神经表征必须加傅里叶位置编码。",
+    "analogy": "像画家画肖像，总是先大笔刷涂出脸型明暗大色块，最后才拿细笔勾勒睫毛和发丝。",
+    "formalDefinition": "梯度下降训练的深度神经网络优先拟合目标函数低频分量、对高频分量收敛速率显著更慢的隐式归纳偏置现象。",
+    "mechanismIntuition": "在常规分类里是有益的隐式正则化，但在 3D 坐标拟合（NeRF）里会导致画面糊成一团，必须通过周期函数映射把低维坐标升频。",
+    "prerequisites": [
+      "Inductive Bias",
+      "Neural Tangent Kernel"
+    ],
+    "relatedTerms": [
+      "Neural Radiance Fields",
+      "Positional Encoding",
+      "Generalization"
+    ]
+  },
+  {
+    "id": "rank-collapse",
+    "term": "Rank Collapse",
+    "aliases": [
+      "Representation Collapse",
+      "Dimensional Collapse",
+      "Oversmoothing"
+    ],
+    "zhName": "表征秩坍缩与过平滑",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "堆太多层注意力或图卷积后，原本各有特色的 token 或节点向量越混越像，最后全都挤成同一条直线、丧失表达多样性。",
+    "roleInAI": "理解为什么必须依赖残差连接、MLP、LayerNorm、QK-Norm 以及自监督防坍缩设计的核心病理现象。",
+    "analogy": "像往一盘五彩颜料里反复搅拌一百圈，最后所有鲜艳颜色全混成一团单调的灰泥。",
+    "formalDefinition": "随着网络深度增加或自监督目标退化，特征矩阵的有效秩急剧下降、不同样本或 token 的嵌入趋于相同低维子空间的现象。",
+    "mechanismIntuition": "纯自注意力不含残差和 MLP 时会以双指数速度退化为秩 1 矩阵；自监督对比学习也需靠负样本、动量编码器或方差项防止坍缩。",
+    "prerequisites": [
+      "Self-Attention",
+      "Representation Learning",
+      "Residual Connection"
+    ],
+    "relatedTerms": [
+      "Value Residual Learning",
+      "BYOL",
+      "Graph Neural Network"
+    ]
+  },
+  {
+    "id": "graph-neural-network",
+    "term": "Graph Neural Network",
+    "aliases": [
+      "GNN",
+      "Message Passing Neural Network",
+      "MPNN"
+    ],
+    "zhName": "图神经网络",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "专门处理分子结构、社交网络、交通路网这种不规则“点+边”关系的网络：每个节点每轮都收集邻居递来的消息来更新自己。",
+    "roleInAI": "AI 制药（蛋白质/小分子）、推荐系统、知识图谱推理与物理场模拟的基础骨干架构。",
+    "analogy": "像朋友圈里打听行情，每轮你都汇总直接好友发来的最新动态更新自己的判断，传三轮就能感知三度人脉的趋势。",
+    "formalDefinition": "在非欧几里得图结构数据上通过迭代邻域消息传递（Message Passing）、聚合与节点状态更新学习节点、边与整图表征的神经网络家族。",
+    "mechanismIntuition": "层数太深容易出现 Oversmoothing（全图节点特征糊成一样），因此常见 GNN 通常只有 2–6 层并搭配残差与注意力。",
+    "prerequisites": [
+      "Representation Learning",
+      "Embedding"
+    ],
+    "relatedTerms": [
+      "Graph Attention Network",
+      "Rank Collapse",
+      "Scene Graph"
+    ]
+  },
+  {
+    "id": "graph-attention-network",
+    "term": "Graph Attention Network",
+    "aliases": [
+      "GAT"
+    ],
+    "zhName": "图注意力网络",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "普通图卷积对所有邻居一视同仁求平均，而 GAT 给每条连边动态算注意力权重，让节点优先听取最关键邻居的消息。",
+    "roleInAI": "将 Transformer 注意力思想引入图结构数据的里程碑架构，广泛用于知识图谱、推荐与场景图推理。",
+    "analogy": "像你选餐厅时不按所有好友投票平权算分，而是自动给那位资深美食家朋友的建议分配 80% 权重。",
+    "formalDefinition": "在图邻域消息聚合过程中引入可学习的掩蔽多头自注意力系数、对不同邻居节点自适应加权求和的图神经网络。",
+    "mechanismIntuition": "本质上就是把标准 Transformer 的全连接注意力限制在图的邻接边掩码之上。",
+    "prerequisites": [
+      "Graph Neural Network",
+      "Attention Mechanism"
+    ],
+    "relatedTerms": [
+      "Multi-Head Attention",
+      "Scene Graph",
+      "GraphRAG"
+    ]
+  },
+  {
+    "id": "recurrent-neural-network",
+    "term": "Recurrent Neural Network",
+    "aliases": [
+      "RNN"
+    ],
+    "zhName": "循环神经网络",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "按时间顺序一个词一个词往下读，边读边把读过的信息揉进一个定长“记忆接力棒”（隐藏状态）传给下一步。",
+    "roleInAI": "Transformer 诞生前的序列建模统领者，其恒定推理内存的思想如今在 SSM/Mamba 与线性注意力中重新复兴。",
+    "analogy": "像一个人逐字默读长句，脑海里只靠一个固定大小的印象不断覆盖更新，句子一长就容易把开头忘光。",
+    "formalDefinition": "通过共享权重的循环连接将上一时间步隐藏状态 h_{t-1} 与当前输入 x_t 共同映射到新状态 h_t 的序列神经网络。",
+    "mechanismIntuition": "传统 RNN 无法像 Transformer 那样沿时间步并行训练，且极易受连乘梯度消失困扰，催生了 LSTM 与 GRU。",
+    "prerequisites": [
+      "Backpropagation",
+      "Vanishing Gradient"
+    ],
+    "relatedTerms": [
+      "LSTM",
+      "GRU",
+      "State Space Model"
+    ]
+  },
+  {
+    "id": "lstm",
+    "term": "LSTM",
+    "aliases": [
+      "Long Short-Term Memory"
+    ],
+    "zhName": "长短期记忆网络",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "给普通 RNN 加装了一条贯穿全程的“记忆高速路”和遗忘门、输入门、输出门三道水闸，专门用来把很久以前的关键线索稳稳留到现在。",
+    "roleInAI": "深度学习黄金十年里机器翻译、语音识别、时序预测与强化学习部分可观测建模的绝对主力。",
+    "analogy": "像手里拿块带橡皮擦的小白板（细胞状态）：遗忘门决定擦掉哪些旧账，输入门决定抄进哪些新重点。",
+    "formalDefinition": "引入细胞状态（Cell State）及遗忘、输入、输出三个 Sigmoid 门控机制，通过加法更新缓解沿时间反向传播梯度消失的循环网络。",
+    "mechanismIntuition": "细胞状态的加性通道类似时间维度上的残差连接，使长距离梯度能够平滑回传；现代 xLSTM 等工作仍在探索其复兴。",
+    "prerequisites": [
+      "Recurrent Neural Network",
+      "Vanishing Gradient"
+    ],
+    "relatedTerms": [
+      "GRU",
+      "Residual Connection",
+      "State Space Model"
+    ]
+  },
+  {
+    "id": "gru",
+    "term": "GRU",
+    "aliases": [
+      "Gated Recurrent Unit"
+    ],
+    "zhName": "门控循环单元",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "LSTM 的精简瘦身版：把细胞状态和隐藏状态合二为一，把三个门精简成“更新门”和“重置门”，参数更少、算得更快且效果常常不相上下。",
+    "roleInAI": "轻量级语音、时序预测、机器人状态估计与资源受限端侧序列模型的常用高效循环单元。",
+    "analogy": "像把复杂的多开关仪表盘合并成一个“保留旧信息 vs 写入新信息”的一体联动旋钮，省事又顺手。",
+    "formalDefinition": "合并 LSTM 细胞与隐状态并仅保留重置门（Reset Gate）与更新门（Update Gate）两个门控的轻量化循环神经网络单元。",
+    "mechanismIntuition": "参数量约为同等隐藏维度 LSTM 的 75%，在中小数据集和流式实时信号处理中往往更易收敛。",
+    "prerequisites": [
+      "Recurrent Neural Network",
+      "LSTM"
+    ],
+    "relatedTerms": [
+      "State Space Model",
+      "Gated DeltaNet",
+      "Mamba-2"
+    ]
+  },
+  {
+    "id": "autoencoder",
+    "term": "Autoencoder",
+    "aliases": [
+      "Denoising Autoencoder",
+      "AE"
+    ],
+    "zhName": "自编码器",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "先用编码器把原始数据狠狠压成一小段浓缩摘要，再让解码器仅靠这段摘要把原样复原出来，逼着模型自己提炼出最核心的规律。",
+    "roleInAI": "无监督表征学习、异常检测、去噪以及 VAE / VQ-VAE / MAE / SAE 整个家族的共同源头架构。",
+    "analogy": "像把一本厚书浓缩成一页大纲再请人照着大纲把整本书还原，只有抓住真正精髓的大纲才能还原得八九不离十。",
+    "formalDefinition": "由编码器映射到低维或受约束潜表示、再由解码器最小化输入重构误差的自监督神经网络架构；加噪版本称去噪自编码器。",
+    "mechanismIntuition": "若不加维度瓶颈、稀疏性或加噪约束，自编码器会偷懒学成毫无意义的恒等复制函数。",
+    "prerequisites": [
+      "Bottleneck Layer",
+      "Latent Space",
+      "Self-Supervised Learning"
+    ],
+    "relatedTerms": [
+      "Variational Autoencoder",
+      "Masked Autoencoder",
+      "Sparse Autoencoder"
+    ]
+  },
+  {
+    "id": "masked-autoencoder",
+    "term": "Masked Autoencoder",
+    "aliases": [
+      "MAE (Vision)",
+      "Masked Autoencoders"
+    ],
+    "zhName": "掩码自编码器",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "随机把一张图 75% 的图块全遮黑藏起来，让重型编码器只看剩下的 25% 零星碎片，再由轻量解码器把整张原图像素全脑补回来。",
+    "roleInAI": "何恺明团队提出的视觉自监督预训练里程碑，以极低算力开销让 ViT 摆脱海量标注依赖。",
+    "analogy": "像做缺了四分之三拼图块的填图游戏，只有真正懂物体的结构和语义，才能把遮住的猫身子严丝合缝补出来。",
+    "formalDefinition": "采用高掩码率（约 75%）非对称编解码架构、编码器仅处理可见图像块并由轻量解码器重建被掩蔽像素的视觉自监督预训练方法。",
+    "mechanismIntuition": "相比 BERT 文本 15% 掩码率，图像空间冗余度高得多，必须遮掉 75% 以上才不会让模型靠相邻像素插值偷懒。",
+    "prerequisites": [
+      "Masked Image Modeling",
+      "Vision Transformer",
+      "Autoencoder"
+    ],
+    "relatedTerms": [
+      "DINO",
+      "JEPA",
+      "Self-Supervised Learning"
+    ]
+  },
+  {
+    "id": "simclr",
+    "term": "SimCLR",
+    "aliases": [
+      "Simple Framework for Contrastive Learning"
+    ],
+    "zhName": "SimCLR 视觉对比学习框架",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "把同一张图做两种不同裁剪变色当成“孪生正样本”拉近，把同批次里其他所有图当成“负样本”推远，不用一张人工标签就能练出顶级视觉编码器。",
+    "roleInAI": "确立现代视觉自监督对比学习（强数据增强 + 非线性投影头 + InfoNCE）简洁范式的里程碑工作。",
+    "analogy": "像看同一个人的黑白侧脸照和彩色戴帽照要认出是同一个人，同时和班里其他所有人的照片拉开距离。",
+    "formalDefinition": "通过对同一图像施加随机强数据增强构造正样本对、结合可抛弃 MLP 投影头与大批量 InfoNCE 对比损失学习的自监督框架。",
+    "mechanismIntuition": "强依赖极大的 Batch Size（如 4096）来提供充足负样本，且训练完后要丢掉投影头只保留主干特征用于下游任务。",
+    "prerequisites": [
+      "Contrastive Loss",
+      "InfoNCE",
+      "Self-Supervised Learning"
+    ],
+    "relatedTerms": [
+      "MoCo",
+      "BYOL",
+      "DINO"
+    ]
+  },
+  {
+    "id": "moco",
+    "term": "MoCo",
+    "aliases": [
+      "Momentum Contrast"
+    ],
+    "zhName": "动量对比学习",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "维护一个滚动更新的大容量历史特征队列，并用慢速滑动平均（EMA）的动量编码器生成键向量，不用超大显存大 Batch 也能拥有海量稳定负样本。",
+    "roleInAI": "打破对比学习必须靠超大批量堆显卡限制的经典视觉自监督框架（MoCo v1–v3）。",
+    "analogy": "像开卷字典不断把新词塞进滚动词库，同时让管词库的管理员缓慢平稳升级，避免字典前后标准突变。",
+    "formalDefinition": "将对比学习建模为动态字典查找，利用队列解耦字典大小与批大小并以动量更新键编码器保持特征一致性的自监督方法。",
+    "mechanismIntuition": "动量编码器（EMA）防止键表征随梯度剧烈跳动，这一设计随后深刻影响了 BYOL、DINO 和 JEPA 整个自蒸馏家族。",
+    "prerequisites": [
+      "Contrastive Loss",
+      "Exponential Moving Average",
+      "Self-Supervised Learning"
+    ],
+    "relatedTerms": [
+      "SimCLR",
+      "BYOL",
+      "DINO"
+    ]
+  },
+  {
+    "id": "byol",
+    "term": "BYOL",
+    "aliases": [
+      "Bootstrap Your Own Latent"
+    ],
+    "zhName": "自举潜表征自监督学习",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "彻底抛弃对比学习里的“负样本”，只靠在线网络去预测慢速 EMA 目标网络对同一张图另一视角的输出，居然神奇地没有坍缩成常数。",
+    "roleInAI": "开启“无负样本自蒸馏”视觉自监督新纪元的代表作，直接启发了 DINO 与 I-JEPA/V-JEPA。",
+    "analogy": "像徒弟看着稍滞后一步、更沉稳的“昨天版自己”不断对齐提升，不用拿别人当反面教材也能持续精进。",
+    "formalDefinition": "由在线网络（含额外 Predictor 头）预测停止梯度的动量目标网络表征、无需负样本对即可避免表征坍缩的自监督学习框架。",
+    "mechanismIntuition": "额外 Predictor 与 Stop-Gradient 形成的不对称结构，是防止两个分支合谋输出全零常数的关键防坍缩机制。",
+    "prerequisites": [
+      "Exponential Moving Average",
+      "Self-Supervised Learning",
+      "Rank Collapse"
+    ],
+    "relatedTerms": [
+      "DINO",
+      "MoCo",
+      "JEPA"
+    ]
+  },
+  {
+    "id": "dino",
+    "term": "DINO",
+    "aliases": [
+      "Self-Distillation with No Labels"
+    ],
+    "zhName": "DINO 无标签自蒸馏视觉框架",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "用学生 ViT 看局部小图去匹配动量老师 ViT 看全局大图的输出分布，竟在完全没看过任何分割标注的情况下自己学会了精准抠出物体轮廓。",
+    "roleInAI": "奠定 DINOv2 等通用视觉基础编码器路线的里程碑自监督方法，揭示了 ViT 自监督涌现语义分割的惊人特性。",
+    "analogy": "像学生只看猫耳朵特写就得猜出老师看完整张猫照时的全局理解，久而久之彻底悟透了物体部件与整体的对应关系。",
+    "formalDefinition": "采用多裁剪（局部到全局）视角与中心化锐化（Centering & Sharpening）防坍缩的跨视图动量自蒸馏视觉预训练框架。",
+    "mechanismIntuition": "Centering 防止单个维度霸屏、Sharpening 防止输出趋向均匀分布，两股力量互相制衡精准稳住无负样本蒸馏。",
+    "prerequisites": [
+      "Vision Transformer",
+      "BYOL",
+      "Knowledge Distillation"
+    ],
+    "relatedTerms": [
+      "DINOv2",
+      "Masked Autoencoder",
+      "JEPA"
+    ]
+  },
+  {
+    "id": "meta-learning",
+    "term": "Meta-Learning",
+    "aliases": [
+      "Learning to Learn",
+      "MAML"
+    ],
+    "zhName": "元学习（学会如何学习）",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "不再只练会某一个具体任务，而是在成百上千个小任务上反复模拟“只看几条样本就快速适应”，练出一套能秒上手陌生新任务的初始权重（如 MAML）。",
+    "roleInAI": "小样本学习、快速个性化适应以及理解 LLM 上下文学习（In-Context Learning）与测试时训练（TTT）的理论基石。",
+    "analogy": "像不是死背某一套固定体操，而是专门练核心协调性，拿到任何全新运动项目练三分钟就能像模像样。",
+    "formalDefinition": "通过跨任务双层优化（内循环快速适应单个任务、外循环优化跨任务元参数或学习规则）赋予模型少样本快速适应能力的范式。",
+    "mechanismIntuition": "经典代表 MAML（模型无关元学习）寻找对所有任务梯度都极为敏感的“枢纽初始点”，走 1–5 步梯度下降就能切换任务。",
+    "prerequisites": [
+      "Transfer Learning",
+      "Few-Shot"
+    ],
+    "relatedTerms": [
+      "In-Context Learning",
+      "Test-Time Training",
+      "Continual Learning"
+    ]
+  },
+  {
+    "id": "continual-learning",
+    "term": "Continual Learning",
+    "aliases": [
+      "Lifelong Learning",
+      "Elastic Weight Consolidation",
+      "EWC"
+    ],
+    "zhName": "持续学习（终身学习）",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "让已经上线的 AI 能够源源不断吸收新知识、学会新技能，同时死守住以前学过的老本领不发生灾难性遗忘。",
+    "roleInAI": "解决大模型知识截止过时、垂直场景在线进化与具身机器人终身适应的核心研究方向。",
+    "analogy": "像人学会开手动挡汽车后又学骑摩托，既掌握了新本领，也不会转头把怎么开车全忘干净。",
+    "formalDefinition": "模型在非平稳数据流或顺序到达的多任务序列上持续更新知识、同时平衡可塑性（学新）与稳定性（保旧）的学习范式。",
+    "mechanismIntuition": "三大经典流派：正则化约束重要旧权重（如基于费雪信息的 EWC）、经验回放混入旧样本（Replay）、以及动态扩展参数模块。",
+    "prerequisites": [
+      "Catastrophic Forgetting",
+      "Fine-Tuning"
+    ],
+    "relatedTerms": [
+      "Fisher Information Matrix",
+      "Continued Pre-training",
+      "Meta-Learning"
+    ]
+  },
+  {
+    "id": "active-learning",
+    "term": "Active Learning",
+    "aliases": [
+      "Uncertainty Sampling"
+    ],
+    "zhName": "主动学习",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "标注预算有限时别盲目随机挑样本让人标，让模型自己挑出它“最拿不准、最容易猜错”的那一小批关键样本请专家标注，花小钱办大事。",
+    "roleInAI": "医疗影像、自动驾驶长尾 Corner Case 挖掘与高质量指令/偏好数据筛选中极大压缩人工标注成本的利器。",
+    "analogy": "像学生做完模拟卷后不把 100 道题全拿去问老师，只圈出最犹豫的 5 道边界难题请老师点拨。",
+    "formalDefinition": "由模型基于预测不确定性、信息熵或委员会分歧度主动从未标注池中挑选信息量最大样本交由人类标注的迭代学习范式。",
+    "mechanismIntuition": "常见坑：单纯挑高熵样本可能专挑到模糊垃圾脏图，工业界常结合多样性聚类避免扎堆挑重复样本。",
+    "prerequisites": [
+      "Entropy",
+      "Human-in-the-Loop"
+    ],
+    "relatedTerms": [
+      "Semi-Supervised Learning",
+      "Data Mixture",
+      "Sample Efficiency"
+    ]
+  },
+  {
+    "id": "semi-supervised-learning",
+    "term": "Semi-Supervised Learning",
+    "aliases": [
+      "Pseudo-Labeling",
+      "Self-Training"
+    ],
+    "zhName": "半监督学习与伪标签",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "手头只有少量精标数据和海量无标数据时，先用精标数据训个初版老师模型，给海量无标数据打上高置信度“伪标签”，再合起来反哺训练。",
+    "roleInAI": "语音识别、视觉分类与大模型合成数据自举（Self-Training）中撬动海量无标注语料的标准策略。",
+    "analogy": "像老师先精批 50 份范文带出几个尖子生，再让尖子生把剩下 5000 份里最有把握的题标好答案一起复盘。",
+    "formalDefinition": "联合利用少量有标签样本与大量无标签样本（常通过高置信度伪标签或一致性正则化）提升模型泛化性能的学习范式。",
+    "mechanismIntuition": "关键是设置高置信度阈值与强弱增强一致性（如 FixMatch），严防老师把自己的系统性错判当成真标签放大（Confirmation Bias）。",
+    "prerequisites": [
+      "Self-Supervised Learning",
+      "Generalization"
+    ],
+    "relatedTerms": [
+      "Active Learning",
+      "Weak Supervision",
+      "Synthetic Data"
+    ]
+  },
+  {
+    "id": "weak-supervision",
+    "term": "Weak Supervision",
+    "aliases": [
+      "Distant Supervision",
+      "Noisy Labels"
+    ],
+    "zhName": "弱监督学习",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "人工逐条精标太贵太慢时，改用粗糙的网页图注、启发式规则、关键词匹配或图像级粗标签批量低成本造出海量带噪监督信号来训练。",
+    "roleInAI": "CLIP 依靠互联网 4 亿图文对崛起、目标检测弱监督定位与企业级数据编程（Snorkel）的核心思路。",
+    "analogy": "像学认鸟不一定非要生物学家给每根羽毛画框标注，光看网友相册里随手写的“公园拍到翠鸟”配图也能看多识广。",
+    "formalDefinition": "利用不完整、粗粒度（如仅有图级标签无像素框）或含噪启发式来源的监督信号进行模型训练的范式。",
+    "mechanismIntuition": "大规模弱监督往往靠“数量压倒单条噪声”取胜，但需注意对抗标签噪声（如 Label Smoothing 或噪声过滤）。",
+    "prerequisites": [
+      "Semi-Supervised Learning",
+      "Data Augmentation"
+    ],
+    "relatedTerms": [
+      "CLIP",
+      "Label Smoothing",
+      "Synthetic Data"
+    ]
+  },
+  {
+    "id": "multi-task-learning",
+    "term": "Multi-Task Learning",
+    "aliases": [
+      "MTL"
+    ],
+    "zhName": "多任务学习",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "让同一个神经网络同时学好几件相关任务（比如既做检测又做分割还估深度），共享底层特征举一反三、互相充当正则化。",
+    "roleInAI": "自动驾驶感知大一统模型、通用大模型指令微调与多模态统一理解生成的基础训练范式。",
+    "analogy": "像同时练羽毛球和网球，脚步移动和手眼协调的底层肌肉记忆可以互通互助，省时又扎实。",
+    "formalDefinition": "在共享部分或全部表征参数的统一模型上联合优化多个相关任务的损失函数以提升整体泛化与数据效率的范式。",
+    "mechanismIntuition": "最大工程痛点是“任务梯度打架”（Negative Transfer），需要通过损失权重平衡、PCGrad 梯度投影或 MoE 专家分流缓解。",
+    "prerequisites": [
+      "Transfer Learning",
+      "Representation Learning"
+    ],
+    "relatedTerms": [
+      "Mixture of Experts",
+      "Data Mixture",
+      "Instruction Tuning"
+    ]
+  },
+  {
+    "id": "federated-learning",
+    "term": "Federated Learning",
+    "aliases": [
+      "FedAvg",
+      "Decentralized Training"
+    ],
+    "zhName": "联邦学习",
+    "domain": "dl-foundations",
+    "difficulty": "beginner",
+    "briefIntuition": "原始隐私数据死守在各自手机或医院本地绝不外传，每家只在本地算完模型梯度更新后加密上传汇总，大家齐心协力共训一个强模型。",
+    "roleInAI": "输入法联想、跨医院医疗 AI 与金融风控等强隐私合规场景下的分布式协同训练范式。",
+    "analogy": "像多家医院不把病人病历寄给总院，只把各自总结出的“看病经验增量”交上去汇总出新版诊疗指南。",
+    "formalDefinition": "各参与方在本地私有数据上执行梯度更新、仅向中心服务器上传参数更新（如 FedAvg 加权平均）以实现数据不出域的协同训练框架。",
+    "mechanismIntuition": "最大挑战在于各客户端数据高度非独立同分布（Non-IID）导致的模型漂移，以及需结合差分隐私防止从梯度反推原始数据。",
+    "prerequisites": [
+      "Gradient Descent",
+      "Data Parallelism"
+    ],
+    "relatedTerms": [
+      "Differential Privacy",
+      "Distribution Shift",
+      "Membership Inference Attack"
+    ]
+  },
+  {
+    "id": "differential-privacy",
+    "term": "Differential Privacy",
+    "aliases": [
+      "DP-SGD"
+    ],
+    "zhName": "差分隐私",
+    "domain": "dl-foundations",
+    "difficulty": "intermediate",
+    "briefIntuition": "给单条样本的梯度先裁掉上限再精准撒上一把受控随机噪声，从数学上保证哪怕看穿整个模型输出，也几乎无法分辨某一条具体隐私记录在不在训练集里。",
+    "roleInAI": "抵御成员推理攻击、保护医疗/用户对话数据不被动背诵泄露的黄金数学隐私标准。",
+    "analogy": "像做敏感问卷调查时让每人先暗中抛硬币决定如实答还是随机填，宏观统计依然准确，但谁也查不出具体某人的真实答案。",
+    "formalDefinition": "以隐私预算 (ε, δ) 严格量化单条记录增删对算法输出分布最大影响的数学框架，深度学习中常以裁剪加噪的 DP-SGD 实现。",
+    "mechanismIntuition": "存在经典的“隐私-精度折中”：ε 越小隐私越铁桶，但注入噪声越大、模型收敛精度与训练效率通常越受损。",
+    "prerequisites": [
+      "Gradient Clipping",
+      "Stochastic Gradient Descent"
+    ],
+    "relatedTerms": [
+      "Federated Learning",
+      "Membership Inference Attack",
+      "Machine Unlearning"
+    ]
   }
 ]
