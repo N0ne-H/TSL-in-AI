@@ -1,4 +1,5 @@
 import React from 'react';
+import { MathGlyphFlowBackground } from './MathGlyphFlowBackground';
 
 export interface SitePromptToastProps {
   termCount: number;
@@ -19,52 +20,57 @@ export const SitePromptToast: React.FC<SitePromptToastProps> = ({
 }) => {
   return (
     <div
-      className="w-[320px] max-w-[calc(100vw-24px)] rounded-xl border border-indigo-200 bg-white/98 p-3.5 text-left text-slate-900 shadow-xl backdrop-blur-sm"
+      className="relative overflow-hidden w-[340px] max-w-[calc(100vw-24px)] rounded-2xl border border-slate-900/[0.09] bg-[#fbfcfe]/96 text-left text-slate-900 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14),0_2px_6px_rgba(15,23,42,0.04)] backdrop-blur-md"
       role="status"
       aria-live="polite"
     >
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="text-xs font-semibold text-indigo-700">TSL-in-AI · 智能检测</p>
-          <p className="mt-1 text-[13px] leading-snug text-slate-800">
-            检测到本页包含 <span className="font-semibold text-indigo-700">{termCount}</span> 个 AI 术语
-          </p>
-          {hostname && (
-            <p className="mt-0.5 truncate text-[11px] text-slate-500">{hostname}</p>
-          )}
-        </div>
-        <button
-          type="button"
-          onClick={onDismiss}
-          className="rounded-md px-1.5 py-0.5 text-sm text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
-          aria-label="忽略提示"
-        >
-          ×
-        </button>
-      </div>
+      <MathGlyphFlowBackground variant="card" />
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <button
-          type="button"
-          onClick={onEnableOnce}
-          className="rounded-lg bg-indigo-600 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-indigo-700 cursor-pointer"
-        >
-          仅本次开启
-        </button>
-        <button
-          type="button"
-          onClick={onTrustSite}
-          className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-medium text-indigo-700 transition hover:bg-indigo-100 cursor-pointer"
-        >
-          信任此站
-        </button>
-        <button
-          type="button"
-          onClick={onNeverAsk}
-          className="ml-auto rounded-lg px-2 py-1 text-[11px] text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
-        >
-          不再提示
-        </button>
+      <div className="relative z-10 p-4">
+        <div className="flex items-start justify-between gap-2.5">
+          <div className="min-w-0">
+            <p className="text-[14px] font-medium leading-snug text-slate-900">
+              本页检测到{' '}
+              <span className="font-semibold tabular-nums text-[#2f5bea]">{termCount}</span>{' '}
+              个 AI 术语
+            </p>
+            {hostname && (
+              <p className="mt-0.5 truncate text-[13px] text-[#526071]">{hostname}</p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onDismiss}
+            className="shrink-0 rounded-lg px-1.5 py-0.5 text-[16px] leading-none text-slate-400 transition-[background-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-slate-900/[0.06] hover:text-slate-800 cursor-pointer"
+            aria-label="忽略提示"
+          >
+            ×
+          </button>
+        </div>
+
+        <div className="mt-3.5 flex flex-wrap items-center gap-3 text-[13px]">
+          <button
+            type="button"
+            onClick={onEnableOnce}
+            className="rounded-lg bg-[#2f5bea] px-3 py-1.5 font-medium text-white transition-[background-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-[#2348c7] active:scale-[0.98] cursor-pointer"
+          >
+            仅本次开启
+          </button>
+          <button
+            type="button"
+            onClick={onTrustSite}
+            className="font-medium text-slate-700 transition-colors duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:text-[#2f5bea] cursor-pointer"
+          >
+            信任此站
+          </button>
+          <button
+            type="button"
+            onClick={onNeverAsk}
+            className="ml-auto text-[#526071] transition-colors duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:text-slate-900 cursor-pointer"
+          >
+            不再提示
+          </button>
+        </div>
       </div>
     </div>
   );

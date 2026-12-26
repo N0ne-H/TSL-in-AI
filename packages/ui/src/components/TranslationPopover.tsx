@@ -1,5 +1,6 @@
 import React from 'react';
 import type { TermEntry } from '@tsl-in-ai/core';
+import { MathGlyphFlowBackground } from './MathGlyphFlowBackground';
 
 export interface TranslationPopoverProps {
   sourceText: string;
@@ -38,119 +39,117 @@ export const TranslationPopover: React.FC<TranslationPopoverProps> = ({
 
   return (
     <div
-      className="w-[420px] max-w-[94vw] max-h-[calc(100vh-24px)] overflow-y-auto rounded-xl border border-slate-200 bg-white/98 p-4 text-left text-slate-900 shadow-xl backdrop-blur-sm"
+      className="relative overflow-hidden w-[420px] max-w-[min(420px,calc(100vw-16px))] max-h-[calc(100vh-24px)] rounded-2xl border border-slate-900/[0.09] bg-[#fbfcfe]/96 text-left text-slate-900 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14),0_2px_6px_rgba(15,23,42,0.04)] backdrop-blur-md"
       role="dialog"
       aria-label="术语校准精译"
     >
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          {offlineInstant ? (
-            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-              离线词库秒解
-            </span>
-          ) : (
-            <span className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
-              AI 术语校准精译
-            </span>
-          )}
-          {isBusy && !error && (
-            <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-medium text-indigo-600">
-              生成中…
-            </span>
-          )}
-        </div>
-        <div className="flex items-center gap-1.5">
-          {offlineInstant && onForceAiTranslate && (
-            <button
-              type="button"
-              onClick={onForceAiTranslate}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer"
-            >
-              仍由 AI 精译
-            </button>
-          )}
-          {onClose && (
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-md px-1.5 py-0.5 text-sm text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
-              aria-label="关闭"
-            >
-              ×
-            </button>
-          )}
-        </div>
-      </div>
+      <MathGlyphFlowBackground variant="card" />
 
-      <p className="mt-2 line-clamp-2 rounded bg-slate-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-slate-500">
-        {sourceText}
-      </p>
-
-      <div className="mt-3 text-[13px] leading-relaxed text-slate-800">
-        {error ? (
-          <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 space-y-2">
-            <p>{error}</p>
-            {(onOpenOptions || onRetry) && (
-              <div className="flex flex-wrap gap-1.5">
-                {canOpenOptions && onOpenOptions && (
-                  <button
-                    type="button"
-                    onClick={onOpenOptions}
-                    className="rounded-md bg-rose-600 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-rose-700 cursor-pointer"
-                  >
-                    前往设置
-                  </button>
-                )}
-                {onRetry && (
-                  <button
-                    type="button"
-                    onClick={onRetry}
-                    className="rounded-md border border-rose-300 bg-white px-2.5 py-1 text-[11px] font-medium text-rose-700 transition hover:bg-rose-100 cursor-pointer"
-                  >
-                    重试
-                  </button>
-                )}
-              </div>
+      <div className="relative z-10 max-h-[calc(100vh-26px)] overflow-y-auto p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-baseline gap-2">
+            <h3 className="truncate text-[16px] font-semibold tracking-[-0.015em] text-slate-950">
+              {offlineInstant ? '离线词库秒解' : '术语校准精译'}
+            </h3>
+            {isBusy && !error && (
+              <span className="shrink-0 text-[13px] font-medium text-[#2f5bea]">
+                生成中…
+              </span>
             )}
           </div>
-        ) : translation ? (
-          <p className="whitespace-pre-wrap">
-            {translation}
-            {isBusy && (
-              <span className="ml-1 inline-block h-3.5 w-1.5 animate-pulse bg-indigo-500 align-middle" />
+          <div className="flex shrink-0 items-center gap-1">
+            {offlineInstant && onForceAiTranslate && (
+              <button
+                type="button"
+                onClick={onForceAiTranslate}
+                className="rounded-lg border border-slate-900/[0.09] bg-white/80 px-2.5 py-1 text-[13px] font-medium text-slate-700 transition-[background-color,border-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:border-[#2f5bea]/35 hover:bg-white hover:text-[#2f5bea] cursor-pointer"
+              >
+                仍由 AI 精译
+              </button>
             )}
-          </p>
-        ) : loading ? (
-          <p className="text-slate-500">正在结合 AI 术语表翻译…</p>
-        ) : null}
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg px-1.5 py-0.5 text-[16px] leading-none text-slate-400 transition-[background-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-slate-900/[0.06] hover:text-slate-800 cursor-pointer"
+                aria-label="关闭"
+              >
+                ×
+              </button>
+            )}
+          </div>
+        </div>
 
-        {!error && !isBusy && notes && (
-          <p className="mt-2 rounded border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900">
-            {notes}
-          </p>
+        <blockquote className="mt-3 line-clamp-3 break-words border-l-2 border-slate-300/90 pl-3 text-[13px] leading-[1.55] text-[#526071]">
+          {sourceText}
+        </blockquote>
+
+        <div className="mt-3.5 text-[14px] leading-[1.7] text-slate-800">
+          {error ? (
+            <div className="border-l-2 border-rose-400 pl-3 py-0.5 text-[14px] text-rose-700 space-y-2">
+              <p className="break-words">{error}</p>
+              {(onOpenOptions || onRetry) && (
+                <div className="flex flex-wrap items-center gap-3 text-[13px]">
+                  {canOpenOptions && onOpenOptions && (
+                    <button
+                      type="button"
+                      onClick={onOpenOptions}
+                      className="rounded-lg bg-[#2f5bea] px-3 py-1 font-medium text-white transition-[background-color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-[#2348c7] cursor-pointer"
+                    >
+                      前往设置
+                    </button>
+                  )}
+                  {onRetry && (
+                    <button
+                      type="button"
+                      onClick={onRetry}
+                      className="font-medium text-rose-700 underline underline-offset-2 transition-colors duration-[160ms] hover:text-rose-900 cursor-pointer"
+                    >
+                      重试
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          ) : translation ? (
+            <p className="whitespace-pre-wrap break-words">
+              {translation}
+              {isBusy && (
+                <span className="ml-1 inline-block h-4 w-1 animate-pulse rounded-sm bg-[#2f5bea] align-middle motion-reduce:animate-none" />
+              )}
+            </p>
+          ) : loading ? (
+            <p className="text-[#526071]">正在结合 AI 术语表翻译…</p>
+          ) : null}
+
+          {!error && !isBusy && notes && (
+            <p className="mt-3 break-words border-l-2 border-amber-400/80 pl-3 text-[13px] leading-[1.6] text-amber-900">
+              {notes}
+            </p>
+          )}
+        </div>
+
+        {/* Matched local glossary terms rendered immediately regardless of LLM state */}
+        {matchedTerms.length > 0 && (
+          <div className="mt-4 border-t border-slate-900/[0.07] pt-3">
+            <p className="text-[13px] font-medium text-[#526071]">
+              关联术语（点击查看卡片）
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {matchedTerms.map((term) => (
+                <button
+                  key={term.id}
+                  type="button"
+                  onClick={() => onSelectTerm?.(term)}
+                  className="max-w-full truncate rounded-full border border-[#2f5bea]/20 bg-[#2f5bea]/[0.05] px-2.5 py-0.5 text-[13px] font-medium text-[#2f5bea] transition-[background-color,border-color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:border-[#2f5bea]/40 hover:bg-[#2f5bea]/[0.11] cursor-pointer"
+                >
+                  {term.term} · {term.zhName}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
       </div>
-
-      {/* Render matched local glossary terms immediately regardless of LLM state */}
-      {matchedTerms.length > 0 && (
-        <div className="mt-3 border-t border-slate-100 pt-2.5">
-          <p className="text-[11px] font-medium text-slate-500">
-            关联术语（点击立即查看卡片）
-          </p>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {matchedTerms.map((term) => (
-              <button
-                key={term.id}
-                type="button"
-                onClick={() => onSelectTerm?.(term)}
-                className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-medium text-indigo-800 transition hover:bg-indigo-100 cursor-pointer"
-              >
-                {term.term} · {term.zhName}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 };

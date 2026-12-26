@@ -342,29 +342,37 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
     <div className="space-y-2">
       {showModeBar && (
         <div className="flex items-center justify-between gap-2 px-0.5">
-          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/90 p-0.5">
+          <div
+            role="tablist"
+            aria-label="查询模式"
+            className="inline-flex rounded-xl border border-slate-900/[0.08] bg-white/80 p-0.5 backdrop-blur-sm"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={mode === 'term'}
               onClick={() => handleSwitchMode('term')}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none cursor-pointer ${
                 mode === 'term'
-                  ? 'bg-white text-indigo-700 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#2f5bea] text-white shadow-sm'
+                  : 'text-[#526071] hover:text-slate-950'
               }`}
             >
-              <Sparkles className="h-3 w-3" />
+              <Sparkles className="h-3.5 w-3.5" />
               查作术语
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={mode === 'translate'}
               onClick={() => handleSwitchMode('translate')}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none cursor-pointer ${
                 mode === 'translate'
-                  ? 'bg-white text-indigo-700 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#2f5bea] text-white shadow-sm'
+                  : 'text-[#526071] hover:text-slate-950'
               }`}
             >
-              <Languages className="h-3 w-3" />
+              <Languages className="h-3.5 w-3.5" />
               整句精译
             </button>
           </div>
@@ -372,10 +380,10 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[13px] font-medium text-[#526071] transition-[background-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-slate-900/[0.05] hover:text-slate-950 cursor-pointer"
             title="复制当前结果"
           >
-            {copied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+            {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? '已复制' : '复制'}
           </button>
         </div>
@@ -428,15 +436,19 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
       )}
 
       {state.kind === 'error' && (
-        <div className="w-[380px] max-w-full rounded-xl border border-rose-200 bg-white p-4 text-left shadow-sm">
-          <p className="text-xs font-semibold text-rose-700">无法完成解析</p>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-700">{state.message}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
+        <div className="w-[388px] max-w-[min(388px,calc(100vw-16px))] rounded-2xl border border-slate-900/[0.09] bg-[#fbfcfe]/96 p-5 text-left shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14)] backdrop-blur-md">
+          <p className="text-[16px] font-semibold tracking-[-0.015em] text-slate-950">
+            无法完成解析
+          </p>
+          <p className="mt-2 border-l-2 border-rose-400 pl-3 text-[14px] leading-[1.6] text-rose-700 break-words">
+            {state.message}
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-[13px]">
             {state.canOpenOptions && onOpenSettings && (
               <button
                 type="button"
                 onClick={onOpenSettings}
-                className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-700 cursor-pointer"
+                className="rounded-lg bg-[#2f5bea] px-3 py-1.5 font-medium text-white transition-[background-color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-[#2348c7] cursor-pointer"
               >
                 前往设置检查模型
               </button>
@@ -448,7 +460,7 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
                   ? void runTermLookup(classified.cleaned)
                   : void runTranslation(classified.cleaned)
               }
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 cursor-pointer"
+              className="font-medium text-slate-700 underline underline-offset-2 transition-colors duration-[160ms] hover:text-slate-950 cursor-pointer"
             >
               重试
             </button>

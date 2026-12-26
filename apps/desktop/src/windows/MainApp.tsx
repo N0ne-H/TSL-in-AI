@@ -12,20 +12,17 @@ import {
   type TermDomain,
   type TermEntry,
 } from '@tsl-in-ai/core';
+import { MathGlyphFlowBackground } from '@tsl-in-ai/ui';
 import {
   AlertCircle,
-  BookOpen,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Crop,
   Loader2,
   RefreshCw,
   RotateCcw,
   Save,
   Search,
-  Settings,
-  Sparkles,
   Trash2,
   Zap,
 } from 'lucide-react';
@@ -301,720 +298,800 @@ export const MainApp: React.FC = () => {
   const cachedCount = Object.keys(cachedTerms).length;
 
   return (
-    <div className="flex h-screen w-screen flex-col bg-slate-50 text-slate-900">
-      {/* Header */}
-      <header className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-3">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-800 text-sm font-bold text-white shadow-sm">
-            AI
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-sm font-bold text-slate-900">TSL-in-AI 桌面版</h1>
-              <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
-                内置 {GLOSSARY_STATS.total} 词
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500">
-              划词即查 · {settings.lookupShortcut} 强制查词 · {settings.snipShortcut} 截图识别 · 适配 Chrome 原生 PDF
-            </p>
-          </div>
-        </div>
+    <div className="relative h-screen w-screen overflow-hidden bg-[#f7f8fb] text-slate-900">
+      <MathGlyphFlowBackground variant="workspace" className="fixed inset-0 z-0 h-full w-full" />
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void handleToggleAutoSelection()}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
-              settings.autoSelectionEnabled
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                : 'border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
-            title="开启或暂停全局划词自动出浮标"
-          >
-            <span
-              className={`h-2 w-2 rounded-full ${
-                settings.autoSelectionEnabled ? 'bg-emerald-500' : 'bg-slate-400'
-              }`}
-            />
-            {settings.autoSelectionEnabled ? '划词已开启' : '划词已暂停'}
-          </button>
+      <div className="relative z-10 flex h-full w-full flex-col">
+        {/* Single compact one-line header */}
+        <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-slate-900/[0.08] bg-white/80 px-5 backdrop-blur-md">
+          <div className="flex min-w-0 items-center gap-6">
+            <h1 className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[17px] font-bold tracking-[-0.025em] text-slate-950">
+              <span
+                aria-hidden="true"
+                className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#2f5bea] via-[#0891b2] to-[#d97706]"
+              />
+              TSL-in-AI
+            </h1>
 
-          <button
-            type="button"
-            onClick={() => void handleTriggerSnip()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-700 cursor-pointer"
-          >
-            <Crop className="h-3.5 w-3.5" />
-            截图查词
-          </button>
-        </div>
-      </header>
-
-      {/* Navigation Tabs */}
-      <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-5">
-        <nav className="flex items-center gap-1">
-          {[
-            { id: 'workbench' as const, label: '查词工作台', icon: Sparkles },
-            { id: 'glossary' as const, label: `内置词库 (${GLOSSARY_STATS.total})`, icon: BookOpen },
-            { id: 'settings' as const, label: '设置', icon: Settings },
-          ].map(({ id, label, icon: Icon }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setTab(id)}
-              className={`inline-flex items-center gap-1.5 border-b-2 px-3.5 py-2.5 text-xs font-semibold transition cursor-pointer ${
-                tab === id
-                  ? 'border-indigo-600 text-indigo-700'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              {label}
-            </button>
-          ))}
-        </nav>
-
-        {shortcutWarnings.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setTab('settings')}
-            className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-800 border border-amber-200 cursor-pointer"
-          >
-            <AlertCircle className="h-3.5 w-3.5" />
-            {shortcutWarnings.length} 个快捷键被占用
-          </button>
-        )}
-      </div>
-
-      {/* Toast */}
-      {toast && (
-        <div className="fixed right-5 bottom-5 z-50 rounded-xl border border-slate-700 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-white shadow-xl">
-          {toast}
-        </div>
-      )}
-
-      {/* Body */}
-      <main className="min-h-0 flex-1 overflow-y-auto p-5">
-        {tab === 'workbench' && (
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 lg:grid-cols-12">
-            {/* Left: Input + Live Result */}
-            <div className="space-y-4 lg:col-span-7">
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                <label className="block text-xs font-semibold text-slate-700">
-                  输入 AI 术语、缩写或英文句子
-                </label>
-                <div className="mt-2 flex gap-2">
-                  <textarea
-                    rows={2}
-                    value={inputText}
-                    onChange={(ev) => setInputText(ev.target.value)}
-                    onKeyDown={(ev) => {
-                      if (ev.key === 'Enter' && !ev.shiftKey) {
-                        ev.preventDefault();
-                        handleRunManualLookup();
-                      }
-                    }}
-                    placeholder="例如：vLLM、Chain-of-Thought、AUROC，或粘贴一整段论文英文（Enter 立即查询）"
-                    className="min-w-0 flex-1 resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-400 focus:bg-white"
-                  />
+            <nav aria-label="主导航" className="flex shrink-0 items-center gap-5">
+              {(
+                [
+                  { id: 'workbench', label: '工作台' },
+                  { id: 'glossary', label: '词库' },
+                  { id: 'settings', label: '设置' },
+                ] as const
+              ).map(({ id, label }) => {
+                const active = tab === id;
+                return (
                   <button
+                    key={id}
                     type="button"
-                    onClick={() => handleRunManualLookup()}
-                    className="shrink-0 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700 cursor-pointer"
+                    onClick={() => setTab(id)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`relative whitespace-nowrap py-4 text-[13px] font-medium transition-colors duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none cursor-pointer ${
+                      active ? 'text-slate-950' : 'text-[#526071] hover:text-slate-900'
+                    }`}
                   >
-                    查询
+                    {label}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-[#2f5bea] transition-[opacity,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                        active ? 'scale-x-100 opacity-100' : 'scale-x-50 opacity-0'
+                      }`}
+                    />
                   </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-3">
+            {shortcutWarnings.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setTab('settings')}
+                className="hidden whitespace-nowrap text-[13px] font-medium text-amber-700 transition-colors duration-[160ms] hover:text-amber-900 sm:inline-flex sm:items-center sm:gap-1 cursor-pointer"
+                title="查看快捷键冲突"
+              >
+                <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                <span className="tabular-nums">{shortcutWarnings.length}</span> 项冲突
+              </button>
+            )}
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings.autoSelectionEnabled}
+              onClick={() => void handleToggleAutoSelection()}
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-2 py-1 text-[13px] font-medium text-slate-700 transition-[background-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-slate-900/[0.04] hover:text-slate-950 cursor-pointer"
+              title="开启或暂停全局划词自动出 Extract 浮标"
+            >
+              <span>划词</span>
+              <span
+                aria-hidden="true"
+                className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  settings.autoSelectionEnabled ? 'bg-[#2f5bea]' : 'bg-slate-300'
+                }`}
+              >
+                <span
+                  className={`inline-block h-3 w-3 rounded-full bg-white shadow-sm transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    settings.autoSelectionEnabled ? 'translate-x-3.5' : 'translate-x-0.5'
+                  }`}
+                />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => void handleTriggerSnip()}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#2f5bea] px-3 py-1.5 text-[13px] font-medium text-white transition-[background-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-[#2348c7] active:scale-[0.98] cursor-pointer"
+            >
+              <Crop className="h-3.5 w-3.5 shrink-0" />
+              截图查词
+            </button>
+          </div>
+        </header>
+
+        {/* Toast */}
+        {toast && (
+          <div className="tsl-surface-in fixed right-5 bottom-5 z-50 rounded-xl border border-slate-900/[0.1] bg-slate-900/94 px-4 py-2.5 text-[13px] font-medium text-white shadow-xl backdrop-blur-md">
+            {toast}
+          </div>
+        )}
+
+        {/* Body */}
+        <main className="min-h-0 flex-1 overflow-y-auto px-5 py-6">
+          {tab === 'workbench' && (
+            <div className="tsl-surface-in mx-auto grid max-w-5xl grid-cols-1 gap-6 min-[820px]:grid-cols-12">
+              {/* Left: Search surface + live lookup result */}
+              <div className="space-y-5 min-[820px]:col-span-7">
+                <section className="rounded-2xl border border-slate-900/[0.08] bg-white/82 p-5 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.12)] backdrop-blur-md">
+                  <label
+                    htmlFor="tsl-workbench-input"
+                    className="block text-[16px] font-semibold tracking-[-0.015em] text-slate-950"
+                  >
+                    查术语或翻译英文句子
+                  </label>
+                  <div className="mt-3 flex items-stretch gap-2.5">
+                    <textarea
+                      id="tsl-workbench-input"
+                      rows={2}
+                      value={inputText}
+                      onChange={(ev) => setInputText(ev.target.value)}
+                      onKeyDown={(ev) => {
+                        if (ev.key === 'Enter' && !ev.shiftKey) {
+                          ev.preventDefault();
+                          handleRunManualLookup();
+                        }
+                      }}
+                      placeholder="输入 AI 术语、缩写或粘贴论文句子（Enter 立即查询）"
+                      className="min-w-0 flex-1 resize-none rounded-xl border border-slate-900/[0.1] bg-white/90 px-3.5 py-2.5 text-[14px] leading-relaxed text-slate-900 placeholder:text-slate-400 outline-none transition-[border-color,background-color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-[#2f5bea] focus:bg-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleRunManualLookup()}
+                      className="shrink-0 rounded-xl bg-[#2f5bea] px-5 py-2.5 text-[13px] font-medium text-white transition-[background-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-[#2348c7] active:scale-[0.98] cursor-pointer"
+                    >
+                      查询
+                    </button>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#526071]">
+                    <span>示例：</span>
+                    {['vLLM', 'FlashAttention', 'VLM', 'AUROC', 'Chain-of-Thought'].map((sample) => (
+                      <button
+                        key={sample}
+                        type="button"
+                        onClick={() => handleRunManualLookup(sample)}
+                        className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors duration-[160ms] hover:text-[#2f5bea] hover:decoration-[#2f5bea]/60 cursor-pointer"
+                      >
+                        {sample}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                {activeQuery ? (
+                  <div className="flex justify-start">
+                    <LookupSessionView
+                      query={activeQuery}
+                      source="manual"
+                      nonce={queryNonce}
+                      settings={settings}
+                      entriesMap={entriesMap}
+                      matcher={matcher}
+                      onOpenSettings={() => setTab('settings')}
+                      onTermCached={(entry) =>
+                        setCachedTerms((prev) => ({
+                          ...prev,
+                          [entry.id]: entry,
+                        }))
+                      }
+                      onMastered={(id) =>
+                        setMasteredIds((prev) => (prev.includes(id) ? prev : [...prev, id]))
+                      }
+                      onHistoryAdded={() => {
+                        void desktopStorage.getHistory().then(setHistory);
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <section className="rounded-2xl border border-slate-900/[0.08] bg-white/74 p-5 backdrop-blur-md">
+                    <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-slate-950">
+                      配合 Chrome 原生高清 PDF 使用
+                    </h2>
+                    <ol className="mt-3 space-y-2 text-[14px] leading-[1.65] text-slate-700">
+                      <li>保持本软件在右下角托盘运行，继续使用 Chrome 自带 PDF 阅读器放大看图与公式。</li>
+                      <li>
+                        选中任意英文词或句子，点击旁边的浅色 Extract 浮标，或直接按{' '}
+                        <kbd className="rounded border border-slate-900/[0.12] bg-white/90 px-1.5 py-0.5 text-[13px] font-medium text-slate-800">
+                          {settings.lookupShortcut}
+                        </kbd>
+                        。
+                      </li>
+                      <li>
+                        遇到论文架构图、表格或不可选文字，按{' '}
+                        <kbd className="rounded border border-slate-900/[0.12] bg-white/90 px-1.5 py-0.5 text-[13px] font-medium text-slate-800">
+                          {settings.snipShortcut}
+                        </kbd>{' '}
+                        框选即可离线识别并解释。
+                      </li>
+                    </ol>
+                  </section>
+                )}
+              </div>
+
+              {/* Right: Recent history */}
+              <aside className="min-[820px]:col-span-5">
+                <section className="rounded-2xl border border-slate-900/[0.08] bg-white/80 p-5 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.1)] backdrop-blur-md">
+                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-900/[0.07]">
+                    <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-slate-950">
+                      最近查询
+                    </h2>
+                    {history.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => void handleClearHistory()}
+                        className="inline-flex items-center gap-1 text-[13px] text-[#526071] transition-colors duration-[160ms] hover:text-rose-600 cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        清空
+                      </button>
+                    )}
+                  </div>
+
+                  {history.length === 0 ? (
+                    <p className="py-10 text-center text-[14px] text-[#526071]">
+                      暂无查询记录
+                    </p>
+                  ) : (
+                    <ul className="max-h-[440px] divide-y divide-slate-900/[0.06] overflow-y-auto">
+                      {history.map((item) => (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            onClick={() => handleRunManualLookup(item.query)}
+                            className="w-full py-3 text-left transition-colors duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-slate-900/[0.025] px-2 -mx-2 rounded-lg cursor-pointer"
+                          >
+                            <div className="flex items-baseline justify-between gap-3">
+                              <span className="truncate text-[14px] font-semibold text-slate-900">
+                                {item.query}
+                              </span>
+                              <span className="shrink-0 text-[13px] text-[#526071]">
+                                {item.mode === 'term' ? '术语' : '翻译'}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 line-clamp-1 text-[13px] text-[#526071]">
+                              {item.summary}
+                            </p>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              </aside>
+            </div>
+          )}
+
+          {tab === 'glossary' && (
+            <div className="tsl-surface-in mx-auto max-w-5xl space-y-5">
+              <section className="rounded-2xl border border-slate-900/[0.08] bg-white/82 p-5 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.1)] backdrop-blur-md space-y-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-slate-950">
+                    内置 AI 与论文指标词库
+                  </h2>
+                  <p className="text-[13px] tabular-nums text-[#526071]">
+                    共 {GLOSSARY_STATS.total} 条离线词条
+                  </p>
                 </div>
 
-                <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
-                  <span>快速试试：</span>
-                  {['vLLM', 'FlashAttention', 'VLM', 'AUROC', 'Chain-of-Thought'].map((sample) => (
+                <div className="relative">
+                  <Search className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-slate-400" />
+                  <input
+                    type="text"
+                    value={glossaryQuery}
+                    onChange={(ev) => {
+                      setGlossaryQuery(ev.target.value);
+                      setShowAllTerms(false);
+                    }}
+                    placeholder="搜索英文术语、中文名或缩写（如 VLM、vLLM、AUROC、KV Cache）"
+                    className="w-full rounded-xl border border-slate-900/[0.1] bg-white/90 py-2.5 pr-3.5 pl-10 text-[14px] text-slate-900 placeholder:text-slate-400 outline-none transition-[border-color,background-color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-[#2f5bea] focus:bg-white"
+                  />
+                </div>
+
+                <div
+                  role="tablist"
+                  aria-label="词库领域筛选"
+                  className="flex flex-wrap items-center gap-1.5"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedDomain === 'all'}
+                    onClick={() => {
+                      setSelectedDomain('all');
+                      setShowAllTerms(false);
+                    }}
+                    className={`rounded-lg px-2.5 py-1 text-[13px] font-medium transition-[background-color,color] duration-[160ms] cursor-pointer ${
+                      selectedDomain === 'all'
+                        ? 'bg-[#2f5bea]/[0.1] text-[#2f5bea]'
+                        : 'text-[#526071] hover:bg-slate-900/[0.04] hover:text-slate-950'
+                    }`}
+                  >
+                    全部 <span className="tabular-nums">({GLOSSARY_STATS.total})</span>
+                  </button>
+                  {DOMAIN_LIST.map((domain) => (
                     <button
-                      key={sample}
+                      key={domain}
                       type="button"
-                      onClick={() => handleRunManualLookup(sample)}
-                      className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer"
+                      role="tab"
+                      aria-selected={selectedDomain === domain}
+                      onClick={() => {
+                        setSelectedDomain(domain);
+                        setShowAllTerms(false);
+                      }}
+                      className={`rounded-lg px-2.5 py-1 text-[13px] font-medium transition-[background-color,color] duration-[160ms] cursor-pointer ${
+                        selectedDomain === domain
+                          ? 'bg-[#2f5bea]/[0.1] text-[#2f5bea]'
+                          : 'text-[#526071] hover:bg-slate-900/[0.04] hover:text-slate-950'
+                      }`}
                     >
-                      {sample}
+                      {TERM_DOMAIN_LABELS[domain]}{' '}
+                      <span className="tabular-nums">({GLOSSARY_STATS.byDomain[domain] ?? 0})</span>
                     </button>
                   ))}
                 </div>
-              </div>
+              </section>
 
-              {activeQuery ? (
-                <div className="flex justify-start">
-                  <LookupSessionView
-                    query={activeQuery}
-                    source="manual"
-                    nonce={queryNonce}
-                    settings={settings}
-                    entriesMap={entriesMap}
-                    matcher={matcher}
-                    onOpenSettings={() => setTab('settings')}
-                    onTermCached={(entry) =>
-                      setCachedTerms((prev) => ({
-                        ...prev,
-                        [entry.id]: entry,
-                      }))
-                    }
-                    onMastered={(id) =>
-                      setMasteredIds((prev) => (prev.includes(id) ? prev : [...prev, id]))
-                    }
-                    onHistoryAdded={() => {
-                      void desktopStorage.getHistory().then(setHistory);
-                    }}
-                  />
-                </div>
-              ) : (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white/70 p-6 text-xs leading-relaxed text-slate-600 space-y-2">
-                  <p className="font-semibold text-slate-800">怎么在 Chrome 原生高清 PDF 里查词？</p>
-                  <p>1. 保持本软件在右下角托盘运行，照常使用 Chrome 自带 PDF 阅读器打开论文（放大再清楚也不会模糊）。</p>
-                  <p>2. 用鼠标选中任意英文单词或句子，旁边会弹出小巧的「Extract」浮标，点一下即看解释；或者选中后直接按 <kbd className="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold">{settings.lookupShortcut}</kbd>。</p>
-                  <p>3. 遇到论文框架图、表格或不可选中的文字，按 <kbd className="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold">{settings.snipShortcut}</kbd> 框选一下即可用 Windows 离线识别并解释。</p>
-                </div>
-              )}
-            </div>
-
-            {/* Right: Recent History */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-slate-500" />
-                    <h2 className="text-xs font-semibold text-slate-800">最近查询记录</h2>
-                  </div>
-                  {history.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => void handleClearHistory()}
-                      className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-rose-600 cursor-pointer"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                      清空
-                    </button>
-                  )}
-                </div>
-
-                {history.length === 0 ? (
-                  <p className="mt-6 text-center text-xs text-slate-400">暂无查询记录</p>
-                ) : (
-                  <ul className="mt-3 space-y-1.5 max-h-[420px] overflow-y-auto pr-1">
-                    {history.map((item) => (
-                      <li key={item.id}>
-                        <button
-                          type="button"
-                          onClick={() => handleRunManualLookup(item.query)}
-                          className="w-full rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2 text-left transition hover:border-indigo-200 hover:bg-indigo-50/60 cursor-pointer"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="truncate text-xs font-semibold text-slate-800">
-                              {item.query}
-                            </span>
-                            <span className="shrink-0 rounded-full bg-white px-1.5 py-0.5 text-[10px] text-slate-500 border border-slate-200">
-                              {item.mode === 'term' ? '术语' : '翻译'}
-                            </span>
-                          </div>
-                          <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-500">
-                            {item.summary}
-                          </p>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {tab === 'glossary' && (
-          <div className="mx-auto max-w-5xl space-y-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
-              <div className="relative">
-                <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" />
-                <input
-                  type="text"
-                  value={glossaryQuery}
-                  onChange={(ev) => {
-                    setGlossaryQuery(ev.target.value);
-                    setShowAllTerms(false);
-                  }}
-                  placeholder="搜索英文术语、中文名、缩写（如 VLM、vLLM、AUROC、KV Cache）…"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-sm outline-none transition focus:border-indigo-400 focus:bg-white"
-                />
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedDomain('all');
-                    setShowAllTerms(false);
-                  }}
-                  className={`rounded-full border px-3 py-1 text-[11px] font-medium transition cursor-pointer ${
-                    selectedDomain === 'all'
-                      ? 'border-indigo-600 bg-indigo-600 text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
-                  }`}
-                >
-                  全部 ({GLOSSARY_STATS.total})
-                </button>
-                {DOMAIN_LIST.map((domain) => (
-                  <button
-                    key={domain}
-                    type="button"
-                    onClick={() => {
-                      setSelectedDomain(domain);
-                      setShowAllTerms(false);
-                    }}
-                    className={`rounded-full border px-3 py-1 text-[11px] font-medium transition cursor-pointer ${
-                      selectedDomain === domain
-                        ? 'border-indigo-600 bg-indigo-600 text-white'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
-                    }`}
-                  >
-                    {TERM_DOMAIN_LABELS[domain]} ({GLOSSARY_STATS.byDomain[domain] ?? 0})
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              {visibleTerms.map((entry) => {
-                const isOpen = expandedTermId === entry.id;
-                return (
-                  <div
-                    key={entry.id}
-                    className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setExpandedTermId(isOpen ? null : entry.id)}
-                      className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-slate-50 cursor-pointer"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-bold text-slate-900">{entry.term}</span>
-                          <span className="text-xs font-medium text-indigo-700">{entry.zhName}</span>
-                          {entry.metricDirection && (
-                            <span
-                              className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
-                                entry.metricDirection === 'higher'
-                                  ? 'border-teal-200 bg-teal-50 text-teal-700'
-                                  : 'border-amber-200 bg-amber-50 text-amber-700'
+              {/* Single frosted container with hairline dividers (zero nested bordered boxes) */}
+              <section className="rounded-2xl border border-slate-900/[0.08] bg-white/82 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.1)] backdrop-blur-md overflow-hidden">
+                {visibleTerms.length > 0 ? (
+                  <div className="divide-y divide-slate-900/[0.07]">
+                    {visibleTerms.map((entry) => {
+                      const isOpen = expandedTermId === entry.id;
+                      return (
+                        <div key={entry.id}>
+                          <button
+                            type="button"
+                            onClick={() => setExpandedTermId(isOpen ? null : entry.id)}
+                            aria-expanded={isOpen}
+                            className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left transition-colors duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-slate-900/[0.025] cursor-pointer"
+                          >
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                                <span className="text-[14px] font-semibold text-slate-950">
+                                  {entry.term}
+                                </span>
+                                <span className="text-[14px] font-medium text-[#2f5bea]">
+                                  {entry.zhName}
+                                </span>
+                                <span className="text-[13px] text-[#526071]">
+                                  {DIFFICULTY_LABELS[entry.difficulty]}
+                                </span>
+                                {entry.metricDirection && (
+                                  <span
+                                    className={`text-[13px] font-medium ${
+                                      entry.metricDirection === 'higher'
+                                        ? 'text-teal-700'
+                                        : 'text-amber-700'
+                                    }`}
+                                  >
+                                    {METRIC_DIRECTION_LABELS[entry.metricDirection]}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="mt-1 line-clamp-1 text-[13px] text-[#526071]">
+                                {entry.briefIntuition}
+                              </p>
+                            </div>
+                            <ChevronDown
+                              className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-[200ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                                isOpen ? 'rotate-180' : ''
                               }`}
-                            >
-                              {METRIC_DIRECTION_LABELS[entry.metricDirection]}
-                            </span>
-                          )}
-                          <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] text-slate-600">
-                            {DIFFICULTY_LABELS[entry.difficulty]}
-                          </span>
+                            />
+                          </button>
+
+                          <div
+                            className={`grid transition-[grid-template-rows,opacity] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                              isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                            }`}
+                          >
+                            <div className="overflow-hidden">
+                              <div className="space-y-2.5 bg-slate-900/[0.02] px-5 py-4 text-[14px] leading-[1.65] text-slate-700">
+                                <p>
+                                  <strong className="text-slate-950">直觉：</strong>
+                                  {entry.briefIntuition}
+                                </p>
+                                <p>
+                                  <strong className="text-slate-950">在 AI 中的作用：</strong>
+                                  {entry.roleInAI}
+                                </p>
+                                <blockquote className="border-l-2 border-[#2f5bea]/45 pl-3 text-slate-700">
+                                  <strong className="text-slate-900">类比：</strong>
+                                  {entry.analogy}
+                                </blockquote>
+                                {entry.formalDefinition && (
+                                  <p>
+                                    <strong className="text-slate-950">严谨定义：</strong>
+                                    {entry.formalDefinition}
+                                  </p>
+                                )}
+                                {entry.aliases.length > 0 && (
+                                  <p className="text-[13px] text-[#526071]">
+                                    别名与缩写：{entry.aliases.join('、')}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          </div>
                         </div>
-                        <p className="mt-1 line-clamp-1 text-xs text-slate-500">
-                          {entry.briefIntuition}
-                        </p>
-                      </div>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-slate-400 transition ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-
-                    {isOpen && (
-                      <div className="space-y-2 border-t border-slate-100 bg-slate-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700">
-                        <p>
-                          <strong className="text-slate-900">直觉：</strong>
-                          {entry.briefIntuition}
-                        </p>
-                        <p>
-                          <strong className="text-slate-900">在 AI 中的作用：</strong>
-                          {entry.roleInAI}
-                        </p>
-                        <p>
-                          <strong className="text-slate-900">类比：</strong>
-                          {entry.analogy}
-                        </p>
-                        {entry.formalDefinition && (
-                          <p>
-                            <strong className="text-slate-900">严谨定义：</strong>
-                            {entry.formalDefinition}
-                          </p>
-                        )}
-                        {entry.aliases.length > 0 && (
-                          <p className="text-[11px] text-slate-500">
-                            别名/缩写：{entry.aliases.join('、')}
-                          </p>
-                        )}
-                      </div>
-                    )}
+                      );
+                    })}
                   </div>
-                );
-              })}
-
-              {filteredTerms.length === 0 && (
-                <p className="rounded-xl border border-slate-200 bg-white py-10 text-center text-xs text-slate-500">
-                  没有找到匹配「{glossaryQuery}」的内置词条，可切到「查词工作台」用 AI 解析。
-                </p>
-              )}
+                ) : (
+                  <p className="px-5 py-12 text-center text-[14px] text-[#526071]">
+                    没有找到匹配「{glossaryQuery}」的内置词条，可切到「工作台」用 AI 解析。
+                  </p>
+                )}
+              </section>
 
               {!showAllTerms && filteredTerms.length > DEFAULT_VISIBLE_TERMS && (
-                <div className="pt-2 text-center">
+                <div className="pb-2 text-center">
                   <button
                     type="button"
                     onClick={() => setShowAllTerms(true)}
-                    className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-indigo-700 shadow-sm hover:bg-indigo-50 cursor-pointer"
+                    className="rounded-xl border border-slate-900/[0.1] bg-white/88 px-4 py-2 text-[13px] font-medium text-[#2f5bea] shadow-sm backdrop-blur-sm transition-[background-color,border-color] duration-[160ms] hover:border-[#2f5bea]/35 hover:bg-white cursor-pointer"
                   >
-                    展开全部 {filteredTerms.length} 条词条
+                    展开全部 <span className="tabular-nums">{filteredTerms.length}</span> 条词条
                   </button>
                 </div>
               )}
             </div>
-          </div>
-        )}
+          )}
 
-        {tab === 'settings' && (
-          <form onSubmit={(ev) => void handleSaveSettings(ev)} className="mx-auto max-w-3xl space-y-5">
-            {shortcutWarnings.length > 0 && (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 space-y-1">
-                <p className="font-semibold">快捷键冲突提醒</p>
-                {shortcutWarnings.map((w, idx) => (
-                  <p key={idx}>• {w}</p>
-                ))}
-              </div>
-            )}
-
-            {/* Desktop Behavior */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
-              <h2 className="text-sm font-bold text-slate-900">划词与快捷键</h2>
-
-              <label className="flex items-start justify-between gap-4 cursor-pointer">
-                <div>
-                  <p className="text-xs font-semibold text-slate-800">开启全局划词自动触发</p>
-                  <p className="text-[11px] text-slate-500">
-                    在 Chrome 自带 PDF、Adobe、Word 等任意软件中选中文字后触发查词（不影响正常复制）
-                  </p>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={settings.autoSelectionEnabled}
-                  onChange={(ev) =>
-                    setSettings((p) => ({ ...p, autoSelectionEnabled: ev.target.checked }))
-                  }
-                  className="mt-0.5 h-4 w-4 accent-indigo-600"
-                />
-              </label>
-
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-slate-800">划词后的显示方式</p>
-                <div className="flex flex-wrap gap-3 text-xs">
-                  <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 cursor-pointer">
-                    <input
-                      type="radio"
-                      name="triggerMode"
-                      checked={settings.selectionTriggerMode === 'icon'}
-                      onChange={() =>
-                        setSettings((p) => ({ ...p, selectionTriggerMode: 'icon' }))
-                      }
-                      className="accent-indigo-600"
-                    />
-                    <span>先出「Extract」小浮标（推荐，防误触）</span>
-                  </label>
-                  <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 cursor-pointer">
-                    <input
-                      type="radio"
-                      name="triggerMode"
-                      checked={settings.selectionTriggerMode === 'direct'}
-                      onChange={() =>
-                        setSettings((p) => ({ ...p, selectionTriggerMode: 'direct' }))
-                      }
-                      className="accent-indigo-600"
-                    />
-                    <span>直接弹出解释卡片</span>
-                  </label>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-800">强制划词快捷键</span>
-                  <select
-                    value={settings.lookupShortcut}
-                    onChange={(ev) =>
-                      setSettings((p) => ({ ...p, lookupShortcut: ev.target.value }))
-                    }
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-indigo-400 focus:bg-white"
-                  >
-                    {LOOKUP_SHORTCUT_PRESETS.map((sc) => (
-                      <option key={sc} value={sc}>
-                        {sc}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-800">截图 OCR 查词快捷键</span>
-                  <select
-                    value={settings.snipShortcut}
-                    onChange={(ev) =>
-                      setSettings((p) => ({ ...p, snipShortcut: ev.target.value }))
-                    }
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-indigo-400 focus:bg-white"
-                  >
-                    {SNIP_SHORTCUT_PRESETS.map((sc) => (
-                      <option key={sc} value={sc}>
-                        {sc}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-
-              <div className="space-y-2 border-t border-slate-100 pt-3">
-                <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={settings.skipTerminals}
-                    onChange={(ev) =>
-                      setSettings((p) => ({ ...p, skipTerminals: ev.target.checked }))
-                    }
-                    className="h-4 w-4 accent-indigo-600"
-                  />
-                  <span>自动跳过命令行/终端和资源管理器（防止误发 Ctrl+C 中断程序）</span>
-                </label>
-
-                <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={settings.startMinimized}
-                    onChange={(ev) =>
-                      setSettings((p) => ({ ...p, startMinimized: ev.target.checked }))
-                    }
-                    className="h-4 w-4 accent-indigo-600"
-                  />
-                  <span>启动时默认最小化到右下角托盘</span>
-                </label>
-
-                <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={autostart}
-                    onChange={(ev) => void handleToggleAutostart(ev.target.checked)}
-                    className="h-4 w-4 accent-indigo-600"
-                  />
-                  <span>Windows 开机自动启动（需在 Windows 版生效）</span>
-                </label>
-              </div>
-            </section>
-
-            {/* LLM Settings */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-sm font-bold text-slate-900">AI 模型配置</h2>
-                  <p className="text-[11px] text-slate-500">
-                    桌面版直连本地 Ollama 自动绕过系统代理，开启 v2rayN / Clash 也能正常连接
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-800">服务预设</span>
-                  <select
-                    value={settings.llm.presetId}
-                    onChange={(ev) =>
-                      handlePresetChange(ev.target.value as LLMProviderPresetId)
-                    }
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-indigo-400 focus:bg-white"
-                  >
-                    {PRESET_LIST.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="block space-y-1">
-                  <span className="text-xs font-semibold text-slate-800">模型名称</span>
-                  <input
-                    type="text"
-                    value={settings.llm.model}
-                    onChange={(ev) =>
-                      setSettings((p) => ({
-                        ...p,
-                        llm: { ...p.llm, model: ev.target.value },
-                      }))
-                    }
-                    placeholder={preset.defaultModel || 'qwen2.5:7b'}
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-indigo-400 focus:bg-white"
-                  />
-                </label>
-              </div>
-
-              <label className="block space-y-1">
-                <span className="text-xs font-semibold text-slate-800">API Base URL</span>
-                <input
-                  type="text"
-                  value={settings.llm.baseUrl}
-                  onChange={(ev) =>
-                    setSettings((p) => ({
-                      ...p,
-                      llm: { ...p.llm, baseUrl: ev.target.value },
-                    }))
-                  }
-                  placeholder="http://127.0.0.1:11434/v1"
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-indigo-400 focus:bg-white"
-                />
-              </label>
-
-              <label className="block space-y-1">
-                <span className="text-xs font-semibold text-slate-800">
-                  API Key {preset.requiresApiKey ? '(必填)' : '(本地 Ollama 无需填写)'}
-                </span>
-                <input
-                  type="password"
-                  value={settings.llm.apiKey}
-                  onChange={(ev) =>
-                    setSettings((p) => ({
-                      ...p,
-                      llm: { ...p.llm, apiKey: ev.target.value },
-                    }))
-                  }
-                  placeholder={preset.requiresApiKey ? 'sk-...' : '可留空'}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-indigo-400 focus:bg-white"
-                />
-              </label>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  disabled={detectingModels}
-                  onClick={() => void handleDetectModels()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 cursor-pointer"
-                >
-                  {detectingModels ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <RefreshCw className="h-3.5 w-3.5" />
-                  )}
-                  检测本地模型
-                </button>
-
-                <button
-                  type="button"
-                  disabled={testing}
-                  onClick={() => void handleTestConnection()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-60 cursor-pointer"
-                >
-                  {testing ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Zap className="h-3.5 w-3.5" />
-                  )}
-                  测试连接
-                </button>
-              </div>
-
-              {detectedModels && detectedModels.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {detectedModels.map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() =>
-                        setSettings((p) => ({ ...p, llm: { ...p.llm, model: m } }))
-                      }
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium cursor-pointer ${
-                        settings.llm.model === m
-                          ? 'border-indigo-500 bg-indigo-600 text-white'
-                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-indigo-50'
-                      }`}
-                    >
-                      {m}
-                    </button>
+          {tab === 'settings' && (
+            <form
+              onSubmit={(ev) => void handleSaveSettings(ev)}
+              className="tsl-surface-in mx-auto max-w-3xl space-y-5"
+            >
+              {shortcutWarnings.length > 0 && (
+                <div className="border-l-2 border-amber-500 bg-white/85 px-4 py-3 text-[13px] text-amber-900 backdrop-blur-md rounded-r-xl space-y-1">
+                  <p className="font-semibold">快捷键冲突提醒</p>
+                  {shortcutWarnings.map((w, idx) => (
+                    <p key={idx}>{w}</p>
                   ))}
                 </div>
               )}
 
-              {detectError && (
-                <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
-                  {detectError}
-                </p>
-              )}
+              {/* Desktop Behavior */}
+              <section className="rounded-2xl border border-slate-900/[0.08] bg-white/82 p-5 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.1)] backdrop-blur-md space-y-5">
+                <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-slate-950">
+                  划词与快捷键
+                </h2>
 
-              {testResult && (
-                <div
-                  className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-xs ${
-                    testResult.ok
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                      : 'border-rose-200 bg-rose-50 text-rose-700'
-                  }`}
-                >
-                  {testResult.ok ? (
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                  ) : (
-                    <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                  )}
-                  <span>
-                    {testResult.ok
-                      ? `连接成功！模型 ${testResult.model}（耗时 ${testResult.latencyMs}ms）`
-                      : testResult.message}
-                  </span>
+                <label className="flex items-start justify-between gap-4 cursor-pointer">
+                  <div>
+                    <p className="text-[14px] font-medium text-slate-900">开启全局划词自动触发</p>
+                    <p className="mt-0.5 text-[13px] text-[#526071]">
+                      在 Chrome 自带 PDF、Adobe、Word 等软件中选中文字后触发查词，不影响正常复制
+                    </p>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={settings.autoSelectionEnabled}
+                    onChange={(ev) =>
+                      setSettings((p) => ({ ...p, autoSelectionEnabled: ev.target.checked }))
+                    }
+                    className="mt-1 h-4 w-4 accent-[#2f5bea]"
+                  />
+                </label>
+
+                <div className="space-y-2">
+                  <p className="text-[13px] font-medium text-slate-900">划词后的显示方式</p>
+                  <div
+                    role="radiogroup"
+                    aria-label="划词后的显示方式"
+                    className="inline-flex flex-wrap rounded-xl border border-slate-900/[0.09] bg-slate-900/[0.03] p-1 gap-1"
+                  >
+                    <label
+                      className={`inline-flex items-center rounded-lg px-3 py-1.5 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-[160ms] cursor-pointer ${
+                        settings.selectionTriggerMode === 'icon'
+                          ? 'bg-white text-slate-950 shadow-sm'
+                          : 'text-[#526071] hover:text-slate-900'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="triggerMode"
+                        className="sr-only"
+                        checked={settings.selectionTriggerMode === 'icon'}
+                        onChange={() =>
+                          setSettings((p) => ({ ...p, selectionTriggerMode: 'icon' }))
+                        }
+                      />
+                      先出 Extract 浮标（防误触）
+                    </label>
+                    <label
+                      className={`inline-flex items-center rounded-lg px-3 py-1.5 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-[160ms] cursor-pointer ${
+                        settings.selectionTriggerMode === 'direct'
+                          ? 'bg-white text-slate-950 shadow-sm'
+                          : 'text-[#526071] hover:text-slate-900'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="triggerMode"
+                        className="sr-only"
+                        checked={settings.selectionTriggerMode === 'direct'}
+                        onChange={() =>
+                          setSettings((p) => ({ ...p, selectionTriggerMode: 'direct' }))
+                        }
+                      />
+                      直接弹出解释卡片
+                    </label>
+                  </div>
                 </div>
-              )}
-            </section>
 
-            {/* Cache & Stats */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
-              <div className="space-y-0.5 text-xs text-slate-600">
-                <p>
-                  本地 AI 缓存词条：<strong className="text-slate-900">{cachedCount}</strong> 条 ·
-                  已掌握术语：<strong className="text-slate-900">{masteredIds.length}</strong> 条
-                </p>
-                <p className="text-[11px] text-slate-400">
-                  内置 {GLOSSARY_STATS.total} 条 AI 与论文指标词库离线秒开，无需联网
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => void handleClearCache()}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-50 cursor-pointer"
-                >
-                  <Trash2 className="h-3 w-3" />
-                  清空缓存
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleResetMastered()}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-50 cursor-pointer"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                  重置已掌握
-                </button>
-              </div>
-            </section>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <label className="block space-y-1.5">
+                    <span className="text-[13px] font-medium text-slate-900">强制划词快捷键</span>
+                    <select
+                      value={settings.lookupShortcut}
+                      onChange={(ev) =>
+                        setSettings((p) => ({ ...p, lookupShortcut: ev.target.value }))
+                      }
+                      className="w-full rounded-xl border border-slate-900/[0.1] bg-white/90 px-3 py-2 text-[14px] text-slate-900 outline-none transition-colors duration-[160ms] focus:border-[#2f5bea] focus:bg-white"
+                    >
+                      {LOOKUP_SHORTCUT_PRESETS.map((sc) => (
+                        <option key={sc} value={sc}>
+                          {sc}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
 
-            <div className="flex items-center justify-end gap-3 pb-4">
-              {savedNotice && (
-                <span className="text-xs font-medium text-emerald-700">{savedNotice}</span>
-              )}
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 cursor-pointer"
-              >
-                <Save className="h-3.5 w-3.5" />
-                保存设置
-              </button>
-            </div>
-          </form>
-        )}
-      </main>
+                  <label className="block space-y-1.5">
+                    <span className="text-[13px] font-medium text-slate-900">截图 OCR 快捷键</span>
+                    <select
+                      value={settings.snipShortcut}
+                      onChange={(ev) =>
+                        setSettings((p) => ({ ...p, snipShortcut: ev.target.value }))
+                      }
+                      className="w-full rounded-xl border border-slate-900/[0.1] bg-white/90 px-3 py-2 text-[14px] text-slate-900 outline-none transition-colors duration-[160ms] focus:border-[#2f5bea] focus:bg-white"
+                    >
+                      {SNIP_SHORTCUT_PRESETS.map((sc) => (
+                        <option key={sc} value={sc}>
+                          {sc}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                <div className="space-y-2.5 border-t border-slate-900/[0.07] pt-4">
+                  <label className="flex items-center gap-2.5 text-[14px] text-slate-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={settings.skipTerminals}
+                      onChange={(ev) =>
+                        setSettings((p) => ({ ...p, skipTerminals: ev.target.checked }))
+                      }
+                      className="h-4 w-4 accent-[#2f5bea]"
+                    />
+                    <span>自动跳过命令行/终端和资源管理器，防止误发 Ctrl+C</span>
+                  </label>
+
+                  <label className="flex items-center gap-2.5 text-[14px] text-slate-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={settings.startMinimized}
+                      onChange={(ev) =>
+                        setSettings((p) => ({ ...p, startMinimized: ev.target.checked }))
+                      }
+                      className="h-4 w-4 accent-[#2f5bea]"
+                    />
+                    <span>启动时默认最小化到右下角托盘</span>
+                  </label>
+
+                  <label className="flex items-center gap-2.5 text-[14px] text-slate-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={autostart}
+                      onChange={(ev) => void handleToggleAutostart(ev.target.checked)}
+                      className="h-4 w-4 accent-[#2f5bea]"
+                    />
+                    <span>Windows 开机自动启动（仅 Windows 版生效）</span>
+                  </label>
+                </div>
+              </section>
+
+              {/* LLM Settings */}
+              <section className="rounded-2xl border border-slate-900/[0.08] bg-white/82 p-5 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.1)] backdrop-blur-md space-y-4">
+                <div>
+                  <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-slate-950">
+                    AI 模型配置
+                  </h2>
+                  <p className="mt-1 text-[13px] text-[#526071]">
+                    直连本地 Ollama 时自动绕过系统代理并走 IPv4，开启 v2rayN 或 Clash 也可直接连接
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <label className="block space-y-1.5">
+                    <span className="text-[13px] font-medium text-slate-900">服务预设</span>
+                    <select
+                      value={settings.llm.presetId}
+                      onChange={(ev) =>
+                        handlePresetChange(ev.target.value as LLMProviderPresetId)
+                      }
+                      className="w-full rounded-xl border border-slate-900/[0.1] bg-white/90 px-3 py-2 text-[14px] text-slate-900 outline-none transition-colors duration-[160ms] focus:border-[#2f5bea] focus:bg-white"
+                    >
+                      {PRESET_LIST.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-[13px] font-medium text-slate-900">模型名称</span>
+                    <input
+                      type="text"
+                      value={settings.llm.model}
+                      onChange={(ev) =>
+                        setSettings((p) => ({
+                          ...p,
+                          llm: { ...p.llm, model: ev.target.value },
+                        }))
+                      }
+                      placeholder={preset.defaultModel || 'qwen2.5:7b'}
+                      className="w-full rounded-xl border border-slate-900/[0.1] bg-white/90 px-3 py-2 text-[14px] text-slate-900 outline-none transition-colors duration-[160ms] focus:border-[#2f5bea] focus:bg-white"
+                    />
+                  </label>
+                </div>
+
+                <label className="block space-y-1.5">
+                  <span className="text-[13px] font-medium text-slate-900">API Base URL</span>
+                  <input
+                    type="text"
+                    value={settings.llm.baseUrl}
+                    onChange={(ev) =>
+                      setSettings((p) => ({
+                        ...p,
+                        llm: { ...p.llm, baseUrl: ev.target.value },
+                      }))
+                    }
+                    placeholder="http://127.0.0.1:11434/v1"
+                    className="w-full rounded-xl border border-slate-900/[0.1] bg-white/90 px-3 py-2 text-[14px] text-slate-900 outline-none transition-colors duration-[160ms] focus:border-[#2f5bea] focus:bg-white"
+                  />
+                </label>
+
+                <label className="block space-y-1.5">
+                  <span className="text-[13px] font-medium text-slate-900">
+                    API Key {preset.requiresApiKey ? '（必填）' : '（本地 Ollama 无需填写）'}
+                  </span>
+                  <input
+                    type="password"
+                    value={settings.llm.apiKey}
+                    onChange={(ev) =>
+                      setSettings((p) => ({
+                        ...p,
+                        llm: { ...p.llm, apiKey: ev.target.value },
+                      }))
+                    }
+                    placeholder={preset.requiresApiKey ? 'sk-...' : '可留空'}
+                    className="w-full rounded-xl border border-slate-900/[0.1] bg-white/90 px-3 py-2 text-[14px] text-slate-900 outline-none transition-colors duration-[160ms] focus:border-[#2f5bea] focus:bg-white"
+                  />
+                </label>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    disabled={detectingModels}
+                    onClick={() => void handleDetectModels()}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.1] bg-white/90 px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition-[background-color,border-color,color,opacity] duration-[160ms] hover:border-slate-900/[0.2] hover:bg-white hover:text-slate-950 disabled:opacity-60 cursor-pointer"
+                  >
+                    {detectingModels ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <RefreshCw className="h-3.5 w-3.5" />
+                    )}
+                    检测本地模型
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={testing}
+                    onClick={() => void handleTestConnection()}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#2f5bea]/25 bg-[#2f5bea]/[0.06] px-3.5 py-1.5 text-[13px] font-medium text-[#2f5bea] transition-[background-color,border-color,opacity] duration-[160ms] hover:border-[#2f5bea]/45 hover:bg-[#2f5bea]/[0.11] disabled:opacity-60 cursor-pointer"
+                  >
+                    {testing ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Zap className="h-3.5 w-3.5" />
+                    )}
+                    测试连接
+                  </button>
+                </div>
+
+                {detectedModels && detectedModels.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {detectedModels.map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() =>
+                          setSettings((p) => ({ ...p, llm: { ...p.llm, model: m } }))
+                        }
+                        className={`rounded-full border px-3 py-1 text-[13px] font-medium transition-[background-color,border-color,color] duration-[160ms] cursor-pointer ${
+                          settings.llm.model === m
+                            ? 'border-[#2f5bea] bg-[#2f5bea] text-white'
+                            : 'border-slate-900/[0.1] bg-white/85 text-slate-700 hover:border-[#2f5bea]/35 hover:text-[#2f5bea]'
+                        }`}
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {detectError && (
+                  <p className="border-l-2 border-rose-400 pl-3 text-[13px] text-rose-700">
+                    {detectError}
+                  </p>
+                )}
+
+                {testResult && (
+                  <div
+                    className={`flex items-start gap-2 border-l-2 pl-3 py-0.5 text-[13px] ${
+                      testResult.ok
+                        ? 'border-emerald-500 text-emerald-800'
+                        : 'border-rose-400 text-rose-700'
+                    }`}
+                  >
+                    {testResult.ok ? (
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                    ) : (
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                    )}
+                    <span className="tabular-nums">
+                      {testResult.ok
+                        ? `连接成功，模型 ${testResult.model}，耗时 ${testResult.latencyMs}ms`
+                        : testResult.message}
+                    </span>
+                  </div>
+                )}
+              </section>
+
+              {/* Cache & Stats */}
+              <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-900/[0.08] bg-white/82 p-5 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.1)] backdrop-blur-md">
+                <div className="space-y-1">
+                  <p className="text-[14px] tabular-nums text-slate-700">
+                    AI 缓存 <strong className="text-slate-950">{cachedCount}</strong> 条 · 已掌握{' '}
+                    <strong className="text-slate-950">{masteredIds.length}</strong> 条
+                  </p>
+                  <p className="text-[13px] tabular-nums text-[#526071]">
+                    内置 {GLOSSARY_STATS.total} 条 AI 与论文指标词库离线秒开
+                  </p>
+                </div>
+                <div className="flex items-center gap-4 text-[13px]">
+                  <button
+                    type="button"
+                    onClick={() => void handleClearCache()}
+                    className="inline-flex items-center gap-1 font-medium text-[#526071] transition-colors duration-[160ms] hover:text-rose-600 cursor-pointer"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    清空缓存
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleResetMastered()}
+                    className="inline-flex items-center gap-1 font-medium text-[#526071] transition-colors duration-[160ms] hover:text-slate-950 cursor-pointer"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    重置已掌握
+                  </button>
+                </div>
+              </section>
+
+              <div className="flex items-center justify-end gap-3 pb-4">
+                {savedNotice && (
+                  <span className="text-[13px] font-medium text-emerald-700">{savedNotice}</span>
+                )}
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#2f5bea] px-5 py-2 text-[13px] font-medium text-white shadow-sm transition-[background-color,transform] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-[#2348c7] active:scale-[0.98] cursor-pointer"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  保存设置
+                </button>
+              </div>
+            </form>
+          )}
+        </main>
+      </div>
     </div>
   );
 };

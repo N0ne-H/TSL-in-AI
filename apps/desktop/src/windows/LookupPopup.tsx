@@ -103,7 +103,7 @@ export const LookupPopup: React.FC = () => {
       rafId = requestAnimationFrame(() => {
         const rect = el.getBoundingClientRect();
         const width = Math.min(480, Math.max(360, Math.ceil(rect.width + 16)));
-        const height = Math.min(640, Math.max(150, Math.ceil(rect.height + 16)));
+        const height = Math.min(660, Math.max(160, Math.ceil(rect.height + 16)));
         void safeInvoke('resize_and_clamp_popup', { width, height });
       });
     };
@@ -139,57 +139,62 @@ export const LookupPopup: React.FC = () => {
 
   return (
     <div className="p-2">
-      <div
-        ref={cardRef}
-        className="w-fit max-w-[464px] rounded-2xl border border-slate-200/90 bg-white/98 p-2.5 shadow-2xl shadow-slate-900/20 backdrop-blur"
-      >
-        {/* Top draggable toolbar */}
+      <div ref={cardRef} className="tsl-surface-in w-fit max-w-[448px] space-y-1.5">
+        {/* Slim floating drag bar (no outer card cage around TermCard / TranslationPopover) */}
         <div
           data-tauri-drag-region
-          className="mb-2 flex cursor-move items-center justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-1.5 select-none"
+          className="flex cursor-move items-center justify-between gap-3 rounded-xl border border-slate-900/[0.09] bg-white/92 px-3 py-1.5 shadow-[0_6px_18px_-8px_rgba(15,23,42,0.14)] backdrop-blur-md select-none"
         >
-          <div className="flex items-center gap-2 pointer-events-none">
-            <span className="inline-block h-2 w-2 rounded-full bg-indigo-500" />
-            <span className="text-[11px] font-semibold text-slate-700">TSL-in-AI</span>
+          <div className="pointer-events-none flex min-w-0 items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-tr from-[#2f5bea] via-[#0891b2] to-[#d97706]"
+            />
+            <span className="text-[13px] font-semibold tracking-[-0.015em] text-slate-900">
+              TSL-in-AI
+            </span>
             {payload && (
-              <span className="rounded-full bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
-                {SOURCE_LABELS[payload.source] ?? '查词'}
+              <span className="truncate text-[13px] text-[#526071]">
+                · {SOURCE_LABELS[payload.source] ?? '查词'}
               </span>
             )}
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex shrink-0 items-center gap-0.5">
             <button
               type="button"
               onClick={() => setPinned((p) => !p)}
-              className={`rounded-md p-1 transition cursor-pointer ${
+              className={`rounded-lg p-1.5 transition-[background-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none cursor-pointer ${
                 pinned
-                  ? 'bg-indigo-100 text-indigo-700'
-                  : 'text-slate-400 hover:bg-slate-200/70 hover:text-slate-700'
+                  ? 'bg-[#2f5bea]/[0.1] text-[#2f5bea]'
+                  : 'text-slate-500 hover:bg-slate-900/[0.05] hover:text-slate-900'
               }`}
               title={pinned ? '取消固定（失焦自动隐藏）' : '固定卡片（失焦不关闭）'}
+              aria-label={pinned ? '取消固定' : '固定卡片'}
             >
               {pinned ? <Pin className="h-3.5 w-3.5" /> : <PinOff className="h-3.5 w-3.5" />}
             </button>
             <button
               type="button"
               onClick={handleOpenSettings}
-              className="rounded-md p-1 text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700 cursor-pointer"
+              className="rounded-lg p-1.5 text-slate-500 transition-[background-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-slate-900/[0.05] hover:text-slate-900 cursor-pointer"
               title="打开设置"
+              aria-label="打开设置"
             >
               <Settings className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
               onClick={handleClose}
-              className="rounded-md p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+              className="rounded-lg p-1.5 text-slate-500 transition-[background-color,color] duration-[160ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
               title="关闭 (Esc)"
+              aria-label="关闭"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
 
-        <div className="max-h-[540px] overflow-y-auto pr-0.5">
+        <div className="max-h-[560px] overflow-y-auto">
           {payload ? (
             <LookupSessionView
               query={payload.text}
@@ -210,7 +215,7 @@ export const LookupPopup: React.FC = () => {
               }
             />
           ) : (
-            <div className="w-[360px] py-6 text-center text-xs text-slate-500">
+            <div className="w-[388px] max-w-[calc(100vw-16px)] rounded-2xl border border-slate-900/[0.09] bg-[#fbfcfe]/96 py-8 text-center text-[13px] text-[#526071] shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14)] backdrop-blur-md">
               等待划词或截图识别内容…
             </div>
           )}

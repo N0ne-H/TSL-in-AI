@@ -9,20 +9,30 @@
 
 | 模块 | 目录 | 最新已发布 | 当前 `main` 状态 |
 | --- | --- | --- | --- |
-| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.5`（含在 `v0.2.0` Release 附件） | 含 631 词库、论文指标方向、Google Drive / Acrobat 快捷入口、连续滚动阅读器 |
-| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.0` | **PR #14（`v0.2.1`）已合入 `main`**，待本 PR 合并后打标发布 `v0.2.1` |
+| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.5`（含在 `v0.2.0` / `v0.2.1` Release 附件） | 待 PR #16 随 `@tsl-in-ai/ui` 视觉升级发布 `v0.1.6` |
+| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.1` | **PR #16（`v0.2.2`）待合并**：浅色画廊风 + 流动彩色数字符号背景与浮窗排版重设计 |
 | 内置离线 AI 词库 | `packages/core/` | **631 条 / 8 大领域** | 含 91 条 `metricDirection`（`↑ 越高越好` / `↓ 越低越好`）标注，只增不删 |
-| 共享 UI 组件 | `packages/ui/` | `@tsl-in-ai/ui` | 零扩展 API 依赖，同时服务扩展与桌面端 |
+| 共享 UI 组件 | `packages/ui/` | `@tsl-in-ai/ui` | 零扩展 API 依赖；新增 `MathGlyphFlowBackground`，同时服务扩展与桌面端 |
 
-- **当前分支基线**：`main`（`9e03001`，PR #14 已合并）
-- **最近已发布 Release**：`v0.2.0`（含 Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
-- **待发布版本**：`v0.2.1`（等待本 PR 合并后统一打 tag 发布）
+- **当前分支基线**：`main`（`4020ef6`，PR #15 已合并）
+- **最近已发布 Release**：`v0.2.1`（含 Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
+- **待发布版本**：`v0.2.2` / `v0.1.6`（等待 PR #16 合并后统一打 tag 发布）
 
 ---
 
 ## 2. 完整版本演进记录
 
-### `v0.2.1`（PR #14 已合入 `main`，待发布 Release）
+### `v0.2.2` / `v0.1.6`（PR #16 待合并）
+- **新增流动彩色数字符号画布背景（`MathGlyphFlowBackground`）**：在 `packages/ui/src/components/MathGlyphFlowBackground.tsx` 中基于纯 React + HTML5 `<canvas>` 实现（零 `wxt`/`chrome` 依赖），浅色画廊底色上轻柔漂浮随机彩色的数字（`0-9`）与运算符号（`+ - * / =`）；采用连续虚拟网格坐标避免循环回弹跳帧，卡片变体自带中心阅读区柔光遮罩，支持 `prefers-reduced-motion` 静态降级、`document.hidden` 自动暂停、~24fps 节流与 `dpr <= 2`。
+- **重设计 `@tsl-in-ai/ui` 核心浮窗组件**（零 `packages/core` 修改、零对外 Props 破坏性变更）：
+  - `TermCard` / `TermCardSkeleton`：浅色画廊底 + 3 级克制字号层级（`16px`/`14px`/`13px`），元数据改为纯排版行（移除装饰性胶囊，`AI 缓存` 并入元数据行），`类比` 改为左侧钴蓝强调引文，深入解析采用 `220ms` CSS `grid-rows` 平滑展开/收起。
+  - `TranslationPopover`、`SelectionToolbar`、`SitePromptToast`：统一磨砂浅底、克制钴蓝主按钮（`#2f5bea`）、明确 `160–220ms` 过渡属性与 `tabular-nums` 计数排版。
+- **同步打磨桌面端外壳（`apps/desktop/`）**：
+  - `LookupPopup` 移除外层卡片嵌套（消除双层框线），改为细长浮顶拖拽栏搭配 `<LookupSessionView />`；`LookupSessionView` 改为一体式分段切换栏；`TriggerBadge` 统一浅色磨砂 `Extract` 样式。
+  - `MainApp` 升级为 `56px` 单行顶栏、无边框毛玻璃面板与单容器分割线词库列表，并将工作台双栏断点调整为 `min-[820px]`，使默认 `920×680` 窗口左右均衡分布、`700×540` 最小窗口整洁单栏堆叠；词库换行领域标签改为柔和浅底圆角样式。
+- **多尺寸浏览器视觉自检**：通过 Chrome DevTools 核验桌面端 `920×680`、`700×540`、浮标 `104×38` 及窄浮窗 `448px` / `360px`（`2x`），确认零文字截断与零横向溢出。
+
+### `v0.2.1`（PR #14、PR #15 · 已发布）
 - **修复浮标查完词后滞留屏幕的问题**：统一走 `hide_trigger_window()`，同步推进自动隐藏计时器代数并调用 Win32 `ShowWindow(SW_HIDE)` + Tauri `hide()`，覆盖点击浮标、弹窗打开/关闭、外部点击/滚轮、截图触发与 5 秒自动隐藏所有路径。
 - **浮标改名为浅色极简「Extract」**：文案从「AI 查」改为 **`Extract`**（尺寸 `104×38`），改为磨砂白底 + 浅灰描边 + 柔和阴影风格，同步更新主界面提示文案与 Release 说明。
 - **优化 Windows 本地 Ollama 延迟**：Rust HTTP 代理层自动把 `http://localhost` 改写为 `http://127.0.0.1`（避开 Windows IPv6 `::1` 回退产生的约 800–1000ms 等待），本地客户端开启 `tcp_nodelay(true)` 和 90 秒连接池复用；桌面版默认 Ollama 地址改为 `http://127.0.0.1:11434/v1`。
@@ -85,7 +95,8 @@
 
 ## 4. 后续待办清单（Roadmap）
 
-- [ ] 合并本 PR 后打标发布 **`v0.2.1`** Release（包含 PR #14 的修复与本进度文档）
-- [ ] **桌面版 UI 视觉重设计**：待收集喜欢的风格参考/截图后，分步升级「Extract」浮标、解释卡片与主工作台界面
+- [x] 打标发布 **`v0.2.1`** Release（PR #14、PR #15 已合并发布）
+- [x] **桌面版与共享 UI 首轮视觉重设计**（PR #16：浅色画廊底 + 流动彩色数字符号背景、`@tsl-in-ai/ui` 核心浮窗排版升级、去嵌套边框与多视口自检）
+- [ ] 合并 PR #16 后打标发布 **`v0.2.2`** Release（含 `v0.1.6` 扩展包与 Windows 双 `.exe`）
 - [ ] 结合日常读论文反馈持续微调划词触发、截图 OCR 与多模型切换体验（含轻量化本地模型 / 云端快模型引导）
 - [ ] （暂缓 / 可选）鼠标悬停感应查词（`Alt` 悬停局部截图 OCR）
