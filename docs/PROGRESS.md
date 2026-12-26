@@ -1,7 +1,7 @@
 # TSL-in-AI 项目进度与决策日志
 
 > 本文件用于长期记录项目的版本演进、产品原则、技术避坑备忘与后续待办。
-> **维护约定**：后续每次提交功能或修复 PR，均同步更新本文件，便于人机随时接续上下文。
+> **维护约定**：后续每次提交功能或修复 PR 及完成 Release 发布后，均同步更新本文件；新对话接手时建议先核对 `git tag` / `gh release list` 再判断是否需要发版。
 
 ---
 
@@ -9,20 +9,20 @@
 
 | 模块 | 目录 | 最新已发布 | 当前 `main` 状态 |
 | --- | --- | --- | --- |
-| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.5`（含在 `v0.2.0` / `v0.2.1` Release 附件） | 待 PR #16 随 `@tsl-in-ai/ui` 视觉升级发布 `v0.1.6` |
-| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.1` | **PR #16（`v0.2.2`）待合并**：浅色画廊风 + 流动彩色数字符号背景与浮窗排版重设计 |
+| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.6`（含在 `v0.2.2` Release 附件） | 与 `v0.2.2` Release 同步（含 631 词库、论文指标方向、`@tsl-in-ai/ui` 浅色画廊风升级、Google Drive / Acrobat 快捷入口、连续滚动阅读器） |
+| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.2` | 与 `v0.2.2` Release 同步（含浅色画廊风 + 流动彩色数字符号背景与浮窗排版重设计） |
 | 内置离线 AI 词库 | `packages/core/` | **631 条 / 8 大领域** | 含 91 条 `metricDirection`（`↑ 越高越好` / `↓ 越低越好`）标注，只增不删 |
 | 共享 UI 组件 | `packages/ui/` | `@tsl-in-ai/ui` | 零扩展 API 依赖；新增 `MathGlyphFlowBackground`，同时服务扩展与桌面端 |
 
-- **当前分支基线**：`main`（`4020ef6`，PR #15 已合并）
-- **最近已发布 Release**：`v0.2.1`（含 Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
-- **待发布版本**：`v0.2.2` / `v0.1.6`（等待 PR #16 合并后统一打 tag 发布）
+- **当前分支基线**：`main`（PR #16 已合并）
+- **最近已发布 Release**：`v0.2.2`（含 `v0.1.6` Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
+- **待发布版本**：无（`main` 与最新 Release `v0.2.2` 同步）
 
 ---
 
 ## 2. 完整版本演进记录
 
-### `v0.2.2` / `v0.1.6`（PR #16 待合并）
+### `v0.2.2` / `v0.1.6`（PR #16 · 已发布）
 - **新增流动彩色数字符号画布背景（`MathGlyphFlowBackground`）**：在 `packages/ui/src/components/MathGlyphFlowBackground.tsx` 中基于纯 React + HTML5 `<canvas>` 实现（零 `wxt`/`chrome` 依赖），浅色画廊底色上轻柔漂浮随机彩色的数字（`0-9`）与运算符号（`+ - * / =`）；采用连续虚拟网格坐标避免循环回弹跳帧，卡片变体自带中心阅读区柔光遮罩，支持 `prefers-reduced-motion` 静态降级、`document.hidden` 自动暂停、~24fps 节流与 `dpr <= 2`。
 - **重设计 `@tsl-in-ai/ui` 核心浮窗组件**（零 `packages/core` 修改、零对外 Props 破坏性变更）：
   - `TermCard` / `TermCardSkeleton`：浅色画廊底 + 3 级克制字号层级（`16px`/`14px`/`13px`），元数据改为纯排版行（移除装饰性胶囊，`AI 缓存` 并入元数据行），`类比` 改为左侧钴蓝强调引文，深入解析采用 `220ms` CSS `grid-rows` 平滑展开/收起。
@@ -89,7 +89,7 @@
    - 浮标隐藏必须统一调用 `hide_trigger_window()`，同步推进计时器代数并执行 Win32 `ShowWindow(SW_HIDE)` + Tauri `hide()`；
    - 浮标与弹窗尺寸/偏移需按 `GetDpiForMonitor` 做高分屏缩放；
    - 桌面端请求统一走 Rust HTTP 代理：回环地址自动 `.no_proxy()` 且 `localhost` → `127.0.0.1`（避免 v2rayN 拦截与 Windows IPv6 回退延迟）。
-5. **发布约定**：PR 合并且确认后再推送带注释的 `v*` tag，由 GitHub Actions `.github/workflows/release.yml` 自动编译上传 Chrome 扩展 zip 与 Windows 双 `.exe`（因代理限制，不直接本地 `gh release upload`）。
+5. **发布约定**：PR 合并且确认后再推送带注释的 `v*` tag，由 GitHub Actions `.github/workflows/release.yml` 自动编译上传 Chrome 扩展 zip 与 Windows 双 `.exe`（因代理限制，不直接本地 `gh release upload`）。每次 Release 发布完成后需同步更新 `main` 上的 `docs/PROGRESS.md`；新对话在提议发版前应以 `git tag` / `gh release list` 为准进行核对。
 
 ---
 
@@ -97,6 +97,6 @@
 
 - [x] 打标发布 **`v0.2.1`** Release（PR #14、PR #15 已合并发布）
 - [x] **桌面版与共享 UI 首轮视觉重设计**（PR #16：浅色画廊底 + 流动彩色数字符号背景、`@tsl-in-ai/ui` 核心浮窗排版升级、去嵌套边框与多视口自检）
-- [ ] 合并 PR #16 后打标发布 **`v0.2.2`** Release（含 `v0.1.6` 扩展包与 Windows 双 `.exe`）
+- [x] 合并 PR #16 并打标发布 **`v0.2.2`** Release（含 `v0.1.6` 扩展包与 Windows 双 `.exe`）
 - [ ] 结合日常读论文反馈持续微调划词触发、截图 OCR 与多模型切换体验（含轻量化本地模型 / 云端快模型引导）
 - [ ] （暂缓 / 可选）鼠标悬停感应查词（`Alt` 悬停局部截图 OCR）
