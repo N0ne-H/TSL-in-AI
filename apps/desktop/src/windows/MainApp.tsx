@@ -75,7 +75,7 @@ export const MainApp: React.FC = () => {
   const [toast, setToast] = useState('');
 
   // Updater state
-  const [appVersion, setAppVersion] = useState('0.2.4');
+  const [appVersion, setAppVersion] = useState('0.2.5');
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
   const [updateError, setUpdateError] = useState('');
@@ -327,7 +327,7 @@ export const MainApp: React.FC = () => {
       const [warnings, auto, ver] = await Promise.all([
         safeInvoke<string[]>('get_shortcut_warnings', undefined, []),
         safeInvoke<boolean>('get_autostart', undefined, false),
-        safeInvoke<string>('get_app_version', undefined, '0.2.4'),
+        safeInvoke<string>('get_app_version', undefined, '0.2.5'),
       ]);
       setShortcutWarnings(warnings);
       setAutostart(auto);

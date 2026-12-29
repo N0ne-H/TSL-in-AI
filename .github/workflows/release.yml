@@ -1,4 +1,4 @@
-name: Release Extension
+name: Release
 
 on:
   push:
@@ -7,10 +7,15 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag to publish (e.g. v0.1.0)'
+        description: 'Release tag to publish (e.g. v0.2.5)'
         required: true
-        default: 'v0.1.0'
+        default: 'v0.2.5'
         type: string
+      include_extension:
+        description: 'Include Chrome/Edge extension zip in this release'
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -18,9 +23,32 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      include_extension: ${{ steps.meta.outputs.include_extension }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Resolve release metadata
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+            INCLUDE_EXT="${{ inputs.include_extension }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+            TAG_MSG="$(git for-each-ref --format='%(contents)' "refs/tags/${TAG}" || true)"
+            if printf '%s' "$TAG_MSG" | grep -qi '\[desktop-only\]'; then
+              INCLUDE_EXT="false"
+            else
+              INCLUDE_EXT="true"
+            fi
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "include_extension=$INCLUDE_EXT" >> "$GITHUB_OUTPUT"
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -34,37 +62,39 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck, test, and package extension
+      - name: Typecheck and test
         run: |
           pnpm typecheck
           pnpm test
-          pnpm zip:ext
 
-      - name: Prepare release asset
+      - name: Package extension
+        if: steps.meta.outputs.include_extension == 'true'
+        run: pnpm zip:ext
+
+      - name: Prepare extension release asset
         id: asset
+        if: steps.meta.outputs.include_extension == 'true'
         shell: bash
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG="${{ inputs.tag }}"
-          else
-            TAG="${GITHUB_REF_NAME}"
-          fi
+          set -euo pipefail
+          TAG="${{ steps.meta.outputs.tag }}"
           ZIP_SRC="$(ls apps/extension/.output/*-chrome.zip | head -n 1)"
           ASSET="tsl-in-ai-${TAG}-chrome-mv3.zip"
           cp "$ZIP_SRC" "$ASSET"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "asset=$ASSET" >> "$GITHUB_OUTPUT"
 
       - name: Upload workflow artifact
+        if: steps.meta.outputs.include_extension == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.asset.outputs.asset }}
           path: ${{ steps.asset.outputs.asset }}
 
       - name: Publish GitHub Release
+        if: steps.meta.outputs.include_extension == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ steps.asset.outputs.tag }}
+          TAG: ${{ steps.meta.outputs.tag }}
           ASSET: ${{ steps.asset.outputs.asset }}
         run: |
           NOTES=$(cat <<EOF
@@ -122,11 +152,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG="${{ inputs.tag }}"
-          else
-            TAG="${GITHUB_REF_NAME}"
-          fi
+          TAG="${{ needs.release.outputs.tag }}"
           PORTABLE_SRC="apps/desktop/src-tauri/target/release/tsl-in-ai-desktop.exe"
           SETUP_SRC="$(ls apps/desktop/src-tauri/target/release/bundle/nsis/*-setup.exe | head -n 1)"
           PORTABLE_ASSET="tsl-in-ai-desktop-${TAG}-windows-x64-portable.exe"
@@ -149,9 +175,33 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.desktop_asset.outputs.tag }}
+          INCLUDE_EXTENSION: ${{ needs.release.outputs.include_extension }}
           SETUP_ASSET: ${{ steps.desktop_asset.outputs.setup }}
           PORTABLE_ASSET: ${{ steps.desktop_asset.outputs.portable }}
         shell: bash
         run: |
-          gh release upload "$TAG" "$SETUP_ASSET" "$PORTABLE_ASSET" --clobber
+          set -euo pipefail
+          if [ "$INCLUDE_EXTENSION" = "true" ]; then
+            gh release upload "$TAG" "$SETUP_ASSET" "$PORTABLE_ASSET" --clobber
+          else
+            NOTES=$(cat <<EOF
+          ### Windows 桌面版（仅桌面端更新）
+          - **安装包（推荐）**：\`${SETUP_ASSET}\`，双击安装后即可使用（默认最小化到右下角托盘）。
+          - **免安装便携版**：\`${PORTABLE_ASSET}\`，下载双击直接运行。
+          - **常用操作**：选中文本自动出「Extract」浮标 · \`Alt+Q\` 强制划词查词 · \`Alt+S\` 框选截图离线识别（Windows 自带 OCR）。
+          - **版本回退**：可在「设置 → 版本与软件更新 → 历史版本 / 回退」中查看历史桌面版本并一键安全回退。
+
+          > 注：本次更新仅涉及 Windows 桌面端，Chrome / Edge 浏览器扩展无改动，继续使用 \`v0.2.4\` Release 中的 \`v0.1.8\` 扩展包即可。
+          EOF
+          )
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" "$SETUP_ASSET" "$PORTABLE_ASSET" --clobber
+              gh release edit "$TAG" --notes "$NOTES"
+            else
+              gh release create "$TAG" "$SETUP_ASSET" "$PORTABLE_ASSET" \
+                --target "${{ github.sha }}" \
+                --title "TSL-in-AI ${TAG}" \
+                --notes "$NOTES"
+            fi
+          fi
 
