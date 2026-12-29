@@ -18,7 +18,8 @@ use crate::state::{
     AppState, DesktopRuntimeConfig, LookupRequestPayload, SnipReadyPayload,
 };
 use crate::updater::{
-    check_for_updates, download_and_install_update, get_app_version, open_external_url,
+    check_for_updates, download_and_install_update, get_app_version, list_desktop_releases,
+    open_external_url,
 };
 
 pub const TRIGGER_WIDTH: i32 = 104;
@@ -652,6 +653,7 @@ pub fn run() {
             set_autostart,
             get_app_version,
             check_for_updates,
+            list_desktop_releases,
             download_and_install_update,
             open_external_url,
         ])

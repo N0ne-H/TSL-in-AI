@@ -31,6 +31,14 @@ import {
 } from 'lucide-react';
 import { LookupSessionView } from '../components/LookupSessionView';
 import { createDesktopFetch } from '../utils/desktopFetch';
+import {
+  RELEASE_RELATION_LABELS,
+  formatBytes,
+  formatReleaseDate,
+  getRollbackCandidates,
+  isSwitchableRelease,
+  summarizeReleaseNotes,
+} from '../utils/releaseHistory';
 import { desktopStorage } from '../utils/storage';
 import { isTauriRuntime, safeInvoke, safeListen } from '../utils/tauri';
 import {
@@ -40,6 +48,7 @@ import {
   type DesktopSettings,
   type LookupHistoryItem,
   type MainTab,
+  type ReleaseHistoryItem,
   type UpdateCheckResult,
   type UpdateProgressEvent,
 } from '../utils/types';
@@ -47,6 +56,12 @@ import {
 const PRESET_LIST = Object.values(LLM_PRESETS);
 const DOMAIN_LIST = Object.keys(TERM_DOMAIN_LABELS) as TermDomain[];
 const DEFAULT_VISIBLE_TERMS = 40;
+
+function extractErrorMessage(err: unknown, fallback: string): string {
+  if (err instanceof Error && err.message.trim()) return err.message;
+  if (typeof err === 'string' && err.trim()) return err.trim();
+  return fallback;
+}
 
 export const MainApp: React.FC = () => {
   const [tab, setTab] = useState<MainTab>('workbench');
@@ -67,7 +82,19 @@ export const MainApp: React.FC = () => {
   const [updateUpToDate, setUpdateUpToDate] = useState(false);
   const [updateBannerDismissed, setUpdateBannerDismissed] = useState(false);
   const [installingUpdate, setInstallingUpdate] = useState(false);
+  const [installingVersion, setInstallingVersion] = useState<string | null>(null);
   const [updateProgress, setUpdateProgress] = useState<UpdateProgressEvent | null>(null);
+
+  // Release history and rollback state
+  const [releasesExpanded, setReleasesExpanded] = useState(false);
+  const [releases, setReleases] = useState<ReleaseHistoryItem[]>([]);
+  const [releasesLoaded, setReleasesLoaded] = useState(false);
+  const [loadingReleases, setLoadingReleases] = useState(false);
+  const [releasesError, setReleasesError] = useState('');
+  const [pendingSwitch, setPendingSwitch] = useState<{
+    item: ReleaseHistoryItem;
+    action: 'update' | 'rollback';
+  } | null>(null);
 
   // Workbench state
   const [inputText, setInputText] = useState('');
@@ -144,33 +171,131 @@ export const MainApp: React.FC = () => {
     [showToastMessage],
   );
 
+  const startInAppSwitch = useCallback(
+    async (
+      target: {
+        version: string;
+        assetUrl?: string | null;
+        assetName?: string | null;
+        assetSize?: number | null;
+        assetSha256?: string | null;
+      },
+      action: 'update' | 'rollback',
+    ) => {
+      if (installingUpdate || !target.assetUrl || !target.assetName) return;
+      const isRollback = action === 'rollback';
+      setInstallingUpdate(true);
+      setInstallingVersion(target.version);
+      setUpdateError('');
+      setUpdateProgress({
+        stage: 'downloading',
+        downloadedBytes: 0,
+        totalBytes: target.assetSize ?? null,
+        percent: 0,
+        message: isRollback
+          ? `正在准备下载历史版本 v${target.version}…`
+          : `正在准备下载 v${target.version}…`,
+      });
+      try {
+        await safeInvoke('download_and_install_update', {
+          version: target.version,
+          assetUrl: target.assetUrl,
+          assetName: target.assetName,
+          expectedSize: target.assetSize ?? null,
+          expectedSha256: target.assetSha256 ?? null,
+          action,
+        });
+      } catch (err) {
+        setInstallingUpdate(false);
+        setInstallingVersion(null);
+        setUpdateProgress(null);
+        setUpdateError(
+          extractErrorMessage(
+            err,
+            isRollback
+              ? '回退下载或启动失败，可前往 Releases 页面手动下载。'
+              : '更新下载或启动失败，可前往 Release 页面手动下载。',
+          ),
+        );
+      }
+    },
+    [installingUpdate],
+  );
+
   const handleInstallUpdate = useCallback(async () => {
-    if (!updateInfo || !updateInfo.canInAppUpdate || !updateInfo.assetUrl || !updateInfo.assetName) {
+    if (!updateInfo?.canInAppUpdate || !updateInfo.assetUrl || !updateInfo.assetName) {
       return;
     }
-    setInstallingUpdate(true);
-    setUpdateError('');
-    setUpdateProgress({
-      stage: 'downloading',
-      downloadedBytes: 0,
-      totalBytes: updateInfo.assetSize ?? null,
-      percent: 0,
-      message: `正在准备下载 v${updateInfo.latestVersion}…`,
-    });
-    try {
-      await safeInvoke('download_and_install_update', {
+    await startInAppSwitch(
+      {
         version: updateInfo.latestVersion,
         assetUrl: updateInfo.assetUrl,
         assetName: updateInfo.assetName,
-        expectedSize: updateInfo.assetSize ?? null,
-        expectedSha256: updateInfo.assetSha256 ?? null,
-      });
-    } catch (err) {
-      setInstallingUpdate(false);
-      setUpdateProgress(null);
-      setUpdateError(err instanceof Error ? err.message : '更新下载或启动失败，可前往 Release 页面手动下载。');
+        assetSize: updateInfo.assetSize,
+        assetSha256: updateInfo.assetSha256,
+      },
+      'update',
+    );
+  }, [startInAppSwitch, updateInfo]);
+
+  const loadDesktopReleases = useCallback(async () => {
+    if (loadingReleases) return;
+    setPendingSwitch(null);
+    setReleasesError('');
+    if (!isTauriRuntime()) {
+      setReleases([]);
+      setReleasesLoaded(true);
+      setReleasesError(
+        '当前为浏览器预览环境，无法读取桌面历史版本。请在 Windows 桌面版中使用，或前往 GitHub Releases 页面查看。',
+      );
+      return;
     }
-  }, [updateInfo]);
+    setLoadingReleases(true);
+    try {
+      const res = await safeInvoke<ReleaseHistoryItem[]>(
+        'list_desktop_releases',
+        undefined,
+        [],
+      );
+      setReleases(Array.isArray(res) ? res : []);
+      setReleasesLoaded(true);
+    } catch (err) {
+      setReleasesError(
+        extractErrorMessage(err, '无法获取历史版本，请检查网络连接后重试。'),
+      );
+    } finally {
+      setLoadingReleases(false);
+    }
+  }, [loadingReleases]);
+
+  const handleToggleReleaseHistory = useCallback(() => {
+    if (releasesExpanded) {
+      setReleasesExpanded(false);
+      setPendingSwitch(null);
+      return;
+    }
+    setReleasesExpanded(true);
+    if (!releasesLoaded && !loadingReleases) {
+      void loadDesktopReleases();
+    }
+  }, [loadDesktopReleases, loadingReleases, releasesExpanded, releasesLoaded]);
+
+  const handleConfirmReleaseSwitch = useCallback(async () => {
+    if (!pendingSwitch || installingUpdate) return;
+    const { item, action } = pendingSwitch;
+    if (!isSwitchableRelease(item)) return;
+    setPendingSwitch(null);
+    await startInAppSwitch(
+      {
+        version: item.version,
+        assetUrl: item.assetUrl,
+        assetName: item.assetName,
+        assetSize: item.assetSize,
+        assetSha256: item.assetSha256,
+      },
+      action,
+    );
+  }, [installingUpdate, pendingSwitch, startInAppSwitch]);
 
   const handleOpenReleaseUrl = useCallback(async (url?: string) => {
     const target = url || 'https://github.com/N0ne-H/TSL-in-AI/releases/latest';
@@ -263,6 +388,8 @@ export const MainApp: React.FC = () => {
     // Only auto-check once after initial settings load.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settingsLoaded]);
+
+  const rollbackCandidates = useMemo(() => getRollbackCandidates(releases), [releases]);
 
   const entriesMap = useMemo(() => {
     const map = new Map<string, TermEntry>();
@@ -1317,19 +1444,35 @@ export const MainApp: React.FC = () => {
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    disabled={checkingUpdate || installingUpdate}
-                    onClick={() => void handleCheckUpdates(false)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.1] bg-white/90 px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition-[background-color,border-color,color,opacity] duration-[160ms] hover:border-slate-900/[0.2] hover:bg-white hover:text-slate-950 disabled:opacity-60 cursor-pointer"
-                  >
-                    {checkingUpdate ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : (
-                      <RefreshCw className="h-3.5 w-3.5" />
-                    )}
-                    {checkingUpdate ? '检查中…' : '立即检查更新'}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={checkingUpdate || installingUpdate}
+                      onClick={() => void handleCheckUpdates(false)}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.1] bg-white/90 px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition-[background-color,border-color,color,opacity] duration-[160ms] hover:border-slate-900/[0.2] hover:bg-white hover:text-slate-950 disabled:opacity-60 cursor-pointer"
+                    >
+                      {checkingUpdate ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <RefreshCw className="h-3.5 w-3.5" />
+                      )}
+                      {checkingUpdate ? '检查中…' : '立即检查更新'}
+                    </button>
+
+                    <button
+                      type="button"
+                      aria-expanded={releasesExpanded}
+                      onClick={handleToggleReleaseHistory}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.1] bg-white/90 px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition-[background-color,border-color,color] duration-[160ms] hover:border-slate-900/[0.2] hover:bg-white hover:text-slate-950 cursor-pointer"
+                    >
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-[180ms] ${
+                          releasesExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
+                      历史版本 / 回退
+                    </button>
+                  </div>
                 </div>
 
                 <label className="flex items-center gap-2.5 text-[14px] text-slate-700 cursor-pointer">
@@ -1366,23 +1509,6 @@ export const MainApp: React.FC = () => {
                       </p>
                     )}
 
-                    {updateProgress && (
-                      <div className="space-y-1.5">
-                        <p className="text-[13px] tabular-nums text-[#526071]">
-                          {updateProgress.message}
-                          {updateProgress.percent !== null && updateProgress.percent !== undefined
-                            ? `（${updateProgress.percent}%）`
-                            : ''}
-                        </p>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
-                          <div
-                            className="h-full rounded-full bg-[#2f5bea] transition-[width] duration-[180ms]"
-                            style={{ width: `${updateProgress.percent ?? 15}%` }}
-                          />
-                        </div>
-                      </div>
-                    )}
-
                     <div className="flex flex-wrap items-center gap-2.5">
                       {updateInfo.canInAppUpdate ? (
                         <button
@@ -1407,7 +1533,24 @@ export const MainApp: React.FC = () => {
                   </div>
                 )}
 
-                {updateUpToDate && !updateInfo?.hasUpdate && (
+                {updateProgress && (
+                  <div className="space-y-1.5 border-l-2 border-[#2f5bea] bg-[#2f5bea]/[0.04] pl-3.5 pr-3 py-3 rounded-r-xl">
+                    <p className="text-[13px] tabular-nums text-[#526071]">
+                      {updateProgress.message}
+                      {updateProgress.percent !== null && updateProgress.percent !== undefined
+                        ? `（${updateProgress.percent}%）`
+                        : ''}
+                    </p>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                      <div
+                        className="h-full rounded-full bg-[#2f5bea] transition-[width] duration-[180ms]"
+                        style={{ width: `${updateProgress.percent ?? 15}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {updateUpToDate && !updateInfo?.hasUpdate && !installingUpdate && (
                   <p className="flex items-center gap-1.5 border-l-2 border-emerald-500 pl-3 text-[13px] text-emerald-800">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     当前已是最新版本（v{appVersion}）
@@ -1419,6 +1562,226 @@ export const MainApp: React.FC = () => {
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{updateError}</span>
                   </p>
+                )}
+
+                {releasesExpanded && (
+                  <div className="space-y-3 border-t border-slate-900/[0.07] pt-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="text-[14px] font-semibold text-slate-950">
+                          历史版本与版本回退
+                        </h3>
+                        <p className="mt-1 text-[12px] leading-relaxed text-[#526071]">
+                          仅列出带官方 Windows 安装包的历史桌面版；切换后本地设置、已掌握词与缓存会保留。
+                          {releasesLoaded && releases.length > 0
+                            ? ` 可回退 ${rollbackCandidates.length} 个历史版本。`
+                            : ''}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={loadingReleases || installingUpdate}
+                        onClick={() => void loadDesktopReleases()}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.1] bg-white/90 px-3 py-1.5 text-[12px] font-medium text-slate-700 transition-[background-color,border-color,color,opacity] duration-[160ms] hover:border-slate-900/[0.2] hover:bg-white hover:text-slate-950 disabled:opacity-60 cursor-pointer"
+                      >
+                        {loadingReleases ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <RefreshCw className="h-3.5 w-3.5" />
+                        )}
+                        {loadingReleases ? '刷新中…' : '刷新列表'}
+                      </button>
+                    </div>
+
+                    {loadingReleases && releases.length === 0 && (
+                      <p className="flex items-center gap-2 rounded-xl bg-slate-900/[0.025] px-3.5 py-3 text-[13px] text-[#526071]">
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        正在获取 GitHub 历史版本…
+                      </p>
+                    )}
+
+                    {releasesError && (
+                      <div className="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-rose-50/70 px-3.5 py-3">
+                        <p className="flex min-w-0 flex-1 items-start gap-2 text-[13px] leading-relaxed text-rose-700">
+                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                          <span>{releasesError}</span>
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            void handleOpenReleaseUrl(
+                              'https://github.com/N0ne-H/TSL-in-AI/releases',
+                            )
+                          }
+                          className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-[#2f5bea] hover:text-[#2348c7] cursor-pointer"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          前往 Releases 页面
+                        </button>
+                      </div>
+                    )}
+
+                    {!loadingReleases &&
+                      !releasesError &&
+                      releasesLoaded &&
+                      releases.length === 0 && (
+                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-900/[0.025] px-3.5 py-3.5">
+                          <p className="text-[13px] text-[#526071]">
+                            暂未找到可用的历史桌面版本。
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void handleOpenReleaseUrl(
+                                'https://github.com/N0ne-H/TSL-in-AI/releases',
+                              )
+                            }
+                            className="inline-flex items-center gap-1 text-[13px] font-medium text-[#2f5bea] hover:text-[#2348c7] cursor-pointer"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            前往 Releases 页面
+                          </button>
+                        </div>
+                      )}
+
+                    {releases.length > 0 && (
+                      <div className="divide-y divide-slate-900/[0.07] rounded-xl bg-[#f8faff]/70 px-3.5">
+                        {releases.map((item) => {
+                          const switchable = isSwitchableRelease(item);
+                          const isInstallingThis =
+                            installingUpdate && installingVersion === item.version;
+                          const relationLabel = RELEASE_RELATION_LABELS[item.relation];
+                          const relationBadgeClass =
+                            item.relation === 'newer'
+                              ? 'bg-[#2f5bea]/[0.09] text-[#2f5bea]'
+                              : item.relation === 'current'
+                                ? 'bg-emerald-50 text-emerald-700'
+                                : 'bg-slate-900/[0.05] text-slate-600';
+                          const published = formatReleaseDate(item.publishedAt);
+                          const size = formatBytes(item.assetSize);
+                          const meta = [published, size].filter(Boolean).join(' · ');
+                          const notes = summarizeReleaseNotes(item.releaseNotes);
+                          const isConfirming =
+                            pendingSwitch?.item.tagName === item.tagName &&
+                            pendingSwitch.action ===
+                              (item.relation === 'older' ? 'rollback' : 'update');
+
+                          return (
+                            <div key={`${item.tagName}-${item.relation}`} className="py-3.5">
+                              <div className="flex flex-wrap items-start justify-between gap-3">
+                                <div className="min-w-0 flex-1 space-y-1.5">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <p className="text-[14px] font-semibold tabular-nums text-slate-950">
+                                      v{item.version}
+                                    </p>
+                                    <span
+                                      className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${relationBadgeClass}`}
+                                    >
+                                      {relationLabel}
+                                    </span>
+                                    {meta && (
+                                      <span className="text-[12px] tabular-nums text-[#526071]">
+                                        {meta}
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  <p className="line-clamp-2 text-[13px] leading-relaxed text-[#526071]">
+                                    {notes || '该版本未提供更新说明。'}
+                                  </p>
+
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      void handleOpenReleaseUrl(item.releaseUrl)
+                                    }
+                                    className="inline-flex items-center gap-1 text-[12px] font-medium text-[#2f5bea] hover:text-[#2348c7] cursor-pointer"
+                                  >
+                                    <ExternalLink className="h-3.5 w-3.5" />
+                                    Release 页面
+                                  </button>
+                                </div>
+
+                                <div className="shrink-0">
+                                  {item.relation === 'current' ? (
+                                    <span className="inline-flex items-center rounded-lg bg-slate-900/[0.04] px-3 py-1.5 text-[12px] font-medium text-slate-500">
+                                      当前使用中
+                                    </span>
+                                  ) : switchable ? (
+                                    <button
+                                      type="button"
+                                      disabled={installingUpdate}
+                                      onClick={() =>
+                                        setPendingSwitch({
+                                          item,
+                                          action:
+                                            item.relation === 'older' ? 'rollback' : 'update',
+                                        })
+                                      }
+                                      className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition-[background-color,opacity] duration-[160ms] disabled:opacity-60 cursor-pointer ${
+                                        item.relation === 'older'
+                                          ? 'bg-[#2f5bea] text-white hover:bg-[#2348c7]'
+                                          : 'border border-[#2f5bea]/30 bg-white text-[#2f5bea] hover:bg-[#2f5bea]/[0.06]'
+                                      }`}
+                                    >
+                                      {isInstallingThis ? (
+                                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                      ) : item.relation === 'older' ? (
+                                        <RotateCcw className="h-3.5 w-3.5" />
+                                      ) : (
+                                        <Download className="h-3.5 w-3.5" />
+                                      )}
+                                      {isInstallingThis
+                                        ? item.relation === 'older'
+                                          ? '回退中…'
+                                          : '切换中…'
+                                        : item.relation === 'older'
+                                          ? '回退到此版本'
+                                          : '切换到此版本'}
+                                    </button>
+                                  ) : (
+                                    <span className="text-[12px] text-[#526071]">
+                                      暂不支持应用内切换
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+
+                              {isConfirming && pendingSwitch && (
+                                <div className="mt-3 space-y-2.5 rounded-xl bg-[#2f5bea]/[0.05] px-3.5 py-3">
+                                  <p className="text-[13px] leading-relaxed text-slate-700">
+                                    {pendingSwitch.action === 'rollback'
+                                      ? `确认回退到 v${item.version}？软件将校验官方安装包并自动重启切换版本，本地设置、已掌握词与缓存会保留。`
+                                      : `确认切换到 v${item.version}？软件将校验官方安装包并自动重启切换版本，本地设置、已掌握词与缓存会保留。`}
+                                  </p>
+                                  <div className="flex flex-wrap items-center gap-2.5">
+                                    <button
+                                      type="button"
+                                      disabled={installingUpdate}
+                                      onClick={() => void handleConfirmReleaseSwitch()}
+                                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#2f5bea] px-3.5 py-1.5 text-[13px] font-medium text-white transition-[background-color,opacity] duration-[160ms] hover:bg-[#2348c7] disabled:opacity-60 cursor-pointer"
+                                    >
+                                      {pendingSwitch.action === 'rollback'
+                                        ? '确认回退并重启'
+                                        : '确认切换并重启'}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      disabled={installingUpdate}
+                                      onClick={() => setPendingSwitch(null)}
+                                      className="rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#526071] transition-colors duration-[160ms] hover:bg-slate-900/[0.04] hover:text-slate-950 disabled:opacity-60 cursor-pointer"
+                                    >
+                                      取消
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 )}
               </section>
 

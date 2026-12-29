@@ -1,6 +1,8 @@
 //! Pure platform-independent text, URL, process, and window-geometry helpers
 //! for the TSL-in-AI desktop app.
 
+use std::cmp::Ordering;
+
 const EXCLUDED_PROCESS_NAMES: &[&str] = &[
     "windowsterminal.exe",
     "cmd.exe",
@@ -361,6 +363,46 @@ pub struct ReleaseAssetCandidate {
     pub sha256: Option<String>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VersionRelation {
+    Newer,
+    Current,
+    Older,
+}
+
+impl VersionRelation {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            VersionRelation::Newer => "newer",
+            VersionRelation::Current => "current",
+            VersionRelation::Older => "older",
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReleaseHistoryCandidate {
+    pub tag_name: String,
+    pub html_url: String,
+    pub body: String,
+    pub published_at: Option<String>,
+    pub draft: bool,
+    pub prerelease: bool,
+    pub assets: Vec<ReleaseAssetCandidate>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReleaseHistoryEntry {
+    pub version: String,
+    pub tag_name: String,
+    pub relation: VersionRelation,
+    pub install_kind: InstallKind,
+    pub release_url: String,
+    pub release_notes: String,
+    pub published_at: Option<String>,
+    pub asset: ReleaseAssetCandidate,
+}
+
 /// Parses a semantic version tag like `"v0.2.4"` or `"0.2.4-rc.1"` into `(major, minor, patch, is_prerelease)`.
 pub fn parse_semver(raw: &str) -> Option<(u64, u64, u64, bool)> {
     let trimmed = raw.trim();
@@ -385,15 +427,37 @@ pub fn parse_semver(raw: &str) -> Option<(u64, u64, u64, bool)> {
     Some((major, minor, patch, is_prerelease))
 }
 
+/// Compares two semantic version tags (`v`/`V` optional). A stable version sorts after
+/// a prerelease with the same numeric tuple, matching `parse_semver` semantics.
+pub fn compare_semver(a: &str, b: &str) -> Option<Ordering> {
+    let (pa, pb) = (parse_semver(a)?, parse_semver(b)?);
+    match (pa.0, pa.1, pa.2).cmp(&(pb.0, pb.1, pb.2)) {
+        Ordering::Equal => match (pa.3, pb.3) {
+            (false, true) => Some(Ordering::Greater),
+            (true, false) => Some(Ordering::Less),
+            _ => Some(Ordering::Equal),
+        },
+        ordering => Some(ordering),
+    }
+}
+
 /// Returns `true` when `latest` is strictly newer than `current` (stable beats prerelease of the same tuple).
 pub fn is_newer_version(current: &str, latest: &str) -> bool {
-    let (Some(cur), Some(lat)) = (parse_semver(current), parse_semver(latest)) else {
-        return false;
-    };
-    if (lat.0, lat.1, lat.2) != (cur.0, cur.1, cur.2) {
-        return (lat.0, lat.1, lat.2) > (cur.0, cur.1, cur.2);
+    compare_semver(current, latest) == Some(Ordering::Less)
+}
+
+/// Returns `true` when `target` is strictly older than `current`.
+pub fn is_older_version(current: &str, target: &str) -> bool {
+    compare_semver(current, target) == Some(Ordering::Greater)
+}
+
+/// Classifies `candidate` relative to `current`.
+pub fn classify_version_relation(current: &str, candidate: &str) -> Option<VersionRelation> {
+    match compare_semver(candidate, current)? {
+        Ordering::Greater => Some(VersionRelation::Newer),
+        Ordering::Equal => Some(VersionRelation::Current),
+        Ordering::Less => Some(VersionRelation::Older),
     }
-    cur.3 && !lat.3
 }
 
 /// Extracts and validates a lowercase 64-hex SHA-256 digest from GitHub's `"sha256:<hex>"` field.
@@ -448,6 +512,42 @@ pub fn select_windows_release_asset(
                 .find(|a| fallback(&a.name) && is_trusted_github_release_url(&a.download_url))
         })
         .cloned()
+}
+
+/// Filters published desktop releases to those with a compatible official Windows
+/// executable, marks their relation to `current_version`, and sorts newest first.
+pub fn build_release_history(
+    current_version: &str,
+    install_kind: InstallKind,
+    releases: &[ReleaseHistoryCandidate],
+) -> Vec<ReleaseHistoryEntry> {
+    let mut entries: Vec<ReleaseHistoryEntry> = releases
+        .iter()
+        .filter_map(|release| {
+            if release.draft || release.prerelease {
+                return None;
+            }
+            let relation = classify_version_relation(current_version, &release.tag_name)?;
+            let asset = select_windows_release_asset(&release.assets, install_kind)?;
+            Some(ReleaseHistoryEntry {
+                version: release
+                    .tag_name
+                    .trim()
+                    .trim_start_matches(['v', 'V'])
+                    .to_string(),
+                tag_name: release.tag_name.clone(),
+                relation,
+                install_kind,
+                release_url: release.html_url.clone(),
+                release_notes: release.body.trim().chars().take(1000).collect(),
+                published_at: release.published_at.clone(),
+                asset,
+            })
+        })
+        .collect();
+
+    entries.sort_by(|a, b| compare_semver(&b.tag_name, &a.tag_name).unwrap_or(Ordering::Equal));
+    entries
 }
 
 #[cfg(test)]
@@ -621,6 +721,24 @@ mod tests {
     }
 
     #[test]
+    fn compares_semver_and_detects_older_versions() {
+        assert_eq!(compare_semver("v0.2.4", "0.2.4"), Some(Ordering::Equal));
+        assert_eq!(compare_semver("V1.0.0", "v0.9.9"), Some(Ordering::Greater));
+        assert_eq!(compare_semver("0.2.4-rc.1", "0.2.4"), Some(Ordering::Less));
+        assert_eq!(compare_semver("0.2.4", "0.2.4-rc.1"), Some(Ordering::Greater));
+        assert_eq!(compare_semver("0.2.4-rc.1", "0.2.4-rc.2"), Some(Ordering::Equal));
+        assert_eq!(compare_semver("invalid", "0.2.4"), None);
+        assert_eq!(compare_semver("0.2.4", "bad"), None);
+
+        assert!(is_older_version("0.2.4", "0.2.3"));
+        assert!(is_older_version("V0.2.4", "v0.2.4-rc.1"));
+        assert!(!is_older_version("0.2.4", "0.2.4"));
+        assert!(!is_older_version("0.2.4", "0.2.5"));
+        assert!(!is_older_version("0.2.4", "0.2.4-rc.1"));
+        assert!(!is_older_version("invalid", "0.2.3"));
+    }
+
+    #[test]
     fn validates_github_sha256_digest_and_release_url() {
         let valid_hex = "a1b2c3d4".repeat(8);
         assert_eq!(
@@ -680,5 +798,152 @@ mod tests {
             select_windows_release_asset(&[ext], InstallKind::Installed),
             None
         );
+    }
+
+    fn history_asset(version: &str, file_name: &str) -> ReleaseAssetCandidate {
+        ReleaseAssetCandidate {
+            name: file_name.to_string(),
+            download_url: format!(
+                "https://github.com/N0ne-H/TSL-in-AI/releases/download/v{version}/{file_name}"
+            ),
+            size: 2_800_000,
+            sha256: Some("a".repeat(64)),
+        }
+    }
+
+    fn history_release(
+        tag_name: &str,
+        assets: Vec<ReleaseAssetCandidate>,
+    ) -> ReleaseHistoryCandidate {
+        ReleaseHistoryCandidate {
+            tag_name: tag_name.to_string(),
+            html_url: format!("https://github.com/N0ne-H/TSL-in-AI/releases/tag/{tag_name}"),
+            body: format!("## 更新说明\n- 修复 {tag_name} 的问题"),
+            published_at: Some("2025-04-06T12:00:00Z".to_string()),
+            draft: false,
+            prerelease: false,
+            assets,
+        }
+    }
+
+    #[test]
+    fn builds_sorted_release_history_and_filters_non_desktop_releases() {
+        let setup = |version: &str| {
+            history_asset(
+                version,
+                &format!("tsl-in-ai-desktop-v{version}-windows-x64-setup.exe"),
+            )
+        };
+        let portable = |version: &str| {
+            history_asset(
+                version,
+                &format!("tsl-in-ai-desktop-v{version}-windows-x64-portable.exe"),
+            )
+        };
+
+        let mut prerelease = history_release("v0.2.5-rc.1", vec![setup("0.2.5-rc.1")]);
+        prerelease.prerelease = true;
+        let mut draft = history_release("v0.2.7", vec![setup("0.2.7")]);
+        draft.draft = true;
+        let mut extension_only = history_release(
+            "v0.1.5",
+            vec![history_asset("0.1.5", "tsl-in-ai-v0.1.5-chrome-mv3.zip")],
+        );
+        extension_only.body = "x".repeat(1200);
+
+        let releases = vec![
+            history_release("v0.2.3", vec![setup("0.2.3"), portable("0.2.3")]),
+            history_release("v0.2.6", vec![setup("0.2.6"), portable("0.2.6")]),
+            draft,
+            prerelease,
+            history_release("v0.2.4", vec![setup("0.2.4")]),
+            extension_only,
+            history_release(
+                "v0.2.2",
+                vec![history_asset("0.2.2", "tsl-in-ai-v0.2.2-chrome-mv3.zip")],
+            ),
+            history_release("bad", vec![setup("bad")]),
+        ];
+
+        let entries = build_release_history("0.2.4", InstallKind::Installed, &releases);
+        let versions: Vec<&str> = entries.iter().map(|entry| entry.version.as_str()).collect();
+        assert_eq!(versions, vec!["0.2.6", "0.2.4", "0.2.3"]);
+
+        let relations: Vec<VersionRelation> = entries.iter().map(|entry| entry.relation).collect();
+        assert_eq!(
+            relations,
+            vec![
+                VersionRelation::Newer,
+                VersionRelation::Current,
+                VersionRelation::Older
+            ]
+        );
+        assert_eq!(VersionRelation::Newer.as_str(), "newer");
+        assert_eq!(VersionRelation::Current.as_str(), "current");
+        assert_eq!(VersionRelation::Older.as_str(), "older");
+        assert_eq!(entries[0].install_kind, InstallKind::Installed);
+        assert_eq!(
+            entries[0].asset.name,
+            "tsl-in-ai-desktop-v0.2.6-windows-x64-setup.exe"
+        );
+        assert!(entries[0].release_notes.contains("v0.2.6"));
+        assert!(entries[0].release_notes.chars().count() <= 1000);
+        assert_eq!(
+            entries[0].release_url,
+            "https://github.com/N0ne-H/TSL-in-AI/releases/tag/v0.2.6"
+        );
+    }
+
+    #[test]
+    fn history_respects_install_kind_and_asset_fallback() {
+        let setup = |version: &str| {
+            history_asset(
+                version,
+                &format!("tsl-in-ai-desktop-v{version}-windows-x64-setup.exe"),
+            )
+        };
+        let portable = |version: &str| {
+            history_asset(
+                version,
+                &format!("tsl-in-ai-desktop-v{version}-windows-x64-portable.exe"),
+            )
+        };
+
+        let releases = vec![
+            history_release("v0.2.3", vec![setup("0.2.3"), portable("0.2.3")]),
+            history_release("v0.2.2", vec![portable("0.2.2")]),
+            history_release("v0.2.1", vec![setup("0.2.1")]),
+        ];
+
+        let installed = build_release_history("0.2.4", InstallKind::Installed, &releases);
+        let installed_names: Vec<&str> = installed
+            .iter()
+            .map(|entry| entry.asset.name.as_str())
+            .collect();
+        assert_eq!(
+            installed_names,
+            vec![
+                "tsl-in-ai-desktop-v0.2.3-windows-x64-setup.exe",
+                "tsl-in-ai-desktop-v0.2.2-windows-x64-portable.exe",
+                "tsl-in-ai-desktop-v0.2.1-windows-x64-setup.exe"
+            ]
+        );
+
+        let portable_entries = build_release_history("0.2.4", InstallKind::Portable, &releases);
+        let portable_names: Vec<&str> = portable_entries
+            .iter()
+            .map(|entry| entry.asset.name.as_str())
+            .collect();
+        assert_eq!(
+            portable_names,
+            vec![
+                "tsl-in-ai-desktop-v0.2.3-windows-x64-portable.exe",
+                "tsl-in-ai-desktop-v0.2.2-windows-x64-portable.exe",
+                "tsl-in-ai-desktop-v0.2.1-windows-x64-setup.exe"
+            ]
+        );
+        assert!(portable_entries
+            .iter()
+            .all(|entry| entry.install_kind == InstallKind::Portable));
     }
 }

@@ -94,6 +94,23 @@ export interface UpdateProgressEvent {
   message: string;
 }
 
+export type ReleaseRelation = 'newer' | 'current' | 'older';
+
+export interface ReleaseHistoryItem {
+  version: string;
+  tagName: string;
+  relation: ReleaseRelation;
+  installKind: 'installed' | 'portable';
+  releaseUrl: string;
+  releaseNotes: string;
+  publishedAt?: string | null;
+  assetName?: string | null;
+  assetUrl?: string | null;
+  assetSize?: number | null;
+  assetSha256?: string | null;
+  canInAppSwitch: boolean;
+}
+
 export interface RuntimeConfigPayload {
   autoSelectionEnabled: boolean;
   selectionTriggerMode: SelectionTriggerMode;
