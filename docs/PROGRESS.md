@@ -9,20 +9,20 @@
 
 | 模块 | 目录 | 最新已发布 | 当前 `main` 状态 |
 | --- | --- | --- | --- |
-| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.7`（含在 `v0.2.3` Release 附件） | **PR #18（`v0.1.8`）待合并**：统一浅色画廊风 + 流动背景 + 钴蓝 `#2f5bea` 视觉体系 |
-| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.3` | **PR #18（`v0.2.4`）待合并**：浮窗改词重查、OCR 纠偏与近似词推荐、自动检查与软件内一键更新 |
-| 内置离线 AI 词库 | `packages/core/` | **1029 条 / 8 大领域** | 含 138 条 `metricDirection` 标注；新增 OCR 混淆纠偏与近似词推荐（只增不删） |
+| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.8`（含在 `v0.2.4` Release 附件） | 与 `v0.2.4` Release 同步（统一浅色画廊风 + 流动背景 + 钴蓝 `#2f5bea` 视觉体系） |
+| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.4` | 与 `v0.2.4` Release 同步（浮窗改词重查、OCR 纠偏与近似词推荐、自动检查与软件内一键更新） |
+| 内置离线 AI 词库 | `packages/core/` | **1029 条 / 8 大领域** | 含 138 条 `metricDirection` 标注；支持 OCR 混淆纠偏与近似词推荐（只增不删） |
 | 共享 UI 组件 | `packages/ui/` | `@tsl-in-ai/ui` | 零扩展 API 依赖；新增 `MathGlyphFlowBackground`，同时服务扩展与桌面端 |
 
-- **当前分支基线**：`main`（`496185d`，PR #17 已合并并发布 `v0.2.3`）
-- **最近已发布 Release**：`v0.2.3`（含 `v0.1.7` Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
-- **待发布版本**：`v0.2.4` / `v0.1.8`（等待 PR #18 合并后统一打 tag 发布）
+- **当前分支基线**：`main`（PR #18 已合并）
+- **最近已发布 Release**：`v0.2.4`（含 `v0.1.8` Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
+- **待发布版本**：无（`main` 与最新 Release `v0.2.4` 同步）
 
 ---
 
 ## 2. 完整版本演进记录
 
-### `v0.2.4` / `v0.1.8`（PR #18 待合并）
+### `v0.2.4` / `v0.1.8`（PR #18 · 已发布）
 - **浮窗支持「改词重查」+「OCR 纠偏与近似词推荐」**：
   - `@tsl-in-ai/core`（`TermMatcher`）新增纯函数 `suggestCloseTerms` 与 `lookupWithOcrRecovery`，支持去空格/连字符紧凑匹配、常见 OCR 混淆（`0/O`、`1/|/I/l`、`rn/ivi/m`、`vv/w`）自动纠偏与有界编辑距离候选推荐；保持 `findMatches` / `lookupExact` 原行为 100% 不变。
   - 桌面端浮窗 `LookupSessionView` 新增顶部轻量可编辑查询条（点击文本或「改词」编辑，`Enter` 秒查，`Escape` 取消编辑而不误关弹窗），OCR 纠偏命中时展示「已纠偏 + 改词 / 按原文问 AI」，未命中时在等待/报错上方展示可点击「离线词库近似词」秒开离线卡片。
@@ -121,6 +121,6 @@
 - [x] 合并 PR #16 并打标发布 **`v0.2.2`** Release（含 `v0.1.6` 扩展包与 Windows 双 `.exe`）
 - [x] **内置离线词库扩容 631 → 1029（+398 条）**（覆盖 2025–2026 前沿架构/Agent/安全/可解释性、推理系统/内核/量化、流与视频/3D/语音生成、具身与三维几何、RL/MARL、经典 ML/CV 及基准与统计指标）
 - [x] 合并 PR #17 并打标发布 **`v0.2.3`** Release（含 `v0.1.7` 扩展包与 Windows 双 `.exe`）
-- [ ] 合并 PR #18 并打标发布 **`v0.2.4`** Release（含浮窗改词/OCR 纠偏、自动检查与软件内一键更新、扩展与截图框风格统一）
+- [x] 合并 PR #18 并打标发布 **`v0.2.4`** Release（含浮窗改词/OCR 纠偏、自动检查与软件内一键更新、扩展与截图框风格统一）
 - [ ] 结合日常读论文反馈持续微调划词触发、截图 OCR 与多模型切换体验（含轻量化本地模型 / 云端快模型引导）
 - [ ] （暂缓 / 可选）鼠标悬停感应查词（`Alt` 悬停局部截图 OCR）
