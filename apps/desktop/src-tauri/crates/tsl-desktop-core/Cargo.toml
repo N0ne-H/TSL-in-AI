@@ -1,6 +1,6 @@
 [package]
 name = "tsl-desktop-core"
-version = "0.2.4"
+version = "0.2.5"
 edition = "2021"
 description = "Pure platform-independent helpers for TSL-in-AI desktop app"
 
