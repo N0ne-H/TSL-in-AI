@@ -11,10 +11,14 @@ mod http_proxy;
 mod platform;
 mod state;
 mod storage;
+mod updater;
 
 use crate::http_proxy::{http_json_request, http_stream_cancel, http_stream_start};
 use crate::state::{
     AppState, DesktopRuntimeConfig, LookupRequestPayload, SnipReadyPayload,
+};
+use crate::updater::{
+    check_for_updates, download_and_install_update, get_app_version, open_external_url,
 };
 
 pub const TRIGGER_WIDTH: i32 = 104;
@@ -502,6 +506,8 @@ fn setup_tray(app: &AppHandle, auto_selection_enabled: bool) -> Result<(), Strin
         .map_err(|e| e.to_string())?;
     let settings_item = MenuItem::with_id(app, "settings", "设置", true, None::<&str>)
         .map_err(|e| e.to_string())?;
+    let update_item = MenuItem::with_id(app, "check_update", "检查更新", true, None::<&str>)
+        .map_err(|e| e.to_string())?;
     let sep = PredefinedMenuItem::separator(app).map_err(|e| e.to_string())?;
     let quit_item = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)
         .map_err(|e| e.to_string())?;
@@ -514,6 +520,7 @@ fn setup_tray(app: &AppHandle, auto_selection_enabled: bool) -> Result<(), Strin
             &snip_item,
             &glossary_item,
             &settings_item,
+            &update_item,
             &sep,
             &quit_item,
         ],
@@ -556,6 +563,10 @@ fn setup_tray(app: &AppHandle, auto_selection_enabled: bool) -> Result<(), Strin
             }
             "glossary" => show_main_window(app, Some("glossary")),
             "settings" => show_main_window(app, Some("settings")),
+            "check_update" => {
+                show_main_window(app, Some("settings"));
+                let _ = app.emit("trigger-update-check", true);
+            }
             "quit" => {
                 app.exit(0);
             }
@@ -639,6 +650,10 @@ pub fn run() {
             http_stream_cancel,
             get_autostart,
             set_autostart,
+            get_app_version,
+            check_for_updates,
+            download_and_install_update,
+            open_external_url,
         ])
         .run(tauri::generate_context!())
         .expect("error while running TSL-in-AI desktop application");

@@ -1,6 +1,6 @@
 [package]
 name = "tsl-in-ai-desktop"
-version = "0.2.3"
+version = "0.2.4"
 edition = "2021"
 description = "TSL-in-AI Windows desktop lookup and OCR companion"
 
@@ -28,6 +28,8 @@ futures-util = "0.3"
 png = "0.17"
 base64 = "0.22"
 uuid = { version = "1", features = ["v4"] }
+sha2 = "0.11"
+hex = "0.4"
 
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.58", features = [

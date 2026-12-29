@@ -52,6 +52,34 @@ describe('desktop lookupClassifier', () => {
     const empty = classifyDesktopQuery('   ', matcher);
     expect(empty.cleaned).toBe('');
     expect(empty.exactEntry).toBeNull();
+    expect(empty.recoveredEntry).toBeNull();
+    expect(empty.suggestions).toEqual([]);
     expect(empty.matchedTerms).toEqual([]);
+  });
+
+  it('auto-recovers OCR confusables on ocr source and exposes suggestions for non-ocr typos', () => {
+    const ocrRecovered = classifyDesktopQuery('vLLIVI', matcher, 'ocr');
+    expect(ocrRecovered.exactEntry).toBeNull();
+    expect(ocrRecovered.recoveredEntry?.id).toBe('vllm');
+    expect(ocrRecovered.recoveryReason).toBe('ocr-confusable');
+    expect(ocrRecovered.defaultMode).toBe('term');
+
+    const manualConfusable = classifyDesktopQuery('vLLIVI', matcher, 'manual');
+    expect(manualConfusable.recoveredEntry).toBeNull();
+    expect(manualConfusable.suggestions[0]?.entry.id).toBe('vllm');
+
+    const exactFlash = classifyDesktopQuery('Flash Attention', matcher, 'selection');
+    expect(exactFlash.exactEntry?.id).toBe('flash-attention');
+    expect(exactFlash.defaultMode).toBe('term');
+
+    const compact = classifyDesktopQuery('v LLM', matcher, 'selection');
+    expect(compact.exactEntry).toBeNull();
+    expect(compact.recoveredEntry?.id).toBe('vllm');
+    expect(compact.recoveryReason).toBe('compact');
+    expect(compact.defaultMode).toBe('term');
+
+    const typo = classifyDesktopQuery('FlasAttention', matcher, 'ocr');
+    expect(typo.recoveredEntry).toBeNull();
+    expect(typo.suggestions[0]?.entry.id).toBe('flash-attention');
   });
 });

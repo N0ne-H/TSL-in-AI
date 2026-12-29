@@ -12,6 +12,7 @@ export interface DesktopSettings {
   snipShortcut: string;
   skipTerminals: boolean;
   startMinimized: boolean;
+  autoCheckUpdates: boolean;
 }
 
 export const DEFAULT_DESKTOP_SETTINGS: DesktopSettings = {
@@ -27,6 +28,7 @@ export const DEFAULT_DESKTOP_SETTINGS: DesktopSettings = {
   snipShortcut: 'Alt+S',
   skipTerminals: true,
   startMinimized: false,
+  autoCheckUpdates: true,
 };
 
 export const LOOKUP_SHORTCUT_PRESETS = [
@@ -69,6 +71,29 @@ export interface SnipReadyPayload {
   nonce: number;
 }
 
+export interface UpdateCheckResult {
+  currentVersion: string;
+  latestVersion: string;
+  hasUpdate: boolean;
+  installKind: 'installed' | 'portable';
+  releaseUrl: string;
+  releaseNotes: string;
+  publishedAt?: string | null;
+  assetName?: string | null;
+  assetUrl?: string | null;
+  assetSize?: number | null;
+  assetSha256?: string | null;
+  canInAppUpdate: boolean;
+}
+
+export interface UpdateProgressEvent {
+  stage: 'downloading' | 'verifying' | 'launching';
+  downloadedBytes: number;
+  totalBytes?: number | null;
+  percent?: number | null;
+  message: string;
+}
+
 export interface RuntimeConfigPayload {
   autoSelectionEnabled: boolean;
   selectionTriggerMode: SelectionTriggerMode;
@@ -76,6 +101,7 @@ export interface RuntimeConfigPayload {
   snipShortcut: string;
   skipTerminals: boolean;
   startMinimized: boolean;
+  autoCheckUpdates: boolean;
 }
 
 export function toRuntimeConfig(settings: DesktopSettings): RuntimeConfigPayload {
@@ -86,5 +112,6 @@ export function toRuntimeConfig(settings: DesktopSettings): RuntimeConfigPayload
     snipShortcut: settings.snipShortcut,
     skipTerminals: settings.skipTerminals,
     startMinimized: settings.startMinimized,
+    autoCheckUpdates: settings.autoCheckUpdates,
   };
 }

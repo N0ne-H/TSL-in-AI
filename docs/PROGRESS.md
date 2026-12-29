@@ -9,18 +9,28 @@
 
 | 模块 | 目录 | 最新已发布 | 当前 `main` 状态 |
 | --- | --- | --- | --- |
-| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.7`（含在 `v0.2.3` Release 附件） | 与 `v0.2.3` Release 同步（含 1,029 词库、138 条论文指标方向、`@tsl-in-ai/ui` 浅色画廊风升级、Google Drive / Acrobat 快捷入口、连续滚动阅读器） |
-| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.3` | 与 `v0.2.3` Release 同步（含 1,029 词库、浅色画廊风 + 流动彩色数字符号背景与浮窗排版重设计） |
-| 内置离线 AI 词库 | `packages/core/` | **1029 条 / 8 大领域** | 含 138 条 `metricDirection`（`↑ 越高越好` / `↓ 越低越好`）标注，只增不删 |
+| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.7`（含在 `v0.2.3` Release 附件） | **PR #18（`v0.1.8`）待合并**：统一浅色画廊风 + 流动背景 + 钴蓝 `#2f5bea` 视觉体系 |
+| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.3` | **PR #18（`v0.2.4`）待合并**：浮窗改词重查、OCR 纠偏与近似词推荐、自动检查与软件内一键更新 |
+| 内置离线 AI 词库 | `packages/core/` | **1029 条 / 8 大领域** | 含 138 条 `metricDirection` 标注；新增 OCR 混淆纠偏与近似词推荐（只增不删） |
 | 共享 UI 组件 | `packages/ui/` | `@tsl-in-ai/ui` | 零扩展 API 依赖；新增 `MathGlyphFlowBackground`，同时服务扩展与桌面端 |
 
-- **当前分支基线**：`main`（PR #17 已合并）
+- **当前分支基线**：`main`（`496185d`，PR #17 已合并并发布 `v0.2.3`）
 - **最近已发布 Release**：`v0.2.3`（含 `v0.1.7` Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
-- **待发布版本**：无（`main` 与最新 Release `v0.2.3` 同步）
+- **待发布版本**：`v0.2.4` / `v0.1.8`（等待 PR #18 合并后统一打 tag 发布）
 
 ---
 
 ## 2. 完整版本演进记录
+
+### `v0.2.4` / `v0.1.8`（PR #18 待合并）
+- **浮窗支持「改词重查」+「OCR 纠偏与近似词推荐」**：
+  - `@tsl-in-ai/core`（`TermMatcher`）新增纯函数 `suggestCloseTerms` 与 `lookupWithOcrRecovery`，支持去空格/连字符紧凑匹配、常见 OCR 混淆（`0/O`、`1/|/I/l`、`rn/ivi/m`、`vv/w`）自动纠偏与有界编辑距离候选推荐；保持 `findMatches` / `lookupExact` 原行为 100% 不变。
+  - 桌面端浮窗 `LookupSessionView` 新增顶部轻量可编辑查询条（点击文本或「改词」编辑，`Enter` 秒查，`Escape` 取消编辑而不误关弹窗），OCR 纠偏命中时展示「已纠偏 + 改词 / 按原文问 AI」，未命中时在等待/报错上方展示可点击「离线词库近似词」秒开离线卡片。
+- **桌面端轻量检查更新与软件内一键自动更新（Windows）**：
+  - `tsl-desktop-core` 新增 `parse_semver`、`is_newer_version`、`parse_github_sha256_digest`、`is_trusted_github_release_url`、`select_windows_release_asset` 及单测。
+  - 新增 Rust `updater.rs` 模块：启动后后台静默检查 GitHub Latest Release（设置内可开关），托盘菜单与「设置 → 版本与软件更新」支持手动检查；校验官方下载域名、文件体积与 SHA-256 后流式下载并展示进度条；自动区分**安装版**（静默运行 `setup.exe /S` 并重启）与**便携版**（原子替换 `.exe` + 失败回滚并重启）。
+- **统一浏览器扩展与截图遮罩视觉风格**：
+  - Chrome 扩展 `popup`（336px）、`options`（56px 毛玻璃顶栏 + 单容器分割线词库 + 220ms 折叠动画）、`viewer`（空态流动背景、阅读态沉静底色、钴蓝术语下划线与排版侧栏）及桌面端 `SnipOverlay` 全部统一为浅色画廊底（`#f7f8fb`）+ 钴蓝（`#2f5bea`）体系。
 
 ### `v0.2.3` / `v0.1.7`（PR #17 · 已发布）
 - **内置离线词库大幅扩容 631 → 1029（+398 条零冲突新词，只增不删）**，`metricDirection` 标注从 **91 → 138 条**，全库精确术语图谱连通率提升至 **99.20%**：
@@ -111,5 +121,6 @@
 - [x] 合并 PR #16 并打标发布 **`v0.2.2`** Release（含 `v0.1.6` 扩展包与 Windows 双 `.exe`）
 - [x] **内置离线词库扩容 631 → 1029（+398 条）**（覆盖 2025–2026 前沿架构/Agent/安全/可解释性、推理系统/内核/量化、流与视频/3D/语音生成、具身与三维几何、RL/MARL、经典 ML/CV 及基准与统计指标）
 - [x] 合并 PR #17 并打标发布 **`v0.2.3`** Release（含 `v0.1.7` 扩展包与 Windows 双 `.exe`）
+- [ ] 合并 PR #18 并打标发布 **`v0.2.4`** Release（含浮窗改词/OCR 纠偏、自动检查与软件内一键更新、扩展与截图框风格统一）
 - [ ] 结合日常读论文反馈持续微调划词触发、截图 OCR 与多模型切换体验（含轻量化本地模型 / 云端快模型引导）
 - [ ] （暂缓 / 可选）鼠标悬停感应查词（`Alt` 悬停局部截图 OCR）

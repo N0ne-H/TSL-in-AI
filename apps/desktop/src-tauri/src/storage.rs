@@ -96,6 +96,9 @@ pub fn load_runtime_config_from_settings(app: &AppHandle) -> DesktopRuntimeConfi
     if let Some(v) = parsed.get("startMinimized").and_then(|v| v.as_bool()) {
         cfg.start_minimized = v;
     }
+    if let Some(v) = parsed.get("autoCheckUpdates").and_then(|v| v.as_bool()) {
+        cfg.auto_check_updates = v;
+    }
 
     cfg
 }

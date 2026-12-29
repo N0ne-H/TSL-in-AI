@@ -1,2 +1,18 @@
 @import "tailwindcss";
 @source "../../../../packages/ui/src";
+
+:root {
+  --surface-canvas: #f7f8fb;
+  --accent: #2f5bea;
+  --accent-hover: #2348c7;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

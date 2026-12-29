@@ -1,8 +1,17 @@
-import type { TermEntry, TermMatcher } from '@tsl-in-ai/core';
+import type {
+  FuzzyMatchReason,
+  FuzzyTermMatch,
+  TermEntry,
+  TermMatcher,
+} from '@tsl-in-ai/core';
+import type { LookupSource } from './types';
 
 export interface ClassifiedQuery {
   cleaned: string;
   exactEntry: TermEntry | null;
+  recoveredEntry: TermEntry | null;
+  recoveryReason: FuzzyMatchReason | null;
+  suggestions: FuzzyTermMatch[];
   matchedTerms: TermEntry[];
   defaultMode: 'term' | 'translate';
 }
@@ -24,15 +33,22 @@ export function cleanDesktopSelectedText(raw: string): string {
 
 /**
  * Classifies a desktop lookup string into either a term explanation or a sentence translation.
- * Exact glossary matches always open as term cards. Short phrases without sentence punctuation
- * (<= 4 words and <= 48 chars) also default to term mode.
+ * Exact glossary matches always open as term cards. Compact variants always auto-recover,
+ * while OCR confusables auto-recover when source is `'ocr'` (otherwise exposed as suggestions).
  */
-export function classifyDesktopQuery(raw: string, matcher: TermMatcher): ClassifiedQuery {
+export function classifyDesktopQuery(
+  raw: string,
+  matcher: TermMatcher,
+  source?: LookupSource,
+): ClassifiedQuery {
   const cleaned = cleanDesktopSelectedText(raw);
   if (!cleaned) {
     return {
       cleaned: '',
       exactEntry: null,
+      recoveredEntry: null,
+      recoveryReason: null,
+      suggestions: [],
       matchedTerms: [],
       defaultMode: 'term',
     };
@@ -47,13 +63,33 @@ export function classifyDesktopQuery(raw: string, matcher: TermMatcher): Classif
   for (const m of matches) {
     uniqueMap.set(m.entry.id, m.entry);
   }
-  const matchedTerms = Array.from(uniqueMap.values());
 
   if (exactEntry) {
     return {
       cleaned,
       exactEntry,
-      matchedTerms,
+      recoveredEntry: null,
+      recoveryReason: null,
+      suggestions: [],
+      matchedTerms: Array.from(uniqueMap.values()),
+      defaultMode: 'term',
+    };
+  }
+
+  const suggestions = matcher.suggestCloseTerms(cleaned, 3);
+  const recovery = matcher.lookupWithOcrRecovery(cleaned);
+  const shouldAutoRecover =
+    recovery?.recovered && (recovery.reason === 'compact' || source === 'ocr');
+
+  if (shouldAutoRecover && recovery) {
+    uniqueMap.set(recovery.entry.id, recovery.entry);
+    return {
+      cleaned,
+      exactEntry: null,
+      recoveredEntry: recovery.entry,
+      recoveryReason: recovery.reason ?? null,
+      suggestions,
+      matchedTerms: Array.from(uniqueMap.values()),
       defaultMode: 'term',
     };
   }
@@ -65,7 +101,10 @@ export function classifyDesktopQuery(raw: string, matcher: TermMatcher): Classif
   return {
     cleaned,
     exactEntry: null,
-    matchedTerms,
+    recoveredEntry: null,
+    recoveryReason: null,
+    suggestions,
+    matchedTerms: Array.from(uniqueMap.values()),
     defaultMode: isShortPhrase ? 'term' : 'translate',
   };
 }
