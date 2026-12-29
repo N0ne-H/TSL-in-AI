@@ -128,7 +128,7 @@ export const SnipOverlay: React.FC = () => {
       {/* Clear selection cutout using box-shadow mask */}
       {rect && (
         <div
-          className="pointer-events-none absolute border-2 border-indigo-400 bg-transparent"
+          className="pointer-events-none absolute border-2 border-[#2f5bea] bg-transparent"
           style={{
             left: rect.x,
             top: rect.y,
@@ -137,14 +137,14 @@ export const SnipOverlay: React.FC = () => {
             boxShadow: '0 0 0 9999px rgba(2, 6, 23, 0.48)',
           }}
         >
-          <span className="absolute -top-7 left-0 rounded bg-indigo-600 px-1.5 py-0.5 text-[11px] font-medium text-white shadow">
+          <span className="absolute -top-7 left-0 rounded-md bg-[#2f5bea] px-1.5 py-0.5 text-[12px] font-medium tabular-nums text-white shadow-sm">
             {Math.round(rect.w)} × {Math.round(rect.h)}
           </span>
         </div>
       )}
 
       {/* Top instruction badge */}
-      <div className="pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 rounded-full border border-white/20 bg-slate-900/85 px-4 py-1.5 text-xs font-medium text-white shadow-xl backdrop-blur">
+      <div className="pointer-events-none fixed top-4 left-1/2 -translate-x-1/2 rounded-full border border-white/20 bg-slate-900/86 px-4 py-1.5 text-[13px] font-medium text-white shadow-xl backdrop-blur-md">
         {busy ? '正在使用 Windows 本地离线 OCR 识别…' : '拖动框选要识别的英文/公式说明区域 · Esc 或右键取消'}
       </div>
     </div>

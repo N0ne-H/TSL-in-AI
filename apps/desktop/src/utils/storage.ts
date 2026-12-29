@@ -54,6 +54,7 @@ function mergeSettings(raw: Partial<DesktopSettings> | null | undefined): Deskto
         : DEFAULT_DESKTOP_SETTINGS.selectionTriggerMode,
     lookupShortcut: raw?.lookupShortcut?.trim() || DEFAULT_DESKTOP_SETTINGS.lookupShortcut,
     snipShortcut: raw?.snipShortcut?.trim() || DEFAULT_DESKTOP_SETTINGS.snipShortcut,
+    autoCheckUpdates: raw?.autoCheckUpdates ?? DEFAULT_DESKTOP_SETTINGS.autoCheckUpdates,
   };
 }
 

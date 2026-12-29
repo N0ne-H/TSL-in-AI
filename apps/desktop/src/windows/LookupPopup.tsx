@@ -75,6 +75,10 @@ export const LookupPopup: React.FC = () => {
   useEffect(() => {
     const onKeyDown = (ev: KeyboardEvent) => {
       if (ev.key === 'Escape') {
+        const activeEl = document.activeElement as HTMLElement | null;
+        if (activeEl?.dataset?.tslInlineEditor === 'true') {
+          return;
+        }
         setPinned(false);
         void safeInvoke('hide_popup', { force: true });
       }

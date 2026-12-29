@@ -3862,18 +3862,20 @@ checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 
 [[package]]
 name = "tsl-desktop-core"
-version = "0.2.3"
+version = "0.2.4"
 
 [[package]]
 name = "tsl-in-ai-desktop"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "base64 0.22.1",
  "futures-util",
+ "hex",
  "png 0.17.16",
  "reqwest 0.12.28",
  "serde",
  "serde_json",
+ "sha2",
  "tauri",
  "tauri-build",
  "tauri-plugin-global-shortcut",

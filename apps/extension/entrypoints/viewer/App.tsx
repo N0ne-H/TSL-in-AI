@@ -11,6 +11,7 @@ import {
   type TermEntry,
   type UserSettings,
 } from '@tsl-in-ai/core';
+import { MathGlyphFlowBackground } from '@tsl-in-ai/ui';
 import {
   ChevronLeft,
   ChevronRight,
@@ -652,29 +653,40 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className="relative flex min-h-screen flex-col"
+      className={`relative flex min-h-screen flex-col ${
+        pdfDoc ? 'bg-[#eef1f6]' : 'bg-[#f7f8fb]'
+      }`}
       onDragEnter={handleDragEnter}
       onDragOver={(e) => e.preventDefault()}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
     >
+      {/* Subtle animated backdrop only before a PDF is loaded */}
+      {!pdfDoc && (
+        <MathGlyphFlowBackground variant="workspace" className="fixed inset-0 z-0 h-full w-full" />
+      )}
+
       {/* Full-window drag-and-drop overlay */}
       {isDraggingFile && (
-        <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-indigo-900/20 backdrop-blur-[1px]">
-          <div className="rounded-2xl border-2 border-dashed border-indigo-500 bg-white/95 px-10 py-8 text-center shadow-2xl">
-            <FileUp className="mx-auto h-10 w-10 text-indigo-600" />
-            <p className="mt-3 text-sm font-semibold text-indigo-900">松开即可打开本地 PDF 论文</p>
+        <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-slate-900/20 backdrop-blur-[2px]">
+          <div className="rounded-2xl border-2 border-dashed border-[#2f5bea] bg-white/95 px-10 py-8 text-center shadow-2xl">
+            <FileUp className="mx-auto h-10 w-10 text-[#2f5bea]" />
+            <p className="mt-3 text-[14px] font-semibold text-slate-950">松开即可打开本地 PDF 论文</p>
           </div>
         </div>
       )}
 
       {/* Top toolbar */}
-      <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200 bg-white px-4 py-2 shadow-sm">
+      <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-900/[0.08] bg-white/86 px-4 py-2 backdrop-blur-md">
         <div className="flex items-center gap-2 shrink-0">
-          <span className="rounded-lg bg-indigo-600 px-2 py-1 text-xs font-semibold text-white">
+          <span
+            aria-hidden="true"
+            className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#2f5bea] via-[#0891b2] to-[#d97706]"
+          />
+          <span className="text-[15px] font-bold tracking-[-0.02em] text-slate-950">
             TSL-in-AI
           </span>
-          <span className="hidden sm:inline text-sm font-medium text-slate-700">论文阅读器</span>
+          <span className="hidden sm:inline text-[13px] text-[#526071]">论文阅读器</span>
         </div>
 
         <form onSubmit={handleOpenUrl} className="flex flex-1 min-w-[240px] max-w-lg items-center gap-1.5">
@@ -685,16 +697,16 @@ export const App: React.FC = () => {
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               placeholder="arXiv ID、Google Drive 链接或 PDF 链接"
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 py-1.5 pl-8 pr-3 text-xs focus:border-indigo-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-900/[0.1] bg-white/90 py-1.5 pl-8 pr-3 text-[13px] text-slate-900 placeholder:text-slate-400 outline-none transition-colors duration-[160ms] focus:border-[#2f5bea] focus:bg-white"
             />
           </div>
           <button
             type="submit"
-            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 cursor-pointer shrink-0"
+            className="rounded-xl bg-[#2f5bea] px-3 py-1.5 text-[13px] font-medium text-white transition-[background-color] duration-[160ms] hover:bg-[#2348c7] cursor-pointer shrink-0"
           >
             打开
           </button>
-          <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 shrink-0">
+          <label className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-slate-900/[0.1] bg-white/90 px-2.5 py-1.5 text-[13px] font-medium text-slate-700 transition-[background-color,border-color,color] duration-[160ms] hover:border-slate-900/[0.18] hover:bg-white hover:text-slate-950 shrink-0">
             <FileUp className="h-3.5 w-3.5" />
             本地 PDF
             <input
@@ -714,55 +726,57 @@ export const App: React.FC = () => {
         <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           {numPages > 0 && (
             <>
-              <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-1 py-0.5 text-xs text-slate-700">
+              <div className="flex items-center gap-1 rounded-xl border border-slate-900/[0.08] bg-slate-900/[0.03] px-1 py-0.5 text-[12px] text-slate-700">
                 <button
                   type="button"
                   disabled={pageNum <= 1}
                   onClick={() => scrollToPage(pageNum - 1)}
-                  className="rounded p-1 hover:bg-white disabled:opacity-40 cursor-pointer"
+                  className="rounded-lg p-1 transition-colors duration-[160ms] hover:bg-white disabled:opacity-40 cursor-pointer"
                   aria-label="上一页"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                 </button>
-                <form onSubmit={handleJumpPage} className="inline-flex items-center gap-1">
+                <form onSubmit={handleJumpPage} className="inline-flex items-center gap-1 tabular-nums">
                   <input
                     type="text"
                     inputMode="numeric"
                     value={pageInput}
                     onChange={(e) => setPageInput(e.target.value)}
-                    className="w-9 rounded border border-slate-200 bg-white px-1 py-0.5 text-center text-xs focus:border-indigo-500 focus:outline-none"
+                    className="w-9 rounded-md border border-slate-900/[0.1] bg-white px-1 py-0.5 text-center text-[12px] outline-none focus:border-[#2f5bea]"
                     aria-label="跳转页码"
                   />
-                  <span className="text-slate-400">/ {numPages}</span>
+                  <span className="text-[#526071]">/ {numPages}</span>
                 </form>
                 <button
                   type="button"
                   disabled={pageNum >= numPages}
                   onClick={() => scrollToPage(pageNum + 1)}
-                  className="rounded p-1 hover:bg-white disabled:opacity-40 cursor-pointer"
+                  className="rounded-lg p-1 transition-colors duration-[160ms] hover:bg-white disabled:opacity-40 cursor-pointer"
                   aria-label="下一页"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
                 </button>
               </div>
 
-              <div className="flex items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-50 px-1 py-0.5 text-xs text-slate-700">
+              <div className="flex items-center gap-0.5 rounded-xl border border-slate-900/[0.08] bg-slate-900/[0.03] px-1 py-0.5 text-[12px] text-slate-700">
                 <button
                   type="button"
                   disabled={scale <= MIN_SCALE}
                   onClick={() => setScale((s) => clampScale(s - SCALE_STEP))}
-                  className="rounded p-1 hover:bg-white disabled:opacity-40 cursor-pointer"
+                  className="rounded-lg p-1 transition-colors duration-[160ms] hover:bg-white disabled:opacity-40 cursor-pointer"
                   aria-label="缩小"
                   title="缩小（快捷键 -）"
                 >
                   <ZoomOut className="h-3.5 w-3.5" />
                 </button>
-                <span className="w-10 text-center text-[11px]">{Math.round(scale * 100)}%</span>
+                <span className="w-11 text-center text-[12px] tabular-nums">
+                  {Math.round(scale * 100)}%
+                </span>
                 <button
                   type="button"
                   disabled={scale >= MAX_SCALE}
                   onClick={() => setScale((s) => clampScale(s + SCALE_STEP))}
-                  className="rounded p-1 hover:bg-white disabled:opacity-40 cursor-pointer"
+                  className="rounded-lg p-1 transition-colors duration-[160ms] hover:bg-white disabled:opacity-40 cursor-pointer"
                   aria-label="放大"
                   title="放大（快捷键 +）"
                 >
@@ -771,7 +785,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleFitWidth}
-                  className="inline-flex items-center gap-0.5 rounded px-1.5 py-1 text-[11px] font-medium hover:bg-white cursor-pointer"
+                  className="inline-flex items-center gap-0.5 rounded-lg px-1.5 py-1 text-[12px] font-medium transition-colors duration-[160ms] hover:bg-white cursor-pointer"
                   title="适应窗口宽度（快捷键 0）"
                 >
                   <Maximize2 className="h-3 w-3" />
@@ -782,17 +796,17 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setViewMode((m) => (m === 'continuous' ? 'single' : 'continuous'))}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-900/[0.1] bg-white/90 px-2.5 py-1.5 text-[12px] font-medium text-slate-700 transition-colors duration-[160ms] hover:bg-white hover:text-slate-950 cursor-pointer"
                 title={viewMode === 'continuous' ? '切换为单页翻页模式' : '切换为连续滚动阅读模式'}
               >
                 {viewMode === 'continuous' ? (
                   <>
-                    <Rows3 className="h-3.5 w-3.5 text-indigo-600" />
+                    <Rows3 className="h-3.5 w-3.5 text-[#2f5bea]" />
                     连续滚动
                   </>
                 ) : (
                   <>
-                    <Square className="h-3.5 w-3.5 text-slate-500" />
+                    <Square className="h-3.5 w-3.5 text-[#526071]" />
                     单页模式
                   </>
                 )}
@@ -801,10 +815,10 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setHighlightEnabled((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[12px] font-medium transition-[background-color,border-color,color] duration-[160ms] cursor-pointer ${
                   highlightEnabled
-                    ? 'border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    ? 'border-[#2f5bea]/25 bg-[#2f5bea]/[0.08] text-[#2f5bea] hover:bg-[#2f5bea]/[0.14]'
+                    : 'border-slate-900/[0.1] bg-white/90 text-[#526071] hover:bg-white hover:text-slate-950'
                 }`}
                 title="开关 AI 术语虚线下划线"
               >
@@ -815,10 +829,10 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setDrawerOpen((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[12px] font-medium tabular-nums transition-[background-color,border-color,color] duration-[160ms] cursor-pointer ${
                   drawerOpen
-                    ? 'border-indigo-600 bg-indigo-600 text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    ? 'border-[#2f5bea] bg-[#2f5bea] text-white'
+                    : 'border-slate-900/[0.1] bg-white/90 text-slate-700 hover:bg-white'
                 }`}
               >
                 <List className="h-3.5 w-3.5" />
@@ -830,7 +844,7 @@ export const App: React.FC = () => {
           <button
             type="button"
             onClick={() => browser.runtime.openOptionsPage()}
-            className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-50 cursor-pointer"
+            className="rounded-xl border border-slate-900/[0.1] bg-white/90 p-1.5 text-[#526071] transition-colors duration-[160ms] hover:bg-white hover:text-slate-950 cursor-pointer"
             title="打开设置"
             aria-label="打开设置"
           >
@@ -840,12 +854,12 @@ export const App: React.FC = () => {
       </header>
 
       {/* Main layout */}
-      <div className="relative flex flex-1">
+      <div className="relative z-10 flex flex-1">
         <main ref={mainRef} className="flex flex-1 flex-col items-center overflow-auto p-6">
           {error && (
-            <div className="mb-4 flex max-w-xl flex-col gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs leading-relaxed text-rose-700 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-4 flex max-w-xl flex-col gap-2.5 rounded-r-xl border-l-2 border-rose-400 bg-white/90 px-4 py-3 text-[13px] leading-relaxed text-rose-700 shadow-sm backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
               <span>{error}</span>
-              <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100">
+              <label className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-[12px] font-medium text-rose-700 hover:bg-rose-100">
                 <FileUp className="h-3.5 w-3.5" />
                 选择本地 PDF
                 <input
@@ -862,16 +876,16 @@ export const App: React.FC = () => {
             </div>
           )}
 
-          {loading && <p className="mt-16 text-sm text-slate-500">正在加载论文…</p>}
+          {loading && <p className="mt-16 text-[14px] text-[#526071]">正在加载论文…</p>}
 
           {!pdfDoc && !loading && (
-            <div className="mt-10 flex max-w-lg flex-col items-center rounded-2xl border-2 border-dashed border-slate-300 bg-white px-10 py-14 text-center">
-              <FileUp className="h-10 w-10 text-indigo-500" />
-              <h2 className="mt-4 text-base font-semibold text-slate-800">
+            <div className="mt-12 flex max-w-lg flex-col items-center rounded-2xl border border-slate-900/[0.08] bg-white/82 px-10 py-14 text-center shadow-[0_12px_34px_-16px_rgba(15,23,42,0.14)] backdrop-blur-md">
+              <FileUp className="h-9 w-9 text-[#2f5bea]" />
+              <h2 className="mt-4 text-[16px] font-semibold tracking-[-0.015em] text-slate-950">
                 拖入本地 PDF，或粘贴 arXiv ID / Google Drive / OpenReview 链接
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500">
-                已完整接入连续滚动阅读、PDF.js 文本层跨词组术语高亮、↑/↓ 指标方向徽标、悬停精讲与流式划句翻译（零外部 CDN）。
+              <p className="mt-2.5 text-[13px] leading-relaxed text-[#526071]">
+                支持连续滚动阅读、PDF.js 文本层跨词组术语高亮、↑/↓ 指标方向标注、悬停精讲与流式划句翻译（零外部 CDN）。
               </p>
             </div>
           )}
@@ -879,7 +893,7 @@ export const App: React.FC = () => {
           {pdfDoc && (
             <div className="w-full space-y-4">
               {sourceLabel && (
-                <p className="mx-auto max-w-4xl truncate text-center text-[11px] text-slate-500">
+                <p className="mx-auto max-w-4xl truncate text-center text-[12px] text-[#526071]">
                   {sourceLabel}
                 </p>
               )}
@@ -909,30 +923,30 @@ export const App: React.FC = () => {
         {pdfDoc && drawerOpen && (
           <aside
             data-tsl-drawer="true"
-            className="sticky top-[53px] flex h-[calc(100vh-53px)] w-[300px] shrink-0 flex-col border-l border-slate-200 bg-white shadow-sm"
+            className="sticky top-[53px] flex h-[calc(100vh-53px)] w-[308px] shrink-0 flex-col border-l border-slate-900/[0.08] bg-white/94 backdrop-blur-md"
           >
-            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-slate-900/[0.08] px-4 py-3">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-[14px] font-semibold tabular-nums text-slate-950">
                   第 {pageNum} 页 AI 术语
                 </h2>
-                <p className="text-[11px] text-slate-500">
-                  共识别 {pageTerms.length} 个未掌握术语 · 点击查看精讲
+                <p className="text-[12px] tabular-nums text-[#526071]">
+                  识别 {pageTerms.length} 个未掌握术语 · 点击查看精讲
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+                className="rounded-lg p-1 text-slate-400 transition-colors duration-[160ms] hover:bg-slate-900/[0.05] hover:text-slate-700 cursor-pointer"
                 aria-label="收起侧栏"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-3 space-y-2">
+            <div className="flex-1 overflow-y-auto divide-y divide-slate-900/[0.07]">
               {pageTerms.length === 0 ? (
-                <p className="py-8 text-center text-xs text-slate-400">
+                <p className="py-10 text-center text-[13px] text-[#526071]">
                   {highlightEnabled ? '本页暂无匹配的未掌握术语' : '术语高亮已关闭'}
                 </p>
               ) : (
@@ -941,31 +955,26 @@ export const App: React.FC = () => {
                     key={term.id}
                     type="button"
                     onClick={(ev) => handleInspectDrawerTerm(term, ev)}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 text-left transition hover:border-indigo-300 hover:bg-indigo-50/50 cursor-pointer"
+                    className="w-full px-4 py-3 text-left transition-colors duration-[160ms] hover:bg-[#2f5bea]/[0.05] cursor-pointer"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-xs font-semibold text-slate-900">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="truncate text-[13px] font-semibold text-slate-950">
                         {term.zhName}
                       </span>
-                      <div className="flex shrink-0 items-center gap-1">
-                        {term.metricDirection && (
-                          <span
-                            className={`rounded-full border px-1.5 py-0.5 text-[10px] font-medium ${
-                              term.metricDirection === 'higher'
-                                ? 'border-teal-200 bg-teal-50 text-teal-700'
-                                : 'border-amber-200 bg-amber-50 text-amber-700'
-                            }`}
-                          >
-                            {METRIC_DIRECTION_LABELS[term.metricDirection]}
-                          </span>
-                        )}
-                        <span className="rounded-full border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] text-slate-600">
-                          {DIFFICULTY_LABELS[term.difficulty]}
+                      {term.metricDirection && (
+                        <span
+                          className={`shrink-0 text-[12px] font-medium ${
+                            term.metricDirection === 'higher'
+                              ? 'text-teal-700'
+                              : 'text-amber-700'
+                          }`}
+                        >
+                          {METRIC_DIRECTION_LABELS[term.metricDirection]}
                         </span>
-                      </div>
+                      )}
                     </div>
-                    <p className="mt-0.5 truncate text-[11px] text-slate-500">
-                      {term.term} · {TERM_DOMAIN_LABELS[term.domain]}
+                    <p className="mt-0.5 truncate text-[12px] text-[#526071]">
+                      {term.term} · {TERM_DOMAIN_LABELS[term.domain]} · {DIFFICULTY_LABELS[term.difficulty]}
                     </p>
                   </button>
                 ))

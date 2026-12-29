@@ -61,7 +61,7 @@
 }
 
 .textLayer ::selection {
-  background: rgba(79, 70, 229, 0.28);
+  background: rgba(47, 91, 234, 0.24);
   color: transparent;
 }
 
@@ -86,14 +86,20 @@
   padding: 0;
   background: transparent;
   color: transparent;
-  border-bottom: 1.5px dotted rgba(79, 70, 229, 0.72);
+  border-bottom: 1.5px dotted rgba(47, 91, 234, 0.72);
   border-radius: 2px;
   cursor: help;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .textLayer mark.tsl-in-ai-pdf-term:hover,
 .textLayer mark.tsl-in-ai-pdf-term.tsl-in-ai-pdf-term-hover {
-  background-color: rgba(79, 70, 229, 0.14);
-  border-bottom-color: rgba(79, 70, 229, 1);
+  background-color: rgba(47, 91, 234, 0.14);
+  border-bottom-color: rgba(47, 91, 234, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textLayer mark.tsl-in-ai-pdf-term {
+    transition-duration: 0.01ms !important;
+  }
 }

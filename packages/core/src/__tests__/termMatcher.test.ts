@@ -319,3 +319,62 @@ describe('isAiSite', () => {
     ).toBe(false);
   });
 });
+
+describe('TermMatcher OCR recovery & fuzzy suggestions', () => {
+  it('auto-recovers unambiguous OCR confusables and compact spacing variants', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+
+    const auroc = matcher.lookupWithOcrRecovery('AUR0C');
+    expect(auroc?.entry.id).toBe('roc-auc');
+    expect(auroc?.recovered).toBe(true);
+    expect(auroc?.reason).toBe('ocr-confusable');
+
+    for (const ocrVllm of ['vLLIVI', 'v1LM', 'v|LM']) {
+      const res = matcher.lookupWithOcrRecovery(ocrVllm);
+      expect(res?.entry.id).toBe('vllm');
+      expect(res?.recovered).toBe(true);
+      expect(res?.reason).toBe('ocr-confusable');
+    }
+
+    const transformer = matcher.lookupWithOcrRecovery('Transforrner');
+    expect(transformer?.entry.id).toBe('transformer');
+    expect(transformer?.recovered).toBe(true);
+    expect(transformer?.reason).toBe('ocr-confusable');
+
+    const vllmSpaced = matcher.lookupWithOcrRecovery('v LLM');
+    expect(vllmSpaced?.entry.id).toBe('vllm');
+    expect(vllmSpaced?.recovered).toBe(true);
+    expect(vllmSpaced?.reason).toBe('compact');
+
+    const exact = matcher.lookupWithOcrRecovery('FlashAttention');
+    expect(exact?.entry.id).toBe('flash-attention');
+    expect(exact?.recovered).toBe(false);
+  });
+
+  it('suggests edit-distance matches without silently overriding ambiguous typos', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+
+    expect(matcher.lookupWithOcrRecovery('FlasAttention')).toBeUndefined();
+    const flashSuggestions = matcher.suggestCloseTerms('FlasAttention', 3);
+    expect(flashSuggestions.length).toBeGreaterThanOrEqual(1);
+    expect(flashSuggestions[0]!.entry.id).toBe('flash-attention');
+    expect(flashSuggestions[0]!.reason).toBe('edit-distance');
+
+    expect(matcher.lookupWithOcrRecovery('KV Cacne')).toBeUndefined();
+    const kvSuggestions = matcher.suggestCloseTerms('KV Cacne', 3);
+    expect(kvSuggestions.some((item) => item.entry.id === 'kv-cache')).toBe(true);
+  });
+
+  it('ignores very short tokens and full sentences for fuzzy suggestions', () => {
+    const matcher = new TermMatcher(BUILTIN_GLOSSARY);
+
+    expect(matcher.suggestCloseTerms('R1')).toEqual([]);
+    expect(matcher.suggestCloseTerms('cat')).toEqual([]);
+    expect(
+      matcher.suggestCloseTerms(
+        'We evaluate our vision language model across multiple challenging reasoning benchmarks.',
+      ),
+    ).toEqual([]);
+  });
+});
+

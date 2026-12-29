@@ -26,6 +26,30 @@ export interface PageDensityResult {
   isHighDensityAiPage: boolean;
 }
 
+export type FuzzyMatchReason = 'compact' | 'ocr-confusable' | 'edit-distance';
+
+export interface FuzzyTermMatch {
+  entry: TermEntry;
+  matchedSurface: string;
+  distance: number;
+  score: number;
+  reason: FuzzyMatchReason;
+}
+
+export interface OcrRecoveryResult {
+  entry: TermEntry;
+  recovered: boolean;
+  reason?: FuzzyMatchReason;
+  matchedSurface?: string;
+}
+
+interface FuzzySurface {
+  entry: TermEntry;
+  surface: string;
+  compact: string;
+  skeleton: string;
+}
+
 const ASCII_WORD_CHAR_RE = /[A-Za-z0-9]/;
 const UNICODE_DASH_RE = /[\u2010-\u2015\u2212]/g;
 const ALPHA_HYPHEN_ALPHA_RE = /[A-Za-z]{2,}-[A-Za-z]{2,}/;
@@ -149,9 +173,77 @@ function cleanLookupQuery(query: string): string {
     .replace(/(?:'s|\u2019s)$/, '');
 }
 
+function toCompactKey(text: string): string {
+  return normalizeDashes(text).toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function toOcrSkeleton(text: string): string {
+  return normalizeDashes(text)
+    .toLowerCase()
+    .replace(/\|/g, 'l')
+    .replace(/[^a-z0-9]/g, '')
+    .replace(/ivi/g, 'm')
+    .replace(/rn/g, 'm')
+    .replace(/vv/g, 'w')
+    .replace(/0/g, 'o')
+    .replace(/1/g, 'l')
+    .replace(/i/g, 'l');
+}
+
+function boundedLevenshtein(a: string, b: string, maxDist: number): number {
+  const lenA = a.length;
+  const lenB = b.length;
+  if (Math.abs(lenA - lenB) > maxDist) return maxDist + 1;
+  if (lenA === 0) return lenB;
+  if (lenB === 0) return lenA;
+
+  let prev = new Array<number>(lenB + 1);
+  let curr = new Array<number>(lenB + 1);
+  for (let j = 0; j <= lenB; j++) {
+    prev[j] = j;
+  }
+
+  for (let i = 1; i <= lenA; i++) {
+    curr[0] = i;
+    const minJ = Math.max(1, i - maxDist);
+    const maxJ = Math.min(lenB, i + maxDist);
+    let rowMin = curr[0];
+
+    if (minJ > 1) {
+      curr[minJ - 1] = maxDist + 1;
+    }
+
+    const chA = a[i - 1]!;
+    for (let j = minJ; j <= maxJ; j++) {
+      const cost = chA === b[j - 1] ? 0 : 1;
+      const del = prev[j]! + 1;
+      const ins = curr[j - 1]! + 1;
+      const sub = prev[j - 1]! + cost;
+      const best = Math.min(del, ins, sub);
+      curr[j] = best;
+      if (best < rowMin) rowMin = best;
+    }
+
+    if (maxJ < lenB) {
+      curr[maxJ + 1] = maxDist + 1;
+    }
+
+    if (rowMin > maxDist) {
+      return maxDist + 1;
+    }
+
+    const tmp = prev;
+    prev = curr;
+    curr = tmp;
+  }
+
+  return prev[lenB]!;
+}
+
 export class TermMatcher {
   private automaton = new AhoCorasickAutomaton([]);
   private byExactLower = new Map<string, TermEntry>();
+  private fuzzySurfaces: FuzzySurface[] = [];
   private entries: TermEntry[] = [];
 
   constructor(entries: TermEntry[], masteredIds: Iterable<string> = []) {
@@ -163,8 +255,10 @@ export class TermMatcher {
     this.entries = entries.filter((entry) => !masteredSet.has(entry.id));
     const surfaces: IndexedSurface[] = [];
     this.byExactLower.clear();
+    this.fuzzySurfaces = [];
 
     const dedupeSurface = new Set<string>();
+    const dedupeFuzzy = new Set<string>();
     const registerSurface = (surface: string, entry: TermEntry): void => {
       const lower = surface.toLowerCase();
       const lookupKey = normalizeLookupKey(surface);
@@ -174,6 +268,20 @@ export class TermMatcher {
       const spaceLookupKey = lookupKey.replace(/-/g, ' ');
       if (spaceLookupKey !== lookupKey && !this.byExactLower.has(spaceLookupKey)) {
         this.byExactLower.set(spaceLookupKey, entry);
+      }
+
+      const compact = toCompactKey(surface);
+      if (compact.length >= 3) {
+        const fuzzyKey = `${entry.id}::${compact}`;
+        if (!dedupeFuzzy.has(fuzzyKey)) {
+          dedupeFuzzy.add(fuzzyKey);
+          this.fuzzySurfaces.push({
+            entry,
+            surface,
+            compact,
+            skeleton: toOcrSkeleton(surface),
+          });
+        }
       }
 
       const key = `${entry.id}::${lower}`;
@@ -351,6 +459,119 @@ export class TermMatcher {
     if (cleaned.endsWith('ices') && cleaned.length >= 6) {
       const singular = this.lookupNormalized(`${cleaned.slice(0, -4)}ix`);
       if (singular) return singular;
+    }
+
+    return undefined;
+  }
+
+  suggestCloseTerms(query: string, limit = 3): FuzzyTermMatch[] {
+    if (limit <= 0) return [];
+    const cleaned = cleanLookupQuery(query);
+    if (!cleaned || cleaned.length > 56) return [];
+    if (cleaned.split(/\s+/).filter(Boolean).length > 5) return [];
+
+    const qCompact = toCompactKey(cleaned);
+    const qSkeleton = toOcrSkeleton(cleaned);
+    const qLen = Math.max(qCompact.length, qSkeleton.length);
+    if (qLen < 3) return [];
+    const maxDist = qLen <= 5 ? 1 : qLen <= 10 ? 2 : 3;
+
+    const bestByEntry = new Map<string, FuzzyTermMatch & { lengthDiff: number }>();
+
+    const recordCandidate = (
+      item: FuzzySurface,
+      distance: number,
+      score: number,
+      reason: FuzzyMatchReason,
+    ) => {
+      const lengthDiff = Math.abs(item.compact.length - qCompact.length);
+      const prev = bestByEntry.get(item.entry.id);
+      if (
+        !prev ||
+        score > prev.score ||
+        (score === prev.score && distance < prev.distance) ||
+        (score === prev.score && distance === prev.distance && lengthDiff < prev.lengthDiff)
+      ) {
+        bestByEntry.set(item.entry.id, {
+          entry: item.entry,
+          matchedSurface: item.surface,
+          distance,
+          score,
+          reason,
+          lengthDiff,
+        });
+      }
+    };
+
+    for (const item of this.fuzzySurfaces) {
+      if (!cleaned.includes('|') && qCompact === item.compact) {
+        recordCandidate(item, 0, 0.99, 'compact');
+        continue;
+      }
+
+      if (qLen >= 3 && qSkeleton === item.skeleton) {
+        recordCandidate(item, 0, qLen >= 4 ? 0.96 : 0.88, 'ocr-confusable');
+        continue;
+      }
+
+      if (qLen >= 4) {
+        const dCompact = boundedLevenshtein(qCompact, item.compact, maxDist);
+        const dSkel = boundedLevenshtein(qSkeleton, item.skeleton, maxDist);
+        const d = Math.min(dCompact, dSkel);
+        const maxLen = Math.max(qCompact.length, item.compact.length);
+        if (d <= maxDist && d / maxLen <= 0.28) {
+          const score = Math.max(
+            0.55,
+            0.92 - d * 0.14 - (d === dSkel && d < dCompact ? 0.02 : 0),
+          );
+          recordCandidate(item, d, score, 'edit-distance');
+        }
+      }
+    }
+
+    return Array.from(bestByEntry.values())
+      .sort(
+        (a, b) =>
+          b.score - a.score || a.distance - b.distance || a.lengthDiff - b.lengthDiff,
+      )
+      .slice(0, limit)
+      .map(({ lengthDiff: _lengthDiff, ...rest }) => rest);
+  }
+
+  lookupWithOcrRecovery(query: string): OcrRecoveryResult | undefined {
+    const exact = this.lookupExact(query);
+    if (exact) {
+      return { entry: exact, recovered: false };
+    }
+
+    const cleaned = cleanLookupQuery(query);
+    const qLen = Math.max(toCompactKey(cleaned).length, toOcrSkeleton(cleaned).length);
+    const suggestions = this.suggestCloseTerms(query, 3);
+    const top = suggestions[0];
+    if (!top) return undefined;
+
+    if (top.reason === 'compact') {
+      return {
+        entry: top.entry,
+        recovered: true,
+        reason: top.reason,
+        matchedSurface: top.matchedSurface,
+      };
+    }
+
+    if (
+      top.reason === 'ocr-confusable' &&
+      qLen >= 4 &&
+      (suggestions.length === 1 ||
+        suggestions[1]!.reason !== 'ocr-confusable' ||
+        top.score - suggestions[1]!.score >= 0.05)
+    ) {
+      return {
+        entry: top.entry,
+        recovered: true,
+        reason: top.reason,
+        matchedSurface: top.matchedSurface,
+      };
     }
 
     return undefined;

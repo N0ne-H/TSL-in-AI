@@ -338,6 +338,118 @@ pub fn normalize_crop_rect(
     Some((px, py, pw, ph))
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum InstallKind {
+    Installed,
+    Portable,
+}
+
+impl InstallKind {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            InstallKind::Installed => "installed",
+            InstallKind::Portable => "portable",
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReleaseAssetCandidate {
+    pub name: String,
+    pub download_url: String,
+    pub size: u64,
+    pub sha256: Option<String>,
+}
+
+/// Parses a semantic version tag like `"v0.2.4"` or `"0.2.4-rc.1"` into `(major, minor, patch, is_prerelease)`.
+pub fn parse_semver(raw: &str) -> Option<(u64, u64, u64, bool)> {
+    let trimmed = raw.trim();
+    let stripped = trimmed
+        .strip_prefix('v')
+        .or_else(|| trimmed.strip_prefix('V'))
+        .unwrap_or(trimmed);
+    let no_build = stripped.split('+').next().unwrap_or(stripped);
+    let (core, is_prerelease) = match no_build.split_once('-') {
+        Some((c, pre)) => (c, !pre.trim().is_empty()),
+        None => (no_build, false),
+    };
+
+    let mut parts = core.split('.');
+    let major = parts.next()?.parse::<u64>().ok()?;
+    let minor = parts.next()?.parse::<u64>().ok()?;
+    let patch = parts.next()?.parse::<u64>().ok()?;
+    if parts.next().is_some() {
+        return None;
+    }
+
+    Some((major, minor, patch, is_prerelease))
+}
+
+/// Returns `true` when `latest` is strictly newer than `current` (stable beats prerelease of the same tuple).
+pub fn is_newer_version(current: &str, latest: &str) -> bool {
+    let (Some(cur), Some(lat)) = (parse_semver(current), parse_semver(latest)) else {
+        return false;
+    };
+    if (lat.0, lat.1, lat.2) != (cur.0, cur.1, cur.2) {
+        return (lat.0, lat.1, lat.2) > (cur.0, cur.1, cur.2);
+    }
+    cur.3 && !lat.3
+}
+
+/// Extracts and validates a lowercase 64-hex SHA-256 digest from GitHub's `"sha256:<hex>"` field.
+pub fn parse_github_sha256_digest(digest: Option<&str>) -> Option<String> {
+    let raw = digest?.trim();
+    let hex_part = raw
+        .strip_prefix("sha256:")
+        .or_else(|| raw.strip_prefix("SHA256:"))?;
+    if hex_part.len() == 64 && hex_part.bytes().all(|b| b.is_ascii_hexdigit()) {
+        Some(hex_part.to_ascii_lowercase())
+    } else {
+        None
+    }
+}
+
+/// Restricts update downloads strictly to official `N0ne-H/TSL-in-AI` GitHub release downloads over HTTPS.
+pub fn is_trusted_github_release_url(url: &str) -> bool {
+    url.trim()
+        .starts_with("https://github.com/N0ne-H/TSL-in-AI/releases/download/")
+}
+
+/// Picks the best matching Windows desktop executable asset for the current install kind,
+/// falling back to the alternate Windows executable if only one is published.
+pub fn select_windows_release_asset(
+    assets: &[ReleaseAssetCandidate],
+    kind: InstallKind,
+) -> Option<ReleaseAssetCandidate> {
+    fn is_windows_exe(name: &str) -> bool {
+        let lower = name.to_ascii_lowercase();
+        lower.contains("windows") && lower.ends_with(".exe")
+    }
+    fn is_setup(name: &str) -> bool {
+        let lower = name.to_ascii_lowercase();
+        is_windows_exe(&lower) && lower.contains("setup")
+    }
+    fn is_portable(name: &str) -> bool {
+        let lower = name.to_ascii_lowercase();
+        is_windows_exe(&lower) && lower.contains("portable")
+    }
+
+    let (primary, fallback): (fn(&str) -> bool, fn(&str) -> bool) = match kind {
+        InstallKind::Installed => (is_setup, is_portable),
+        InstallKind::Portable => (is_portable, is_setup),
+    };
+
+    assets
+        .iter()
+        .find(|a| primary(&a.name) && is_trusted_github_release_url(&a.download_url))
+        .or_else(|| {
+            assets
+                .iter()
+                .find(|a| fallback(&a.name) && is_trusted_github_release_url(&a.download_url))
+        })
+        .cloned()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -489,5 +601,84 @@ mod tests {
         assert_eq!(normalize_crop_rect(f64::NAN, 0.1, 0.2, 0.2, 1000, 800), None);
         assert_eq!(normalize_crop_rect(0.1, 0.1, 0.0, 0.2, 1000, 800), None);
         assert_eq!(normalize_crop_rect(0.0, 0.0, 1.0, 1.0, 3, 100), None);
+    }
+
+    #[test]
+    fn parses_semver_and_compares_versions() {
+        assert_eq!(parse_semver("v0.2.4"), Some((0, 2, 4, false)));
+        assert_eq!(parse_semver("0.2.4-rc.1"), Some((0, 2, 4, true)));
+        assert_eq!(parse_semver("V1.0.2+build.5"), Some((1, 0, 2, false)));
+        assert_eq!(parse_semver("0.2"), None);
+        assert_eq!(parse_semver("bad"), None);
+
+        assert!(is_newer_version("0.2.3", "v0.2.4"));
+        assert!(is_newer_version("0.2.3", "0.3.0"));
+        assert!(is_newer_version("0.2.4-rc.1", "0.2.4"));
+        assert!(!is_newer_version("0.2.4", "0.2.4"));
+        assert!(!is_newer_version("0.2.4", "0.2.3"));
+        assert!(!is_newer_version("0.2.4", "0.2.4-rc.1"));
+        assert!(!is_newer_version("0.2.4", "invalid"));
+    }
+
+    #[test]
+    fn validates_github_sha256_digest_and_release_url() {
+        let valid_hex = "a1b2c3d4".repeat(8);
+        assert_eq!(
+            parse_github_sha256_digest(Some(&format!("sha256:{}", valid_hex.to_uppercase()))),
+            Some(valid_hex)
+        );
+        assert_eq!(parse_github_sha256_digest(Some("sha256:short")), None);
+        assert_eq!(parse_github_sha256_digest(Some("md5:abc")), None);
+        assert_eq!(parse_github_sha256_digest(None), None);
+
+        assert!(is_trusted_github_release_url(
+            "https://github.com/N0ne-H/TSL-in-AI/releases/download/v0.2.4/tsl-in-ai-desktop-v0.2.4-windows-x64-setup.exe"
+        ));
+        assert!(!is_trusted_github_release_url(
+            "https://evil.example.com/N0ne-H/TSL-in-AI/releases/download/v0.2.4/setup.exe"
+        ));
+        assert!(!is_trusted_github_release_url(
+            "http://github.com/N0ne-H/TSL-in-AI/releases/download/v0.2.4/setup.exe"
+        ));
+    }
+
+    #[test]
+    fn selects_windows_release_asset_by_install_kind_with_fallback() {
+        let setup = ReleaseAssetCandidate {
+            name: "tsl-in-ai-desktop-v0.2.4-windows-x64-setup.exe".to_string(),
+            download_url: "https://github.com/N0ne-H/TSL-in-AI/releases/download/v0.2.4/tsl-in-ai-desktop-v0.2.4-windows-x64-setup.exe".to_string(),
+            size: 2_800_000,
+            sha256: None,
+        };
+        let portable = ReleaseAssetCandidate {
+            name: "tsl-in-ai-desktop-v0.2.4-windows-x64-portable.exe".to_string(),
+            download_url: "https://github.com/N0ne-H/TSL-in-AI/releases/download/v0.2.4/tsl-in-ai-desktop-v0.2.4-windows-x64-portable.exe".to_string(),
+            size: 11_500_000,
+            sha256: None,
+        };
+        let ext = ReleaseAssetCandidate {
+            name: "tsl-in-ai-v0.2.4-chrome-mv3.zip".to_string(),
+            download_url: "https://github.com/N0ne-H/TSL-in-AI/releases/download/v0.2.4/tsl-in-ai-v0.2.4-chrome-mv3.zip".to_string(),
+            size: 1_400_000,
+            sha256: None,
+        };
+
+        let all = vec![ext.clone(), portable.clone(), setup.clone()];
+        assert_eq!(
+            select_windows_release_asset(&all, InstallKind::Installed),
+            Some(setup.clone())
+        );
+        assert_eq!(
+            select_windows_release_asset(&all, InstallKind::Portable),
+            Some(portable.clone())
+        );
+        assert_eq!(
+            select_windows_release_asset(&[ext.clone(), portable.clone()], InstallKind::Installed),
+            Some(portable)
+        );
+        assert_eq!(
+            select_windows_release_asset(&[ext], InstallKind::Installed),
+            None
+        );
     }
 }

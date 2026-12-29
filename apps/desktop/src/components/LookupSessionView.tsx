@@ -3,13 +3,14 @@ import {
   LLMError,
   OpenAICompatibleProvider,
   formatPartialTermPreview,
+  type FuzzyTermMatch,
   type TermEntry,
   type TermMatcher,
 } from '@tsl-in-ai/core';
 import { TermCard, TermCardSkeleton, TranslationPopover } from '@tsl-in-ai/ui';
-import { Check, Copy, Languages, Sparkles } from 'lucide-react';
+import { Check, Copy, Languages, Pencil, Sparkles } from 'lucide-react';
 import { createDesktopFetch } from '../utils/desktopFetch';
-import { classifyDesktopQuery } from '../utils/lookupClassifier';
+import { classifyDesktopQuery, cleanDesktopSelectedText } from '../utils/lookupClassifier';
 import { desktopStorage } from '../utils/storage';
 import type { DesktopSettings, LookupSource } from '../utils/types';
 
@@ -28,6 +29,7 @@ export interface LookupSessionViewProps {
   onMastered?: (id: string) => void;
   onHistoryAdded?: () => void;
   showModeBar?: boolean;
+  showQueryEditor?: boolean;
 }
 
 type ViewState =
@@ -77,14 +79,23 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
   onMastered,
   onHistoryAdded,
   showModeBar = true,
+  showQueryEditor = true,
 }) => {
+  const [activeQuery, setActiveQuery] = useState(() => cleanDesktopSelectedText(query));
+  const [editingQuery, setEditingQuery] = useState(false);
+  const [draftQuery, setDraftQuery] = useState(() => cleanDesktopSelectedText(query));
   const [mode, setMode] = useState<'term' | 'translate'>('term');
   const [state, setState] = useState<ViewState>({ kind: 'idle' });
+  const [ocrRecoveredNote, setOcrRecoveredNote] = useState<{
+    original: string;
+    matchedTerm: string;
+  } | null>(null);
+  const [suggestions, setSuggestions] = useState<FuzzyTermMatch[]>([]);
   const [copied, setCopied] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
+  const editInputRef = useRef<HTMLInputElement | null>(null);
   const fetchImpl = useMemo(() => createDesktopFetch(), []);
-  const classified = useMemo(() => classifyDesktopQuery(query, matcher), [query, matcher]);
 
   const cancelInFlight = useCallback(() => {
     abortRef.current?.abort();
@@ -93,28 +104,80 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
 
   useEffect(() => () => cancelInFlight(), [cancelInFlight]);
 
+  useEffect(() => {
+    if (editingQuery && editInputRef.current) {
+      editInputRef.current.focus();
+      editInputRef.current.select();
+    }
+  }, [editingQuery]);
+
   const runTermLookup = useCallback(
-    async (targetTerm: string, pushHistoryFrom?: TermEntry[]) => {
+    async (
+      targetTerm: string,
+      pushHistoryFrom?: TermEntry[],
+      bypassRecovery = false,
+      allowOcrAutoRecover?: boolean,
+    ) => {
       cancelInFlight();
-      const cleaned = targetTerm.trim();
+      const cleaned = cleanDesktopSelectedText(targetTerm);
       if (!cleaned) return;
 
-      const exact = matcher.lookupExact(cleaned);
-      if (exact) {
-        setState({
-          kind: 'term',
-          entry: exact,
-          history: pushHistoryFrom ?? [],
-        });
-        void desktopStorage
-          .addHistory({
-            query: cleaned,
-            mode: 'term',
-            summary: `${exact.zhName} · ${exact.briefIntuition}`.slice(0, 80),
-            source,
-          })
-          .then(() => onHistoryAdded?.());
-        return;
+      const isTracingRelated = Boolean(pushHistoryFrom && pushHistoryFrom.length > 0);
+      const shouldRecoverOcr =
+        !bypassRecovery && !isTracingRelated && (allowOcrAutoRecover ?? source === 'ocr');
+
+      if (!bypassRecovery) {
+        const exact = matcher.lookupExact(cleaned);
+        if (exact) {
+          setOcrRecoveredNote(null);
+          setSuggestions([]);
+          setState({
+            kind: 'term',
+            entry: exact,
+            history: pushHistoryFrom ?? [],
+          });
+          void desktopStorage
+            .addHistory({
+              query: cleaned,
+              mode: 'term',
+              summary: `${exact.zhName} · ${exact.briefIntuition}`.slice(0, 80),
+              source,
+            })
+            .then(() => onHistoryAdded?.());
+          return;
+        }
+
+        const recovery = matcher.lookupWithOcrRecovery(cleaned);
+        if (
+          recovery?.recovered &&
+          (recovery.reason === 'compact' || shouldRecoverOcr)
+        ) {
+          setOcrRecoveredNote({
+            original: cleaned,
+            matchedTerm: recovery.entry.term,
+          });
+          setSuggestions([]);
+          setState({
+            kind: 'term',
+            entry: recovery.entry,
+            history: pushHistoryFrom ?? [],
+          });
+          void desktopStorage
+            .addHistory({
+              query: recovery.entry.term,
+              mode: 'term',
+              summary: `${recovery.entry.zhName} · ${recovery.entry.briefIntuition}`.slice(0, 80),
+              source,
+            })
+            .then(() => onHistoryAdded?.());
+          return;
+        }
+
+        setOcrRecoveredNote(null);
+        setSuggestions(isTracingRelated ? [] : matcher.suggestCloseTerms(cleaned, 3));
+      } else {
+        setOcrRecoveredNote(null);
+        setSuggestions([]);
       }
 
       const controller = new AbortController();
@@ -253,43 +316,102 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
     [cancelInFlight, fetchImpl, matcher, onHistoryAdded, settings.llm, source],
   );
 
-  // Trigger fresh lookup when nonce/query changes.
+  // Trigger fresh lookup when nonce or incoming query changes.
   useEffect(() => {
-    if (!classified.cleaned) {
+    const incoming = cleanDesktopSelectedText(query);
+    setActiveQuery(incoming);
+    setDraftQuery(incoming);
+    setEditingQuery(false);
+    setOcrRecoveredNote(null);
+    setSuggestions([]);
+
+    if (!incoming) {
       cancelInFlight();
       setState({ kind: 'idle' });
       return;
     }
-    setMode(classified.defaultMode);
-    if (classified.defaultMode === 'term') {
-      void runTermLookup(classified.cleaned);
+
+    const nextClassified = classifyDesktopQuery(incoming, matcher, source);
+    setMode(nextClassified.defaultMode);
+    if (nextClassified.defaultMode === 'term') {
+      void runTermLookup(nextClassified.cleaned, undefined, false, source === 'ocr');
     } else {
-      void runTranslation(classified.cleaned);
+      void runTranslation(nextClassified.cleaned);
     }
-    // Intentionally depend on nonce & cleaned query so re-running same query with new nonce works cleanly.
+    // Intentionally depend on nonce & query so re-running same query with new nonce works cleanly.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nonce, classified.cleaned]);
+  }, [nonce, query]);
+
+  const submitEditedQuery = (rawNext: string) => {
+    const cleaned = cleanDesktopSelectedText(rawNext);
+    if (!cleaned) return;
+    setActiveQuery(cleaned);
+    setDraftQuery(cleaned);
+    setEditingQuery(false);
+    const nextClassified = classifyDesktopQuery(cleaned, matcher, source);
+    setMode(nextClassified.defaultMode);
+    if (nextClassified.defaultMode === 'term') {
+      void runTermLookup(cleaned, undefined, false, source === 'ocr');
+    } else {
+      setOcrRecoveredNote(null);
+      setSuggestions(nextClassified.suggestions);
+      void runTranslation(cleaned);
+    }
+  };
+
+  const handleOpenEditor = () => {
+    setDraftQuery(activeQuery);
+    setEditingQuery(true);
+  };
 
   const handleSwitchMode = (nextMode: 'term' | 'translate') => {
-    if (!classified.cleaned) return;
+    if (!activeQuery) return;
     setMode(nextMode);
     if (nextMode === 'term') {
-      void runTermLookup(classified.cleaned);
+      void runTermLookup(activeQuery, undefined, false, source === 'ocr');
     } else {
-      void runTranslation(classified.cleaned);
+      setOcrRecoveredNote(null);
+      void runTranslation(activeQuery);
     }
   };
 
   const handleSelectRelated = (termName: string) => {
+    setOcrRecoveredNote(null);
+    setSuggestions([]);
     if (state.kind === 'term') {
-      void runTermLookup(termName, [...state.history, state.entry]);
+      void runTermLookup(termName, [...state.history, state.entry], false, false);
     } else {
-      void runTermLookup(termName);
+      void runTermLookup(termName, undefined, false, false);
     }
+  };
+
+  const handleSelectSuggestion = (item: FuzzyTermMatch) => {
+    cancelInFlight();
+    setOcrRecoveredNote(null);
+    setSuggestions([]);
+    setEditingQuery(false);
+    setActiveQuery(item.entry.term);
+    setDraftQuery(item.entry.term);
+    setMode('term');
+    setState({
+      kind: 'term',
+      entry: item.entry,
+      history: [],
+    });
+    void desktopStorage
+      .addHistory({
+        query: item.entry.term,
+        mode: 'term',
+        summary: `${item.entry.zhName} · ${item.entry.briefIntuition}`.slice(0, 80),
+        source,
+      })
+      .then(() => onHistoryAdded?.());
   };
 
   const handleSelectMatchedTerm = (entry: TermEntry) => {
     cancelInFlight();
+    setOcrRecoveredNote(null);
+    setSuggestions([]);
     setMode('term');
     setState({
       kind: 'term',
@@ -320,8 +442,8 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
     if (state.kind === 'translate' && state.translation) {
       return state.translation;
     }
-    return classified.cleaned;
-  }, [classified.cleaned, state]);
+    return activeQuery;
+  }, [activeQuery, state]);
 
   const handleCopy = async () => {
     if (!copyableText) return;
@@ -334,12 +456,98 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
     }
   };
 
-  if (!classified.cleaned || state.kind === 'idle') {
+  if (!activeQuery || state.kind === 'idle') {
     return null;
   }
 
+  const showSuggestions =
+    suggestions.length > 0 &&
+    (state.kind === 'term-loading' ||
+      state.kind === 'error' ||
+      (state.kind === 'term' && state.entry.source === 'llm-cache'));
+
   return (
-    <div className="space-y-2">
+    <div
+      className={`space-y-2 ${
+        state.kind === 'translate'
+          ? 'w-[420px] max-w-[min(420px,calc(100vw-16px))]'
+          : 'w-[388px] max-w-[min(388px,calc(100vw-16px))]'
+      }`}
+    >
+      {showQueryEditor && (
+        <div className="rounded-xl border border-slate-900/[0.08] bg-white/86 px-2.5 py-1.5 shadow-[0_4px_14px_-8px_rgba(15,23,42,0.12)] backdrop-blur-md">
+          {editingQuery ? (
+            <form
+              onSubmit={(ev) => {
+                ev.preventDefault();
+                submitEditedQuery(draftQuery);
+              }}
+              className="flex items-center gap-1.5"
+            >
+              <input
+                ref={editInputRef}
+                data-tsl-inline-editor="true"
+                type="text"
+                value={draftQuery}
+                onChange={(ev) => setDraftQuery(ev.target.value)}
+                onKeyDown={(ev) => {
+                  if (ev.key === 'Escape') {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    setDraftQuery(activeQuery);
+                    setEditingQuery(false);
+                  }
+                }}
+                placeholder="修正词条或粘贴英文短句后回车"
+                className="min-w-0 flex-1 rounded-lg border border-[#2f5bea]/45 bg-white px-2.5 py-1 text-[13px] text-slate-900 outline-none focus:border-[#2f5bea]"
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-lg bg-[#2f5bea] px-2.5 py-1 text-[13px] font-medium text-white transition-[background-color] duration-[160ms] hover:bg-[#2348c7] cursor-pointer"
+              >
+                重查
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setDraftQuery(activeQuery);
+                  setEditingQuery(false);
+                }}
+                className="shrink-0 rounded-lg px-2 py-1 text-[13px] font-medium text-[#526071] transition-colors duration-[160ms] hover:bg-slate-900/[0.05] hover:text-slate-950 cursor-pointer"
+              >
+                取消
+              </button>
+            </form>
+          ) : (
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={handleOpenEditor}
+                className="flex min-w-0 flex-1 items-center gap-1.5 text-left cursor-pointer group"
+                title="点击修改词条或纠正 OCR 误认后重查"
+              >
+                {source === 'ocr' && (
+                  <span className="shrink-0 text-[12px] font-semibold tracking-wide text-[#2f5bea]">
+                    OCR
+                  </span>
+                )}
+                <span className="truncate text-[13px] font-medium text-slate-800 group-hover:text-slate-950">
+                  {activeQuery}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenEditor}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-0.5 text-[13px] font-medium text-[#526071] transition-[background-color,color] duration-[160ms] hover:bg-slate-900/[0.05] hover:text-[#2f5bea] cursor-pointer"
+              >
+                <Pencil className="h-3 w-3" />
+                改词
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       {showModeBar && (
         <div className="flex items-center justify-between gap-2 px-0.5">
           <div
@@ -386,6 +594,52 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
             {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? '已复制' : '复制'}
           </button>
+        </div>
+      )}
+
+      {ocrRecoveredNote && state.kind === 'term' && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-r-xl border-l-2 border-[#2f5bea] bg-white/88 px-3 py-2 text-[13px] text-slate-700 shadow-[0_4px_12px_-8px_rgba(15,23,42,0.12)] backdrop-blur-sm">
+          <span className="min-w-0 break-words">
+            已将「<strong className="font-semibold text-slate-900">{ocrRecoveredNote.original}</strong>」纠偏为{' '}
+            <strong className="font-semibold text-[#2f5bea]">{ocrRecoveredNote.matchedTerm}</strong>
+          </span>
+          <div className="flex shrink-0 items-center gap-2.5">
+            {showQueryEditor && (
+              <button
+                type="button"
+                onClick={handleOpenEditor}
+                className="font-medium text-[#526071] underline underline-offset-2 transition-colors duration-[160ms] hover:text-slate-950 cursor-pointer"
+              >
+                改词
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => void runTermLookup(ocrRecoveredNote.original, undefined, true, false)}
+              className="font-medium text-[#2f5bea] underline underline-offset-2 transition-colors duration-[160ms] hover:text-[#2348c7] cursor-pointer"
+            >
+              按原文问 AI
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showSuggestions && (
+        <div className="rounded-xl border border-slate-900/[0.08] bg-white/86 px-3 py-2 backdrop-blur-sm">
+          <p className="text-[12px] font-medium text-[#526071]">离线词库近似词（点击秒开）：</p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {suggestions.map((item) => (
+              <button
+                key={item.entry.id}
+                type="button"
+                onClick={() => handleSelectSuggestion(item)}
+                className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#2f5bea]/25 bg-[#2f5bea]/[0.06] px-2.5 py-0.5 text-[12px] font-medium text-[#2f5bea] transition-[background-color,border-color] duration-[160ms] hover:border-[#2f5bea]/45 hover:bg-[#2f5bea]/[0.12] cursor-pointer"
+              >
+                <span className="truncate">{item.entry.term}</span>
+                <span className="text-[#526071]">· {item.entry.zhName}</span>
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
@@ -457,8 +711,8 @@ export const LookupSessionView: React.FC<LookupSessionViewProps> = ({
               type="button"
               onClick={() =>
                 mode === 'term'
-                  ? void runTermLookup(classified.cleaned)
-                  : void runTranslation(classified.cleaned)
+                  ? void runTermLookup(activeQuery, undefined, false, source === 'ocr')
+                  : void runTranslation(activeQuery)
               }
               className="font-medium text-slate-700 underline underline-offset-2 transition-colors duration-[160ms] hover:text-slate-950 cursor-pointer"
             >

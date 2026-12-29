@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::sync::atomic::AtomicU64;
+use std::sync::atomic::{AtomicBool, AtomicU64};
 use std::sync::Mutex;
 use std::time::Instant;
 use tauri::menu::CheckMenuItem;
@@ -15,6 +15,12 @@ pub struct DesktopRuntimeConfig {
     pub snip_shortcut: String,
     pub skip_terminals: bool,
     pub start_minimized: bool,
+    #[serde(default = "default_true")]
+    pub auto_check_updates: bool,
+}
+
+fn default_true() -> bool {
+    true
 }
 
 impl Default for DesktopRuntimeConfig {
@@ -26,6 +32,7 @@ impl Default for DesktopRuntimeConfig {
             snip_shortcut: "Alt+S".to_string(),
             skip_terminals: true,
             start_minimized: false,
+            auto_check_updates: true,
         }
     }
 }
@@ -82,6 +89,7 @@ pub struct AppState {
     pub trigger_generation: AtomicU64,
     pub lookup_nonce: AtomicU64,
     pub snip_nonce: AtomicU64,
+    pub update_in_progress: AtomicBool,
     pub tray_auto_selection_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
     pub shortcut_warnings: Mutex<Vec<String>>,
     pub local_client: reqwest::Client,
@@ -112,6 +120,7 @@ impl AppState {
             trigger_generation: AtomicU64::new(0),
             lookup_nonce: AtomicU64::new(1),
             snip_nonce: AtomicU64::new(1),
+            update_in_progress: AtomicBool::new(false),
             tray_auto_selection_item: Mutex::new(None),
             shortcut_warnings: Mutex::new(Vec::new()),
             local_client,

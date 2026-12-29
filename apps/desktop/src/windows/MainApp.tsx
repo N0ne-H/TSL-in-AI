@@ -18,12 +18,15 @@ import {
   CheckCircle2,
   ChevronDown,
   Crop,
+  Download,
+  ExternalLink,
   Loader2,
   RefreshCw,
   RotateCcw,
   Save,
   Search,
   Trash2,
+  X,
   Zap,
 } from 'lucide-react';
 import { LookupSessionView } from '../components/LookupSessionView';
@@ -37,6 +40,8 @@ import {
   type DesktopSettings,
   type LookupHistoryItem,
   type MainTab,
+  type UpdateCheckResult,
+  type UpdateProgressEvent,
 } from '../utils/types';
 
 const PRESET_LIST = Object.values(LLM_PRESETS);
@@ -46,12 +51,23 @@ const DEFAULT_VISIBLE_TERMS = 40;
 export const MainApp: React.FC = () => {
   const [tab, setTab] = useState<MainTab>('workbench');
   const [settings, setSettings] = useState<DesktopSettings>(DEFAULT_DESKTOP_SETTINGS);
+  const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [cachedTerms, setCachedTerms] = useState<Record<string, TermEntry>>({});
   const [masteredIds, setMasteredIds] = useState<string[]>([]);
   const [history, setHistory] = useState<LookupHistoryItem[]>([]);
   const [autostart, setAutostart] = useState(false);
   const [shortcutWarnings, setShortcutWarnings] = useState<string[]>([]);
   const [toast, setToast] = useState('');
+
+  // Updater state
+  const [appVersion, setAppVersion] = useState('0.2.4');
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
+  const [updateError, setUpdateError] = useState('');
+  const [updateUpToDate, setUpdateUpToDate] = useState(false);
+  const [updateBannerDismissed, setUpdateBannerDismissed] = useState(false);
+  const [installingUpdate, setInstallingUpdate] = useState(false);
+  const [updateProgress, setUpdateProgress] = useState<UpdateProgressEvent | null>(null);
 
   // Workbench state
   const [inputText, setInputText] = useState('');
@@ -85,6 +101,90 @@ export const MainApp: React.FC = () => {
     }, 3500);
   }, []);
 
+  const handleCheckUpdates = useCallback(
+    async (silent = false) => {
+      if (!isTauriRuntime()) {
+        if (!silent) {
+          setUpdateError('当前浏览器预览环境不支持检查更新，请在 Windows 桌面版中使用。');
+        }
+        return;
+      }
+
+      setCheckingUpdate(true);
+      if (!silent) {
+        setUpdateError('');
+        setUpdateUpToDate(false);
+      }
+
+      try {
+        const res = await safeInvoke<UpdateCheckResult | null>('check_for_updates', undefined, null);
+        if (!res) {
+          if (!silent) setUpdateError('未能获取更新信息，请稍后再试。');
+          return;
+        }
+        setUpdateInfo(res);
+        setAppVersion(res.currentVersion);
+        if (res.hasUpdate) {
+          setUpdateBannerDismissed(false);
+          setUpdateUpToDate(false);
+          if (!silent) {
+            showToastMessage(`发现新版本 v${res.latestVersion}`);
+          }
+        } else if (!silent) {
+          setUpdateUpToDate(true);
+        }
+      } catch (err) {
+        if (!silent) {
+          setUpdateError(err instanceof Error ? err.message : '检查更新失败，请检查网络连接。');
+        }
+      } finally {
+        setCheckingUpdate(false);
+      }
+    },
+    [showToastMessage],
+  );
+
+  const handleInstallUpdate = useCallback(async () => {
+    if (!updateInfo || !updateInfo.canInAppUpdate || !updateInfo.assetUrl || !updateInfo.assetName) {
+      return;
+    }
+    setInstallingUpdate(true);
+    setUpdateError('');
+    setUpdateProgress({
+      stage: 'downloading',
+      downloadedBytes: 0,
+      totalBytes: updateInfo.assetSize ?? null,
+      percent: 0,
+      message: `正在准备下载 v${updateInfo.latestVersion}…`,
+    });
+    try {
+      await safeInvoke('download_and_install_update', {
+        version: updateInfo.latestVersion,
+        assetUrl: updateInfo.assetUrl,
+        assetName: updateInfo.assetName,
+        expectedSize: updateInfo.assetSize ?? null,
+        expectedSha256: updateInfo.assetSha256 ?? null,
+      });
+    } catch (err) {
+      setInstallingUpdate(false);
+      setUpdateProgress(null);
+      setUpdateError(err instanceof Error ? err.message : '更新下载或启动失败，可前往 Release 页面手动下载。');
+    }
+  }, [updateInfo]);
+
+  const handleOpenReleaseUrl = useCallback(async (url?: string) => {
+    const target = url || 'https://github.com/N0ne-H/TSL-in-AI/releases/latest';
+    if (!isTauriRuntime()) {
+      window.open(target, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    try {
+      await safeInvoke('open_external_url', { url: target });
+    } catch (err) {
+      showToastMessage(err instanceof Error ? err.message : '无法打开浏览器');
+    }
+  }, [showToastMessage]);
+
   const loadAll = useCallback(async () => {
     const [nextSettings, nextCache, nextMastered, nextHistory] = await Promise.all([
       desktopStorage.getSettings(),
@@ -93,17 +193,20 @@ export const MainApp: React.FC = () => {
       desktopStorage.getHistory(),
     ]);
     setSettings(nextSettings);
+    setSettingsLoaded(true);
     setCachedTerms(nextCache);
     setMasteredIds(nextMastered);
     setHistory(nextHistory);
 
     if (isTauriRuntime()) {
-      const [warnings, auto] = await Promise.all([
+      const [warnings, auto, ver] = await Promise.all([
         safeInvoke<string[]>('get_shortcut_warnings', undefined, []),
         safeInvoke<boolean>('get_autostart', undefined, false),
+        safeInvoke<string>('get_app_version', undefined, '0.2.4'),
       ]);
       setShortcutWarnings(warnings);
       setAutostart(auto);
+      if (ver) setAppVersion(ver);
     }
   }, []);
 
@@ -137,10 +240,29 @@ export const MainApp: React.FC = () => {
       void desktopStorage.getHistory().then(setHistory);
     }).then((fn) => cleanups.push(fn));
 
+    void safeListen<UpdateProgressEvent>('update-progress', (ev) => {
+      if (ev) setUpdateProgress(ev);
+    }).then((fn) => cleanups.push(fn));
+
+    void safeListen('trigger-update-check', () => {
+      setTab('settings');
+      void handleCheckUpdates(false);
+    }).then((fn) => cleanups.push(fn));
+
     return () => {
       for (const fn of cleanups) fn();
     };
-  }, [loadAll, showToastMessage]);
+  }, [handleCheckUpdates, loadAll, showToastMessage]);
+
+  useEffect(() => {
+    if (!settingsLoaded || !settings.autoCheckUpdates || !isTauriRuntime()) return;
+    const timer = window.setTimeout(() => {
+      void handleCheckUpdates(true);
+    }, 3000);
+    return () => window.clearTimeout(timer);
+    // Only auto-check once after initial settings load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settingsLoaded]);
 
   const entriesMap = useMemo(() => {
     const map = new Map<string, TermEntry>();
@@ -346,6 +468,21 @@ export const MainApp: React.FC = () => {
           </div>
 
           <div className="flex shrink-0 items-center gap-3">
+            {updateInfo?.hasUpdate && (
+              <button
+                type="button"
+                onClick={() => {
+                  setUpdateBannerDismissed(false);
+                  setTab('settings');
+                }}
+                className="hidden whitespace-nowrap rounded-full border border-[#2f5bea]/25 bg-[#2f5bea]/[0.08] px-2.5 py-0.5 text-[12px] font-medium tabular-nums text-[#2f5bea] transition-[background-color,border-color] duration-[160ms] hover:border-[#2f5bea]/45 hover:bg-[#2f5bea]/[0.14] sm:inline-flex sm:items-center sm:gap-1 cursor-pointer"
+                title={`发现新版本 v${updateInfo.latestVersion}，点击查看更新`}
+              >
+                <Download className="h-3 w-3 shrink-0" />
+                v{updateInfo.latestVersion}
+              </button>
+            )}
+
             {shortcutWarnings.length > 0 && (
               <button
                 type="button"
@@ -401,6 +538,94 @@ export const MainApp: React.FC = () => {
 
         {/* Body */}
         <main className="min-h-0 flex-1 overflow-y-auto px-5 py-6">
+          {updateInfo?.hasUpdate && !updateBannerDismissed && (
+            <div className="tsl-surface-in mx-auto mb-5 max-w-5xl rounded-r-2xl border-y border-r border-l-2 border-y-slate-900/[0.08] border-r-slate-900/[0.08] border-l-[#2f5bea] bg-white/88 px-4 py-3 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.14)] backdrop-blur-md">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[14px] font-semibold text-slate-950">
+                    发现新版本{' '}
+                    <span className="tabular-nums text-[#2f5bea]">v{updateInfo.latestVersion}</span>
+                    <span className="ml-2 text-[13px] font-normal tabular-nums text-[#526071]">
+                      当前 v{updateInfo.currentVersion}
+                    </span>
+                  </p>
+                  {updateProgress ? (
+                    <div className="mt-1.5 space-y-1">
+                      <p className="text-[13px] text-[#526071] tabular-nums">
+                        {updateProgress.message}
+                        {updateProgress.percent !== null && updateProgress.percent !== undefined
+                          ? `（${updateProgress.percent}%）`
+                          : ''}
+                      </p>
+                      <div className="h-1.5 w-full max-w-md overflow-hidden rounded-full bg-slate-200/80">
+                        <div
+                          className="h-full rounded-full bg-[#2f5bea] transition-[width] duration-[180ms]"
+                          style={{ width: `${updateProgress.percent ?? 15}%` }}
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="mt-0.5 line-clamp-1 text-[13px] text-[#526071]">
+                      {updateInfo.canInAppUpdate
+                        ? updateInfo.releaseNotes.replace(/[#*`]/g, '').trim() ||
+                          '点击即可自动下载校验并重启完成更新。'
+                        : '当前版本暂未检测到对应 Windows 更新包（可能仍在打包中），可前往 Release 页面查看。'}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex shrink-0 items-center gap-2.5">
+                  {updateInfo.canInAppUpdate ? (
+                    <button
+                      type="button"
+                      disabled={installingUpdate}
+                      onClick={() => void handleInstallUpdate()}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#2f5bea] px-3 py-1.5 text-[13px] font-medium text-white transition-[background-color,opacity] duration-[160ms] hover:bg-[#2348c7] disabled:opacity-60 cursor-pointer"
+                    >
+                      {installingUpdate ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Download className="h-3.5 w-3.5" />
+                      )}
+                      {installingUpdate ? '更新中…' : '一键更新并重启'}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void handleOpenReleaseUrl(updateInfo.releaseUrl)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#2f5bea] px-3 py-1.5 text-[13px] font-medium text-white transition-[background-color] duration-[160ms] hover:bg-[#2348c7] cursor-pointer"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      前往 Release 页面
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => void handleOpenReleaseUrl(updateInfo.releaseUrl)}
+                    className="text-[13px] font-medium text-[#526071] transition-colors duration-[160ms] hover:text-slate-950 cursor-pointer"
+                  >
+                    查看详情
+                  </button>
+                  {!installingUpdate && (
+                    <button
+                      type="button"
+                      onClick={() => setUpdateBannerDismissed(true)}
+                      aria-label="暂时关闭更新提示"
+                      className="rounded-lg p-1 text-slate-400 transition-colors duration-[160ms] hover:bg-slate-900/[0.05] hover:text-slate-800 cursor-pointer"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+              {updateError && (
+                <p className="mt-2 border-l-2 border-rose-400 pl-2.5 text-[13px] text-rose-700">
+                  {updateError}
+                </p>
+              )}
+            </div>
+          )}
+
           {tab === 'workbench' && (
             <div className="tsl-surface-in mx-auto grid max-w-5xl grid-cols-1 gap-6 min-[820px]:grid-cols-12">
               {/* Left: Search surface + live lookup result */}
@@ -460,6 +685,7 @@ export const MainApp: React.FC = () => {
                       settings={settings}
                       entriesMap={entriesMap}
                       matcher={matcher}
+                      showQueryEditor={false}
                       onOpenSettings={() => setTab('settings')}
                       onTermCached={(entry) =>
                         setCachedTerms((prev) => ({
@@ -1074,6 +1300,126 @@ export const MainApp: React.FC = () => {
                     重置已掌握
                   </button>
                 </div>
+              </section>
+
+              {/* Version & Auto-Update */}
+              <section className="rounded-2xl border border-slate-900/[0.08] bg-white/82 p-5 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.1)] backdrop-blur-md space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-slate-950">
+                      版本与软件更新
+                    </h2>
+                    <p className="mt-1 text-[13px] tabular-nums text-[#526071]">
+                      当前版本 v{appVersion}
+                      {updateInfo
+                        ? ` · ${updateInfo.installKind === 'installed' ? '安装版' : '便携版'}`
+                        : ''}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={checkingUpdate || installingUpdate}
+                    onClick={() => void handleCheckUpdates(false)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.1] bg-white/90 px-3.5 py-1.5 text-[13px] font-medium text-slate-700 transition-[background-color,border-color,color,opacity] duration-[160ms] hover:border-slate-900/[0.2] hover:bg-white hover:text-slate-950 disabled:opacity-60 cursor-pointer"
+                  >
+                    {checkingUpdate ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <RefreshCw className="h-3.5 w-3.5" />
+                    )}
+                    {checkingUpdate ? '检查中…' : '立即检查更新'}
+                  </button>
+                </div>
+
+                <label className="flex items-center gap-2.5 text-[14px] text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={settings.autoCheckUpdates}
+                    onChange={(ev) =>
+                      setSettings((p) => ({ ...p, autoCheckUpdates: ev.target.checked }))
+                    }
+                    className="h-4 w-4 accent-[#2f5bea]"
+                  />
+                  <span>启动时自动检查新版本（有更新时在顶部提示）</span>
+                </label>
+
+                {updateInfo?.hasUpdate && (
+                  <div className="space-y-3 border-l-2 border-[#2f5bea] bg-[#2f5bea]/[0.04] pl-3.5 pr-3 py-3 rounded-r-xl">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[14px] font-semibold text-slate-950 tabular-nums">
+                        发现新版本 v{updateInfo.latestVersion}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => void handleOpenReleaseUrl(updateInfo.releaseUrl)}
+                        className="inline-flex items-center gap-1 text-[13px] font-medium text-[#2f5bea] hover:text-[#2348c7] cursor-pointer"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        Release 页面
+                      </button>
+                    </div>
+
+                    {updateInfo.releaseNotes && (
+                      <p className="line-clamp-3 whitespace-pre-line text-[13px] leading-relaxed text-[#526071]">
+                        {updateInfo.releaseNotes.replace(/[#*`]/g, '').trim()}
+                      </p>
+                    )}
+
+                    {updateProgress && (
+                      <div className="space-y-1.5">
+                        <p className="text-[13px] tabular-nums text-[#526071]">
+                          {updateProgress.message}
+                          {updateProgress.percent !== null && updateProgress.percent !== undefined
+                            ? `（${updateProgress.percent}%）`
+                            : ''}
+                        </p>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                          <div
+                            className="h-full rounded-full bg-[#2f5bea] transition-[width] duration-[180ms]"
+                            style={{ width: `${updateProgress.percent ?? 15}%` }}
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {updateInfo.canInAppUpdate ? (
+                        <button
+                          type="button"
+                          disabled={installingUpdate}
+                          onClick={() => void handleInstallUpdate()}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#2f5bea] px-3.5 py-1.5 text-[13px] font-medium text-white transition-[background-color,opacity] duration-[160ms] hover:bg-[#2348c7] disabled:opacity-60 cursor-pointer"
+                        >
+                          {installingUpdate ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Download className="h-3.5 w-3.5" />
+                          )}
+                          {installingUpdate ? '下载安装中…' : '一键更新并重启'}
+                        </button>
+                      ) : (
+                        <p className="text-[13px] text-[#526071]">
+                          暂未匹配到可自动安装的 Windows 更新包，可点击上方 Release 页面手动下载。
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {updateUpToDate && !updateInfo?.hasUpdate && (
+                  <p className="flex items-center gap-1.5 border-l-2 border-emerald-500 pl-3 text-[13px] text-emerald-800">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    当前已是最新版本（v{appVersion}）
+                  </p>
+                )}
+
+                {updateError && (
+                  <p className="flex items-start gap-1.5 border-l-2 border-rose-400 pl-3 text-[13px] text-rose-700">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{updateError}</span>
+                  </p>
+                )}
               </section>
 
               <div className="flex items-center justify-end gap-3 pb-4">
