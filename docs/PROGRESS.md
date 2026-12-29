@@ -9,18 +9,25 @@
 
 | 模块 | 目录 | 最新已发布 | 当前 `main` 状态 |
 | --- | --- | --- | --- |
-| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.8`（含在 `v0.2.4` Release 附件） | 与 `v0.2.4` Release 同步（统一浅色画廊风 + 流动背景 + 钴蓝 `#2f5bea` 视觉体系） |
-| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.4` | 与 `v0.2.4` Release 同步（浮窗改词重查、OCR 纠偏与近似词推荐、自动检查与软件内一键更新） |
+| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.8`（含在 `v0.2.4` Release 附件） | 与 `v0.2.4` Release 同步（本次 `v0.2.5` 仅发桌面端，扩展无改动） |
+| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.5` | 与 `v0.2.5` Release 同步（新增历史版本查看与软件内一键安全回退） |
 | 内置离线 AI 词库 | `packages/core/` | **1029 条 / 8 大领域** | 含 138 条 `metricDirection` 标注；支持 OCR 混淆纠偏与近似词推荐（只增不删） |
 | 共享 UI 组件 | `packages/ui/` | `@tsl-in-ai/ui` | 零扩展 API 依赖；新增 `MathGlyphFlowBackground`，同时服务扩展与桌面端 |
 
-- **当前分支基线**：`main`（PR #18 已合并）
-- **最近已发布 Release**：`v0.2.4`（含 `v0.1.8` Chrome MV3 扩展包 + Windows `setup.exe` / `portable.exe`）
-- **待发布版本**：无（`main` 与最新 Release `v0.2.4` 同步）
+- **当前分支基线**：`main`（PR #19 已合并）
+- **最近已发布 Release**：`v0.2.5`（仅 Windows 桌面端 `setup.exe` / `portable.exe`；Chrome MV3 扩展保持 `v0.1.8`，见 `v0.2.4` Release）
+- **待发布版本**：无（`main` 与最新 Release `v0.2.5` 同步）
 
 ---
 
 ## 2. 完整版本演进记录
+
+### `v0.2.5`（PR #19 · 仅 Windows 桌面端 · 已发布）
+- **桌面端新增「历史版本查看与软件内一键回退」**：
+  - `tsl-desktop-core` 新增 `compare_semver`、`is_older_version`、`VersionRelation`、`classify_version_relation`、`build_release_history` 及单元测试；自动过滤 `draft` / `prerelease` 与无 Windows `.exe` 资产的早期扩展版 Release，按安装形态（安装版 / 便携版）匹配并降序排列。
+  - Rust `updater.rs` 新增 `list_desktop_releases` 命令（15s 超时与 403/429 限流友好提示），并扩展 `download_and_install_update` 支持可选 `action: "update" | "rollback"` 参数；完整复用官方源校验、文件名净化、体积校验、SHA-256 校验、并发互斥锁与安装版静默覆盖 / 便携版原子替换机制。
+  - 设置页「版本与软件更新」新增按需懒加载的「历史版本 / 回退」列表、区块内二级确认及外置共享下载/校验进度条（最新版本执行回退时也全程可见进度），并补充 `releaseHistory.ts` 与 Vitest 单测。
+- **支持桌面端独立发版**：`.github/workflows/release.yml` 新增 `[desktop-only]` 标签注释标记与 `include_extension` 手动开关，允许仅发布 Windows 桌面端双包而不重复打包浏览器扩展。
 
 ### `v0.2.4` / `v0.1.8`（PR #18 · 已发布）
 - **浮窗支持「改词重查」+「OCR 纠偏与近似词推荐」**：
@@ -110,7 +117,7 @@
    - 浮标隐藏必须统一调用 `hide_trigger_window()`，同步推进计时器代数并执行 Win32 `ShowWindow(SW_HIDE)` + Tauri `hide()`；
    - 浮标与弹窗尺寸/偏移需按 `GetDpiForMonitor` 做高分屏缩放；
    - 桌面端请求统一走 Rust HTTP 代理：回环地址自动 `.no_proxy()` 且 `localhost` → `127.0.0.1`（避免 v2rayN 拦截与 Windows IPv6 回退延迟）。
-5. **发布约定**：PR 合并且确认后再推送带注释的 `v*` tag，由 GitHub Actions `.github/workflows/release.yml` 自动编译上传 Chrome 扩展 zip 与 Windows 双 `.exe`（因代理限制，不直接本地 `gh release upload`）。每次 Release 发布完成后需同步更新 `main` 上的 `docs/PROGRESS.md`；新对话在提议发版前应以 `git tag` / `gh release list` 为准进行核对。
+5. **发布约定**：PR 合并且确认后再推送带注释的 `v*` tag，由 GitHub Actions `.github/workflows/release.yml` 自动编译上传 Chrome 扩展 zip 与 Windows 双 `.exe`（若仅发桌面端，在 tag 注释中包含 `[desktop-only]` 即可跳过扩展 zip；因代理限制，不直接本地 `gh release upload`）。每次 Release 发布完成后需同步更新 `main` 上的 `docs/PROGRESS.md`；新对话在提议发版前应以 `git tag` / `gh release list` 为准进行核对。
 
 ---
 
@@ -122,5 +129,6 @@
 - [x] **内置离线词库扩容 631 → 1029（+398 条）**（覆盖 2025–2026 前沿架构/Agent/安全/可解释性、推理系统/内核/量化、流与视频/3D/语音生成、具身与三维几何、RL/MARL、经典 ML/CV 及基准与统计指标）
 - [x] 合并 PR #17 并打标发布 **`v0.2.3`** Release（含 `v0.1.7` 扩展包与 Windows 双 `.exe`）
 - [x] 合并 PR #18 并打标发布 **`v0.2.4`** Release（含浮窗改词/OCR 纠偏、自动检查与软件内一键更新、扩展与截图框风格统一）
+- [x] 合并 PR #19 并打标发布 **`v0.2.5`** 仅桌面端 Release（新增历史版本查看与软件内一键安全回退，扩展保持 `v0.1.8`）
 - [ ] 结合日常读论文反馈持续微调划词触发、截图 OCR 与多模型切换体验（含轻量化本地模型 / 云端快模型引导）
 - [ ] （暂缓 / 可选）鼠标悬停感应查词（`Alt` 悬停局部截图 OCR）

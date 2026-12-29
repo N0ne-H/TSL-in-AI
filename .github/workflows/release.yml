@@ -40,6 +40,7 @@ jobs:
             INCLUDE_EXT="${{ inputs.include_extension }}"
           else
             TAG="${GITHUB_REF_NAME}"
+            git fetch --no-tags origin "refs/tags/${TAG}:refs/tags/${TAG}" >/dev/null 2>&1 || true
             TAG_MSG="$(git for-each-ref --format='%(contents)' "refs/tags/${TAG}" || true)"
             if printf '%s' "$TAG_MSG" | grep -qi '\[desktop-only\]'; then
               INCLUDE_EXT="false"
