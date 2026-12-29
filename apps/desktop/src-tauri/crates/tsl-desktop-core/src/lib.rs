@@ -734,7 +734,7 @@ mod tests {
         assert!(is_older_version("V0.2.4", "v0.2.4-rc.1"));
         assert!(!is_older_version("0.2.4", "0.2.4"));
         assert!(!is_older_version("0.2.4", "0.2.5"));
-        assert!(!is_older_version("0.2.4", "0.2.4-rc.1"));
+        assert!(!is_older_version("0.2.4-rc.1", "0.2.4"));
         assert!(!is_older_version("invalid", "0.2.3"));
     }
 
