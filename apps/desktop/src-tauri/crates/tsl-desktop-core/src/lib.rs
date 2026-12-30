@@ -550,6 +550,393 @@ pub fn build_release_history(
     entries
 }
 
+/// Resolution result for process-level proxy environment variables.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum EnvProxyDecision {
+    UseProxy(String),
+    Bypass,
+    Unset,
+}
+
+fn extract_url_scheme_and_host(url: &str) -> Option<(String, String)> {
+    let trimmed = url.trim();
+    let (scheme, rest) = trimmed.split_once("://")?;
+    let authority = rest.split(['/', '?', '#']).next()?.trim();
+    if authority.is_empty() {
+        return None;
+    }
+
+    let host_port = authority.rsplit('@').next().unwrap_or(authority).trim();
+    let host = if let Some(after_bracket) = host_port.strip_prefix('[') {
+        let (ipv6, _) = after_bracket.split_once(']')?;
+        ipv6
+    } else {
+        host_port.split(':').next().unwrap_or("")
+    };
+    if host.is_empty() {
+        return None;
+    }
+
+    Some((scheme.to_ascii_lowercase(), host.to_ascii_lowercase()))
+}
+
+fn strip_rule_port(rule: &str) -> &str {
+    if let Some(after_bracket) = rule.strip_prefix('[') {
+        if let Some((ipv6, _)) = after_bracket.split_once(']') {
+            return ipv6;
+        }
+        return rule;
+    }
+    if let Some((host, port)) = rule.rsplit_once(':') {
+        if !host.contains(':') && !port.is_empty() && port.bytes().all(|b| b.is_ascii_digit()) {
+            return host;
+        }
+    }
+    rule
+}
+
+fn wildcard_match(pattern: &str, text: &str) -> bool {
+    let pat: Vec<char> = pattern.chars().collect();
+    let txt: Vec<char> = text.chars().collect();
+    let (mut pi, mut ti) = (0usize, 0usize);
+    let mut star_idx: Option<usize> = None;
+    let mut match_idx = 0usize;
+
+    while ti < txt.len() {
+        if pi < pat.len() && pat[pi] == txt[ti] {
+            pi += 1;
+            ti += 1;
+        } else if pi < pat.len() && pat[pi] == '*' {
+            star_idx = Some(pi);
+            match_idx = ti;
+            pi += 1;
+        } else if let Some(si) = star_idx {
+            pi = si + 1;
+            match_idx += 1;
+            ti = match_idx;
+        } else {
+            return false;
+        }
+    }
+
+    while pi < pat.len() && pat[pi] == '*' {
+        pi += 1;
+    }
+    pi == pat.len()
+}
+
+/// Returns `true` if `target_url` matches a Windows `ProxyOverride` or `NO_PROXY` bypass list.
+pub fn host_matches_proxy_bypass(target_url: &str, bypass_list: &str) -> bool {
+    let Some((_, host)) = extract_url_scheme_and_host(target_url) else {
+        return false;
+    };
+
+    for raw_entry in bypass_list.split(|c: char| c == ',' || c == ';' || c.is_whitespace()) {
+        let entry = raw_entry.trim().to_ascii_lowercase();
+        if entry.is_empty() {
+            continue;
+        }
+        if entry == "*" {
+            return true;
+        }
+        if entry == "<local>" {
+            if is_loopback_url(target_url) || !host.contains('.') {
+                return true;
+            }
+            continue;
+        }
+
+        let rule = strip_rule_port(&entry);
+        if rule.is_empty() {
+            continue;
+        }
+
+        if let Some(suffix) = rule.strip_prefix("*.") {
+            if !suffix.is_empty() && !suffix.contains('*') && host.ends_with(&format!(".{suffix}")) {
+                return true;
+            } else if wildcard_match(rule, &host) {
+                return true;
+            }
+        } else if let Some(suffix) = rule.strip_prefix('.') {
+            if !suffix.is_empty() && (host == suffix || host.ends_with(&format!(".{suffix}"))) {
+                return true;
+            }
+        } else if rule.contains('*') {
+            if wildcard_match(rule, &host) {
+                return true;
+            }
+        } else if host == rule || host.ends_with(&format!(".{rule}")) {
+            return true;
+        }
+    }
+
+    false
+}
+
+fn normalize_proxy_addr(raw: &str, default_scheme: &str, rewrite_socks_scheme: bool) -> Option<String> {
+    let trimmed = raw.trim().trim_end_matches('/');
+    if trimmed.is_empty() || trimmed.chars().any(char::is_whitespace) {
+        return None;
+    }
+
+    if let Some((scheme_raw, rest)) = trimmed.split_once("://") {
+        let rest_clean = rest.trim().trim_end_matches('/');
+        if rest_clean.is_empty() {
+            return None;
+        }
+        let lower = scheme_raw.to_ascii_lowercase();
+        let scheme = if rewrite_socks_scheme && lower == "socks" {
+            "socks5h"
+        } else {
+            lower.as_str()
+        };
+        if matches!(
+            scheme,
+            "http" | "https" | "socks4" | "socks4a" | "socks5" | "socks5h"
+        ) {
+            Some(format!("{scheme}://{rest_clean}"))
+        } else {
+            None
+        }
+    } else {
+        Some(format!("{default_scheme}://{trimmed}"))
+    }
+}
+
+/// Parses a Windows WinINet `ProxyServer` string or WinHTTP PAC proxy string for `target_url`.
+///
+/// Notes:
+/// - Always returns `None` for loopback targets and hosts matched by `proxy_bypass`.
+/// - WinINet `https=host:port` specifies an HTTP CONNECT proxy for HTTPS traffic, so it normalizes
+///   to `http://host:port` unless the value explicitly includes `https://`.
+/// - `socks=` / `SOCKS` / `SOCKS5` normalize to `socks5h://` so DNS resolves via the proxy.
+pub fn resolve_windows_proxy_for_url(
+    target_url: &str,
+    proxy_server: &str,
+    proxy_bypass: Option<&str>,
+) -> Option<String> {
+    if is_loopback_url(target_url) {
+        return None;
+    }
+    if let Some(bypass) = proxy_bypass {
+        if !bypass.trim().is_empty() && host_matches_proxy_bypass(target_url, bypass) {
+            return None;
+        }
+    }
+
+    let (target_scheme, _) = extract_url_scheme_and_host(target_url)?;
+    if target_scheme != "http" && target_scheme != "https" {
+        return None;
+    }
+
+    let mut http_proxy: Option<String> = None;
+    let mut https_proxy: Option<String> = None;
+    let mut all_proxy: Option<String> = None;
+    let mut socks_proxy: Option<String> = None;
+
+    for raw_seg in proxy_server.split(';') {
+        let seg = raw_seg.trim();
+        if seg.is_empty() {
+            continue;
+        }
+
+        if seg.eq_ignore_ascii_case("DIRECT") {
+            if http_proxy.is_none()
+                && https_proxy.is_none()
+                && all_proxy.is_none()
+                && socks_proxy.is_none()
+            {
+                return None;
+            }
+            continue;
+        }
+
+        let mut handled_pac = false;
+        if let Some((directive, rest)) = seg.split_once(char::is_whitespace) {
+            let dir = directive.to_ascii_uppercase();
+            let first_addr = rest.trim().split_whitespace().next().unwrap_or("");
+            match dir.as_str() {
+                "PROXY" | "HTTP" => {
+                    if all_proxy.is_none() {
+                        all_proxy = normalize_proxy_addr(first_addr, "http", true);
+                    }
+                    handled_pac = true;
+                }
+                "HTTPS" => {
+                    if https_proxy.is_none() {
+                        https_proxy = normalize_proxy_addr(first_addr, "https", true);
+                    }
+                    handled_pac = true;
+                }
+                "SOCKS" | "SOCKS5" => {
+                    if socks_proxy.is_none() {
+                        socks_proxy = normalize_proxy_addr(first_addr, "socks5h", true);
+                    }
+                    handled_pac = true;
+                }
+                "SOCKS4" => {
+                    if socks_proxy.is_none() {
+                        socks_proxy = normalize_proxy_addr(first_addr, "socks4a", true);
+                    }
+                    handled_pac = true;
+                }
+                _ => {}
+            }
+        }
+        if handled_pac {
+            continue;
+        }
+
+        if let Some((key, val)) = seg.split_once('=') {
+            let k = key.trim().to_ascii_lowercase();
+            let v = val.trim();
+            match k.as_str() {
+                "http" => {
+                    if http_proxy.is_none() {
+                        http_proxy = normalize_proxy_addr(v, "http", true);
+                    }
+                }
+                "https" => {
+                    // WinINet `https=host:port` is an HTTP CONNECT proxy unless `https://` is explicit.
+                    if https_proxy.is_none() {
+                        https_proxy = normalize_proxy_addr(v, "http", true);
+                    }
+                }
+                "socks" | "socks5" => {
+                    if socks_proxy.is_none() {
+                        socks_proxy = normalize_proxy_addr(v, "socks5h", true);
+                    }
+                }
+                "socks4" => {
+                    if socks_proxy.is_none() {
+                        socks_proxy = normalize_proxy_addr(v, "socks4a", true);
+                    }
+                }
+                _ => {}
+            }
+        } else if all_proxy.is_none() {
+            let first = seg.split_whitespace().next().unwrap_or(seg);
+            all_proxy = normalize_proxy_addr(first, "http", true);
+        }
+    }
+
+    match target_scheme.as_str() {
+        "https" => https_proxy.or(all_proxy).or(socks_proxy),
+        "http" => http_proxy.or(all_proxy).or(socks_proxy),
+        _ => None,
+    }
+}
+
+/// Evaluates `HTTP_PROXY` / `HTTPS_PROXY` / `ALL_PROXY` / `NO_PROXY` for `target_url`.
+pub fn resolve_env_proxy_for_url(
+    target_url: &str,
+    http_proxy: Option<&str>,
+    https_proxy: Option<&str>,
+    all_proxy: Option<&str>,
+    no_proxy: Option<&str>,
+) -> EnvProxyDecision {
+    if is_loopback_url(target_url) {
+        return EnvProxyDecision::Bypass;
+    }
+    if let Some(np) = no_proxy {
+        if !np.trim().is_empty() && host_matches_proxy_bypass(target_url, np) {
+            return EnvProxyDecision::Bypass;
+        }
+    }
+
+    let Some((scheme, _)) = extract_url_scheme_and_host(target_url) else {
+        return EnvProxyDecision::Unset;
+    };
+
+    fn clean(opt: Option<&str>) -> Option<&str> {
+        opt.map(str::trim).filter(|s| !s.is_empty())
+    }
+    let candidate = match scheme.as_str() {
+        "https" => clean(https_proxy).or_else(|| clean(all_proxy)),
+        "http" => clean(http_proxy).or_else(|| clean(all_proxy)),
+        _ => None,
+    };
+
+    match candidate.and_then(|raw| normalize_proxy_addr(raw, "http", true)) {
+        Some(url) => EnvProxyDecision::UseProxy(url),
+        None => EnvProxyDecision::Unset,
+    }
+}
+
+/// Removes optional `user:pass@` userinfo from a proxy URL before displaying it in errors or logs.
+pub fn redact_proxy_url(proxy_url: &str) -> String {
+    let trimmed = proxy_url.trim();
+    if let Some((scheme, rest)) = trimmed.split_once("://") {
+        let split_idx = rest.find(['/', '?', '#']).unwrap_or(rest.len());
+        let (authority, tail) = rest.split_at(split_idx);
+        if let Some((_, host_port)) = authority.rsplit_once('@') {
+            return format!("{scheme}://{host_port}{tail}");
+        }
+        return trimmed.to_string();
+    }
+    if let Some((_, host_port)) = trimmed.rsplit_once('@') {
+        return host_port.to_string();
+    }
+    trimmed.to_string()
+}
+
+/// Extracts the release tag from an official `releases/tag/<tag>` URL.
+pub fn extract_release_tag_from_url(url: &str) -> Option<String> {
+    let clean = url.trim().split(['?', '#']).next()?.trim_end_matches('/');
+    let tag = clean.strip_prefix("https://github.com/N0ne-H/TSL-in-AI/releases/tag/")?;
+    if tag.is_empty() || tag.contains('/') || tag.contains("..") {
+        return None;
+    }
+    Some(tag.to_string())
+}
+
+/// Builds a headless Windows `.cmd` updater script that avoids `timeout /t`
+/// (which exits immediately with an error when stdin is detached under `CREATE_NO_WINDOW`).
+pub fn build_windows_update_script(
+    downloaded_exe: &str,
+    current_exe: &str,
+    is_setup_installer: bool,
+) -> String {
+    let dl = downloaded_exe.replace('%', "%%");
+    let cur = current_exe.replace('%', "%%");
+    let old = format!("{cur}.old");
+
+    if is_setup_installer {
+        format!(
+            "@echo off\r\n\
+             chcp 65001 >nul\r\n\
+             ping -n 3 127.0.0.1 >nul\r\n\
+             start \"\" /wait \"{dl}\" /S\r\n\
+             if exist \"{cur}\" start \"\" \"{cur}\"\r\n\
+             del /f /q \"{dl}\" >nul 2>&1\r\n\
+             del /f /q \"%~f0\" >nul 2>&1\r\n"
+        )
+    } else {
+        format!(
+            "@echo off\r\n\
+             chcp 65001 >nul\r\n\
+             set \"TRIES=0\"\r\n\
+             :wait_loop\r\n\
+             ping -n 2 127.0.0.1 >nul\r\n\
+             if exist \"{old}\" del /f /q \"{old}\" >nul 2>&1\r\n\
+             move /y \"{cur}\" \"{old}\" >nul 2>&1\r\n\
+             if errorlevel 1 (\r\n\
+               set /a TRIES+=1\r\n\
+               if %TRIES% LSS 20 goto wait_loop\r\n\
+               exit /b 1\r\n\
+             )\r\n\
+             move /y \"{dl}\" \"{cur}\" >nul 2>&1\r\n\
+             if errorlevel 1 (\r\n\
+               move /y \"{old}\" \"{cur}\" >nul 2>&1\r\n\
+               exit /b 1\r\n\
+             )\r\n\
+             del /f /q \"{old}\" >nul 2>&1\r\n\
+             start \"\" \"{cur}\"\r\n\
+             del /f /q \"%~f0\" >nul 2>&1\r\n"
+        )
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -945,5 +1332,206 @@ mod tests {
         assert!(portable_entries
             .iter()
             .all(|entry| entry.install_kind == InstallKind::Portable));
+    }
+
+    #[test]
+    fn matches_windows_proxy_bypass_and_no_proxy_rules() {
+        assert!(host_matches_proxy_bypass(
+            "http://127.0.0.1:11434/v1",
+            "<local>"
+        ));
+        assert!(host_matches_proxy_bypass("http://intranet/api", "<local>"));
+        assert!(!host_matches_proxy_bypass(
+            "https://api.github.com/repos",
+            "<local>"
+        ));
+        assert!(host_matches_proxy_bypass(
+            "https://api.github.com/repos",
+            "localhost, *.github.com"
+        ));
+        assert!(host_matches_proxy_bypass(
+            "https://github.com/N0ne-H/TSL-in-AI",
+            ".github.com"
+        ));
+        assert!(host_matches_proxy_bypass(
+            "http://192.168.1.25:8080/test",
+            "192.168.*;10.*;127.*"
+        ));
+        assert!(host_matches_proxy_bypass(
+            "http://10.0.0.5/test",
+            "192.168.*;10.*"
+        ));
+        assert!(host_matches_proxy_bypass(
+            "https://api.deepseek.com/v1",
+            "example.com:443, deepseek.com:443"
+        ));
+        assert!(host_matches_proxy_bypass("https://example.com", "*"));
+        assert!(!host_matches_proxy_bypass(
+            "https://api.github.com/repos",
+            "127.*;localhost;10.*;192.168.*;<local>"
+        ));
+    }
+
+    #[test]
+    fn resolves_windows_wininet_and_pac_proxy_strings() {
+        let gh = "https://api.github.com/repos/N0ne-H/TSL-in-AI/releases/latest";
+        let gh_http = "http://api.github.com/test";
+
+        // Bare host:port (common v2rayN / Clash mode)
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "127.0.0.1:10809", Some("<local>;127.*")),
+            Some("http://127.0.0.1:10809".to_string())
+        );
+        // WinINet `https=host:port` MUST normalize to `http://` (HTTP CONNECT proxy), not `https://`
+        assert_eq!(
+            resolve_windows_proxy_for_url(
+                gh,
+                "http=127.0.0.1:10809;https=127.0.0.1:10810;socks=127.0.0.1:10808",
+                None
+            ),
+            Some("http://127.0.0.1:10810".to_string())
+        );
+        assert_eq!(
+            resolve_windows_proxy_for_url(
+                gh_http,
+                "http=127.0.0.1:10809;https=127.0.0.1:10810;socks=127.0.0.1:10808",
+                None
+            ),
+            Some("http://127.0.0.1:10809".to_string())
+        );
+        // Explicit https:// preserved
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "https=https://proxy.example.com:8443", None),
+            Some("https://proxy.example.com:8443".to_string())
+        );
+        // SOCKS fallback normalizes to socks5h:// for remote DNS
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "socks=127.0.0.1:10808", None),
+            Some("socks5h://127.0.0.1:10808".to_string())
+        );
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "http=127.0.0.1:10809;socks=127.0.0.1:10808", None),
+            Some("socks5h://127.0.0.1:10808".to_string())
+        );
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "socks://127.0.0.1:10808", None),
+            Some("socks5h://127.0.0.1:10808".to_string())
+        );
+        // PAC directives
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "PROXY 127.0.0.1:10809; DIRECT", None),
+            Some("http://127.0.0.1:10809".to_string())
+        );
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "DIRECT; PROXY 127.0.0.1:10809", None),
+            None
+        );
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "SOCKS5 127.0.0.1:10808; DIRECT", None),
+            Some("socks5h://127.0.0.1:10808".to_string())
+        );
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "SOCKS 127.0.0.1:10808", None),
+            Some("socks5h://127.0.0.1:10808".to_string())
+        );
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "HTTPS proxy.example.com:8443", None),
+            Some("https://proxy.example.com:8443".to_string())
+        );
+        // Space-separated fallback list keeps the first entry
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "127.0.0.1:10809 127.0.0.1:10808", None),
+            Some("http://127.0.0.1:10809".to_string())
+        );
+        // Bypass and loopback always return None
+        assert_eq!(
+            resolve_windows_proxy_for_url(gh, "127.0.0.1:10809", Some("api.github.com")),
+            None
+        );
+        assert_eq!(
+            resolve_windows_proxy_for_url("http://127.0.0.1:11434/v1", "127.0.0.1:10809", None),
+            None
+        );
+    }
+
+    #[test]
+    fn resolves_env_proxy_and_redacts_credentials() {
+        let gh = "https://api.github.com/repos/N0ne-H/TSL-in-AI/releases/latest";
+        assert_eq!(
+            resolve_env_proxy_for_url("http://127.0.0.1:11434/v1", Some("http://127.0.0.1:7890"), None, None, None),
+            EnvProxyDecision::Bypass
+        );
+        assert_eq!(
+            resolve_env_proxy_for_url(gh, None, Some("http://user:pass@127.0.0.1:7890"), None, Some("github.com")),
+            EnvProxyDecision::Bypass
+        );
+        assert_eq!(
+            resolve_env_proxy_for_url(gh, None, Some("http://127.0.0.1:7890"), Some("socks5://127.0.0.1:7891"), None),
+            EnvProxyDecision::UseProxy("http://127.0.0.1:7890".to_string())
+        );
+        assert_eq!(
+            resolve_env_proxy_for_url(gh, None, None, Some("socks://127.0.0.1:10808"), None),
+            EnvProxyDecision::UseProxy("socks5h://127.0.0.1:10808".to_string())
+        );
+        assert_eq!(
+            resolve_env_proxy_for_url(gh, None, Some("   "), None, None),
+            EnvProxyDecision::Unset
+        );
+
+        assert_eq!(
+            redact_proxy_url("http://alice:secret@127.0.0.1:7890"),
+            "http://127.0.0.1:7890"
+        );
+        assert_eq!(
+            redact_proxy_url("socks5h://127.0.0.1:10808"),
+            "socks5h://127.0.0.1:10808"
+        );
+    }
+
+    #[test]
+    fn extracts_release_tag_from_github_redirect_url() {
+        assert_eq!(
+            extract_release_tag_from_url(
+                "https://github.com/N0ne-H/TSL-in-AI/releases/tag/v0.2.5"
+            ),
+            Some("v0.2.5".to_string())
+        );
+        assert_eq!(
+            extract_release_tag_from_url(
+                "https://github.com/N0ne-H/TSL-in-AI/releases/tag/v0.2.6/?utm=test#notes"
+            ),
+            Some("v0.2.6".to_string())
+        );
+        assert_eq!(
+            extract_release_tag_from_url("https://github.com/N0ne-H/TSL-in-AI/releases/latest"),
+            None
+        );
+        assert_eq!(
+            extract_release_tag_from_url("https://evil.example.com/N0ne-H/TSL-in-AI/releases/tag/v0.2.6"),
+            None
+        );
+    }
+
+    #[test]
+    fn builds_headless_windows_update_scripts_without_timeout_exe() {
+        let setup_script = build_windows_update_script(
+            r"C:\Temp\100%\setup.exe",
+            r"C:\Users\me\AppData\Local\TSL-in-AI\tsl-in-ai-desktop.exe",
+            true,
+        );
+        assert!(!setup_script.contains("timeout "));
+        assert!(setup_script.contains("ping -n 3 127.0.0.1 >nul"));
+        assert!(setup_script.contains(r"C:\Temp\100%%\setup.exe"));
+        assert!(setup_script.contains("/S"));
+
+        let portable_script = build_windows_update_script(
+            r"C:\Temp\portable.exe",
+            r"D:\Apps\TSL\tsl-in-ai-desktop.exe",
+            false,
+        );
+        assert!(!portable_script.contains("timeout "));
+        assert!(portable_script.contains("ping -n 2 127.0.0.1 >nul"));
+        assert!(portable_script.contains(".old"));
+        assert!(portable_script.contains("move /y"));
     }
 }

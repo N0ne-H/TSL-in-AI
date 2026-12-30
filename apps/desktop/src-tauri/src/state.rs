@@ -93,7 +93,40 @@ pub struct AppState {
     pub tray_auto_selection_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
     pub shortcut_warnings: Mutex<Vec<String>>,
     pub local_client: reqwest::Client,
-    pub remote_client: reqwest::Client,
+    pub direct_remote_client: reqwest::Client,
+    pub cached_proxy_client: Mutex<Option<(String, reqwest::Client)>>,
+}
+
+fn read_first_env(names: &[&str]) -> Option<String> {
+    for name in names {
+        if let Ok(val) = std::env::var(name) {
+            if !val.trim().is_empty() {
+                return Some(val);
+            }
+        }
+    }
+    None
+}
+
+fn resolve_proxy_for_url_blocking(target_url: &str) -> Option<String> {
+    let env_http = read_first_env(&["HTTP_PROXY", "http_proxy"]);
+    let env_https = read_first_env(&["HTTPS_PROXY", "https_proxy"]);
+    let env_all = read_first_env(&["ALL_PROXY", "all_proxy"]);
+    let env_no = read_first_env(&["NO_PROXY", "no_proxy"]);
+
+    match tsl_desktop_core::resolve_env_proxy_for_url(
+        target_url,
+        env_http.as_deref(),
+        env_https.as_deref(),
+        env_all.as_deref(),
+        env_no.as_deref(),
+    ) {
+        tsl_desktop_core::EnvProxyDecision::UseProxy(proxy) => Some(proxy),
+        tsl_desktop_core::EnvProxyDecision::Bypass => None,
+        tsl_desktop_core::EnvProxyDecision::Unset => {
+            crate::platform::resolve_system_proxy_for_url(target_url)
+        }
+    }
 }
 
 impl AppState {
@@ -104,7 +137,9 @@ impl AppState {
             .pool_idle_timeout(std::time::Duration::from_secs(90))
             .build()
             .unwrap_or_else(|_| reqwest::Client::new());
-        let remote_client = reqwest::Client::builder()
+        let direct_remote_client = reqwest::Client::builder()
+            .no_proxy()
+            .pool_idle_timeout(std::time::Duration::from_secs(90))
             .build()
             .unwrap_or_else(|_| reqwest::Client::new());
 
@@ -124,15 +159,60 @@ impl AppState {
             tray_auto_selection_item: Mutex::new(None),
             shortcut_warnings: Mutex::new(Vec::new()),
             local_client,
-            remote_client,
+            direct_remote_client,
+            cached_proxy_client: Mutex::new(None),
         }
     }
 
-    pub fn client_for_url(&self, url: &str) -> &reqwest::Client {
-        if tsl_desktop_core::is_loopback_url(url) {
-            &self.local_client
-        } else {
-            &self.remote_client
+    pub fn direct_client(&self) -> reqwest::Client {
+        self.direct_remote_client.clone()
+    }
+
+    pub async fn resolve_remote_client_async(
+        &self,
+        target_url: &str,
+    ) -> (reqwest::Client, Option<String>) {
+        if tsl_desktop_core::is_loopback_url(target_url) {
+            return (self.local_client.clone(), None);
         }
+
+        let url_owned = target_url.to_string();
+        let resolved_proxy = tokio::task::spawn_blocking(move || {
+            resolve_proxy_for_url_blocking(&url_owned)
+        })
+        .await
+        .ok()
+        .flatten();
+
+        let Some(proxy_url) = resolved_proxy else {
+            return (self.direct_remote_client.clone(), None);
+        };
+
+        if let Ok(guard) = self.cached_proxy_client.lock() {
+            if let Some((cached_url, client)) = guard.as_ref() {
+                if cached_url == &proxy_url {
+                    return (client.clone(), Some(proxy_url));
+                }
+            }
+        }
+
+        let Ok(proxy) = reqwest::Proxy::all(&proxy_url) else {
+            return (self.direct_remote_client.clone(), None);
+        };
+        let client = match reqwest::Client::builder()
+            .no_proxy()
+            .proxy(proxy)
+            .pool_idle_timeout(std::time::Duration::from_secs(90))
+            .build()
+        {
+            Ok(c) => c,
+            Err(_) => return (self.direct_remote_client.clone(), None),
+        };
+
+        if let Ok(mut guard) = self.cached_proxy_client.lock() {
+            *guard = Some((proxy_url.clone(), client.clone()));
+        }
+
+        (client, Some(proxy_url))
     }
 }

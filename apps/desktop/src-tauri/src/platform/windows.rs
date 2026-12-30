@@ -9,18 +9,23 @@ use std::time::{Duration, Instant};
 use base64::engine::general_purpose::STANDARD as BASE64_STANDARD;
 use base64::Engine;
 use tauri::{AppHandle, Manager, WebviewWindow};
-use windows::core::{w, HSTRING, PWSTR};
+use windows::core::{w, HSTRING, PCWSTR, PWSTR};
 use windows::Globalization::Language;
 use windows::Graphics::Imaging::{BitmapAlphaMode, BitmapPixelFormat, SoftwareBitmap};
 use windows::Media::Ocr::OcrEngine;
 use windows::Storage::Streams::DataWriter;
 use windows::Win32::Foundation::{
-    CloseHandle, HANDLE, HGLOBAL, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM,
+    CloseHandle, GlobalFree, HANDLE, HGLOBAL, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM,
 };
 use windows::Win32::Graphics::Gdi::{
     BitBlt, CreateCompatibleBitmap, CreateCompatibleDC, DeleteDC, DeleteObject, GetDC, GetDIBits,
     GetMonitorInfoW, MonitorFromPoint, ReleaseDC, SelectObject, BITMAPINFO, BITMAPINFOHEADER,
     BI_RGB, CAPTUREBLT, DIB_RGB_COLORS, MONITORINFO, MONITOR_DEFAULTTONEAREST, SRCCOPY,
+};
+use windows::Win32::Networking::WinHttp::{
+    WinHttpCloseHandle, WinHttpGetIEProxyConfigForCurrentUser, WinHttpGetProxyForUrl, WinHttpOpen,
+    WINHTTP_ACCESS_TYPE_NAMED_PROXY, WINHTTP_ACCESS_TYPE_NO_PROXY, WINHTTP_AUTOPROXY_CONFIG_URL,
+    WINHTTP_AUTOPROXY_OPTIONS, WINHTTP_CURRENT_USER_IE_PROXY_CONFIG, WINHTTP_PROXY_INFO,
 };
 use windows::Win32::System::Com::{CoInitializeEx, CoUninitialize, COINIT_MULTITHREADED};
 use windows::Win32::System::DataExchange::{
@@ -31,7 +36,7 @@ use windows::Win32::System::Memory::{GlobalAlloc, GlobalLock, GlobalSize, Global
 use windows::Win32::System::Ole::CF_UNICODETEXT;
 use windows::Win32::System::Registry::{
     RegCloseKey, RegDeleteValueW, RegOpenKeyExW, RegQueryValueExW, RegSetValueExW, HKEY,
-    HKEY_CURRENT_USER, KEY_READ, KEY_WRITE, REG_SZ, REG_VALUE_TYPE,
+    HKEY_CURRENT_USER, KEY_READ, KEY_WRITE, REG_DWORD, REG_EXPAND_SZ, REG_SZ, REG_VALUE_TYPE,
 };
 use windows::Win32::System::Threading::{
     OpenProcess, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION,
@@ -832,4 +837,176 @@ pub fn set_autostart(enabled: bool) -> Result<(), String> {
         let _ = RegCloseKey(hkey);
         result
     }
+}
+
+const INET_SETTINGS_SUBKEY: PCWSTR =
+    w!("Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings");
+
+unsafe fn take_winhttp_string(ptr: PWSTR) -> Option<String> {
+    if ptr.0.is_null() {
+        return None;
+    }
+    let text = ptr
+        .to_string()
+        .ok()
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty());
+    let _ = GlobalFree(HGLOBAL(ptr.0 as *mut c_void));
+    text
+}
+
+unsafe fn read_registry_dword(hkey: HKEY, name: PCWSTR) -> Option<u32> {
+    let mut value_type = REG_VALUE_TYPE::default();
+    let mut buf = [0u8; 4];
+    let mut size = buf.len() as u32;
+    let status = RegQueryValueExW(
+        hkey,
+        name,
+        None,
+        Some(&mut value_type),
+        Some(buf.as_mut_ptr()),
+        Some(&mut size),
+    );
+    if status.is_ok() && value_type == REG_DWORD && size == 4 {
+        Some(u32::from_le_bytes(buf))
+    } else {
+        None
+    }
+}
+
+unsafe fn read_registry_string(hkey: HKEY, name: PCWSTR) -> Option<String> {
+    let mut value_type = REG_VALUE_TYPE::default();
+    let mut size: u32 = 0;
+    if RegQueryValueExW(
+        hkey,
+        name,
+        None,
+        Some(&mut value_type),
+        None,
+        Some(&mut size),
+    )
+    .is_err()
+        || size == 0
+        || (value_type != REG_SZ && value_type != REG_EXPAND_SZ)
+    {
+        return None;
+    }
+
+    let mut buf = vec![0u8; size as usize];
+    if RegQueryValueExW(
+        hkey,
+        name,
+        None,
+        Some(&mut value_type),
+        Some(buf.as_mut_ptr()),
+        Some(&mut size),
+    )
+    .is_err()
+    {
+        return None;
+    }
+
+    let u16_units: Vec<u16> = buf[..size as usize]
+        .chunks_exact(2)
+        .map(|c| u16::from_le_bytes([c[0], c[1]]))
+        .collect();
+    let text = String::from_utf16_lossy(&u16_units);
+    let trimmed = text.trim_end_matches('\0').trim().to_string();
+    if trimmed.is_empty() {
+        None
+    } else {
+        Some(trimmed)
+    }
+}
+
+fn resolve_proxy_from_registry(target_url: &str) -> Option<String> {
+    unsafe {
+        let mut hkey = HKEY::default();
+        if RegOpenKeyExW(HKEY_CURRENT_USER, INET_SETTINGS_SUBKEY, 0, KEY_READ, &mut hkey).is_err() {
+            return None;
+        }
+        let enabled = read_registry_dword(hkey, w!("ProxyEnable")).unwrap_or(0);
+        let result = if enabled == 1 {
+            read_registry_string(hkey, w!("ProxyServer")).and_then(|proxy| {
+                let bypass = read_registry_string(hkey, w!("ProxyOverride"));
+                tsl_desktop_core::resolve_windows_proxy_for_url(
+                    target_url,
+                    &proxy,
+                    bypass.as_deref(),
+                )
+            })
+        } else {
+            None
+        };
+        let _ = RegCloseKey(hkey);
+        result
+    }
+}
+
+pub fn resolve_system_proxy_for_url(target_url: &str) -> Option<String> {
+    if tsl_desktop_core::is_loopback_url(target_url) {
+        return None;
+    }
+
+    unsafe {
+        let mut ie_cfg = WINHTTP_CURRENT_USER_IE_PROXY_CONFIG::default();
+        if WinHttpGetIEProxyConfigForCurrentUser(&mut ie_cfg).is_ok() {
+            let proxy_str = take_winhttp_string(ie_cfg.lpszProxy);
+            let bypass_str = take_winhttp_string(ie_cfg.lpszProxyBypass);
+            let pac_url = take_winhttp_string(ie_cfg.lpszAutoConfigUrl);
+
+            if let Some(proxy) = proxy_str {
+                return tsl_desktop_core::resolve_windows_proxy_for_url(
+                    target_url,
+                    &proxy,
+                    bypass_str.as_deref(),
+                );
+            }
+
+            if let Some(pac) = pac_url {
+                let session = WinHttpOpen(
+                    w!("TSL-in-AI-Desktop"),
+                    WINHTTP_ACCESS_TYPE_NO_PROXY,
+                    PCWSTR::null(),
+                    PCWSTR::null(),
+                    0,
+                );
+                if !session.is_null() {
+                    let pac_hstr = HSTRING::from(pac.as_str());
+                    let target_hstr = HSTRING::from(target_url);
+                    let mut auto_opts = WINHTTP_AUTOPROXY_OPTIONS {
+                        dwFlags: WINHTTP_AUTOPROXY_CONFIG_URL,
+                        dwAutoDetectFlags: 0,
+                        lpszAutoConfigUrl: PCWSTR(pac_hstr.as_ptr()),
+                        lpvReserved: std::ptr::null_mut(),
+                        dwReserved: 0,
+                        fAutoLogonIfChallenged: Default::default(),
+                    };
+                    let mut proxy_info = WINHTTP_PROXY_INFO::default();
+                    let res = WinHttpGetProxyForUrl(
+                        session,
+                        PCWSTR(target_hstr.as_ptr()),
+                        &mut auto_opts,
+                        &mut proxy_info,
+                    );
+                    let pac_proxy = take_winhttp_string(proxy_info.lpszProxy);
+                    let pac_bypass = take_winhttp_string(proxy_info.lpszProxyBypass);
+                    let _ = WinHttpCloseHandle(session);
+                    if res.is_ok() && proxy_info.dwAccessType == WINHTTP_ACCESS_TYPE_NAMED_PROXY {
+                        if let Some(proxy_val) = pac_proxy {
+                            return tsl_desktop_core::resolve_windows_proxy_for_url(
+                                target_url,
+                                &proxy_val,
+                                pac_bypass.as_deref(),
+                            );
+                        }
+                    }
+                }
+            }
+
+            return None;
+        }
+    }
+
+    resolve_proxy_from_registry(target_url)
 }

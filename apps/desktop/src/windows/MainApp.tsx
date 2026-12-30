@@ -75,7 +75,7 @@ export const MainApp: React.FC = () => {
   const [toast, setToast] = useState('');
 
   // Updater state
-  const [appVersion, setAppVersion] = useState('0.2.5');
+  const [appVersion, setAppVersion] = useState('0.2.6');
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
   const [updateError, setUpdateError] = useState('');
@@ -162,7 +162,7 @@ export const MainApp: React.FC = () => {
         }
       } catch (err) {
         if (!silent) {
-          setUpdateError(err instanceof Error ? err.message : '检查更新失败，请检查网络连接。');
+          setUpdateError(extractErrorMessage(err, '检查更新失败，请检查网络连接。'));
         }
       } finally {
         setCheckingUpdate(false);
@@ -306,7 +306,7 @@ export const MainApp: React.FC = () => {
     try {
       await safeInvoke('open_external_url', { url: target });
     } catch (err) {
-      showToastMessage(err instanceof Error ? err.message : '无法打开浏览器');
+      showToastMessage(extractErrorMessage(err, '无法打开浏览器'));
     }
   }, [showToastMessage]);
 
@@ -327,7 +327,7 @@ export const MainApp: React.FC = () => {
       const [warnings, auto, ver] = await Promise.all([
         safeInvoke<string[]>('get_shortcut_warnings', undefined, []),
         safeInvoke<boolean>('get_autostart', undefined, false),
-        safeInvoke<string>('get_app_version', undefined, '0.2.5'),
+        safeInvoke<string>('get_app_version', undefined, '0.2.6'),
       ]);
       setShortcutWarnings(warnings);
       setAutostart(auto);
@@ -447,7 +447,7 @@ export const MainApp: React.FC = () => {
     try {
       await safeInvoke('trigger_snip_capture');
     } catch (err) {
-      showToastMessage(err instanceof Error ? err.message : '当前环境不支持截图查词');
+      showToastMessage(extractErrorMessage(err, '当前环境不支持截图查词'));
     }
   };
 
@@ -487,7 +487,7 @@ export const MainApp: React.FC = () => {
       showToastMessage(next ? '已开启开机自动启动（最小化到托盘）' : '已关闭开机自动启动');
     } catch (err) {
       setAutostart(!next);
-      showToastMessage(err instanceof Error ? err.message : '修改开机自启失败');
+      showToastMessage(extractErrorMessage(err, '修改开机自启失败'));
     }
   };
 
@@ -1558,10 +1558,24 @@ export const MainApp: React.FC = () => {
                 )}
 
                 {updateError && (
-                  <p className="flex items-start gap-1.5 border-l-2 border-rose-400 pl-3 text-[13px] text-rose-700">
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span>{updateError}</span>
-                  </p>
+                  <div className="flex flex-wrap items-start justify-between gap-3 rounded-r-xl border-l-2 border-rose-400 bg-rose-50/70 py-2.5 pr-3 pl-3">
+                    <p className="flex min-w-0 flex-1 items-start gap-1.5 text-[13px] leading-relaxed text-rose-700">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span className="break-words">{updateError}</span>
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void handleOpenReleaseUrl(
+                          'https://github.com/N0ne-H/TSL-in-AI/releases',
+                        )
+                      }
+                      className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-[#2f5bea] hover:text-[#2348c7] cursor-pointer"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      前往 Releases 页面
+                    </button>
+                  </div>
                 )}
 
                 {releasesExpanded && (
