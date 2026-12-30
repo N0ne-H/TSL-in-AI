@@ -9,21 +9,21 @@
 
 | 模块 | 目录 | 最新已发布 | 当前 `main` 状态 |
 | --- | --- | --- | --- |
-| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.8`（含在 `v0.2.4` Release 附件） | 与 `v0.2.4` Release 同步（本次 `v0.2.5` 仅发桌面端，扩展无改动） |
-| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.5` | 待合入 PR（`v0.2.6`：修复私有仓库 404、Windows 系统代理/PAC/SOCKS、错误提示透传与无窗口更新脚本 `timeout` 问题） |
+| Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.8`（含在 `v0.2.4` / `v0.2.6` Release 附件，SHA-256 一致） | 与 `v0.2.4` Release 同步（本次 `v0.2.6` 扩展无改动） |
+| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.6` | 与 `v0.2.6` Release 同步（修复私有仓库 404、Windows 系统代理/PAC/SOCKS、错误提示透传与无窗口更新脚本 `timeout` 问题） |
 | 内置离线 AI 词库 | `packages/core/` | **1029 条 / 8 大领域** | 含 138 条 `metricDirection` 标注；支持 OCR 混淆纠偏与近似词推荐（只增不删） |
 | 共享 UI 组件 | `packages/ui/` | `@tsl-in-ai/ui` | 零扩展 API 依赖；新增 `MathGlyphFlowBackground`，同时服务扩展与桌面端 |
 
-- **当前分支基线**：`fix/desktop-updater-proxy-and-script`（基于 `main` / PR #19）
+- **当前分支基线**：`main`（PR #20 已合并）
 - **仓库可见性**：已切换为 **Public**（公开仓库），免 Token 直接访问 GitHub Release API 与安装包下载
-- **最近已发布 Release**：`v0.2.5`（仅 Windows 桌面端 `setup.exe` / `portable.exe`；Chrome MV3 扩展保持 `v0.1.8`，见 `v0.2.4` Release）
-- **待发布版本**：`v0.2.6`（仅 Windows 桌面端，待 PR 合并后发布；旧版 `v0.2.4` / `v0.2.5` 需最后一次手动安装 `v0.2.6`，此后即可软件内自动更新）
+- **最近已发布 Release**：`v0.2.6`（Windows 桌面端 `setup.exe` / `portable.exe` 已发布；注：`release.yml` 此次仍一并附带了内容未变的 `tsl-in-ai-v0.2.6-chrome-mv3.zip`）
+- **待发布版本**：无（`main` 与最新 Release `v0.2.6` 同步；旧版 `v0.2.4` / `v0.2.5` 需最后一次手动安装 `v0.2.6`，此后即可软件内自动更新）
 
 ---
 
 ## 2. 完整版本演进记录
 
-### `v0.2.6`（修复 PR 进行中 · 仅 Windows 桌面端 · 待发布）
+### `v0.2.6`（PR #20 · 桌面端更新修复 · 已发布）
 - **彻底修复软件内自动检查更新、一键更新与回退链路**：
   - 仓库 `N0ne-H/TSL-in-AI` 改为 **Public**，消除未认证访问 Release API 返回 `HTTP 404` 的根因。
   - `tsl-desktop-core` 新增纯函数 `resolve_windows_proxy_for_url`、`resolve_env_proxy_for_url`、`host_matches_proxy_bypass`、`redact_proxy_url`、`extract_release_tag_from_url` 与 `build_windows_update_script`（及单元测试）；正确把 WinINet `https=host:port` 归一为 `http://` CONNECT 代理、`socks=`/`SOCKS5` 归一为 `socks5h://`，并支持 PAC 指令与绕过规则。
