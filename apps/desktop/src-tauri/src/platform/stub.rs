@@ -55,3 +55,7 @@ pub fn get_autostart() -> bool {
 pub fn set_autostart(_enabled: bool) -> Result<(), String> {
     Err("当前平台暂不支持开机自启设置".to_string())
 }
+
+pub fn resolve_system_proxy_for_url(_target_url: &str) -> Option<String> {
+    None
+}

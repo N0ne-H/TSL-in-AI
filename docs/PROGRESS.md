@@ -10,17 +10,26 @@
 | 模块 | 目录 | 最新已发布 | 当前 `main` 状态 |
 | --- | --- | --- | --- |
 | Chrome / Edge 浏览器扩展 | `apps/extension/` | `v0.1.8`（含在 `v0.2.4` Release 附件） | 与 `v0.2.4` Release 同步（本次 `v0.2.5` 仅发桌面端，扩展无改动） |
-| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.5` | 与 `v0.2.5` Release 同步（新增历史版本查看与软件内一键安全回退） |
+| Windows 桌面版（Tauri v2） | `apps/desktop/` | `v0.2.5` | 待合入 PR（`v0.2.6`：修复私有仓库 404、Windows 系统代理/PAC/SOCKS、错误提示透传与无窗口更新脚本 `timeout` 问题） |
 | 内置离线 AI 词库 | `packages/core/` | **1029 条 / 8 大领域** | 含 138 条 `metricDirection` 标注；支持 OCR 混淆纠偏与近似词推荐（只增不删） |
 | 共享 UI 组件 | `packages/ui/` | `@tsl-in-ai/ui` | 零扩展 API 依赖；新增 `MathGlyphFlowBackground`，同时服务扩展与桌面端 |
 
-- **当前分支基线**：`main`（PR #19 已合并）
+- **当前分支基线**：`fix/desktop-updater-proxy-and-script`（基于 `main` / PR #19）
+- **仓库可见性**：已切换为 **Public**（公开仓库），免 Token 直接访问 GitHub Release API 与安装包下载
 - **最近已发布 Release**：`v0.2.5`（仅 Windows 桌面端 `setup.exe` / `portable.exe`；Chrome MV3 扩展保持 `v0.1.8`，见 `v0.2.4` Release）
-- **待发布版本**：无（`main` 与最新 Release `v0.2.5` 同步）
+- **待发布版本**：`v0.2.6`（仅 Windows 桌面端，待 PR 合并后发布；旧版 `v0.2.4` / `v0.2.5` 需最后一次手动安装 `v0.2.6`，此后即可软件内自动更新）
 
 ---
 
 ## 2. 完整版本演进记录
+
+### `v0.2.6`（修复 PR 进行中 · 仅 Windows 桌面端 · 待发布）
+- **彻底修复软件内自动检查更新、一键更新与回退链路**：
+  - 仓库 `N0ne-H/TSL-in-AI` 改为 **Public**，消除未认证访问 Release API 返回 `HTTP 404` 的根因。
+  - `tsl-desktop-core` 新增纯函数 `resolve_windows_proxy_for_url`、`resolve_env_proxy_for_url`、`host_matches_proxy_bypass`、`redact_proxy_url`、`extract_release_tag_from_url` 与 `build_windows_update_script`（及单元测试）；正确把 WinINet `https=host:port` 归一为 `http://` CONNECT 代理、`socks=`/`SOCKS5` 归一为 `socks5h://`，并支持 PAC 指令与绕过规则。
+  - Windows 后端启用 `reqwest` `socks` 与 `Win32_Networking_WinHttp`，在请求时动态读取 `WinHttpGetIEProxyConfigForCurrentUser` / PAC / 环境变量并缓存代理客户端（代理连接失败/超时自动直连兜底），同时保留本地回环 `.no_proxy()`。
+  - `updater.rs` 增加 `403`/`429` 限流时的官方 Release 页面重定向 + `HEAD` 降级检查、`404` 明确提示与底层根因透传；无窗口更新脚本将 `timeout /t` 改为 `ping -n`，`cmd.exe /D /C` 显式分离标准流，消除静默更新瞬间失败隐患。
+  - `MainApp.tsx` 统一改用 `extractErrorMessage` 透传 Rust 字符串错误，避免被 `err instanceof Error` 吞掉，并在更新报错处补充「前往 Releases 页面」入口。
 
 ### `v0.2.5`（PR #19 · 仅 Windows 桌面端 · 已发布）
 - **桌面端新增「历史版本查看与软件内一键回退」**：

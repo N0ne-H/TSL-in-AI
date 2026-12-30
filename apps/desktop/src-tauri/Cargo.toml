@@ -1,6 +1,6 @@
 [package]
 name = "tsl-in-ai-desktop"
-version = "0.2.5"
+version = "0.2.6"
 edition = "2021"
 description = "TSL-in-AI Windows desktop lookup and OCR companion"
 
@@ -22,7 +22,7 @@ tauri-plugin-global-shortcut = "2"
 tauri-plugin-single-instance = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-reqwest = { version = "0.12", default-features = false, features = ["native-tls", "stream", "json"] }
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "stream", "json", "socks"] }
 tokio = { version = "1", features = ["sync", "time", "rt-multi-thread", "macros"] }
 futures-util = "0.3"
 png = "0.17"
@@ -41,6 +41,7 @@ windows = { version = "0.58", features = [
   "Storage_Streams",
   "Win32_Foundation",
   "Win32_Graphics_Gdi",
+  "Win32_Networking_WinHttp",
   "Win32_System_Com",
   "Win32_System_DataExchange",
   "Win32_System_Memory",

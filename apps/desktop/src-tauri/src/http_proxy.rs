@@ -58,7 +58,7 @@ struct StreamErrorEvent {
     message: String,
 }
 
-fn build_request_builder(
+async fn build_request_builder(
     state: &AppState,
     req: &ProxyRequest,
     timeout_secs: u64,
@@ -77,7 +77,7 @@ fn build_request_builder(
     }
 
     let target_url = tsl_desktop_core::normalize_loopback_url(&req.url);
-    let client = state.client_for_url(&target_url);
+    let (client, _) = state.resolve_remote_client_async(&target_url).await;
     let mut builder = client
         .request(method, &target_url)
         .headers(headers)
@@ -105,7 +105,7 @@ pub async fn http_json_request(
     state: State<'_, AppState>,
     request: ProxyRequest,
 ) -> Result<ProxyJsonResponse, String> {
-    let builder = build_request_builder(&state, &request, 60)?;
+    let builder = build_request_builder(&state, &request, 60).await?;
     let res = builder.send().await.map_err(|e| format!("{e}"))?;
     let status = res.status().as_u16();
     let status_text = res
@@ -131,7 +131,7 @@ pub async fn http_stream_start(
     stream_id: String,
     request: ProxyRequest,
 ) -> Result<ProxyStreamMeta, String> {
-    let builder = build_request_builder(&state, &request, 90)?;
+    let builder = build_request_builder(&state, &request, 90).await?;
     let res = builder.send().await.map_err(|e| format!("{e}"))?;
     let status = res.status().as_u16();
     let status_text = res
